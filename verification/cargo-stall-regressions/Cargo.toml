@@ -1,0 +1,8 @@
+[package]
+name = "cargo-stall-regressions"
+version = "0.0.0"
+edition = "2024"
+publish = false
+[workspace]
+[dependencies]
+wasi_virt_layer = { path = "../../.worktrees/wvl-lock-batching/wasi_virt_layer", default-features = false, features = ["dynamic-fs", "threads", "own-memory"] }

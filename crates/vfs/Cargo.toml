@@ -9,6 +9,9 @@ crate-type = ["cdylib"]
 [features]
 debugging = ["wasi_virt_layer/trace"]
 stdio-profiling = []
+# Scoped Cargo lifecycle experiments; keep disabled until merged-core validation.
+rustc-worker-entry-reset = []
+workspace-write-mtime = []
 default = []
 
 [dependencies]

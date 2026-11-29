@@ -1,0 +1,82 @@
+#[path = "../../../crates/vfs/src/reused_guest_thread.rs"]
+mod reused_guest_thread;
+#[path = "../../../crates/vfs/src/workspace_file_write.rs"]
+mod workspace_file_write;
+#[cfg(test)]
+mod tests {
+    use wasi_virt_layer::wasi::file::{
+        WasiAddInfo, dynamic::lfs::StandardDynamicLFS, stdio::DefaultStdIO,
+    };
+    #[test]
+    fn reused_entry_clears_old_flag_but_preserves_current_exit() {
+        use super::reused_guest_thread::{CleanGuestAccessor, ResetGuestEntry};
+        use wasi_virt_layer::thread::{ThreadAccess, ThreadRunner};
+        thread_local! {static FLAG:std::cell::Cell<i32>=const{std::cell::Cell::new(1)};}
+        #[derive(Clone, Copy)]
+        struct Access;
+        impl ResetGuestEntry for Access {
+            fn reset_entry_flag(&self) {
+                FLAG.set(0);
+            }
+        }
+        impl ThreadAccess for Access {
+            fn call_wasi_thread_start(&self, _: ThreadRunner, _: Option<core::num::NonZero<u32>>) {
+                assert_eq!(FLAG.get(), 0);
+                FLAG.set(999);
+            }
+            fn call_thread_start_init(&self) {}
+            fn as_name(&self) -> &'static str {
+                "fixture"
+            }
+            fn as_usize(&self) -> usize {
+                0
+            }
+            fn from_usize(_: usize) -> Self {
+                Self
+            }
+        }
+        let a = CleanGuestAccessor(Access);
+        for _ in 0..2 {
+            let mut body: Box<dyn FnOnce()> = Box::new(|| {});
+            let runner = ThreadRunner::__new(&mut body);
+            a.call_wasi_thread_start(runner, None);
+            assert_eq!(FLAG.get(), 999);
+        }
+    }
+    #[test]
+    fn changed_file_is_newer_and_identical_write_stays_fresh() {
+        let fs = StandardDynamicLFS::<DefaultStdIO>::new();
+        let root = fs.add_preopen("/");
+        let f = fs.add_file(root, "main.rs", b"old".to_vec()).unwrap();
+        super::workspace_file_write::write_workspace_file(
+            &fs,
+            f,
+            b"new".to_vec(),
+            1_800_000_000_000_000_000,
+        )
+        .unwrap();
+        let t = fs.metadata(f).unwrap().add_info.modification_time();
+        assert_eq!(t, 1_800_000_000_000_000_000);
+        super::workspace_file_write::write_workspace_file(&fs, f, b"new".to_vec(), t + 100)
+            .unwrap();
+        assert_eq!(fs.metadata(f).unwrap().add_info.modification_time(), t);
+        super::workspace_file_write::write_workspace_file(&fs, f, b"newer".to_vec(), t - 100)
+            .unwrap();
+        assert_eq!(fs.metadata(f).unwrap().add_info.modification_time(), t + 1);
+        assert_eq!(fs.read_file(f).unwrap(), b"newer");
+        assert!(super::workspace_file_write::write_workspace_file(&fs, root, vec![], t).is_err());
+    }
+    #[test]
+    fn direct_workspace_write_preserves_old_mtime_despite_changed_bytes() {
+        let fs = StandardDynamicLFS::<DefaultStdIO>::new();
+        let root = fs.add_preopen("/");
+        let file = fs.add_file(root, "main.rs", b"old".to_vec()).unwrap();
+        let before = fs.metadata(file).unwrap().add_info.modification_time();
+        fs.write_file(file, b"new".to_vec()).unwrap();
+        assert_eq!(fs.read_file(file).unwrap(), b"new");
+        assert_eq!(
+            fs.metadata(file).unwrap().add_info.modification_time(),
+            before
+        );
+    }
+}

@@ -878,7 +878,17 @@ impl Guest for Wit {
                             }
 
                             if let Some(id) = file_inode {
+                                #[cfg(not(feature = "workspace-write-mtime"))]
                                 let _ = VIRTUAL_FILE_SYSTEM.lfs.write_file(id, content_bytes);
+                                #[cfg(feature = "workspace-write-mtime")]
+                                {
+                                    let now = std::time::SystemTime::now()
+                                        .duration_since(std::time::UNIX_EPOCH)
+                                        .unwrap_or_default().as_nanos().min(u64::MAX as u128) as u64;
+                                    let _ = workspace_file_write::write_workspace_file(
+                                        &VIRTUAL_FILE_SYSTEM.lfs, id, content_bytes, now,
+                                    );
+                                }
                             } else {
                                 let _ = VIRTUAL_FILE_SYSTEM.lfs.add_file(
                                     current_vfs_parent,
@@ -2620,7 +2630,24 @@ plug_random!(
 
 plug_poll!(WaitPoll, rustc_opt, llvm_opt, vfs_shell, lsp_opt, cargo_opt);
 
+#[cfg(feature = "rustc-worker-entry-reset")]
+mod reused_guest_thread;
+#[cfg(feature = "workspace-write-mtime")]
+mod workspace_file_write;
+
+#[cfg(not(feature = "rustc-worker-entry-reset"))]
 static THREAD_POOL: VirtualThreadPool<ThreadAccessor> = unsafe { VirtualThreadPool::new_const(8) };
+#[cfg(feature = "rustc-worker-entry-reset")]
+static THREAD_POOL: reused_guest_thread::CleanGuestPool<ThreadAccessor> =
+    reused_guest_thread::CleanGuestPool(unsafe { VirtualThreadPool::new_const(8) });
+#[cfg(feature = "rustc-worker-entry-reset")]
+impl reused_guest_thread::ResetGuestEntry for ThreadAccessor {
+    fn reset_entry_flag(&self) {
+        if matches!(self, Self::rustc_opt) {
+            process::WrapUnreachableRustcOpt::set_flag(0);
+        }
+    }
+}
 
 plug_thread!(
     { &THREAD_POOL },

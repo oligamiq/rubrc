@@ -1,0 +1,34 @@
+{
+  "errors": [
+    "DOMException: InvalidStateError: Failed to execute 'postMessage' on 'BroadcastChannel': Channel is closed\n    at func_call (http://127.0.0.1:42657/assets/index-Ib2HW3Tk.js:120:2126)\n    at e.onmessage (http://127.0.0.1:42657/assets/index-Ib2HW3Tk.js:120:1698)"
+  ],
+  "runs": [
+    {
+      "name": "initial-compile",
+      "status": "pass-observed-interaction",
+      "elapsedMs": 3338.3084050000034,
+      "error": null,
+      "vfsSourceAcknowledged": true
+    },
+    {
+      "name": "unchanged-rerun",
+      "status": "pass-observed-interaction",
+      "elapsedMs": 1384.8655040000012,
+      "error": null,
+      "vfsSourceAcknowledged": true
+    },
+    {
+      "name": "edit-rebuild",
+      "status": "fail",
+      "elapsedMs": 180000.291469,
+      "error": "Error: edit-rebuild timed out waiting for fresh terminal marker + returned prompt + runtime run/idle",
+      "vfsSourceAcknowledged": true
+    }
+  ],
+  "badHeaders": [
+    {
+      "type": "error",
+      "text": "[lsp-invalid-header] {\"header\":\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":220,\\\"method\\\":\\\"workspace/semanticTokens/refresh\\\"}Content-Length: 64\",\"bufferBytes\":92,\"chunkBytes\":22}"
+    }
+  ]
+}
