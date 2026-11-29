@@ -17,7 +17,7 @@ try{
    server=await startBrowserStaticServer({rootDirectory:join(root,mode),port:0});const url=`http://127.0.0.1:${server.address().port}/`;
    browser=await puppeteer.launch({headless:true,protocolTimeout:330000,args:['--no-sandbox','--disable-setuid-sandbox']});session.browser=await browser.version();
    page=await browser.newPage();await page.setViewport({width:1280,height:900});await page.evaluateOnNewDocument(()=>Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>4}));
-   page.on('pageerror',e=>session.errors.push(String(e)));page.on('console',m=>{session.console.push({type:m.type(),text:m.text()});if(session.console.length>2000)session.console.shift();});
+   page.on('pageerror',e=>session.errors.push(String(e.stack??e)));page.on('console',m=>{session.console.push({type:m.type(),text:m.text()});if(session.console.length>2000)session.console.shift();});
    page.on('requestfailed',r=>session.errors.push('requestfailed '+r.url()+' '+r.failure()?.errorText));
    for(const visit of ['cold','reload']){
     const start=performance.now();await page.goto(url,{waitUntil:'domcontentloaded',timeout:60000});

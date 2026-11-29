@@ -68,6 +68,7 @@ jobs:
       - name: Restore exact core and build frontend pair
         env:
           SOURCE_SHA: ${{ github.sha }}
+          RUBRC_LSP_FAILURE_DIAGNOSTIC: ${{ inputs.diagnose_stall && '1' || '0' }}
         run: |
           printf '%s  %s\n' 1c054b321970ade528428adfa23ece00d7bfac46d78820a9b63d80078f18fdf4 target/host-diagnostic/original-build/generated-vfs-bindings.txt | sha256sum --check -
           cp target/host-diagnostic/original-build/generated-vfs-bindings.txt page/src/worker_process/vfs_bindings/vfs.js

@@ -13,6 +13,12 @@ const workerPath='page/src/worker_process/vfs_bindings/worker.ts';
 const worker=await readFile(workerPath,'utf8');
 if([...worker.matchAll(/initial:\s*\d+/g)].length!==1)throw Error('ambiguous worker memory size');
 await writeFile(workerPath,worker.replace(/initial:\s*\d+/,`initial:${memory.initial}`));
+if(process.env.RUBRC_LSP_FAILURE_DIAGNOSTIC==='1'){
+ const path='page/src/lsp_protocol.ts',text=await readFile(path,'utf8');
+ const needle='throw new Error("invalid LSP Content-Length header");';
+ if(text.split(needle).length!==2)throw Error('ambiguous LSP diagnostic insertion');
+ await writeFile(path,text.replace(needle,'console.error("[lsp-invalid-header]", JSON.stringify({header:header.slice(0,2048),bufferBytes:this.buffer.length,chunkBytes:bytes.length})); '+needle));
+}
 const identity=[];
 let transport;
 const originalCoreSha='1448142480a5d35519f5eb7048e1a4b684cb94ae3bc31ad09ae6bb276a665d25';
