@@ -97,6 +97,7 @@ jobs:
             target/host-diagnostic/thread-flag-fixed.patch.json
             target/host-diagnostic/thread-flag-traced.trace.json
             target/frontend-pair/identity.json
+            target/frontend-pair/transport.json
             target/frontend-measurements/
           retention-days: 30
           if-no-files-found: warn

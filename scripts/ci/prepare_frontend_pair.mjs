@@ -14,6 +14,8 @@ const worker=await readFile(workerPath,'utf8');
 if([...worker.matchAll(/initial:\s*\d+/g)].length!==1)throw Error('ambiguous worker memory size');
 await writeFile(workerPath,worker.replace(/initial:\s*\d+/,`initial:${memory.initial}`));
 const identity=[];
+let transport;
+const originalCoreSha='1448142480a5d35519f5eb7048e1a4b684cb94ae3bc31ad09ae6bb276a665d25';
 for(const mode of ['off','on']){
  const dist=join(out,mode);
  const child=spawnSync('bun',['x','vite','build','--outDir',dist],{cwd:'page',env:{...process.env,NODE_ENV:'production',VITE_RUBRC_LSP_TEST:'1',VITE_RUBRC_RA_SINGLE_PROJECT_INIT:mode==='on'?'1':'0'},stdio:'inherit'});
@@ -21,7 +23,12 @@ for(const mode of ['off','on']){
  const verified=await finalizeVfsAsset({source:core,dist});
  await cp(join(preview,'v1'),join(dist,'v1'),{recursive:true});
  for(const name of await readdir(preview))if(name==='rust-src.sqfs'||name==='std-cache.json'||/^std-.*\.salsa\.part-\d+$/.test(name))await cp(join(preview,name),join(dist,name));
- for(const name of await readdir(join(preview,'assets')))if(name.includes('.wasm.br'))await cp(join(preview,'assets',name),join(dist,'assets',name));
+ if(verified.sha256===originalCoreSha){
+  for(const name of await readdir(join(preview,'assets')))if(name.includes('.wasm.br'))await cp(join(preview,'assets',name),join(dist,'assets',name));
+ }else{
+  if(!transport){const {prepareCoreTransport}=await import('./prepare_core_transport.mjs');transport=await prepareCoreTransport({source:core,output:verified.output,workDirectory:join(out,'transport')});await writeFile(join(out,'transport.json'),JSON.stringify(transport,null,2)+'\n');}
+  for(const name of [transport.manifest.originalFile+'.br.json',...transport.manifest.parts.map(x=>x.file)])await cp(join(transport.workDirectory,name),join(dist,'assets',name));
+ }
  const cache=JSON.parse(await readFile(join(dist,'std-cache.json'),'utf8'));
  const cacheParts=[];for(const part of cache.parts){if(!/^std-[a-f0-9]+\.salsa\.part-\d+$/.test(part.file))throw Error('invalid cache part');const actual=await digest(join(dist,part.file));if(actual!==await digest(join(preview,part.file)))throw Error('copied cache mismatch');cacheParts.push({file:part.file,sha256:actual});}
  identity.push({mode,memory,adapterSha:await digest('page/src/worker_process/vfs_bindings/vfs.js'),coreSha:verified.sha256,rustSrcSha:await digest(join(dist,'rust-src.sqfs')),cacheManifestSha:await digest(join(dist,'std-cache.json')),cacheParts});
