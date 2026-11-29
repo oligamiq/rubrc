@@ -1,0 +1,104 @@
+[
+  {
+    "function": "$__vfs_atomic_wait32",
+    "scopes": [
+      {
+        "type": "module",
+        "names": [
+          "instance",
+          "module",
+          "functions",
+          "globals",
+          "memories",
+          "tables"
+        ],
+        "error": null
+      }
+    ]
+  },
+  {
+    "function": "$func184966",
+    "scopes": [
+      {
+        "type": "module",
+        "names": [
+          "instance",
+          "module",
+          "functions",
+          "globals",
+          "memories",
+          "tables"
+        ],
+        "error": null
+      }
+    ]
+  },
+  {
+    "function": "$func187003",
+    "scopes": [
+      {
+        "type": "module",
+        "names": [
+          "instance",
+          "module",
+          "functions",
+          "globals",
+          "memories",
+          "tables"
+        ],
+        "error": null
+      }
+    ]
+  },
+  {
+    "function": "$func84068",
+    "scopes": [
+      {
+        "type": "module",
+        "names": [
+          "instance",
+          "module",
+          "functions",
+          "globals",
+          "memories",
+          "tables"
+        ],
+        "error": null
+      }
+    ]
+  },
+  {
+    "function": "$func84133",
+    "scopes": [
+      {
+        "type": "module",
+        "names": [
+          "instance",
+          "module",
+          "functions",
+          "globals",
+          "memories",
+          "tables"
+        ],
+        "error": null
+      }
+    ]
+  },
+  {
+    "function": "$func78330",
+    "scopes": [
+      {
+        "type": "module",
+        "names": [
+          "instance",
+          "module",
+          "functions",
+          "globals",
+          "memories",
+          "tables"
+        ],
+        "error": null
+      }
+    ]
+  }
+]

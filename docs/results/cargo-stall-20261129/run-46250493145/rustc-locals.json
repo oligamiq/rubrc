@@ -1,0 +1,3896 @@
+[
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:46831/assets/thread_spawn-KrDK-CIl.js",
+    "reason": "other",
+    "frames": [
+      {
+        "functionName": "$__vfs_atomic_wait32",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1494386
+        }
+      },
+      {
+        "functionName": "$func184966",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 317702769
+        }
+      },
+      {
+        "functionName": "$func187003",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 319418381
+        }
+      },
+      {
+        "functionName": "$func84068",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 158968361
+        }
+      },
+      {
+        "functionName": "$func84133",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 159106208
+        }
+      },
+      {
+        "functionName": "$func78330",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 151071797
+        }
+      },
+      {
+        "functionName": "$func77882",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 150397688
+        }
+      },
+      {
+        "functionName": "$func77881",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 150175108
+        }
+      },
+      {
+        "functionName": "$__wasip1_vfs_rustc_opt__start",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 150174891
+        }
+      },
+      {
+        "functionName": "$__wasip1_vfs_rustc_opt___main_void",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 320589422
+        }
+      },
+      {
+        "functionName": "$func105",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 729677
+        }
+      },
+      {
+        "functionName": "$func101",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 726330
+        }
+      },
+      {
+        "functionName": "$wasi_ext_spawn",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1263541
+        }
+      },
+      {
+        "functionName": "$func236993",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 436336265
+        }
+      },
+      {
+        "functionName": "$func236996",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 436340893
+        }
+      },
+      {
+        "functionName": "$func236998",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 436343522
+        }
+      },
+      {
+        "functionName": "$func224708",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 406791979
+        }
+      },
+      {
+        "functionName": "$func224593",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 405833861
+        }
+      },
+      {
+        "functionName": "$func224588",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 405805934
+        }
+      },
+      {
+        "functionName": "$func224588",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 405805934
+        }
+      },
+      {
+        "functionName": "$func232094",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 426960102
+        }
+      },
+      {
+        "functionName": "$func228410",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 417890295
+        }
+      },
+      {
+        "functionName": "$func228424",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 418185210
+        }
+      },
+      {
+        "functionName": "$func228428",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 418210885
+        }
+      },
+      {
+        "functionName": "$func224676",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 406368389
+        }
+      },
+      {
+        "functionName": "$func222963",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 402193761
+        }
+      },
+      {
+        "functionName": "$func223255",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 402632305
+        }
+      },
+      {
+        "functionName": "$func222559",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 400654382
+        }
+      },
+      {
+        "functionName": "$func223059",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 402286254
+        }
+      },
+      {
+        "functionName": "$__wasip1_vfs_cargo_opt___main_void",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 401007394
+        }
+      },
+      {
+        "functionName": "$func366",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 966168
+        }
+      },
+      {
+        "functionName": "$vfs_execute_command",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1222312
+        }
+      },
+      {
+        "functionName": "$func240774",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 441717206
+        }
+      },
+      {
+        "functionName": "$func240736",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 441594969
+        }
+      },
+      {
+        "functionName": "$func241976",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 443988132
+        }
+      },
+      {
+        "functionName": "$func240704",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 441527859
+        }
+      },
+      {
+        "functionName": "$func240709",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 441553236
+        }
+      },
+      {
+        "functionName": "$func240783",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 441740566
+        }
+      },
+      {
+        "functionName": "$func241881",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 443882346
+        }
+      },
+      {
+        "functionName": "$__wasip1_vfs_vfs_shell_wasi_thread_start",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 444701807
+        }
+      },
+      {
+        "functionName": "$func253",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 825243
+        }
+      },
+      {
+        "functionName": "$func252",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824960
+        }
+      },
+      {
+        "functionName": "$func352",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      },
+      {
+        "functionName": "$func1180",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      },
+      {
+        "functionName": "$wasi_thread_start",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      },
+      {
+        "functionName": "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        "url": "",
+        "location": {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      },
+      {
+        "functionName": "fn",
+        "url": "",
+        "location": {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      },
+      {
+        "functionName": "u",
+        "url": "",
+        "location": {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      },
+      {
+        "functionName": "Ye",
+        "url": "",
+        "location": {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      },
+      {
+        "functionName": "wasi_thread_start",
+        "url": "",
+        "location": {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      },
+      {
+        "functionName": "wasi_thread_start",
+        "url": "",
+        "location": {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      },
+      {
+        "functionName": "It",
+        "url": "",
+        "location": {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      }
+    ],
+    "scopes": [
+      {
+        "functionName": "$__vfs_atomic_wait32",
+        "scopes": [
+          {
+            "type": "module",
+            "values": [
+              {
+                "name": "instance",
+                "values": []
+              },
+              {
+                "name": "module",
+                "values": []
+              },
+              {
+                "name": "functions",
+                "values": [
+                  {
+                    "name": "$vfs:host/bridge._static_terminal.terminal-write",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_terminal.terminal-write() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-write-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-write-import() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-end() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-time-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-time-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.sched-yield-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.sched-yield-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-read-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-read-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-res-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-res-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.random-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.random-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-recover",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-recover() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-get-archive-meta",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-get-archive-meta() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-read-archive-chunk",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-read-archive-chunk() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-start-fetch",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-start-fetch() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-chunk",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-chunk() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-end() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.request-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.request-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-headers",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-headers() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-body",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-body() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-error",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-error() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-end() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-write",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-write() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-run",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-run() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-read-error",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-read-error() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-threads-import._static_wasip1-threads.thread-spawn-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-threads-import._static_wasip1-threads.thread-spawn-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-sizes-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-sizes-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-close-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-close-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-fdstat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-fdstat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-filestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-filestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-dir-name-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-dir-name-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-readdir-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-readdir-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-seek-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-seek-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-sync-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-sync-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-create-directory-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-create-directory-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-filestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-filestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-open-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-open-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-remove-directory-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-remove-directory-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-unlink-file-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-unlink-file-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.proc-exit-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.proc-exit-import() { [native code] }"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_flag_vfs_single_memory",
+                    "type": "function",
+                    "description": "function $__wasip1_vfs_flag_vfs_single_memory() { [native code] }"
+                  },
+                  {
+                    "name": "$func42",
+                    "type": "function",
+                    "description": "function $func42() { [native code] }"
+                  },
+                  {
+                    "name": "$func43",
+                    "type": "function",
+                    "description": "function $func43() { [native code] }"
+                  },
+                  {
+                    "name": "$func44",
+                    "type": "function",
+                    "description": "function $func44() { [native code] }"
+                  },
+                  {
+                    "name": "$func45",
+                    "type": "function",
+                    "description": "function $func45() { [native code] }"
+                  },
+                  {
+                    "name": "$func46",
+                    "type": "function",
+                    "description": "function $func46() { [native code] }"
+                  },
+                  {
+                    "name": "$func47",
+                    "type": "function",
+                    "description": "function $func47() { [native code] }"
+                  },
+                  {
+                    "name": "$func48",
+                    "type": "function",
+                    "description": "function $func48() { [native code] }"
+                  },
+                  {
+                    "name": "$func49",
+                    "type": "function",
+                    "description": "function $func49() { [native code] }"
+                  },
+                  {
+                    "name": "$func50",
+                    "type": "function",
+                    "description": "function $func50() { [native code] }"
+                  },
+                  {
+                    "name": "$func51",
+                    "type": "function",
+                    "description": "function $func51() { [native code] }"
+                  },
+                  {
+                    "name": "$func52",
+                    "type": "function",
+                    "description": "function $func52() { [native code] }"
+                  },
+                  {
+                    "name": "$func53",
+                    "type": "function",
+                    "description": "function $func53() { [native code] }"
+                  },
+                  {
+                    "name": "$func54",
+                    "type": "function",
+                    "description": "function $func54() { [native code] }"
+                  },
+                  {
+                    "name": "$func55",
+                    "type": "function",
+                    "description": "function $func55() { [native code] }"
+                  },
+                  {
+                    "name": "$func56",
+                    "type": "function",
+                    "description": "function $func56() { [native code] }"
+                  },
+                  {
+                    "name": "$func57",
+                    "type": "function",
+                    "description": "function $func57() { [native code] }"
+                  },
+                  {
+                    "name": "$func58",
+                    "type": "function",
+                    "description": "function $func58() { [native code] }"
+                  },
+                  {
+                    "name": "$func59",
+                    "type": "function",
+                    "description": "function $func59() { [native code] }"
+                  },
+                  {
+                    "name": "$func60",
+                    "type": "function",
+                    "description": "function $func60() { [native code] }"
+                  },
+                  {
+                    "name": "$func61",
+                    "type": "function",
+                    "description": "function $func61() { [native code] }"
+                  },
+                  {
+                    "name": "$func62",
+                    "type": "function",
+                    "description": "function $func62() { [native code] }"
+                  },
+                  {
+                    "name": "$func63",
+                    "type": "function",
+                    "description": "function $func63() { [native code] }"
+                  },
+                  {
+                    "name": "$func64",
+                    "type": "function",
+                    "description": "function $func64() { [native code] }"
+                  },
+                  {
+                    "name": "$func65",
+                    "type": "function",
+                    "description": "function $func65() { [native code] }"
+                  },
+                  {
+                    "name": "$func66",
+                    "type": "function",
+                    "description": "function $func66() { [native code] }"
+                  },
+                  {
+                    "name": "$func67",
+                    "type": "function",
+                    "description": "function $func67() { [native code] }"
+                  },
+                  {
+                    "name": "$func68",
+                    "type": "function",
+                    "description": "function $func68() { [native code] }"
+                  },
+                  {
+                    "name": "$func69",
+                    "type": "function",
+                    "description": "function $func69() { [native code] }"
+                  },
+                  {
+                    "name": "$func70",
+                    "type": "function",
+                    "description": "function $func70() { [native code] }"
+                  },
+                  {
+                    "name": "$func71",
+                    "type": "function",
+                    "description": "function $func71() { [native code] }"
+                  },
+                  {
+                    "name": "$func72",
+                    "type": "function",
+                    "description": "function $func72() { [native code] }"
+                  },
+                  {
+                    "name": "$func73",
+                    "type": "function",
+                    "description": "function $func73() { [native code] }"
+                  },
+                  {
+                    "name": "$func74",
+                    "type": "function",
+                    "description": "function $func74() { [native code] }"
+                  },
+                  {
+                    "name": "$func75",
+                    "type": "function",
+                    "description": "function $func75() { [native code] }"
+                  },
+                  {
+                    "name": "$func76",
+                    "type": "function",
+                    "description": "function $func76() { [native code] }"
+                  },
+                  {
+                    "name": "$func77",
+                    "type": "function",
+                    "description": "function $func77() { [native code] }"
+                  },
+                  {
+                    "name": "$func78",
+                    "type": "function",
+                    "description": "function $func78() { [native code] }"
+                  },
+                  {
+                    "name": "$func79",
+                    "type": "function",
+                    "description": "function $func79() { [native code] }"
+                  }
+                ]
+              },
+              {
+                "name": "globals",
+                "values": [
+                  {
+                    "name": "$global0",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global1",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_stack_handoff_targets",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_stack_handoff_vfs",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global4",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global5",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global6",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global7",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global8",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global9",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global10",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global11",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global12",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global13",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global14",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global15",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global16",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global17",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global18",
+                    "type": "object",
+                    "description": "i32"
+                  }
+                ]
+              },
+              {
+                "name": "memories",
+                "values": [
+                  {
+                    "name": "$env.memory",
+                    "type": "object",
+                    "description": "Memory(24564)"
+                  }
+                ]
+              },
+              {
+                "name": "tables",
+                "values": [
+                  {
+                    "name": "$table0",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table1",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table2",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table3",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table4",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table5",
+                    "type": "object",
+                    "description": "Table"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "functionName": "$func184966",
+        "scopes": [
+          {
+            "type": "module",
+            "values": [
+              {
+                "name": "instance",
+                "values": []
+              },
+              {
+                "name": "module",
+                "values": []
+              },
+              {
+                "name": "functions",
+                "values": [
+                  {
+                    "name": "$vfs:host/bridge._static_terminal.terminal-write",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_terminal.terminal-write() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-write-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-write-import() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-end() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-time-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-time-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.sched-yield-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.sched-yield-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-read-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-read-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-res-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-res-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.random-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.random-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-recover",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-recover() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-get-archive-meta",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-get-archive-meta() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-read-archive-chunk",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-read-archive-chunk() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-start-fetch",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-start-fetch() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-chunk",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-chunk() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-end() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.request-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.request-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-headers",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-headers() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-body",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-body() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-error",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-error() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-end() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-write",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-write() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-run",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-run() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-read-error",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-read-error() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-threads-import._static_wasip1-threads.thread-spawn-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-threads-import._static_wasip1-threads.thread-spawn-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-sizes-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-sizes-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-close-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-close-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-fdstat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-fdstat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-filestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-filestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-dir-name-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-dir-name-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-readdir-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-readdir-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-seek-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-seek-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-sync-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-sync-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-create-directory-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-create-directory-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-filestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-filestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-open-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-open-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-remove-directory-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-remove-directory-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-unlink-file-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-unlink-file-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.proc-exit-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.proc-exit-import() { [native code] }"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_flag_vfs_single_memory",
+                    "type": "function",
+                    "description": "function $__wasip1_vfs_flag_vfs_single_memory() { [native code] }"
+                  },
+                  {
+                    "name": "$func42",
+                    "type": "function",
+                    "description": "function $func42() { [native code] }"
+                  },
+                  {
+                    "name": "$func43",
+                    "type": "function",
+                    "description": "function $func43() { [native code] }"
+                  },
+                  {
+                    "name": "$func44",
+                    "type": "function",
+                    "description": "function $func44() { [native code] }"
+                  },
+                  {
+                    "name": "$func45",
+                    "type": "function",
+                    "description": "function $func45() { [native code] }"
+                  },
+                  {
+                    "name": "$func46",
+                    "type": "function",
+                    "description": "function $func46() { [native code] }"
+                  },
+                  {
+                    "name": "$func47",
+                    "type": "function",
+                    "description": "function $func47() { [native code] }"
+                  },
+                  {
+                    "name": "$func48",
+                    "type": "function",
+                    "description": "function $func48() { [native code] }"
+                  },
+                  {
+                    "name": "$func49",
+                    "type": "function",
+                    "description": "function $func49() { [native code] }"
+                  },
+                  {
+                    "name": "$func50",
+                    "type": "function",
+                    "description": "function $func50() { [native code] }"
+                  },
+                  {
+                    "name": "$func51",
+                    "type": "function",
+                    "description": "function $func51() { [native code] }"
+                  },
+                  {
+                    "name": "$func52",
+                    "type": "function",
+                    "description": "function $func52() { [native code] }"
+                  },
+                  {
+                    "name": "$func53",
+                    "type": "function",
+                    "description": "function $func53() { [native code] }"
+                  },
+                  {
+                    "name": "$func54",
+                    "type": "function",
+                    "description": "function $func54() { [native code] }"
+                  },
+                  {
+                    "name": "$func55",
+                    "type": "function",
+                    "description": "function $func55() { [native code] }"
+                  },
+                  {
+                    "name": "$func56",
+                    "type": "function",
+                    "description": "function $func56() { [native code] }"
+                  },
+                  {
+                    "name": "$func57",
+                    "type": "function",
+                    "description": "function $func57() { [native code] }"
+                  },
+                  {
+                    "name": "$func58",
+                    "type": "function",
+                    "description": "function $func58() { [native code] }"
+                  },
+                  {
+                    "name": "$func59",
+                    "type": "function",
+                    "description": "function $func59() { [native code] }"
+                  },
+                  {
+                    "name": "$func60",
+                    "type": "function",
+                    "description": "function $func60() { [native code] }"
+                  },
+                  {
+                    "name": "$func61",
+                    "type": "function",
+                    "description": "function $func61() { [native code] }"
+                  },
+                  {
+                    "name": "$func62",
+                    "type": "function",
+                    "description": "function $func62() { [native code] }"
+                  },
+                  {
+                    "name": "$func63",
+                    "type": "function",
+                    "description": "function $func63() { [native code] }"
+                  },
+                  {
+                    "name": "$func64",
+                    "type": "function",
+                    "description": "function $func64() { [native code] }"
+                  },
+                  {
+                    "name": "$func65",
+                    "type": "function",
+                    "description": "function $func65() { [native code] }"
+                  },
+                  {
+                    "name": "$func66",
+                    "type": "function",
+                    "description": "function $func66() { [native code] }"
+                  },
+                  {
+                    "name": "$func67",
+                    "type": "function",
+                    "description": "function $func67() { [native code] }"
+                  },
+                  {
+                    "name": "$func68",
+                    "type": "function",
+                    "description": "function $func68() { [native code] }"
+                  },
+                  {
+                    "name": "$func69",
+                    "type": "function",
+                    "description": "function $func69() { [native code] }"
+                  },
+                  {
+                    "name": "$func70",
+                    "type": "function",
+                    "description": "function $func70() { [native code] }"
+                  },
+                  {
+                    "name": "$func71",
+                    "type": "function",
+                    "description": "function $func71() { [native code] }"
+                  },
+                  {
+                    "name": "$func72",
+                    "type": "function",
+                    "description": "function $func72() { [native code] }"
+                  },
+                  {
+                    "name": "$func73",
+                    "type": "function",
+                    "description": "function $func73() { [native code] }"
+                  },
+                  {
+                    "name": "$func74",
+                    "type": "function",
+                    "description": "function $func74() { [native code] }"
+                  },
+                  {
+                    "name": "$func75",
+                    "type": "function",
+                    "description": "function $func75() { [native code] }"
+                  },
+                  {
+                    "name": "$func76",
+                    "type": "function",
+                    "description": "function $func76() { [native code] }"
+                  },
+                  {
+                    "name": "$func77",
+                    "type": "function",
+                    "description": "function $func77() { [native code] }"
+                  },
+                  {
+                    "name": "$func78",
+                    "type": "function",
+                    "description": "function $func78() { [native code] }"
+                  },
+                  {
+                    "name": "$func79",
+                    "type": "function",
+                    "description": "function $func79() { [native code] }"
+                  }
+                ]
+              },
+              {
+                "name": "globals",
+                "values": [
+                  {
+                    "name": "$global0",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global1",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_stack_handoff_targets",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_stack_handoff_vfs",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global4",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global5",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global6",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global7",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global8",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global9",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global10",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global11",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global12",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global13",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global14",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global15",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global16",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global17",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global18",
+                    "type": "object",
+                    "description": "i32"
+                  }
+                ]
+              },
+              {
+                "name": "memories",
+                "values": [
+                  {
+                    "name": "$env.memory",
+                    "type": "object",
+                    "description": "Memory(24564)"
+                  }
+                ]
+              },
+              {
+                "name": "tables",
+                "values": [
+                  {
+                    "name": "$table0",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table1",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table2",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table3",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table4",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table5",
+                    "type": "object",
+                    "description": "Table"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "functionName": "$func187003",
+        "scopes": [
+          {
+            "type": "module",
+            "values": [
+              {
+                "name": "instance",
+                "values": []
+              },
+              {
+                "name": "module",
+                "values": []
+              },
+              {
+                "name": "functions",
+                "values": [
+                  {
+                    "name": "$vfs:host/bridge._static_terminal.terminal-write",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_terminal.terminal-write() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-write-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-write-import() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-end() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-time-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-time-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.sched-yield-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.sched-yield-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-read-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-read-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-res-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-res-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.random-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.random-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-recover",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-recover() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-get-archive-meta",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-get-archive-meta() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-read-archive-chunk",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-read-archive-chunk() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-start-fetch",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-start-fetch() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-chunk",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-chunk() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-end() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.request-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.request-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-headers",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-headers() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-body",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-body() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-error",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-error() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-end() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-write",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-write() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-run",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-run() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-read-error",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-read-error() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-threads-import._static_wasip1-threads.thread-spawn-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-threads-import._static_wasip1-threads.thread-spawn-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-sizes-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-sizes-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-close-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-close-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-fdstat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-fdstat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-filestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-filestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-dir-name-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-dir-name-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-readdir-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-readdir-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-seek-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-seek-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-sync-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-sync-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-create-directory-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-create-directory-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-filestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-filestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-open-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-open-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-remove-directory-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-remove-directory-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-unlink-file-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-unlink-file-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.proc-exit-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.proc-exit-import() { [native code] }"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_flag_vfs_single_memory",
+                    "type": "function",
+                    "description": "function $__wasip1_vfs_flag_vfs_single_memory() { [native code] }"
+                  },
+                  {
+                    "name": "$func42",
+                    "type": "function",
+                    "description": "function $func42() { [native code] }"
+                  },
+                  {
+                    "name": "$func43",
+                    "type": "function",
+                    "description": "function $func43() { [native code] }"
+                  },
+                  {
+                    "name": "$func44",
+                    "type": "function",
+                    "description": "function $func44() { [native code] }"
+                  },
+                  {
+                    "name": "$func45",
+                    "type": "function",
+                    "description": "function $func45() { [native code] }"
+                  },
+                  {
+                    "name": "$func46",
+                    "type": "function",
+                    "description": "function $func46() { [native code] }"
+                  },
+                  {
+                    "name": "$func47",
+                    "type": "function",
+                    "description": "function $func47() { [native code] }"
+                  },
+                  {
+                    "name": "$func48",
+                    "type": "function",
+                    "description": "function $func48() { [native code] }"
+                  },
+                  {
+                    "name": "$func49",
+                    "type": "function",
+                    "description": "function $func49() { [native code] }"
+                  },
+                  {
+                    "name": "$func50",
+                    "type": "function",
+                    "description": "function $func50() { [native code] }"
+                  },
+                  {
+                    "name": "$func51",
+                    "type": "function",
+                    "description": "function $func51() { [native code] }"
+                  },
+                  {
+                    "name": "$func52",
+                    "type": "function",
+                    "description": "function $func52() { [native code] }"
+                  },
+                  {
+                    "name": "$func53",
+                    "type": "function",
+                    "description": "function $func53() { [native code] }"
+                  },
+                  {
+                    "name": "$func54",
+                    "type": "function",
+                    "description": "function $func54() { [native code] }"
+                  },
+                  {
+                    "name": "$func55",
+                    "type": "function",
+                    "description": "function $func55() { [native code] }"
+                  },
+                  {
+                    "name": "$func56",
+                    "type": "function",
+                    "description": "function $func56() { [native code] }"
+                  },
+                  {
+                    "name": "$func57",
+                    "type": "function",
+                    "description": "function $func57() { [native code] }"
+                  },
+                  {
+                    "name": "$func58",
+                    "type": "function",
+                    "description": "function $func58() { [native code] }"
+                  },
+                  {
+                    "name": "$func59",
+                    "type": "function",
+                    "description": "function $func59() { [native code] }"
+                  },
+                  {
+                    "name": "$func60",
+                    "type": "function",
+                    "description": "function $func60() { [native code] }"
+                  },
+                  {
+                    "name": "$func61",
+                    "type": "function",
+                    "description": "function $func61() { [native code] }"
+                  },
+                  {
+                    "name": "$func62",
+                    "type": "function",
+                    "description": "function $func62() { [native code] }"
+                  },
+                  {
+                    "name": "$func63",
+                    "type": "function",
+                    "description": "function $func63() { [native code] }"
+                  },
+                  {
+                    "name": "$func64",
+                    "type": "function",
+                    "description": "function $func64() { [native code] }"
+                  },
+                  {
+                    "name": "$func65",
+                    "type": "function",
+                    "description": "function $func65() { [native code] }"
+                  },
+                  {
+                    "name": "$func66",
+                    "type": "function",
+                    "description": "function $func66() { [native code] }"
+                  },
+                  {
+                    "name": "$func67",
+                    "type": "function",
+                    "description": "function $func67() { [native code] }"
+                  },
+                  {
+                    "name": "$func68",
+                    "type": "function",
+                    "description": "function $func68() { [native code] }"
+                  },
+                  {
+                    "name": "$func69",
+                    "type": "function",
+                    "description": "function $func69() { [native code] }"
+                  },
+                  {
+                    "name": "$func70",
+                    "type": "function",
+                    "description": "function $func70() { [native code] }"
+                  },
+                  {
+                    "name": "$func71",
+                    "type": "function",
+                    "description": "function $func71() { [native code] }"
+                  },
+                  {
+                    "name": "$func72",
+                    "type": "function",
+                    "description": "function $func72() { [native code] }"
+                  },
+                  {
+                    "name": "$func73",
+                    "type": "function",
+                    "description": "function $func73() { [native code] }"
+                  },
+                  {
+                    "name": "$func74",
+                    "type": "function",
+                    "description": "function $func74() { [native code] }"
+                  },
+                  {
+                    "name": "$func75",
+                    "type": "function",
+                    "description": "function $func75() { [native code] }"
+                  },
+                  {
+                    "name": "$func76",
+                    "type": "function",
+                    "description": "function $func76() { [native code] }"
+                  },
+                  {
+                    "name": "$func77",
+                    "type": "function",
+                    "description": "function $func77() { [native code] }"
+                  },
+                  {
+                    "name": "$func78",
+                    "type": "function",
+                    "description": "function $func78() { [native code] }"
+                  },
+                  {
+                    "name": "$func79",
+                    "type": "function",
+                    "description": "function $func79() { [native code] }"
+                  }
+                ]
+              },
+              {
+                "name": "globals",
+                "values": [
+                  {
+                    "name": "$global0",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global1",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_stack_handoff_targets",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_stack_handoff_vfs",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global4",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global5",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global6",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global7",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global8",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global9",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global10",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global11",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global12",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global13",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global14",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global15",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global16",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global17",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global18",
+                    "type": "object",
+                    "description": "i32"
+                  }
+                ]
+              },
+              {
+                "name": "memories",
+                "values": [
+                  {
+                    "name": "$env.memory",
+                    "type": "object",
+                    "description": "Memory(24564)"
+                  }
+                ]
+              },
+              {
+                "name": "tables",
+                "values": [
+                  {
+                    "name": "$table0",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table1",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table2",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table3",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table4",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table5",
+                    "type": "object",
+                    "description": "Table"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "functionName": "$func84068",
+        "scopes": [
+          {
+            "type": "module",
+            "values": [
+              {
+                "name": "instance",
+                "values": []
+              },
+              {
+                "name": "module",
+                "values": []
+              },
+              {
+                "name": "functions",
+                "values": [
+                  {
+                    "name": "$vfs:host/bridge._static_terminal.terminal-write",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_terminal.terminal-write() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-write-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-write-import() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-end() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-time-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-time-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.sched-yield-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.sched-yield-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-read-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-read-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-res-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-res-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.random-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.random-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-recover",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-recover() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-get-archive-meta",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-get-archive-meta() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-read-archive-chunk",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-read-archive-chunk() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-start-fetch",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-start-fetch() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-chunk",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-chunk() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-end() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.request-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.request-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-headers",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-headers() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-body",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-body() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-error",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-error() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-end() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-write",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-write() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-run",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-run() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-read-error",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-read-error() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-threads-import._static_wasip1-threads.thread-spawn-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-threads-import._static_wasip1-threads.thread-spawn-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-sizes-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-sizes-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-close-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-close-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-fdstat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-fdstat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-filestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-filestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-dir-name-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-dir-name-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-readdir-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-readdir-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-seek-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-seek-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-sync-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-sync-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-create-directory-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-create-directory-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-filestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-filestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-open-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-open-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-remove-directory-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-remove-directory-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-unlink-file-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-unlink-file-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.proc-exit-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.proc-exit-import() { [native code] }"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_flag_vfs_single_memory",
+                    "type": "function",
+                    "description": "function $__wasip1_vfs_flag_vfs_single_memory() { [native code] }"
+                  },
+                  {
+                    "name": "$func42",
+                    "type": "function",
+                    "description": "function $func42() { [native code] }"
+                  },
+                  {
+                    "name": "$func43",
+                    "type": "function",
+                    "description": "function $func43() { [native code] }"
+                  },
+                  {
+                    "name": "$func44",
+                    "type": "function",
+                    "description": "function $func44() { [native code] }"
+                  },
+                  {
+                    "name": "$func45",
+                    "type": "function",
+                    "description": "function $func45() { [native code] }"
+                  },
+                  {
+                    "name": "$func46",
+                    "type": "function",
+                    "description": "function $func46() { [native code] }"
+                  },
+                  {
+                    "name": "$func47",
+                    "type": "function",
+                    "description": "function $func47() { [native code] }"
+                  },
+                  {
+                    "name": "$func48",
+                    "type": "function",
+                    "description": "function $func48() { [native code] }"
+                  },
+                  {
+                    "name": "$func49",
+                    "type": "function",
+                    "description": "function $func49() { [native code] }"
+                  },
+                  {
+                    "name": "$func50",
+                    "type": "function",
+                    "description": "function $func50() { [native code] }"
+                  },
+                  {
+                    "name": "$func51",
+                    "type": "function",
+                    "description": "function $func51() { [native code] }"
+                  },
+                  {
+                    "name": "$func52",
+                    "type": "function",
+                    "description": "function $func52() { [native code] }"
+                  },
+                  {
+                    "name": "$func53",
+                    "type": "function",
+                    "description": "function $func53() { [native code] }"
+                  },
+                  {
+                    "name": "$func54",
+                    "type": "function",
+                    "description": "function $func54() { [native code] }"
+                  },
+                  {
+                    "name": "$func55",
+                    "type": "function",
+                    "description": "function $func55() { [native code] }"
+                  },
+                  {
+                    "name": "$func56",
+                    "type": "function",
+                    "description": "function $func56() { [native code] }"
+                  },
+                  {
+                    "name": "$func57",
+                    "type": "function",
+                    "description": "function $func57() { [native code] }"
+                  },
+                  {
+                    "name": "$func58",
+                    "type": "function",
+                    "description": "function $func58() { [native code] }"
+                  },
+                  {
+                    "name": "$func59",
+                    "type": "function",
+                    "description": "function $func59() { [native code] }"
+                  },
+                  {
+                    "name": "$func60",
+                    "type": "function",
+                    "description": "function $func60() { [native code] }"
+                  },
+                  {
+                    "name": "$func61",
+                    "type": "function",
+                    "description": "function $func61() { [native code] }"
+                  },
+                  {
+                    "name": "$func62",
+                    "type": "function",
+                    "description": "function $func62() { [native code] }"
+                  },
+                  {
+                    "name": "$func63",
+                    "type": "function",
+                    "description": "function $func63() { [native code] }"
+                  },
+                  {
+                    "name": "$func64",
+                    "type": "function",
+                    "description": "function $func64() { [native code] }"
+                  },
+                  {
+                    "name": "$func65",
+                    "type": "function",
+                    "description": "function $func65() { [native code] }"
+                  },
+                  {
+                    "name": "$func66",
+                    "type": "function",
+                    "description": "function $func66() { [native code] }"
+                  },
+                  {
+                    "name": "$func67",
+                    "type": "function",
+                    "description": "function $func67() { [native code] }"
+                  },
+                  {
+                    "name": "$func68",
+                    "type": "function",
+                    "description": "function $func68() { [native code] }"
+                  },
+                  {
+                    "name": "$func69",
+                    "type": "function",
+                    "description": "function $func69() { [native code] }"
+                  },
+                  {
+                    "name": "$func70",
+                    "type": "function",
+                    "description": "function $func70() { [native code] }"
+                  },
+                  {
+                    "name": "$func71",
+                    "type": "function",
+                    "description": "function $func71() { [native code] }"
+                  },
+                  {
+                    "name": "$func72",
+                    "type": "function",
+                    "description": "function $func72() { [native code] }"
+                  },
+                  {
+                    "name": "$func73",
+                    "type": "function",
+                    "description": "function $func73() { [native code] }"
+                  },
+                  {
+                    "name": "$func74",
+                    "type": "function",
+                    "description": "function $func74() { [native code] }"
+                  },
+                  {
+                    "name": "$func75",
+                    "type": "function",
+                    "description": "function $func75() { [native code] }"
+                  },
+                  {
+                    "name": "$func76",
+                    "type": "function",
+                    "description": "function $func76() { [native code] }"
+                  },
+                  {
+                    "name": "$func77",
+                    "type": "function",
+                    "description": "function $func77() { [native code] }"
+                  },
+                  {
+                    "name": "$func78",
+                    "type": "function",
+                    "description": "function $func78() { [native code] }"
+                  },
+                  {
+                    "name": "$func79",
+                    "type": "function",
+                    "description": "function $func79() { [native code] }"
+                  }
+                ]
+              },
+              {
+                "name": "globals",
+                "values": [
+                  {
+                    "name": "$global0",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global1",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_stack_handoff_targets",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_stack_handoff_vfs",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global4",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global5",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global6",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global7",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global8",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global9",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global10",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global11",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global12",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global13",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global14",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global15",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global16",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global17",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global18",
+                    "type": "object",
+                    "description": "i32"
+                  }
+                ]
+              },
+              {
+                "name": "memories",
+                "values": [
+                  {
+                    "name": "$env.memory",
+                    "type": "object",
+                    "description": "Memory(24564)"
+                  }
+                ]
+              },
+              {
+                "name": "tables",
+                "values": [
+                  {
+                    "name": "$table0",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table1",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table2",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table3",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table4",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table5",
+                    "type": "object",
+                    "description": "Table"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "functionName": "$func84133",
+        "scopes": [
+          {
+            "type": "module",
+            "values": [
+              {
+                "name": "instance",
+                "values": []
+              },
+              {
+                "name": "module",
+                "values": []
+              },
+              {
+                "name": "functions",
+                "values": [
+                  {
+                    "name": "$vfs:host/bridge._static_terminal.terminal-write",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_terminal.terminal-write() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-write-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-write-import() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-end() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-time-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-time-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.sched-yield-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.sched-yield-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-read-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-read-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-res-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-res-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.random-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.random-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-recover",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-recover() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-get-archive-meta",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-get-archive-meta() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-read-archive-chunk",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-read-archive-chunk() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-start-fetch",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-start-fetch() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-chunk",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-chunk() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-end() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.request-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.request-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-headers",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-headers() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-body",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-body() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-error",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-error() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-end() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-write",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-write() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-run",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-run() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-read-error",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-read-error() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-threads-import._static_wasip1-threads.thread-spawn-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-threads-import._static_wasip1-threads.thread-spawn-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-sizes-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-sizes-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-close-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-close-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-fdstat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-fdstat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-filestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-filestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-dir-name-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-dir-name-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-readdir-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-readdir-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-seek-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-seek-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-sync-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-sync-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-create-directory-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-create-directory-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-filestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-filestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-open-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-open-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-remove-directory-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-remove-directory-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-unlink-file-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-unlink-file-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.proc-exit-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.proc-exit-import() { [native code] }"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_flag_vfs_single_memory",
+                    "type": "function",
+                    "description": "function $__wasip1_vfs_flag_vfs_single_memory() { [native code] }"
+                  },
+                  {
+                    "name": "$func42",
+                    "type": "function",
+                    "description": "function $func42() { [native code] }"
+                  },
+                  {
+                    "name": "$func43",
+                    "type": "function",
+                    "description": "function $func43() { [native code] }"
+                  },
+                  {
+                    "name": "$func44",
+                    "type": "function",
+                    "description": "function $func44() { [native code] }"
+                  },
+                  {
+                    "name": "$func45",
+                    "type": "function",
+                    "description": "function $func45() { [native code] }"
+                  },
+                  {
+                    "name": "$func46",
+                    "type": "function",
+                    "description": "function $func46() { [native code] }"
+                  },
+                  {
+                    "name": "$func47",
+                    "type": "function",
+                    "description": "function $func47() { [native code] }"
+                  },
+                  {
+                    "name": "$func48",
+                    "type": "function",
+                    "description": "function $func48() { [native code] }"
+                  },
+                  {
+                    "name": "$func49",
+                    "type": "function",
+                    "description": "function $func49() { [native code] }"
+                  },
+                  {
+                    "name": "$func50",
+                    "type": "function",
+                    "description": "function $func50() { [native code] }"
+                  },
+                  {
+                    "name": "$func51",
+                    "type": "function",
+                    "description": "function $func51() { [native code] }"
+                  },
+                  {
+                    "name": "$func52",
+                    "type": "function",
+                    "description": "function $func52() { [native code] }"
+                  },
+                  {
+                    "name": "$func53",
+                    "type": "function",
+                    "description": "function $func53() { [native code] }"
+                  },
+                  {
+                    "name": "$func54",
+                    "type": "function",
+                    "description": "function $func54() { [native code] }"
+                  },
+                  {
+                    "name": "$func55",
+                    "type": "function",
+                    "description": "function $func55() { [native code] }"
+                  },
+                  {
+                    "name": "$func56",
+                    "type": "function",
+                    "description": "function $func56() { [native code] }"
+                  },
+                  {
+                    "name": "$func57",
+                    "type": "function",
+                    "description": "function $func57() { [native code] }"
+                  },
+                  {
+                    "name": "$func58",
+                    "type": "function",
+                    "description": "function $func58() { [native code] }"
+                  },
+                  {
+                    "name": "$func59",
+                    "type": "function",
+                    "description": "function $func59() { [native code] }"
+                  },
+                  {
+                    "name": "$func60",
+                    "type": "function",
+                    "description": "function $func60() { [native code] }"
+                  },
+                  {
+                    "name": "$func61",
+                    "type": "function",
+                    "description": "function $func61() { [native code] }"
+                  },
+                  {
+                    "name": "$func62",
+                    "type": "function",
+                    "description": "function $func62() { [native code] }"
+                  },
+                  {
+                    "name": "$func63",
+                    "type": "function",
+                    "description": "function $func63() { [native code] }"
+                  },
+                  {
+                    "name": "$func64",
+                    "type": "function",
+                    "description": "function $func64() { [native code] }"
+                  },
+                  {
+                    "name": "$func65",
+                    "type": "function",
+                    "description": "function $func65() { [native code] }"
+                  },
+                  {
+                    "name": "$func66",
+                    "type": "function",
+                    "description": "function $func66() { [native code] }"
+                  },
+                  {
+                    "name": "$func67",
+                    "type": "function",
+                    "description": "function $func67() { [native code] }"
+                  },
+                  {
+                    "name": "$func68",
+                    "type": "function",
+                    "description": "function $func68() { [native code] }"
+                  },
+                  {
+                    "name": "$func69",
+                    "type": "function",
+                    "description": "function $func69() { [native code] }"
+                  },
+                  {
+                    "name": "$func70",
+                    "type": "function",
+                    "description": "function $func70() { [native code] }"
+                  },
+                  {
+                    "name": "$func71",
+                    "type": "function",
+                    "description": "function $func71() { [native code] }"
+                  },
+                  {
+                    "name": "$func72",
+                    "type": "function",
+                    "description": "function $func72() { [native code] }"
+                  },
+                  {
+                    "name": "$func73",
+                    "type": "function",
+                    "description": "function $func73() { [native code] }"
+                  },
+                  {
+                    "name": "$func74",
+                    "type": "function",
+                    "description": "function $func74() { [native code] }"
+                  },
+                  {
+                    "name": "$func75",
+                    "type": "function",
+                    "description": "function $func75() { [native code] }"
+                  },
+                  {
+                    "name": "$func76",
+                    "type": "function",
+                    "description": "function $func76() { [native code] }"
+                  },
+                  {
+                    "name": "$func77",
+                    "type": "function",
+                    "description": "function $func77() { [native code] }"
+                  },
+                  {
+                    "name": "$func78",
+                    "type": "function",
+                    "description": "function $func78() { [native code] }"
+                  },
+                  {
+                    "name": "$func79",
+                    "type": "function",
+                    "description": "function $func79() { [native code] }"
+                  }
+                ]
+              },
+              {
+                "name": "globals",
+                "values": [
+                  {
+                    "name": "$global0",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global1",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_stack_handoff_targets",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_stack_handoff_vfs",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global4",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global5",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global6",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global7",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global8",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global9",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global10",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global11",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global12",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global13",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global14",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global15",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global16",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global17",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global18",
+                    "type": "object",
+                    "description": "i32"
+                  }
+                ]
+              },
+              {
+                "name": "memories",
+                "values": [
+                  {
+                    "name": "$env.memory",
+                    "type": "object",
+                    "description": "Memory(24564)"
+                  }
+                ]
+              },
+              {
+                "name": "tables",
+                "values": [
+                  {
+                    "name": "$table0",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table1",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table2",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table3",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table4",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table5",
+                    "type": "object",
+                    "description": "Table"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "functionName": "$func78330",
+        "scopes": [
+          {
+            "type": "module",
+            "values": [
+              {
+                "name": "instance",
+                "values": []
+              },
+              {
+                "name": "module",
+                "values": []
+              },
+              {
+                "name": "functions",
+                "values": [
+                  {
+                    "name": "$vfs:host/bridge._static_terminal.terminal-write",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_terminal.terminal-write() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-write-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-write-import() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-end() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-time-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-time-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.sched-yield-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.sched-yield-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-read-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-read-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-res-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.clock-res-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.random-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.random-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-recover",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-recover() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-get-archive-meta",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-get-archive-meta() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-read-archive-chunk",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-read-archive-chunk() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.sysroot-start-fetch",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.sysroot-start-fetch() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-chunk",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-chunk() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_downloader.download-file-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_downloader.download-file-end() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.request-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.request-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-headers",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-headers() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-body",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-body() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-read-error",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-read-error() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_http.response-end",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_http.response-end() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-start",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-start() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-write",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-write() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-run",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-run() { [native code] }"
+                  },
+                  {
+                    "name": "$vfs:host/bridge._static_child-process.request-read-error",
+                    "type": "function",
+                    "description": "function $vfs:host/bridge._static_child-process.request-read-error() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-threads-import._static_wasip1-threads.thread-spawn-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-threads-import._static_wasip1-threads.thread-spawn-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-sizes-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.environ-sizes-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-close-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-close-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-fdstat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-fdstat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-filestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-filestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-dir-name-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-prestat-dir-name-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-readdir-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-readdir-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-seek-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-seek-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-sync-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.fd-sync-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-create-directory-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-create-directory-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-filestat-get-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-filestat-get-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-open-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-open-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-remove-directory-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-remove-directory-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-unlink-file-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.path-unlink-file-import() { [native code] }"
+                  },
+                  {
+                    "name": "$wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.proc-exit-import",
+                    "type": "function",
+                    "description": "function $wasip1-vfs:host/virtual-file-system-wasip1-core._static_wasip1.proc-exit-import() { [native code] }"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_flag_vfs_single_memory",
+                    "type": "function",
+                    "description": "function $__wasip1_vfs_flag_vfs_single_memory() { [native code] }"
+                  },
+                  {
+                    "name": "$func42",
+                    "type": "function",
+                    "description": "function $func42() { [native code] }"
+                  },
+                  {
+                    "name": "$func43",
+                    "type": "function",
+                    "description": "function $func43() { [native code] }"
+                  },
+                  {
+                    "name": "$func44",
+                    "type": "function",
+                    "description": "function $func44() { [native code] }"
+                  },
+                  {
+                    "name": "$func45",
+                    "type": "function",
+                    "description": "function $func45() { [native code] }"
+                  },
+                  {
+                    "name": "$func46",
+                    "type": "function",
+                    "description": "function $func46() { [native code] }"
+                  },
+                  {
+                    "name": "$func47",
+                    "type": "function",
+                    "description": "function $func47() { [native code] }"
+                  },
+                  {
+                    "name": "$func48",
+                    "type": "function",
+                    "description": "function $func48() { [native code] }"
+                  },
+                  {
+                    "name": "$func49",
+                    "type": "function",
+                    "description": "function $func49() { [native code] }"
+                  },
+                  {
+                    "name": "$func50",
+                    "type": "function",
+                    "description": "function $func50() { [native code] }"
+                  },
+                  {
+                    "name": "$func51",
+                    "type": "function",
+                    "description": "function $func51() { [native code] }"
+                  },
+                  {
+                    "name": "$func52",
+                    "type": "function",
+                    "description": "function $func52() { [native code] }"
+                  },
+                  {
+                    "name": "$func53",
+                    "type": "function",
+                    "description": "function $func53() { [native code] }"
+                  },
+                  {
+                    "name": "$func54",
+                    "type": "function",
+                    "description": "function $func54() { [native code] }"
+                  },
+                  {
+                    "name": "$func55",
+                    "type": "function",
+                    "description": "function $func55() { [native code] }"
+                  },
+                  {
+                    "name": "$func56",
+                    "type": "function",
+                    "description": "function $func56() { [native code] }"
+                  },
+                  {
+                    "name": "$func57",
+                    "type": "function",
+                    "description": "function $func57() { [native code] }"
+                  },
+                  {
+                    "name": "$func58",
+                    "type": "function",
+                    "description": "function $func58() { [native code] }"
+                  },
+                  {
+                    "name": "$func59",
+                    "type": "function",
+                    "description": "function $func59() { [native code] }"
+                  },
+                  {
+                    "name": "$func60",
+                    "type": "function",
+                    "description": "function $func60() { [native code] }"
+                  },
+                  {
+                    "name": "$func61",
+                    "type": "function",
+                    "description": "function $func61() { [native code] }"
+                  },
+                  {
+                    "name": "$func62",
+                    "type": "function",
+                    "description": "function $func62() { [native code] }"
+                  },
+                  {
+                    "name": "$func63",
+                    "type": "function",
+                    "description": "function $func63() { [native code] }"
+                  },
+                  {
+                    "name": "$func64",
+                    "type": "function",
+                    "description": "function $func64() { [native code] }"
+                  },
+                  {
+                    "name": "$func65",
+                    "type": "function",
+                    "description": "function $func65() { [native code] }"
+                  },
+                  {
+                    "name": "$func66",
+                    "type": "function",
+                    "description": "function $func66() { [native code] }"
+                  },
+                  {
+                    "name": "$func67",
+                    "type": "function",
+                    "description": "function $func67() { [native code] }"
+                  },
+                  {
+                    "name": "$func68",
+                    "type": "function",
+                    "description": "function $func68() { [native code] }"
+                  },
+                  {
+                    "name": "$func69",
+                    "type": "function",
+                    "description": "function $func69() { [native code] }"
+                  },
+                  {
+                    "name": "$func70",
+                    "type": "function",
+                    "description": "function $func70() { [native code] }"
+                  },
+                  {
+                    "name": "$func71",
+                    "type": "function",
+                    "description": "function $func71() { [native code] }"
+                  },
+                  {
+                    "name": "$func72",
+                    "type": "function",
+                    "description": "function $func72() { [native code] }"
+                  },
+                  {
+                    "name": "$func73",
+                    "type": "function",
+                    "description": "function $func73() { [native code] }"
+                  },
+                  {
+                    "name": "$func74",
+                    "type": "function",
+                    "description": "function $func74() { [native code] }"
+                  },
+                  {
+                    "name": "$func75",
+                    "type": "function",
+                    "description": "function $func75() { [native code] }"
+                  },
+                  {
+                    "name": "$func76",
+                    "type": "function",
+                    "description": "function $func76() { [native code] }"
+                  },
+                  {
+                    "name": "$func77",
+                    "type": "function",
+                    "description": "function $func77() { [native code] }"
+                  },
+                  {
+                    "name": "$func78",
+                    "type": "function",
+                    "description": "function $func78() { [native code] }"
+                  },
+                  {
+                    "name": "$func79",
+                    "type": "function",
+                    "description": "function $func79() { [native code] }"
+                  }
+                ]
+              },
+              {
+                "name": "globals",
+                "values": [
+                  {
+                    "name": "$global0",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global1",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_stack_handoff_targets",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$__wasip1_vfs_stack_handoff_vfs",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global4",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global5",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global6",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global7",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global8",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global9",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global10",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global11",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global12",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global13",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global14",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global15",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global16",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global17",
+                    "type": "object",
+                    "description": "i32"
+                  },
+                  {
+                    "name": "$global18",
+                    "type": "object",
+                    "description": "i32"
+                  }
+                ]
+              },
+              {
+                "name": "memories",
+                "values": [
+                  {
+                    "name": "$env.memory",
+                    "type": "object",
+                    "description": "Memory(24564)"
+                  }
+                ]
+              },
+              {
+                "name": "tables",
+                "values": [
+                  {
+                    "name": "$table0",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table1",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table2",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table3",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table4",
+                    "type": "object",
+                    "description": "Table"
+                  },
+                  {
+                    "name": "$table5",
+                    "type": "object",
+                    "description": "Table"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  }
+]
