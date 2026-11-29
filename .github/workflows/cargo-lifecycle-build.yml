@@ -1,0 +1,82 @@
+name: Private Cargo lifecycle source validation
+on:
+  workflow_call:
+permissions:
+  contents: read
+  actions: read
+env:
+  RA_TOOLCHAIN: nightly-2026-09-13
+  RUSTUP_TOOLCHAIN: nightly-2026-09-13
+  CARGO_BUILD_JOBS: '2'
+  CARGO_INCREMENTAL: '0'
+  BINARYEN_CORES: '2'
+  PUPPETEER_SKIP_DOWNLOAD: 'true'
+  VFS_CORE_OPT_LEVEL: none
+  ACTUAL_VFS_CORE_OPT_LEVEL: none
+  CORE_OPT_FAILED: '0'
+  RUBRC_VFS_INITIAL_HEAP_BYTES: '536870912'
+  RUBRC_CARGO_LIFECYCLE_FEATURES: rustc-worker-entry-reset,workspace-write-mtime
+  WVL_MEMORY_LOCK_BATCHING: 'off'
+defaults:
+  run:
+    shell: bash
+    working-directory: rubrc
+jobs:
+  source-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout exact candidate source
+        uses: actions/checkout@v4
+        with:
+          path: rubrc
+          persist-credentials: false
+      - uses: ./rubrc/.github/actions/stdlib-cache-setup
+      - name: Read immutable WVL revision
+        id: pin
+        run: printf 'revision=%s\n' "$(<.github/stdlib-cache-wvl-revision)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: oligamiq/wasi_virt_layer
+          ref: ${{ steps.pin.outputs.revision }}
+          path: wasi_virt_layer
+          persist-credentials: false
+      - name: Resolve pinned library without enabling memory experiments
+        run: node scripts/ci/wvl_experiment.mjs configure ../wasi_virt_layer baseline
+      - name: Install pinned build tools
+        run: bash scripts/ci/stdlib_cache.sh tools 2>&1 | tee ci-logs/tools.log
+      - name: Build immutable WVL CLI
+        run: |
+          cargo build --locked --release --manifest-path ../wasi_virt_layer/Cargo.toml -p wasi_virt_layer-cli
+          printf '%s\n' "$GITHUB_WORKSPACE/wasi_virt_layer/target/release" >> "$GITHUB_PATH"
+      - name: Native application regressions with both opt-in features
+        run: cargo test -p vfs --lib --features "$RUBRC_CARGO_LIFECYCLE_FEATURES" 2>&1 | tee ci-logs/cargo-lifecycle-native.log
+      - name: Build source candidate and same-module cache
+        run: bash scripts/ci/stdlib_cache.sh build 2>&1 | tee ci-logs/build.log
+      - name: Preserve private preview before browser test
+        run: |
+          printf '{"sourceSha":"%s","features":"%s","scope":"source candidate dev optimization, NOT published baseline or performance acceptance"}\n' "$GITHUB_SHA" "$RUBRC_CARGO_LIFECYCLE_FEATURES" > page/dist/__cargo_lifecycle_candidate.json
+          tar -czf "$RUNNER_TEMP/cargo-lifecycle-preview.tar.gz" -C page/dist .
+          sha256sum "$RUNNER_TEMP/cargo-lifecycle-preview.tar.gz" > ci-logs/preview-sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cargo-lifecycle-preview-${{ github.run_id }}
+          path: ${{ runner.temp }}/cargo-lifecycle-preview.tar.gz
+          compression-level: 0
+          retention-days: 7
+      - name: Observe Cargo with acknowledged workloads
+        env:
+          RUBRC_MEASURE_CARGO: '1'
+          RUBRC_CARGO_STALL_DIAGNOSTIC: '1'
+          RUBRC_CARGO_EXACT_CORE_STATE: '0'
+        run: |
+          bunx puppeteer browsers install chrome
+          mkdir -p target/cargo-source-pair
+          cp -a page/dist target/cargo-source-pair/off
+          timeout --signal=TERM --kill-after=15s 1800s node scripts/ci/measure_frontend_pair.mjs target/cargo-source-pair ci-logs/cargo-source-measurements
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cargo-lifecycle-source-evidence-${{ github.run_id }}
+          path: rubrc/ci-logs
+          retention-days: 30

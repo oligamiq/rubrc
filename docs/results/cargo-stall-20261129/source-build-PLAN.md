@@ -1,0 +1,9 @@
+# Source-level Cargo lifecycle rebuild plan
+
+2026-11-30. Candidate source de3aa1ac: opt-in rustc-worker-entry-reset and workspace-write-mtime. Native application cargo check bothfeaturespassed; pinnedWVL actual-source harness3testspassed. Exactbinaryentryclear delivered3times initialandunchangedpass; editedstilloldprogram evenwithVFSack. Actualsource directwrite unchangedmtime reproduced. Need rebuiltapplication efficacy, not merely exactbinarypatch.
+
+Private reusableworkflow cargo-lifecycle-build.yml through stdlib-cache-ci modecargo-lifecycle-build. PinnedRust nightly2026-09-13 + pinned analyzer revision + immutableWVLrevision fromrepository. Freshhostedcheckout resolveslibraryto pinnedWVL baseline lockfeatures; no batching. CLI builtfromsamepin without edits. Applicationguestfeatures passed beforeguestpaths, exactallowlist, defaultsnotmodified. Build devoptimization as existingstdlib_cache.sh baseline; 512MiBhostheap,2buildjobs; samebuiltWasm generatesstdlibcache andproductionBrotlipreview. Nativewholeapp testsbothfeatures runfirst. Timeout180min. No deploymentsteps; preview7days,evidence30days.
+
+Browserusesonlycandidate privatepreview and existingpublicCompileandRun3workloads withstrictlatestVFSack. Pagescold/reload interactions precedeCargo. OriginalfixedmemoryoffsetdiagnosticDISABLED fornewcore, stack/globals stillcaptured. Ifnewcorebuildfails/timeout, preservefailures; don'tfall backtooldcore. Buildoptimizationdifferentfromretainedmaxcompatible so timingsNOTnonregression/releasecomparison. Oncefunctional, planmatchedOFF/ONusingidenticalbuildconditions. RA30sgateunmet; no explicitCargoexit0observability.
+
+Validationbeforelaunch: YAML parse, bashsyntax,20Nodeharness tests(logsource-build-harness-tests). Existingunrelateddirtybinaries/bindingsnotstaged. No pinnedWVLmodification.

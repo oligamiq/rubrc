@@ -8,7 +8,7 @@ on:
       mode:
         description: Validation, preview build, or replay measurements/profiling/optimization
         type: choice
-        options: [validation, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic]
+        options: [validation, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic, cargo-lifecycle-build]
         default: validation
       cargo_thread_flag_patch:
         description: Diagnostic-only exact-core stale thread flag experiment
@@ -63,6 +63,9 @@ defaults:
     working-directory: rubrc
 
 jobs:
+  cargo-lifecycle-build:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'cargo-lifecycle-build'
+    uses: ./.github/workflows/cargo-lifecycle-build.yml
   cargo-stall-diagnostic:
     if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'cargo-stall-diagnostic'
     uses: ./.github/workflows/startup-frontend-comparison.yml
@@ -86,7 +89,7 @@ jobs:
       gate_run: ${{ inputs.memory_lock_gate_run }}
       checkpoint_run: ${{ inputs.memory_lock_checkpoint_run }}
   checks:
-    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison' && inputs.mode != 'cargo-stall-diagnostic'
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison' && inputs.mode != 'cargo-stall-diagnostic' && inputs.mode != 'cargo-lifecycle-build'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

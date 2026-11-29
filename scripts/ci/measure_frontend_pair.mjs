@@ -39,7 +39,7 @@ try{
     session.cargo=await measureCargoInteractions(page,{outputDirectory:join(out,`${i}-${mode}-cargo`),metadata:{mode,session:i,baseline:'experimental frontend-off; NOT deployed version'}});
     await writeFile(join(out,'progress.json'),JSON.stringify(result,null,2));
     if(diagnose&&session.cargo.status!=='pass-observed-interactions'){
-     session.stall=await captureStall(page,browser);
+     session.stall=await captureStall(page,browser,{exactCoreState:process.env.RUBRC_CARGO_EXACT_CORE_STATE!=='0'});
      await writeFile(join(out,'stall.json'),JSON.stringify(session.stall,null,2));
     }
     // Preserve failed baseline and still measure independent later arms.

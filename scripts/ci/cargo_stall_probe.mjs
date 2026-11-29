@@ -43,7 +43,7 @@ export async function instrumentStallPreview(root){
  async function walk(dir){for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())await walk(p);else if(e.name.endsWith('.js')){const text=await readFile(p,'utf8');await writeFile(p,source+text);}}}
  await walk(root);
 }
-export async function captureStall(page,browser){
+export async function captureStall(page,browser,{exactCoreState=true}={}){
  const report={scope:'post-timeout debugger diagnostic; not acceptance timing',targets:[]};
  // Puppeteer classifies dedicated worker targets as "other" on some versions.
  // Select by this isolated preview's origin, not an incomplete type whitelist.
@@ -63,7 +63,7 @@ export async function captureStall(page,browser){
      if(!frame.functionName.startsWith('$'))continue;
      try{const response=await session.send('Debugger.evaluateOnCallFrame',{callFrameId:frame.callFrameId,expression:'JSON.stringify({locals:Object.fromEntries(Object.entries(locals).slice(0,80)),globals:Object.fromEntries(Object.entries(globals).slice(0,32))})',returnByValue:true});entry.values=response.result.value?JSON.parse(response.result.value):null;entry.exception=response.exceptionDetails;}catch(e){entry.error=String(e);}
     }
-    if(paused.callFrames.some(f=>f.functionName.includes('rustc_opt'))){
+    if(exactCoreState&&paused.callFrames.some(f=>f.functionName.includes('rustc_opt'))){
      const g=row.scopes.find(s=>s.values?.globals)?.values.globals;
      if(g?.$global8?.value!==undefined){
       const response=await session.send('Debugger.evaluateOnCallFrame',{callFrameId:paused.callFrames[0].callFrameId,expression:`JSON.stringify(globalThis.__rubrcStallProbe.inspectRustc(${JSON.stringify(g.$global8.value)},${JSON.stringify(g.$global7?.value??0)}))`,returnByValue:true});row.rustcState=response.result.value?JSON.parse(response.result.value):null;
@@ -77,7 +77,7 @@ export async function captureStall(page,browser){
  // memory only, not every worker's identical shared buffer.
  const utility=page.workers().find(w=>w.url().includes('util_cmd'));
  if(utility){
-  try{report.pendingStderr=await utility.evaluate(()=>globalThis.__rubrcStallProbe?.inspectStderr());}catch(e){report.stderrError=String(e);}
+  if(exactCoreState)try{report.pendingStderr=await utility.evaluate(()=>globalThis.__rubrcStallProbe?.inspectStderr());}catch(e){report.stderrError=String(e);}
   try{report.memoryStrings=await utility.evaluate(()=>globalThis.__rubrcStallProbe?.scan());}catch(e){report.scanError=String(e);}
  }
  return report;
