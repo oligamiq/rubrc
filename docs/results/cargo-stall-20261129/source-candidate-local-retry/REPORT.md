@@ -1,0 +1,5 @@
+# Source replay with setup capture retry
+
+2026-11-30JST unchangedsourcepreview46296735187; localChrome; harness920cf3cd+boundedsetupretry committed81c253b6. No pageerrors observed (unlike previousrun). initialPASS10722.099ms. Repeatpubliccommand actuallyreturns, printsBASE, shellfallbackstatus0, prompt; terminalCargo summary4.06s. HarnessFAIL180s: freshmarker count notlargerthanbaseline because viewportrolloverremovespriorBASE while addingnewBASE. This is documentedfail-closed DOMviewportlimitation, NOTobservedcompilerstall. Noeditexecuted. Savedrawsnapshots/summary/failureimage. OriginalexperimentnotreclassifiedPASS; cannot derive reliableendtimefromcountfailedassertions.
+
+Nextdiagnostic canincreaseviewportheight BEFOREpage/load+captures toretainall3verbosecommandoutputs, recorddimensions explicitly; stillrequirescountincreaseandstrictreturnedprompt, no clearterminal or privateexecshortcut, timingsnotperformancecomparison. Also investigatewhyunchangedCargo saysCompiling (mtimecandidate realtime/writebackmayinvalidate; notyetdiagnosed). DefaultOFF/no deploymentunchanged. Alljobscollected atcheckpoint; goalactive.

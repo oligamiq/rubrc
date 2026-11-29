@@ -1,0 +1,74 @@
+{
+  "error": "Error: one or more Cargo observations failed; all independent arms retained",
+  "sessionError": null,
+  "pageErrors": [],
+  "events": [
+    {
+      "epochMs": 1795987557285,
+      "kind": "cargo-setup-start"
+    },
+    {
+      "epochMs": 1795987748905,
+      "kind": "cargo-observation-returned",
+      "detail": "fail"
+    },
+    {
+      "epochMs": 1795987748905,
+      "kind": "debugger-capture-start"
+    }
+  ],
+  "cargoError": "Error: unchanged-rerun terminal observation timed out",
+  "failureState": {
+    "runtime": {
+      "generation": "470ef691-2c9a-426e-9c3d-d1e0c0803dc2",
+      "phase": "ready",
+      "operation": "idle",
+      "queuedTargets": [],
+      "selectedTarget": "wasm32-wasip1",
+      "completedTargets": [
+        "wasm32-wasip1"
+      ],
+      "reloadRequired": false,
+      "utilityWorkers": 1,
+      "lifecycleWorkers": 1,
+      "farmCallbacks": 1
+    },
+    "terminal": "[vfs-shell-debug] prompt:enter tid=ThreadId(2)\n/ $ [vfs-shell-debug] prompt:return tid=ThreadId(2)\ncargo run --target wasm32-wasip1\n[vfs-shell-debug] handle_parallel:enter tid=ThreadId(2) line=cargo run --target wasm32-wasip1\n[vfs-shell-debug] fallback:enter sid=0 tid=ThreadId(2) cmd=cargo run --target wasm32-wasip1\n[vfs-shell-debug] fallback:vfs_execute_command:enter sid=0 tid=ThreadId(2) context_id=2\nCARGO_de6c3faa0aec_BASE_338350\nDEBUG: main started\nDEBUG: logger setup done\nLinking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\" \"--export\" \"__main_void\" \"-z\" \"stack-size=1048576\" \"--stack-first\" \"--allo\nw-undefined\" \"--no-demangle\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/self-contained/crt1-command.o\" \"/target/wasm32-wasip1/debug/deps/main-6\n706044ec27f8078.main.b1d74d80b4388a55-cgu.0.rcgu.o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.0oxsw0tdtyxatzoqlabugf3q6.rcgu.o\n\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd-915de2a49f0ab168.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libpanic_abort-a294034b53c49\na57.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libwasi-10065663b6848bc6.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_demangle-0\n856835adec3bb64.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd_detect-ba53d2aa72ef9c55.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/l\nibhashbrown-9c8dafa47b78b34b.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_alloc-d64a451cc35bdca2.rlib\" \"/sysroot/lib\n/rustlib/wasm32-wasip1/lib/libminiz_oxide-a8aeb7d5a1f40cd2.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libadler-5d2bc5cb76b650af.rlib\" \"/s\nysroot/lib/rustlib/wasm32-wasip1/lib/libunwind-2dd503e6e65b9b2c.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcfg_if-e4ab76cb259868a3.rli\nb\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liblibc-05812c69ed546a50.rlib\" \"-l\" \"c\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liballoc-e06f1c1a\neb0883db.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_core-4e237761d66d6cde.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip\n1/lib/libcore-3e70038323b3a06e.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcompiler_builtins-484d0a925ca4c99b.rlib\" \"-L\" \"/sysroot/lib/\nrustlib/wasm32-wasip1/lib/self-contained\" \"-o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.wasm\" \"--gc-sections\" \"-O0\"\n   Compiling main v0.1.0 (/)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.06s\n     Running `target/wasm32-wasip1/debug/main.wasm`\n[vfs-shell-debug] fallback:vfs_execute_command:return sid=0 tid=ThreadId(2) context_id=2 status=0\n[vfs-shell-debug] handle_parallel:return tid=ThreadId(2) results=1\n[vfs-shell-debug] prompt:enter tid=ThreadId(2)\n/ $ [vfs-shell-debug] prompt:return tid=ThreadId(2)\n "
+  },
+  "runs": [
+    {
+      "name": "initial-compile",
+      "status": "pass-observed-interaction",
+      "elapsedMs": 10722.098934000009,
+      "vfsSourceAcknowledged": true,
+      "error": null,
+      "assertions": {
+        "freshTerminalMarker": true,
+        "shellPromptAfterMarker": true,
+        "runtimeRunThenIdle": true,
+        "runtimeReadyAndIdle": true,
+        "sameGeneration": true,
+        "noObservedNonzeroExit": true,
+        "exitCodeObserved": false,
+        "exitCodeZero": false
+      }
+    },
+    {
+      "name": "unchanged-rerun",
+      "status": "fail",
+      "elapsedMs": 179982.75666799996,
+      "vfsSourceAcknowledged": true,
+      "error": "Error: unchanged-rerun terminal observation timed out",
+      "assertions": {
+        "freshTerminalMarker": false,
+        "shellPromptAfterMarker": false,
+        "runtimeRunThenIdle": true,
+        "runtimeReadyAndIdle": true,
+        "sameGeneration": true,
+        "noObservedNonzeroExit": true,
+        "exitCodeObserved": false,
+        "exitCodeZero": false
+      }
+    }
+  ]
+}
