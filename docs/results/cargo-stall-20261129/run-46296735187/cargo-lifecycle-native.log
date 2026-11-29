@@ -1,0 +1,716 @@
+warning: binary `rustc_mock_crate` should have a kebab-case name
+  |
+1 | /home/runner/work/rubrc/rubrc/rubrc/target/.../rustc_mock_crate
+  |                                                ^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `rustc-mock-crate`, convert `package.name`
+ --> crates/rustc_mock_crate/Cargo.toml:2:8
+  |
+2 - name = "rustc_mock_crate"
+2 + name = "rustc-mock-crate"
+  |
+help: to change the binary name to `rustc-mock-crate`, specify `bin.name`
+ --> crates/rustc_mock_crate/Cargo.toml:6:16
+  |
+6 ~ [dependencies]
+7 + [[bin]]
+8 + name = "rustc-mock-crate"
+9 + path = "src/main.rs"
+  |
+warning: `rustc_mock_crate` (manifest) generated 1 warning
+warning: binary `rustc_opt` should have a kebab-case name
+  |
+1 | /home/runner/work/rubrc/rubrc/rubrc/target/.../rustc_opt
+  |                                                ^^^^^^^^^
+  |
+  = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `rustc-opt`, convert `package.name`
+ --> crates/rustc_opt/Cargo.toml:2:8
+  |
+2 - name = "rustc_opt"
+2 + name = "rustc-opt"
+  |
+help: to change the binary name to `rustc-opt`, specify `bin.name`
+ --> crates/rustc_opt/Cargo.toml:6:16
+  |
+6 ~ [dependencies]
+7 + [[bin]]
+8 + name = "rustc-opt"
+9 + path = "src/main.rs"
+  |
+warning: `rustc_opt` (manifest) generated 1 warning
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling serde_core v1.0.229
+   Compiling equivalent v1.0.2
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling zmij v1.0.23
+   Compiling cfg-if v1.0.4
+   Compiling semver v1.0.28
+   Compiling anyhow v1.0.104
+   Compiling bitflags v2.13.2
+   Compiling serde_json v1.0.151
+   Compiling indexmap v2.14.2
+   Compiling memchr v2.8.3
+   Compiling wasmparser v0.247.0
+   Compiling itoa v1.0.18
+   Compiling serde v1.0.229
+   Compiling syn v3.0.5
+   Compiling syn v2.0.119
+   Compiling scopeguard v1.2.0
+   Compiling libc v0.2.189
+   Compiling prettyplease v0.2.37
+   Compiling lock_api v0.4.14
+   Compiling serde_derive v1.0.229
+   Compiling log v0.4.34
+   Compiling id-arena v2.3.0
+   Compiling leb128fmt v0.1.0
+   Compiling parking_lot_core v0.9.12
+   Compiling unicode-xid v0.2.6
+   Compiling crc-catalog v2.5.0
+   Compiling smallvec v1.16.1
+   Compiling crc v3.4.0
+   Compiling wit-parser v0.247.0
+   Compiling wasm-encoder v0.247.0
+   Compiling crossbeam-utils v0.8.23
+   Compiling wasm-metadata v0.247.0
+   Compiling heck v0.5.0
+   Compiling unicode-segmentation v1.13.3
+   Compiling paste v1.0.15
+   Compiling find-msvc-tools v0.1.12
+   Compiling crc32fast v1.5.2
+   Compiling byteorder v1.5.0
+   Compiling wit-bindgen-rust v0.57.1
+   Compiling shlex v2.0.1
+   Compiling cc v1.4.6
+   Compiling convert_case v0.11.0
+   Compiling wit-bindgen-core v0.57.1
+   Compiling wit-component v0.247.0
+   Compiling wit-bindgen v0.54.0
+   Compiling adler2 v2.0.1
+   Compiling smallbox v0.8.8
+   Compiling simd-adler32 v0.3.10
+   Compiling wit-bindgen-rust-macro v0.57.1
+   Compiling miniz_oxide v0.9.1
+   Compiling blake3 v1.8.7
+   Compiling const_struct_derive v0.6.6
+   Compiling spin v0.9.9
+   Compiling hashbrown v0.15.5
+   Compiling wit-bindgen v0.57.1
+   Compiling twox-hash v2.1.4
+   Compiling ruzstd v0.8.3
+   Compiling const_struct v0.6.6
+   Compiling dashmap v7.0.0-rc2
+   Compiling flume v0.12.0
+   Compiling flate2 v1.1.10
+   Compiling fxhash v0.2.1
+   Compiling lzma-rs v0.3.0
+   Compiling parking_lot v0.12.5
+   Compiling smallstr v0.3.1
+   Compiling cpufeatures v0.3.1
+   Compiling arrayvec v0.7.8
+   Compiling const_for v0.1.6
+   Compiling hashbrown v0.14.5
+   Compiling constant_time_eq v0.4.2
+   Compiling once_cell v1.21.4
+   Compiling lz4_flex v0.11.6
+   Compiling am-lzo1x v0.1.2
+   Compiling am-fs-core v0.2.3
+   Compiling vfs v0.1.0 (/home/runner/work/rubrc/rubrc/rubrc/crates/vfs)
+   Compiling am-fs-squashfs v0.1.3 (/home/runner/work/rubrc/rubrc/rubrc/vendor/am-fs-squashfs)
+   Compiling dashmap v6.2.1
+   Compiling wasi_virt_layer v0.10.0 (/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer)
+warning: unused import: `crate::wasip1`
+  --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:13:5
+   |
+13 | use crate::wasip1;
+   |     ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `alloc::vec::Vec`
+  --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:17:5
+   |
+17 | use alloc::vec::Vec;
+   |     ^^^^^^^^^^^^^^^
+
+warning: method `add_queue_with` is never used
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/thread.rs:560:8
+    |
+468 | / impl<ThreadAccessor: ThreadAccess, Generator: ThreadIdGenerator>
+469 | |     VirtualThreadPool<ThreadAccessor, Generator>
+    | |________________________________________________- method in this implementation
+...
+560 |       fn add_queue_with<T>(
+    |          ^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: missing documentation for a module
+  --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:24:1
+   |
+24 | pub mod stdio;
+   | ^^^^^^^^^^^^^
+   |
+note: the lint level is defined here
+  --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/lib.rs:1:9
+   |
+ 1 | #![warn(missing_docs)]
+   |         ^^^^^^^^^^^^
+
+warning: missing documentation for a trait
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:416:1
+    |
+416 | pub trait DynamicLFS: Wasip1LFSBase {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:417:5
+    |
+417 |     fn pre_open_inodes(&self) -> impl IntoIterator<Item = (Self::Inode, impl DerefToStrCustom)>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a trait
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:422:1
+    |
+422 | pub trait DerefToStrCustom {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:423:5
+    |
+423 |     fn deref_to_str<'a>(&'a self) -> &'a str;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:528:5
+    |
+528 |     fn pre_open_inodes(&self, f: &mut dyn for<'a> FnMut(&'a dyn Wasip1DynCompatibleLFSSlice));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:530:5
+    |
+530 | /     fn fd_write_raw_dyn_compatible(
+531 | |         &self,
+532 | |         access: &dyn WasmAccessDynCompatibleRaw,
+533 | |         inode: &dyn InodeIdCommon,
+534 | |         data: *const u8,
+535 | |         data_len: usize,
+536 | |     ) -> Result<Size, wasip1::Errno>;
+    | |_____________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:538:5
+    |
+538 | /     fn fd_write_stdout_raw_dyn_compatible(
+539 | |         &self,
+540 | |         access: &dyn WasmAccessDynCompatibleRaw,
+541 | |         data: *const u8,
+542 | |         data_len: usize,
+543 | |     ) -> Result<Size, wasip1::Errno>;
+    | |_____________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:545:5
+    |
+545 | /     fn fd_write_stderr_raw_dyn_compatible(
+546 | |         &self,
+547 | |         access: &dyn WasmAccessDynCompatibleRaw,
+548 | |         data: *const u8,
+549 | |         data_len: usize,
+550 | |     ) -> Result<Size, wasip1::Errno>;
+    | |_____________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:552:5
+    |
+552 | /     fn fd_readdir_raw_dyn_compatible(
+553 | |         &self,
+554 | |         access: &dyn WasmAccessDynCompatibleRaw,
+555 | |         inode: &dyn InodeIdCommon,
+...   |
+558 | |         cookie: Dircookie,
+559 | |     ) -> Result<(Size, Dircookie), wasip1::Errno>;
+    | |__________________________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:561:5
+    |
+561 | /     fn path_filestat_get_raw_dyn_compatible(
+562 | |         &self,
+563 | |         access: &dyn WasmAccessDynCompatibleRaw,
+564 | |         inode: &dyn InodeIdCommon,
+...   |
+567 | |         path_len: usize,
+568 | |     ) -> Result<FilestatWithoutDevice, wasip1::Errno>;
+    | |______________________________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:570:5
+    |
+570 | /     fn fd_prestat_get_raw_dyn_compatible(
+571 | |         &self,
+572 | |         access: &dyn WasmAccessDynCompatibleRaw,
+573 | |         inode: &dyn InodeIdCommon,
+574 | |     ) -> Result<wasip1::Prestat, wasip1::Errno>;
+    | |________________________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:576:5
+    |
+576 | /     fn fd_prestat_dir_name_raw_dyn_compatible(
+577 | |         &self,
+578 | |         access: &dyn WasmAccessDynCompatibleRaw,
+579 | |         inode: &dyn InodeIdCommon,
+580 | |         dir_path_ptr: *mut u8,
+581 | |         dir_path_len: usize,
+582 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:584:5
+    |
+584 | /     fn fd_filestat_get_raw_dyn_compatible(
+585 | |         &self,
+586 | |         access: &dyn WasmAccessDynCompatibleRaw,
+587 | |         inode: &dyn InodeIdCommon,
+588 | |     ) -> Result<FilestatWithoutDevice, wasip1::Errno>;
+    | |______________________________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:590:5
+    |
+590 | /     fn fd_pread_raw_dyn_compatible(
+591 | |         &self,
+592 | |         access: &dyn WasmAccessDynCompatibleRaw,
+593 | |         inode: &dyn InodeIdCommon,
+...   |
+596 | |         offset: usize,
+597 | |     ) -> Result<Size, wasip1::Errno>;
+    | |_____________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:599:5
+    |
+599 | /     fn fd_read_stdin_raw_dyn_compatible(
+600 | |         &self,
+601 | |         access: &dyn WasmAccessDynCompatibleRaw,
+602 | |         buf: *mut u8,
+603 | |         buf_len: usize,
+604 | |     ) -> Result<Size, wasip1::Errno>;
+    | |_____________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:606:5
+    |
+606 | /     fn path_open_raw_dyn_compatible(
+607 | |         &self,
+608 | |         access: &dyn WasmAccessDynCompatibleRaw,
+609 | |         dir_ino: &dyn InodeIdCommon,
+...   |
+616 | |         fd_flags: wasip1::Fdflags,
+617 | |     ) -> Result<B, wasip1::Errno>;
+    | |__________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:619:5
+    |
+619 | /     fn path_readlink_raw_dyn_compatible(
+620 | |         &self,
+621 | |         access: &dyn WasmAccessDynCompatibleRaw,
+622 | |         inode: &dyn InodeIdCommon,
+...   |
+626 | |         buf_len: usize,
+627 | |     ) -> Result<Size, wasip1::Errno>;
+    | |_____________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:629:5
+    |
+629 | /     fn path_create_directory_raw_dyn_compatible(
+630 | |         &self,
+631 | |         access: &dyn WasmAccessDynCompatibleRaw,
+632 | |         dir_inode: &dyn InodeIdCommon,
+633 | |         path_ptr: *const u8,
+634 | |         path_len: usize,
+635 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:637:5
+    |
+637 | /     fn path_link_raw_dyn_compatible(
+638 | |         &self,
+639 | |         access: &dyn WasmAccessDynCompatibleRaw,
+640 | |         old_dir_inode: &dyn InodeIdCommon,
+...   |
+646 | |         new_path_len: usize,
+647 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:649:5
+    |
+649 | /     fn path_remove_directory_raw_dyn_compatible(
+650 | |         &self,
+651 | |         access: &dyn WasmAccessDynCompatibleRaw,
+652 | |         dir_inode: &dyn InodeIdCommon,
+653 | |         path_ptr: *const u8,
+654 | |         path_len: usize,
+655 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:657:5
+    |
+657 | /     fn path_rename_raw_dyn_compatible(
+658 | |         &self,
+659 | |         access: &dyn WasmAccessDynCompatibleRaw,
+660 | |         old_dir_inode: &dyn InodeIdCommon,
+...   |
+665 | |         new_path_len: usize,
+666 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:668:5
+    |
+668 | /     fn path_unlink_file_raw_dyn_compatible(
+669 | |         &self,
+670 | |         access: &dyn WasmAccessDynCompatibleRaw,
+671 | |         dir_inode: &dyn InodeIdCommon,
+672 | |         path_ptr: *const u8,
+673 | |         path_len: usize,
+674 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:676:5
+    |
+676 | /     fn fd_pwrite_raw_dyn_compatible(
+677 | |         &self,
+678 | |         access: &dyn WasmAccessDynCompatibleRaw,
+679 | |         inode: &dyn InodeIdCommon,
+...   |
+682 | |         offset: usize,
+683 | |     ) -> Result<Size, wasip1::Errno>;
+    | |_____________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:685:5
+    |
+685 | /     fn fd_advise_raw_dyn_compatible(
+686 | |         &self,
+687 | |         access: &dyn WasmAccessDynCompatibleRaw,
+688 | |         inode: &dyn InodeIdCommon,
+...   |
+691 | |         advice: wasip1::Advice,
+692 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:694:5
+    |
+694 | /     fn fd_allocate_raw_dyn_compatible(
+695 | |         &self,
+696 | |         access: &dyn WasmAccessDynCompatibleRaw,
+697 | |         inode: &dyn InodeIdCommon,
+698 | |         offset: u64,
+699 | |         len: u64,
+700 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:702:5
+    |
+702 | /     fn fd_datasync_raw_dyn_compatible(
+703 | |         &self,
+704 | |         access: &dyn WasmAccessDynCompatibleRaw,
+705 | |         inode: &dyn InodeIdCommon,
+706 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:708:5
+    |
+708 | /     fn fd_sync_raw_dyn_compatible(
+709 | |         &self,
+710 | |         access: &dyn WasmAccessDynCompatibleRaw,
+711 | |         inode: &dyn InodeIdCommon,
+712 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:714:5
+    |
+714 | /     fn fd_filestat_set_size_raw_dyn_compatible(
+715 | |         &self,
+716 | |         access: &dyn WasmAccessDynCompatibleRaw,
+717 | |         inode: &dyn InodeIdCommon,
+718 | |         size: u64,
+719 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:721:5
+    |
+721 | /     fn fd_filestat_set_times_raw_dyn_compatible(
+722 | |         &self,
+723 | |         access: &dyn WasmAccessDynCompatibleRaw,
+724 | |         inode: &dyn InodeIdCommon,
+...   |
+727 | |         fst_flags: wasip1::Fstflags,
+728 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:730:5
+    |
+730 | /     fn path_filestat_set_times_raw_dyn_compatible(
+731 | |         &self,
+732 | |         access: &dyn WasmAccessDynCompatibleRaw,
+733 | |         inode: &dyn InodeIdCommon,
+...   |
+739 | |         fst_flags: wasip1::Fstflags,
+740 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:742:5
+    |
+742 | /     fn path_symlink_raw_dyn_compatible(
+743 | |         &self,
+744 | |         access: &dyn WasmAccessDynCompatibleRaw,
+745 | |         inode: &dyn InodeIdCommon,
+...   |
+749 | |         new_path_len: usize,
+750 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+  --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:58:5
+   |
+58 |     pub fn build(self) -> SharedMemoryManager {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:75:5
+   |
+75 |     pub lock_ptr: *const u8,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:76:5
+   |
+76 |     pub metadata_ptr: *const TargetMemoryMetadata,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:77:5
+   |
+77 |     pub target_count: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:78:5
+   |
+78 |     pub register_target_ptr: fn(*const TargetMemoryMetadata, i32, i32, u32) -> i32,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:79:5
+   |
+79 |     pub grow_memory_ptr: fn(i32, u32) -> i32,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:80:5
+   |
+80 |     pub get_lock_ptr: fn(i32) -> *const u8,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated type
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:109:5
+    |
+109 |     type Generated;
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:123:5
+    |
+123 |     pub once: AtomicBool,
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:124:5
+    |
+124 |     pub manager: core::cell::UnsafeCell<Option<SharedMemoryManager>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:131:5
+    |
+131 |     pub const fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:139:5
+    |
+139 |     pub fn get(&self) -> Option<&SharedMemoryManager> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:143:5
+    |
+143 |     pub fn get_or_panic(&self) -> &SharedMemoryManager {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:186:5
+    |
+186 |     pub managers: RwLock<SmallVec<[SharedMemoryManager; 4]>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+   --> /home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:196:5
+    |
+196 |     pub const fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling base64 v0.22.1
+warning: `wasi_virt_layer` (lib) generated 50 warnings (run `cargo fix --lib -p wasi_virt_layer` to apply 2 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.73s
+     Running unittests src/lib.rs (target/debug/build/vfs/14911f20ecdd3f94/out/vfs-14911f20ecdd3f94)
+
+running 124 tests
+test cwd_aware_fs_tests::empty_cwd_is_a_no_op_that_preserves_root_routing ... ok
+test cwd_aware_fs_tests::descriptor_exhaustion_never_wraps_the_allocator ... ok
+test cwd_aware_fs_tests::exact_absolute_source_hint_keeps_path_at_root ... ok
+test cwd_aware_fs_tests::fd_write_appends_when_descriptor_has_append_flag ... ok
+test cwd_aware_fs_tests::fd_write_overwrites_at_the_current_cursor ... ok
+test cwd_aware_fs_tests::fd_write_zero_fills_when_cursor_is_past_eof ... ok
+test cwd_aware_fs_tests::link_and_rename_route_both_directory_path_pairs ... ok
+test cwd_aware_fs_tests::plain_relative_path_still_routes_to_cwd_with_root_hints ... ok
+test cwd_aware_fs_tests::relative_path_starting_with_cwd_name_routes_without_a_hint ... ok
+test cwd_aware_fs_tests::renumber_near_max_does_not_exhaust_low_fd_allocation ... ok
+test cwd_aware_fs_tests::renumber_onto_next_fd_leaves_allocation_to_skip_the_destination ... ok
+test cwd_aware_fs_tests::rejects_invalid_cwd_without_allocating_an_fd ... ok
+test cwd_aware_fs_tests::root_duplicate_drop_and_protected_descriptors_preserve_ownership ... ok
+test cwd_aware_fs_tests::root_path_hint_keeps_stripped_sysroot_path_at_root_with_cwd_collision ... ok
+test cwd_aware_fs_tests::routes_only_relative_root_fd_paths_for_the_mapped_target ... ok
+test cwd_aware_fs_tests::rust_src_rpc_reports_not_mounted_before_bootstrap ... ok
+test cwd_aware_fs_tests::rust_src_mount_is_idempotent_after_first_valid_mount ... ok
+test cwd_aware_fs_tests::rust_src_rpc_stat_read_and_readdir_use_squashfs_backing ... ok
+test cwd_aware_fs_tests::rust_src_wasi_rejects_fd_and_path_mutations_with_rofs ... ok
+test cwd_aware_fs_tests::target_identity_does_not_depend_on_display_name ... ok
+test cwd_aware_fs_tests::unprotected_descriptors_can_be_closed ... ok
+test debug_state::tests::capture_is_bounded_and_counts_dropped_events ... ok
+test debug_state::tests::debug_capture_accepts_only_structured_lifecycle_events ... ok
+test debug_state::tests::matching_returns_clear_active_lifecycle_state ... ok
+test debug_state::tests::oversized_priority_snapshot_is_truncated_and_retained ... ok
+test debug_state::tests::oversized_priority_snapshot_survives_tiny_nonzero_capacity ... ok
+test debug_state::tests::pipe_updates_only_apply_to_the_active_rustc_invocation ... ok
+test debug_state::tests::priority_snapshot_evicts_old_events_instead_of_being_dropped ... ok
+test debug_state::tests::ra_boundary_dropped_is_in_every_wait_snapshot ... ok
+test debug_state::tests::snapshot_reports_outstanding_lifecycle_state ... ok
+test debug_state::tests::trace_disabled_snapshot_does_not_report_fake_pool_counts ... ok
+test debug_state::tests::uninitialized_thread_pool_snapshot_does_not_report_fake_counts ... ok
+test cwd_aware_fs_tests::rust_src_wasi_stat_read_pread_and_seek_stay_lazy ... ok
+test debug_state::tests::wait_snapshots_sample_lsp_own_memory_pages ... ok
+test filesystem_sync::tests::authoritative_recovery_replaces_the_entire_tree ... ok
+test filesystem_sync::tests::applies_directory_to_file_replacement_to_vfs ... ok
+test filesystem_sync::tests::child_delete_preserves_concurrent_descendant_creation ... ok
+test filesystem_sync::tests::child_diff_creates_updates_and_deletes_files ... ok
+test filesystem_sync::tests::child_diff_preserves_concurrent_vfs_edit ... ok
+test filesystem_sync::tests::child_diff_replaces_directory_with_file ... ok
+test filesystem_sync::tests::child_diff_replaces_file_with_directory ... ok
+test filesystem_sync::tests::child_type_replacement_preserves_concurrent_descendant_creation ... ok
+test filesystem_sync::tests::empty_fixed_exclusion_ancestor_can_be_replaced_by_vfs_file ... ok
+test filesystem_sync::tests::empty_fixed_exclusion_ancestor_can_be_replaced_by_host_file ... ok
+test filesystem_sync::tests::empty_runtime_exclusion_ancestor_can_be_replaced_by_host_file ... ok
+test filesystem_sync::tests::empty_runtime_exclusion_ancestor_can_be_replaced_by_vfs_file ... ok
+test filesystem_sync::tests::excluded_descendant_conflicts_with_vfs_ancestor_replacement ... ok
+test filesystem_sync::tests::excluded_descendant_reports_blocked_host_ancestor_replacement ... ok
+test filesystem_sync::tests::excludes_runtime_and_dependency_trees ... ok
+test filesystem_sync::tests::fixed_exclusion_children_do_not_block_cargo_parent_reconciliation ... ok
+test filesystem_sync::tests::host_snapshot_rejects_file_larger_than_remaining_budget ... ok
+test filesystem_sync::tests::infers_custom_target_directory_from_executable ... ok
+test filesystem_sync::tests::keeps_absolute_cargo_target_directory_root_relative_from_nested_cwd ... ok
+test filesystem_sync::tests::mutation_recheck_snapshots_only_the_affected_branch ... ok
+test filesystem_sync::tests::mutation_time_directory_recheck_ignores_unobserved_excluded_siblings ... ok
+test filesystem_sync::tests::mutation_time_file_recheck_ignores_unobserved_excluded_siblings ... ok
+test filesystem_sync::tests::mutation_time_recheck_preserves_concurrent_file_edit ... ok
+test filesystem_sync::tests::mutation_time_recheck_preserves_descendant_created_before_parent_delete ... ok
+test filesystem_sync::tests::mutation_time_recheck_preserves_new_fixed_excluded_descendant ... ok
+test filesystem_sync::tests::mutation_time_recheck_preserves_new_runtime_excluded_descendant ... ok
+test filesystem_sync::tests::mutation_time_recheck_reports_parent_removed_before_child_add ... ok
+test filesystem_sync::tests::normalizes_explicit_cargo_target_directory ... ok
+test filesystem_sync::tests::preserves_parent_directories_of_runtime_exclusions ... ok
+test filesystem_sync::tests::reconciled_tree_respects_caller_limits ... ok
+test filesystem_sync::tests::reconciliation_relation_lookup_ignores_unrelated_paths ... ok
+test filesystem_sync::tests::mutation_recheck_candidates_exclude_unrelated_entries ... ok
+test filesystem_sync::tests::rejects_entry_and_byte_budgets_before_execution ... ok
+test filesystem_sync::tests::rejects_known_file_size_before_reading_contents ... ok
+test filesystem_sync::tests::rejects_vfs_names_that_can_escape_the_host_root ... ok
+test filesystem_sync::tests::resolves_relative_cargo_target_directory_from_nested_cargo_cwd ... ok
+test filesystem_sync::tests::root_lookup_initializes_the_global_vfs ... ok
+test filesystem_sync::tests::vfs_snapshot_rejects_file_larger_than_remaining_budget ... ok
+test http_tests::cargo_owned_allocation_can_be_reconstructed_and_dropped ... ok
+test http_tests::cargo_spawn_lists_reject_empty_entries_before_host_encoding ... ok
+test http_tests::child_module_size_is_rejected_before_allocation ... ok
+test http_tests::child_program_is_resolved_relative_to_cargo_cwd ... ok
+test http_tests::conflict_diagnostic_keeps_total_stderr_within_limit ... ok
+test filesystem_sync::tests::reconciliation_subtree_removal_is_bounded_to_changed_branch ... ok
+test http_tests::graceful_reverse_sync_failure_retains_request_and_bounds_error ... ok
+test http_tests::recovery_import_failure_retains_authoritative_request ... ok
+test http_tests::recovery_reimports_host_after_completion_or_rollback ... ok
+test http_tests::response_wire_format_keeps_status_line_and_binary_body ... ok
+test http_tests::successful_reverse_sync_acknowledges_once_and_reports_conflict ... ok
+test http_tests::virtual_shell_home_is_absolute ... ok
+test invocation_state_tests::cargo_output_capture_is_visible_across_threads ... ok
+test http_tests::terminal_capture_polling_does_not_block_while_output_is_locked ... ok
+test invocation_state_tests::cargo_root_path_hints_keep_virtual_cwd_absolute_paths_at_root ... ok
+test invocation_state_tests::cargo_output_capture_uses_global_sink_while_child_stdio_has_another_owner ... ok
+test invocation_state_tests::debug_capture_requires_exact_guest_trace_value ... ok
+test invocation_state_tests::invocation_panic_emits_drained_once_before_stdio_is_restored ... ok
+test invocation_state_tests::invocation_state_panic_error_is_bounded_with_status_101 ... ok
+test invocation_state_tests::invocation_state_cwd_error_is_bounded_without_mutating_state ... ok
+test invocation_state_tests::invocation_state_success_preserves_output_and_status ... ok
+test invocation_state_tests::invocation_state_unwind_restores_absent_child_stdio ... ok
+test invocation_state_tests::invocation_state_unwind_restores_previous_child_stdio ... ok
+test invocation_state_tests::rustc_argv_root_path_hints_cover_supported_forms ... ok
+test lsp_cargo_result_tests::cargo_result_bytes_are_returned_from_lsp_memory ... ok
+test lsp_cargo_result_tests::concurrent_lsp_result_reservations_are_distinct_and_fully_backed ... ok
+test lsp_cargo_result_tests::four_host_cargo_calls_have_distinct_paired_trace_ids ... ok
+test lsp_cargo_result_tests::lsp_result_pointer_preserves_the_wasm32_bit_pattern ... ok
+test lsp_cargo_result_tests::high_bit_lsp_result_pointer_frees_and_reuses_the_allocation ... ok
+test lsp_cargo_result_tests::lsp_result_reservation_failure_publishes_no_logical_region ... ok
+test lsp_cargo_result_tests::lsp_result_reservation_reserves_once_across_logical_contention ... ok
+test lsp_cargo_result_tests::ra_boundary_does_not_append_after_capture_is_reset ... ok
+test lsp_cargo_result_tests::ra_boundary_drop_counter_resets_on_capture_transitions ... ok
+test lsp_cargo_result_tests::ra_boundary_formats_fixed_stages_and_optional_host_mapping ... ok
+test lsp_cargo_result_tests::ra_boundary_formats_all_fixed_stage_labels ... ok
+test lsp_cargo_result_tests::ra_boundary_sink_is_gated_nonblocking_and_accepts_unknown_stages ... ok
+test lsp_cargo_result_tests::ra_boundary_trace_id_is_observation_only ... ok
+test lsp_cargo_result_tests::rustc_requests_are_dispatched_to_embedded_rustc ... ok
+test memory_manager::tests::lsp_reserve_exceeds_complete_rust_src_diagnostics_peak ... ok
+test rust_src_archive_download_tests::accumulator_abort_clears_state_and_bounds_length ... ok
+test rust_src_archive_download_tests::accumulator_accepts_exact_sequential_chunks ... ok
+test rust_src_archive_download_tests::accumulator_rejects_short_and_overrun_downloads ... ok
+test rust_src_squashfs::tests::mounted_image_identity_cannot_be_overwritten_through_placeholder_storage ... ok
+test rust_src_squashfs::tests::exposes_complete_fixture_tree_for_direct_lazy_provider ... ok
+test rust_src_squashfs::tests::rejects_wrong_block_size_before_mounting ... ok
+test startup_sysroot_event_tests::startup_sysroot_events_map_to_their_shell_events_only ... ok
+test stdio_routing_tests::lsp_stdio_keeps_diagnostics_out_of_protocol_sessions ... ok
+test stdio_routing_tests::non_lsp_stdio_preserves_context_session_and_default_routing ... ok
+test stdlib_cache_file::tests::installs_and_replaces_exact_binary_bytes ... ok
+test cwd_aware_fs_tests::fd_write_serializes_append_across_descriptors ... ok
+test cwd_aware_fs_tests::routed_call_holds_lock_until_inner_dispatch_finishes ... ok
+test rust_src_squashfs::tests::mounts_metadata_only_and_reads_file_lazily ... ok
+
+test result: ok. 124 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+

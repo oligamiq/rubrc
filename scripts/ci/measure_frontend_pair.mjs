@@ -36,7 +36,7 @@ try{
     const target=await page.evaluateHandle(()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='wasm32-wasip1'));
     try{if(!target.asElement())throw Error('target option missing');await target.asElement().click();}finally{await target.dispose();}
     await page.waitForFunction(()=>window.__rubrcLspTest?.runtime?.selectedTarget==='wasm32-wasip1'&&window.__rubrcLspTest.runtime.operation==='idle',{timeout:180000});
-    session.cargo=await measureCargoInteractions(page,{outputDirectory:join(out,`${i}-${mode}-cargo`),metadata:{mode,session:i,baseline:'experimental frontend-off; NOT deployed version'}});
+    session.cargo=await measureCargoInteractions(page,{allowDebugPrompt:process.env.RUBRC_CARGO_DEBUG_PROMPT==='1',outputDirectory:join(out,`${i}-${mode}-cargo`),metadata:{mode,session:i,baseline:'experimental frontend-off; NOT deployed version'}});
     await writeFile(join(out,'progress.json'),JSON.stringify(result,null,2));
     if(diagnose&&session.cargo.status!=='pass-observed-interactions'){
      session.stall=await captureStall(page,browser,{exactCoreState:process.env.RUBRC_CARGO_EXACT_CORE_STATE!=='0'});

@@ -16,6 +16,10 @@ export function cargoWorkload(token, edited = false) {
   return { source, marker, expected, limit, sha256: createHash('sha256').update(source).digest('hex') };
 }
 
+export function isCargoPrompt(line, allowDebugPrompt = false) {
+  return /^\/[^\r\n]* \$$/.test(line ?? '') || (allowDebugPrompt && /^\/[^\r\n]* \$ \[vfs-shell-debug\] prompt:return tid=ThreadId\(\d+\)$/.test(line ?? ''));
+}
+
 export function countMarker(text, marker) {
   // Whole rendered lines, never source substrings or echoed println! statements.
   return text.split('\n').filter(line => line.trim() === marker).length;
@@ -116,7 +120,7 @@ export async function measureCargoInteractions(page, options = {}) {
   const {
     outputDirectory, token = randomBytes(6).toString('hex'), timeoutMs = 180000,
     setupTimeoutMs = 15000, pollMs = 100, target = 'wasm32-wasip1',
-    metadata = {},
+    metadata = {}, allowDebugPrompt = false,
   } = options;
   for (const [name, value] of Object.entries({ timeoutMs, setupTimeoutMs, pollMs })) {
     if (!Number.isSafeInteger(value) || value <= 0 || value > 600000) throw new Error(`invalid ${name}`);
@@ -126,7 +130,7 @@ export async function measureCargoInteractions(page, options = {}) {
   const edit = cargoWorkload(token, true);
   const result = {
     schemaVersion: 1, status: 'fail', startedAt: new Date().toISOString(), metadata,
-    configuration: { token, timeoutMs, setupTimeoutMs, pollMs, target, stockManifest: STOCK_MANIFEST },
+    configuration: { token, timeoutMs, setupTimeoutMs, pollMs, target, allowDebugPrompt, stockManifest: STOCK_MANIFEST },
     scope: 'Same-loaded-page public Compile and Run; terminal DOM + shell prompt; NOT an exit-status or release gate',
     work: { base, edit }, runs: [], errors: [], releaseGatePassed: false,
     limitations: [
@@ -188,12 +192,12 @@ export async function measureCargoInteractions(page, options = {}) {
       // empty shell line to obtain a fresh prompt before the timed Cargo click.
       await bounded(page.focus('.xterm-helper-textarea'), 'focus terminal for empty prompt');
       await bounded(page.keyboard.press('Enter'), 'empty shell line');
-      await bounded(page.waitForFunction(() => {
+      await bounded(page.waitForFunction(allowDebug => {
         const rows = document.querySelector('.xterm .xterm-rows');
         if (!rows) return false;
         const last = [...rows.children].map(row => (row.textContent ?? '').replace(/\u00a0/g, ' ').trimEnd()).filter(s => s.trim()).at(-1);
-        return /^\/[^\r\n]* \$$/.test(last ?? '');
-      }, {timeout: setupTimeoutMs}), 'fresh shell prompt');
+        return /^\/[^\r\n]* \$$/.test(last ?? '') || (allowDebug && /^\/[^\r\n]* \$ \[vfs-shell-debug\] prompt:return tid=ThreadId\(\d+\)$/.test(last ?? ''));
+      }, {timeout: setupTimeoutMs}, allowDebugPrompt), 'fresh shell prompt');
       const buttonHandle = await bounded(page.evaluateHandle(() => {
         const matches = [...document.querySelectorAll('button')].filter(button => button.textContent.trim() === 'Compile and Run');
         if (matches.length !== 1 || matches[0].disabled || !matches[0].getClientRects().length) throw new Error('public Compile and Run button unavailable');
@@ -207,7 +211,7 @@ export async function measureCargoInteractions(page, options = {}) {
         captureInstalled = true;
         run.baseline = baseline;
         const lastLine = baseline.split('\n').filter(line => line.trim()).at(-1);
-        if (!/^\/[^\r\n]* \$$/.test(lastLine ?? '')) throw new Error('terminal must end at an empty absolute-directory shell prompt');
+        if (!isCargoPrompt(lastLine, allowDebugPrompt)) throw new Error('terminal must end at an empty absolute-directory shell prompt');
         run.prompt = lastLine;
         // DOM event timestamps use the capture clock; elapsedMs is the host
         // click-to-observation clock and includes the real Puppeteer click.
@@ -264,6 +268,13 @@ export async function measureCargoInteractions(page, options = {}) {
     result.status = 'pass-observed-interactions';
   } catch (error) {
     result.error = String(error);
+    try {
+      result.failureState = await bounded(page.evaluate(() => ({
+        runtime: window.__rubrcLspTest?.runtime,
+        terminal: [...(document.querySelector('.xterm .xterm-rows')?.children ?? [])].map(row => row.textContent ?? '').join('\n'),
+      })), 'capture setup failure');
+      if (outputDirectory) await page.screenshot({path: join(outputDirectory, 'failure.png')});
+    } catch (snapshotError) { result.snapshotError = String(snapshotError); }
   } finally {
     // Restore editor only; never run another command or reset compiled artifacts.
     if (original !== undefined) await bounded(page.evaluate(({ original, generation }) => {

@@ -1,8 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { cargoWorkload, countMarker, inspectCargoEvidence, installCargoDomCapture, measureCargoInteractions } from './measure_cargo_interactions.mjs';
+import { isCargoPrompt, cargoWorkload, countMarker, inspectCargoEvidence, installCargoDomCapture, measureCargoInteractions } from './measure_cargo_interactions.mjs';
 
+test('debug prompt is explicit opt-in and exact, never arbitrary trailing output',()=>{
+ const line='/ $ [vfs-shell-debug] prompt:return tid=ThreadId(2)';
+ assert.equal(isCargoPrompt(line),false);assert.equal(isCargoPrompt(line,true),true);
+ for(const bad of ['/ $ error','/ $ [vfs-shell-debug] prompt:enter tid=ThreadId(2)',line+' unexpected'])assert.equal(isCargoPrompt(bad,true),false);
+ assert.equal(isCargoPrompt('/ $'),true);
+});
 const marker = cargoWorkload('unit').marker;
 const runtime = { generation: 'g1', phase: 'ready', operation: 'idle', selectedTarget: 'wasm32-wasip1' };
 const history = [{ ...runtime, operation: 'run' }, runtime];

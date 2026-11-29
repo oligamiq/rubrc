@@ -1,0 +1,29 @@
+{
+  "error": "Error: page errors observed",
+  "sessionError": null,
+  "pageErrors": [
+    "DOMException: InvalidStateError: Failed to execute 'postMessage' on 'BroadcastChannel': Channel is closed\n    at func_call (http://127.0.0.1:35619/assets/index-DWTxFQed.js:120:2126)\n    at e.onmessage (http://127.0.0.1:35619/assets/index-DWTxFQed.js:120:1698)"
+  ],
+  "visits": [
+    {
+      "visit": "cold",
+      "endToEndMs": 105398.835239,
+      "under30s": false
+    },
+    {
+      "visit": "reload",
+      "endToEndMs": 103735.844186,
+      "under30s": false
+    }
+  ],
+  "cargoError": "TimeoutError: Waiting failed: 15000ms exceeded",
+  "runs": [
+    {
+      "name": "initial-compile",
+      "status": "fail",
+      "elapsedMs": null,
+      "vfsSourceAcknowledged": true,
+      "error": null
+    }
+  ]
+}
