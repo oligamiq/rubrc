@@ -67,6 +67,47 @@ mod tests {
         assert!(super::workspace_file_write::write_workspace_file(&fs, root, vec![], t).is_err());
     }
     #[test]
+    fn overflow_and_missing_inode_leave_contents_unchanged() {
+        use wasi_virt_layer::__private::wasip1;
+        let fs = StandardDynamicLFS::<DefaultStdIO>::new();
+        let root = fs.add_preopen("/");
+        let f = fs.add_file(root, "main.rs", b"old".to_vec()).unwrap();
+        let mut meta = fs.metadata(f).unwrap();
+        meta.add_info.set_modification_time(u64::MAX);
+        fs.set_metadata(f, meta).unwrap();
+        let write = super::workspace_file_write::write_workspace_file;
+        assert_eq!(
+            write(&fs, f, b"new".to_vec(), 10),
+            Err(wasip1::ERRNO_OVERFLOW)
+        );
+        assert_eq!(fs.read_file(f).unwrap(), b"old");
+        assert_eq!(
+            fs.metadata(f).unwrap().add_info.modification_time(),
+            u64::MAX
+        );
+        assert_eq!(write(&fs, f, b"old".to_vec(), 10), Ok(()));
+        assert_eq!(
+            write(&fs, usize::MAX, b"new".to_vec(), 10),
+            Err(wasip1::ERRNO_BADF)
+        );
+    }
+    #[test]
+    fn concurrent_changed_writes_serialize_timestamp_and_bytes() {
+        let fs = StandardDynamicLFS::<DefaultStdIO>::new();
+        let root = fs.add_preopen("/");
+        let f = fs.add_file(root, "main.rs", vec![255]).unwrap();
+        std::thread::scope(|scope| {
+            for i in 0..16u8 {
+                let fs = &fs;
+                scope.spawn(move || {
+                    super::workspace_file_write::write_workspace_file(fs, f, vec![i], 1000).unwrap()
+                });
+            }
+        });
+        assert_eq!(fs.metadata(f).unwrap().add_info.modification_time(), 1015);
+        assert!(fs.read_file(f).unwrap()[0] < 16);
+    }
+    #[test]
     fn direct_workspace_write_preserves_old_mtime_despite_changed_bytes() {
         let fs = StandardDynamicLFS::<DefaultStdIO>::new();
         let root = fs.add_preopen("/");

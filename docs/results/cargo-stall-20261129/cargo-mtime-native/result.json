@@ -1,0 +1,41 @@
+{
+  "scope": "native Cargo mechanism only, not merged Wasm proof",
+  "observations": [
+    {
+      "label": "initial_epoch_source",
+      "exitCode": 0,
+      "stdout": "BASE\n",
+      "stderr": "",
+      "sourceSha256": "41e220f12ec4a6f626032b970c116817ac5d731ef7991713fbda34580a4eb904",
+      "sourceMtimeNs": 0,
+      "expectedStdout": "BASE\n"
+    },
+    {
+      "label": "changed_bytes_unchanged_mtime",
+      "exitCode": 0,
+      "stdout": "BASE\n",
+      "stderr": "",
+      "sourceSha256": "0afe5192fc3b8043d2cae63d6ad2afdb76c1a408059fa4696c86665455c5c601",
+      "sourceMtimeNs": 0,
+      "expectedStdout": "BASE\n"
+    },
+    {
+      "label": "same_edited_bytes_realtime_mtime",
+      "exitCode": 0,
+      "stdout": "EDIT\n",
+      "stderr": "",
+      "sourceSha256": "0afe5192fc3b8043d2cae63d6ad2afdb76c1a408059fa4696c86665455c5c601",
+      "sourceMtimeNs": 1795977882625632704,
+      "expectedStdout": "EDIT\n"
+    },
+    {
+      "label": "unchanged_after_fix",
+      "exitCode": 0,
+      "stdout": "EDIT\n",
+      "stderr": "",
+      "sourceSha256": "0afe5192fc3b8043d2cae63d6ad2afdb76c1a408059fa4696c86665455c5c601",
+      "sourceMtimeNs": 1795977882625632704,
+      "expectedStdout": "EDIT\n"
+    }
+  ]
+}
