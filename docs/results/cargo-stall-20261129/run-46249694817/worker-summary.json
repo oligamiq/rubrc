@@ -1,0 +1,3152 @@
+[
+  {
+    "type": "page",
+    "url": "http://127.0.0.1:34979/",
+    "error": null,
+    "frames": [
+      [
+        "_recomputeBrackets",
+        {
+          "scriptId": "32",
+          "lineNumber": 89,
+          "columnNumber": 11497
+        }
+      ],
+      [
+        "_updateBrackets",
+        {
+          "scriptId": "32",
+          "lineNumber": 89,
+          "columnNumber": 11273
+        }
+      ],
+      [
+        "",
+        {
+          "scriptId": "32",
+          "lineNumber": 89,
+          "columnNumber": 8115
+        }
+      ],
+      [
+        "doRun",
+        {
+          "scriptId": "10",
+          "lineNumber": 38,
+          "columnNumber": 77859
+        }
+      ],
+      [
+        "onTimeout",
+        {
+          "scriptId": "10",
+          "lineNumber": 38,
+          "columnNumber": 77830
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 2,
+      "memories": []
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": "ProtocolError: Protocol error (Target.attachToTarget): No target with given id found",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/util_cmd-B15Pqkir.js",
+    "error": null,
+    "frames": [
+      [
+        "e.onmessage",
+        {
+          "scriptId": "3",
+          "lineNumber": 19,
+          "columnNumber": 2015
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 2,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/lifecycle_worker-CZPLsQru.js",
+    "error": "Error: pause timeout",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/worker-DaAnB4HI.js",
+    "error": "Error: pause timeout",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/editor.worker-SaMjm6gF.js",
+    "error": "Error: pause timeout",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/worker_background_worker-rC4lQbhG.js",
+    "error": "Error: pause timeout",
+    "frames": [],
+    "probe": null
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$__vfs_atomic_wait32",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1494386
+        }
+      ],
+      [
+        "$func184966",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 317702769
+        }
+      ],
+      [
+        "$func187003",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 319418381
+        }
+      ],
+      [
+        "$func84068",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 158968361
+        }
+      ],
+      [
+        "$func84133",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 159106208
+        }
+      ],
+      [
+        "$func78330",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 151071797
+        }
+      ],
+      [
+        "$func77882",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 150397688
+        }
+      ],
+      [
+        "$func77881",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 150175108
+        }
+      ],
+      [
+        "$__wasip1_vfs_rustc_opt__start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 150174891
+        }
+      ],
+      [
+        "$__wasip1_vfs_rustc_opt___main_void",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 320589422
+        }
+      ],
+      [
+        "$func105",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 729677
+        }
+      ],
+      [
+        "$func101",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 726330
+        }
+      ],
+      [
+        "$wasi_ext_spawn",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1263541
+        }
+      ],
+      [
+        "$func236993",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 436336265
+        }
+      ],
+      [
+        "$func236996",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 436340893
+        }
+      ],
+      [
+        "$func236998",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 436343522
+        }
+      ],
+      [
+        "$func224708",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 406791979
+        }
+      ],
+      [
+        "$func224593",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 405833861
+        }
+      ],
+      [
+        "$func224588",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 405805934
+        }
+      ],
+      [
+        "$func224588",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 405805934
+        }
+      ],
+      [
+        "$func232094",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 426960102
+        }
+      ],
+      [
+        "$func228410",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 417890295
+        }
+      ],
+      [
+        "$func228424",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 418185210
+        }
+      ],
+      [
+        "$func228428",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 418210885
+        }
+      ],
+      [
+        "$func224676",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 406368389
+        }
+      ],
+      [
+        "$func222963",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 402193761
+        }
+      ],
+      [
+        "$func223255",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 402632305
+        }
+      ],
+      [
+        "$func222559",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 400654382
+        }
+      ],
+      [
+        "$func223059",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 402286254
+        }
+      ],
+      [
+        "$__wasip1_vfs_cargo_opt___main_void",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 401007394
+        }
+      ],
+      [
+        "$func366",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 966168
+        }
+      ],
+      [
+        "$vfs_execute_command",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1222312
+        }
+      ],
+      [
+        "$func240774",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 441717206
+        }
+      ],
+      [
+        "$func240736",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 441594969
+        }
+      ],
+      [
+        "$func241976",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 443988132
+        }
+      ],
+      [
+        "$func240704",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 441527859
+        }
+      ],
+      [
+        "$func240709",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 441553236
+        }
+      ],
+      [
+        "$func240783",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 441740566
+        }
+      ],
+      [
+        "$func241881",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 443882346
+        }
+      ],
+      [
+        "$__wasip1_vfs_vfs_shell_wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 444701807
+        }
+      ],
+      [
+        "$func253",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 825243
+        }
+      ],
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824960
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$__vfs_atomic_wait32",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1494386
+        }
+      ],
+      [
+        "$func221649",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398817476
+        }
+      ],
+      [
+        "$func221667",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398860228
+        }
+      ],
+      [
+        "$func221572",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398732917
+        }
+      ],
+      [
+        "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399991471
+        }
+      ],
+      [
+        "$func253",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 825266
+        }
+      ],
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824960
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$__vfs_atomic_wait32",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1494386
+        }
+      ],
+      [
+        "$func222138",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399598139
+        }
+      ],
+      [
+        "$func222237",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399880629
+        }
+      ],
+      [
+        "$func221572",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398732917
+        }
+      ],
+      [
+        "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399991471
+        }
+      ],
+      [
+        "$func253",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 825266
+        }
+      ],
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824960
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$__vfs_atomic_wait32",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1494386
+        }
+      ],
+      [
+        "$func210994",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 365679435
+        }
+      ],
+      [
+        "$func218011",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 389213151
+        }
+      ],
+      [
+        "$func221572",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398732917
+        }
+      ],
+      [
+        "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399991471
+        }
+      ],
+      [
+        "$func253",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 825266
+        }
+      ],
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824960
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$__vfs_atomic_wait32",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1494386
+        }
+      ],
+      [
+        "$func191971",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 327405513
+        }
+      ],
+      [
+        "$func191970",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 327400847
+        }
+      ],
+      [
+        "$func188885",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 321789368
+        }
+      ],
+      [
+        "$func221572",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398732917
+        }
+      ],
+      [
+        "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399991471
+        }
+      ],
+      [
+        "$func253",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 825266
+        }
+      ],
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824960
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$__vfs_atomic_wait32",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1494386
+        }
+      ],
+      [
+        "$func216972",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 386660013
+        }
+      ],
+      [
+        "$func188897",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 322099851
+        }
+      ],
+      [
+        "$func188898",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 322105991
+        }
+      ],
+      [
+        "$func217006",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 386768301
+        }
+      ],
+      [
+        "$func221572",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398732917
+        }
+      ],
+      [
+        "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399991471
+        }
+      ],
+      [
+        "$func253",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 825266
+        }
+      ],
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824960
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$__vfs_atomic_wait32",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1494386
+        }
+      ],
+      [
+        "$func216972",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 386660013
+        }
+      ],
+      [
+        "$func188897",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 322099851
+        }
+      ],
+      [
+        "$func188898",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 322105991
+        }
+      ],
+      [
+        "$func217005",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 386765976
+        }
+      ],
+      [
+        "$func221572",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398732917
+        }
+      ],
+      [
+        "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399991471
+        }
+      ],
+      [
+        "$func253",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 825266
+        }
+      ],
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824960
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$func308",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 939518
+        }
+      ],
+      [
+        "$__wasip1_vfs_lsp_opt_fd_read",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1105455
+        }
+      ],
+      [
+        "$func222261",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399964395
+        }
+      ],
+      [
+        "$func217004",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 386725597
+        }
+      ],
+      [
+        "$func221572",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398732917
+        }
+      ],
+      [
+        "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399991471
+        }
+      ],
+      [
+        "$func253",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 825266
+        }
+      ],
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824960
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$__vfs_atomic_wait32",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1494386
+        }
+      ],
+      [
+        "$func222311",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399990172
+        }
+      ],
+      [
+        "$func222314",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399990590
+        }
+      ],
+      [
+        "$func188454",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 320703047
+        }
+      ],
+      [
+        "$func188441",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 320689164
+        }
+      ],
+      [
+        "$func188944",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 322910056
+        }
+      ],
+      [
+        "$__wasip1_vfs_lsp_opt___main_void",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 324439079
+        }
+      ],
+      [
+        "$func353",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 954472
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$__vfs_atomic_wait32",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1494386
+        }
+      ],
+      [
+        "$func221649",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398817476
+        }
+      ],
+      [
+        "$func221667",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398860228
+        }
+      ],
+      [
+        "$func221572",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398732917
+        }
+      ],
+      [
+        "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399991471
+        }
+      ],
+      [
+        "$func253",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 825266
+        }
+      ],
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824960
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$__vfs_atomic_wait32",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1494386
+        }
+      ],
+      [
+        "$func221649",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398817476
+        }
+      ],
+      [
+        "$func221667",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398860228
+        }
+      ],
+      [
+        "$func221572",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398732917
+        }
+      ],
+      [
+        "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399991471
+        }
+      ],
+      [
+        "$func253",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 825266
+        }
+      ],
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824960
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$__vfs_atomic_wait32",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1494386
+        }
+      ],
+      [
+        "$func221649",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398817476
+        }
+      ],
+      [
+        "$func221667",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398860228
+        }
+      ],
+      [
+        "$func221572",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398732917
+        }
+      ],
+      [
+        "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399991471
+        }
+      ],
+      [
+        "$func253",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 825266
+        }
+      ],
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824960
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824572
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$__vfs_atomic_wait32",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1494386
+        }
+      ],
+      [
+        "$func221485",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398586766
+        }
+      ],
+      [
+        "$func221521",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398666986
+        }
+      ],
+      [
+        "$func221572",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398732917
+        }
+      ],
+      [
+        "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399991471
+        }
+      ],
+      [
+        "$func253",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 825266
+        }
+      ],
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824960
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$__vfs_atomic_wait32",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1494386
+        }
+      ],
+      [
+        "$func221681",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398882577
+        }
+      ],
+      [
+        "$func191526",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 326689780
+        }
+      ],
+      [
+        "$func211762",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 368384938
+        }
+      ],
+      [
+        "$func221572",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398732917
+        }
+      ],
+      [
+        "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399991471
+        }
+      ],
+      [
+        "$func253",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 825266
+        }
+      ],
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824960
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824572
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$__vfs_atomic_wait32",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1494386
+        }
+      ],
+      [
+        "$func221485",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398586766
+        }
+      ],
+      [
+        "$func221529",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398703565
+        }
+      ],
+      [
+        "$func221572",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 398732917
+        }
+      ],
+      [
+        "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 399991471
+        }
+      ],
+      [
+        "$func253",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 825266
+        }
+      ],
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824960
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "other",
+    "url": "http://127.0.0.1:34979/assets/thread_spawn-KrDK-CIl.js",
+    "error": null,
+    "frames": [
+      [
+        "$func252",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 824572
+        }
+      ],
+      [
+        "$func352",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 953854
+        }
+      ],
+      [
+        "$func1180",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1483218
+        }
+      ],
+      [
+        "$wasi_thread_start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1502502
+        }
+      ],
+      [
+        "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+        {
+          "scriptId": "5",
+          "lineNumber": 0,
+          "columnNumber": 1495248
+        }
+      ],
+      [
+        "fn",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146956
+        }
+      ],
+      [
+        "u",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 41304
+        }
+      ],
+      [
+        "Ye",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 146902
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 181945
+        }
+      ],
+      [
+        "wasi_thread_start",
+        {
+          "scriptId": "3",
+          "lineNumber": 27,
+          "columnNumber": 2318
+        }
+      ],
+      [
+        "It",
+        {
+          "scriptId": "3",
+          "lineNumber": 21,
+          "columnNumber": 88639
+        }
+      ]
+    ],
+    "probe": {
+      "instances": 1,
+      "memories": [
+        {
+          "bytes": 1609826304,
+          "shared": true
+        }
+      ]
+    }
+  }
+]
