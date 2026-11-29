@@ -1,0 +1,33 @@
+{
+  "manifest": {
+    "version": 1,
+    "encoding": "br",
+    "originalFile": "vfs.core-1448142480a5d35519f5eb7048e1a4b684cb94ae3bc31ad09ae6bb276a665d25.wasm",
+    "originalSize": 499134593,
+    "compressedSize": 87570745,
+    "parts": [
+      {
+        "file": "vfs.core-1448142480a5d35519f5eb7048e1a4b684cb94ae3bc31ad09ae6bb276a665d25.wasm.br.part-000",
+        "size": 25165824
+      },
+      {
+        "file": "vfs.core-1448142480a5d35519f5eb7048e1a4b684cb94ae3bc31ad09ae6bb276a665d25.wasm.br.part-001",
+        "size": 25165824
+      },
+      {
+        "file": "vfs.core-1448142480a5d35519f5eb7048e1a4b684cb94ae3bc31ad09ae6bb276a665d25.wasm.br.part-002",
+        "size": 25165824
+      },
+      {
+        "file": "vfs.core-1448142480a5d35519f5eb7048e1a4b684cb94ae3bc31ad09ae6bb276a665d25.wasm.br.part-003",
+        "size": 12073273
+      }
+    ]
+  },
+  "sourceSha256": "e8eed72d72b444870862b59823139f377ba0a7118499987472bb9b7e1ca37e65",
+  "decodedSha256": "e8eed72d72b444870862b59823139f377ba0a7118499987472bb9b7e1ca37e65",
+  "decodedSize": 499134593,
+  "workDirectory": "/home/runner/work/rubrc/rubrc/target/frontend-pair/transport",
+  "quality": 4,
+  "scope": "diagnostic regenerated transport; compression timings NOT baseline comparable"
+}

@@ -1,0 +1,96 @@
+{
+  "index": 0,
+  "name": "initial-compile",
+  "marker": "CARGO_9d9e778ab4af_BASE_338350",
+  "sourceSha256": "f23a26f841736a1b53bc46d0b6be812391d2394c8d84aca66f22578f93abd6a9",
+  "status": "pass-observed-interaction",
+  "exitCode": null,
+  "modelVersion": 74,
+  "historyOffset": 8,
+  "baseline": ".\n├── Cargo.toml\n├── rust-project.json\n├── src\n│   └── main.rs\n└── sysroot\n\n2 directories, 3 files\nseq | grep 2 | head -n5\n2\n12\n20\n21\n22\n/ $ Loading Rust source...\nLoaded 1684 files (37.3 MB total) - Speed: 58.0 MB/s\nRust source loaded successfully (1684 files, 37.3 MB total) in 0.6s.\nLoading sysroot: wasm32-wasip1 ...\nLoaded 30 files (70.6 MB total) - Speed: 10.5 MB/s\nSysroot 'wasm32-wasip1' loaded successfully (30 files, 70.6 MB total) in 6.7s.\n2026-11-29T15:03:27.186000Z ERROR `cargo metadata` failed on `/sysroot/lib/rustlib/src/rust/library/Cargo.toml` : Failed to run `cd \"/sysroo\nt/lib/rustlib/src/rust/library\" && RUSTUP_AUTO_INSTALL=\"0\" RUSTUP_TOOLCHAIN=\"/sysroot\" __CARGO_TEST_CHANNEL_OVERRIDE_DO_NOT_USE_THIS=\"nightl\ny\" \"/cargo\" \"metadata\" \"--format-version\" \"1\" \"--manifest-path\" \"/sysroot/lib/rustlib/src/rust/library/Cargo.toml\" \"--filter-platform\" \"wasm\n32-wasip1-threads\" \"--locked\"`\n2026-11-29T15:03:28.861000Z ERROR `cargo metadata` failed on `/sysroot/lib/rustlib/src/rust/library/Cargo.toml` : Failed to run `cd \"/sysroo\nt/lib/rustlib/src/rust/library\" && RUSTUP_AUTO_INSTALL=\"0\" RUSTUP_TOOLCHAIN=\"/sysroot\" __CARGO_TEST_CHANNEL_OVERRIDE_DO_NOT_USE_THIS=\"nightl\ny\" \"/cargo\" \"metadata\" \"--format-version\" \"1\" \"--manifest-path\" \"/sysroot/lib/rustlib/src/rust/library/Cargo.toml\" \"--filter-platform\" \"wasm\n32-wasip1-threads\" \"--locked\"`\n\n/ $",
+  "prompt": "/ $",
+  "domTimestampOrigin": "observer installation before public button click",
+  "snapshots": [
+    {
+      "atMs": 46.329999999987194,
+      "text": "├── Cargo.toml\n├── rust-project.json\n├── src\n│   └── main.rs\n└── sysroot\n\n2 directories, 3 files\nseq | grep 2 | head -n5\n2\n12\n20\n21\n22\n/ $ Loading Rust source...\nLoaded 1684 files (37.3 MB total) - Speed: 58.0 MB/s\nRust source loaded successfully (1684 files, 37.3 MB total) in 0.6s.\nLoading sysroot: wasm32-wasip1 ...\nLoaded 30 files (70.6 MB total) - Speed: 10.5 MB/s\nSysroot 'wasm32-wasip1' loaded successfully (30 files, 70.6 MB total) in 6.7s.\n2026-11-29T15:03:27.186000Z ERROR `cargo metadata` failed on `/sysroot/lib/rustlib/src/rust/library/Cargo.toml` : Failed to run `cd \"/sysroo\nt/lib/rustlib/src/rust/library\" && RUSTUP_AUTO_INSTALL=\"0\" RUSTUP_TOOLCHAIN=\"/sysroot\" __CARGO_TEST_CHANNEL_OVERRIDE_DO_NOT_USE_THIS=\"nightl\ny\" \"/cargo\" \"metadata\" \"--format-version\" \"1\" \"--manifest-path\" \"/sysroot/lib/rustlib/src/rust/library/Cargo.toml\" \"--filter-platform\" \"wasm\n32-wasip1-threads\" \"--locked\"`\n2026-11-29T15:03:28.861000Z ERROR `cargo metadata` failed on `/sysroot/lib/rustlib/src/rust/library/Cargo.toml` : Failed to run `cd \"/sysroo\nt/lib/rustlib/src/rust/library\" && RUSTUP_AUTO_INSTALL=\"0\" RUSTUP_TOOLCHAIN=\"/sysroot\" __CARGO_TEST_CHANNEL_OVERRIDE_DO_NOT_USE_THIS=\"nightl\ny\" \"/cargo\" \"metadata\" \"--format-version\" \"1\" \"--manifest-path\" \"/sysroot/lib/rustlib/src/rust/library/Cargo.toml\" \"--filter-platform\" \"wasm\n32-wasip1-threads\" \"--locked\"`\n\n/ $ cargo run --target wasm32-wasip1\n"
+    },
+    {
+      "atMs": 3592.454999999987,
+      "text": "├── rust-project.json\n├── src\n│   └── main.rs\n└── sysroot\n\n2 directories, 3 files\nseq | grep 2 | head -n5\n2\n12\n20\n21\n22\n/ $ Loading Rust source...\nLoaded 1684 files (37.3 MB total) - Speed: 58.0 MB/s\nRust source loaded successfully (1684 files, 37.3 MB total) in 0.6s.\nLoading sysroot: wasm32-wasip1 ...\nLoaded 30 files (70.6 MB total) - Speed: 10.5 MB/s\nSysroot 'wasm32-wasip1' loaded successfully (30 files, 70.6 MB total) in 6.7s.\n2026-11-29T15:03:27.186000Z ERROR `cargo metadata` failed on `/sysroot/lib/rustlib/src/rust/library/Cargo.toml` : Failed to run `cd \"/sysroo\nt/lib/rustlib/src/rust/library\" && RUSTUP_AUTO_INSTALL=\"0\" RUSTUP_TOOLCHAIN=\"/sysroot\" __CARGO_TEST_CHANNEL_OVERRIDE_DO_NOT_USE_THIS=\"nightl\ny\" \"/cargo\" \"metadata\" \"--format-version\" \"1\" \"--manifest-path\" \"/sysroot/lib/rustlib/src/rust/library/Cargo.toml\" \"--filter-platform\" \"wasm\n32-wasip1-threads\" \"--locked\"`\n2026-11-29T15:03:28.861000Z ERROR `cargo metadata` failed on `/sysroot/lib/rustlib/src/rust/library/Cargo.toml` : Failed to run `cd \"/sysroo\nt/lib/rustlib/src/rust/library\" && RUSTUP_AUTO_INSTALL=\"0\" RUSTUP_TOOLCHAIN=\"/sysroot\" __CARGO_TEST_CHANNEL_OVERRIDE_DO_NOT_USE_THIS=\"nightl\ny\" \"/cargo\" \"metadata\" \"--format-version\" \"1\" \"--manifest-path\" \"/sysroot/lib/rustlib/src/rust/library/Cargo.toml\" \"--filter-platform\" \"wasm\n32-wasip1-threads\" \"--locked\"`\n\n/ $ cargo run --target wasm32-wasip1\nCARGO_9d9e778ab4af_BASE_338350\n"
+    },
+    {
+      "atMs": 3750.4199999999837,
+      "text": "Loading sysroot: wasm32-wasip1 ...\nLoaded 30 files (70.6 MB total) - Speed: 10.5 MB/s\nSysroot 'wasm32-wasip1' loaded successfully (30 files, 70.6 MB total) in 6.7s.\n2026-11-29T15:03:27.186000Z ERROR `cargo metadata` failed on `/sysroot/lib/rustlib/src/rust/library/Cargo.toml` : Failed to run `cd \"/sysroo\nt/lib/rustlib/src/rust/library\" && RUSTUP_AUTO_INSTALL=\"0\" RUSTUP_TOOLCHAIN=\"/sysroot\" __CARGO_TEST_CHANNEL_OVERRIDE_DO_NOT_USE_THIS=\"nightl\ny\" \"/cargo\" \"metadata\" \"--format-version\" \"1\" \"--manifest-path\" \"/sysroot/lib/rustlib/src/rust/library/Cargo.toml\" \"--filter-platform\" \"wasm\n32-wasip1-threads\" \"--locked\"`\n2026-11-29T15:03:28.861000Z ERROR `cargo metadata` failed on `/sysroot/lib/rustlib/src/rust/library/Cargo.toml` : Failed to run `cd \"/sysroo\nt/lib/rustlib/src/rust/library\" && RUSTUP_AUTO_INSTALL=\"0\" RUSTUP_TOOLCHAIN=\"/sysroot\" __CARGO_TEST_CHANNEL_OVERRIDE_DO_NOT_USE_THIS=\"nightl\ny\" \"/cargo\" \"metadata\" \"--format-version\" \"1\" \"--manifest-path\" \"/sysroot/lib/rustlib/src/rust/library/Cargo.toml\" \"--filter-platform\" \"wasm\n32-wasip1-threads\" \"--locked\"`\n\n/ $ cargo run --target wasm32-wasip1\nCARGO_9d9e778ab4af_BASE_338350\nDEBUG: main started\nDEBUG: logger setup done\nLinking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\" \"--export\" \"__main_void\" \"-z\" \"stack-size=1048576\" \"--stack-first\" \"--allo\nw-undefined\" \"--no-demangle\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/self-contained/crt1-command.o\" \"/target/wasm32-wasip1/debug/deps/main-6\n706044ec27f8078.main.b1d74d80b4388a55-cgu.0.rcgu.o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.0oxsw0tdtyxatzoqlabugf3q6.rcgu.o\n\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd-915de2a49f0ab168.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libpanic_abort-a294034b53c49\na57.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libwasi-10065663b6848bc6.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_demangle-0\n856835adec3bb64.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd_detect-ba53d2aa72ef9c55.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/l\nibhashbrown-9c8dafa47b78b34b.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_alloc-d64a451cc35bdca2.rlib\" \"/sysroot/lib\n/rustlib/wasm32-wasip1/lib/libminiz_oxide-a8aeb7d5a1f40cd2.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libadler-5d2bc5cb76b650af.rlib\" \"/s\nysroot/lib/rustlib/wasm32-wasip1/lib/libunwind-2dd503e6e65b9b2c.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcfg_if-e4ab76cb259868a3.rli\nb\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liblibc-05812c69ed546a50.rlib\" \"-l\" \"c\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liballoc-e06f1c1a\neb0883db.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_core-4e237761d66d6cde.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip\n1/lib/libcore-3e70038323b3a06e.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcompiler_builtins-484d0a925ca4c99b.rlib\" \"-L\" \"/sysroot/lib/\nrustlib/wasm32-wasip1/lib/self-contained\" \"-o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.wasm\" \"--gc-sections\" \"-O0\"\n"
+    },
+    {
+      "atMs": 3765.054999999993,
+      "text": "2026-11-29T15:03:27.186000Z ERROR `cargo metadata` failed on `/sysroot/lib/rustlib/src/rust/library/Cargo.toml` : Failed to run `cd \"/sysroo\nt/lib/rustlib/src/rust/library\" && RUSTUP_AUTO_INSTALL=\"0\" RUSTUP_TOOLCHAIN=\"/sysroot\" __CARGO_TEST_CHANNEL_OVERRIDE_DO_NOT_USE_THIS=\"nightl\ny\" \"/cargo\" \"metadata\" \"--format-version\" \"1\" \"--manifest-path\" \"/sysroot/lib/rustlib/src/rust/library/Cargo.toml\" \"--filter-platform\" \"wasm\n32-wasip1-threads\" \"--locked\"`\n2026-11-29T15:03:28.861000Z ERROR `cargo metadata` failed on `/sysroot/lib/rustlib/src/rust/library/Cargo.toml` : Failed to run `cd \"/sysroo\nt/lib/rustlib/src/rust/library\" && RUSTUP_AUTO_INSTALL=\"0\" RUSTUP_TOOLCHAIN=\"/sysroot\" __CARGO_TEST_CHANNEL_OVERRIDE_DO_NOT_USE_THIS=\"nightl\ny\" \"/cargo\" \"metadata\" \"--format-version\" \"1\" \"--manifest-path\" \"/sysroot/lib/rustlib/src/rust/library/Cargo.toml\" \"--filter-platform\" \"wasm\n32-wasip1-threads\" \"--locked\"`\n\n/ $ cargo run --target wasm32-wasip1\nCARGO_9d9e778ab4af_BASE_338350\nDEBUG: main started\nDEBUG: logger setup done\nLinking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\" \"--export\" \"__main_void\" \"-z\" \"stack-size=1048576\" \"--stack-first\" \"--allo\nw-undefined\" \"--no-demangle\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/self-contained/crt1-command.o\" \"/target/wasm32-wasip1/debug/deps/main-6\n706044ec27f8078.main.b1d74d80b4388a55-cgu.0.rcgu.o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.0oxsw0tdtyxatzoqlabugf3q6.rcgu.o\n\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd-915de2a49f0ab168.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libpanic_abort-a294034b53c49\na57.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libwasi-10065663b6848bc6.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_demangle-0\n856835adec3bb64.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd_detect-ba53d2aa72ef9c55.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/l\nibhashbrown-9c8dafa47b78b34b.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_alloc-d64a451cc35bdca2.rlib\" \"/sysroot/lib\n/rustlib/wasm32-wasip1/lib/libminiz_oxide-a8aeb7d5a1f40cd2.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libadler-5d2bc5cb76b650af.rlib\" \"/s\nysroot/lib/rustlib/wasm32-wasip1/lib/libunwind-2dd503e6e65b9b2c.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcfg_if-e4ab76cb259868a3.rli\nb\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liblibc-05812c69ed546a50.rlib\" \"-l\" \"c\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liballoc-e06f1c1a\neb0883db.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_core-4e237761d66d6cde.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip\n1/lib/libcore-3e70038323b3a06e.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcompiler_builtins-484d0a925ca4c99b.rlib\" \"-L\" \"/sysroot/lib/\nrustlib/wasm32-wasip1/lib/self-contained\" \"-o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.wasm\" \"--gc-sections\" \"-O0\"\n   Compiling main v0.1.0 (/)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.43s\n     Running `target/wasm32-wasip1/debug/main.wasm`\n/ $"
+    }
+  ],
+  "captureError": null,
+  "runtime": {
+    "generation": "02d41e76-592c-493c-b8dc-9a028268362d",
+    "phase": "ready",
+    "operation": "idle",
+    "queuedTargets": [],
+    "selectedTarget": "wasm32-wasip1",
+    "completedTargets": [
+      "wasm32-wasip1"
+    ],
+    "reloadRequired": false,
+    "utilityWorkers": 1,
+    "lifecycleWorkers": 1,
+    "farmCallbacks": 1
+  },
+  "history": [
+    {
+      "generation": "02d41e76-592c-493c-b8dc-9a028268362d",
+      "phase": "ready",
+      "operation": "run",
+      "queuedTargets": [],
+      "selectedTarget": "wasm32-wasip1",
+      "completedTargets": [
+        "wasm32-wasip1"
+      ],
+      "reloadRequired": false,
+      "utilityWorkers": 1,
+      "lifecycleWorkers": 1,
+      "farmCallbacks": 1
+    },
+    {
+      "generation": "02d41e76-592c-493c-b8dc-9a028268362d",
+      "phase": "ready",
+      "operation": "idle",
+      "queuedTargets": [],
+      "selectedTarget": "wasm32-wasip1",
+      "completedTargets": [
+        "wasm32-wasip1"
+      ],
+      "reloadRequired": false,
+      "utilityWorkers": 1,
+      "lifecycleWorkers": 1,
+      "farmCallbacks": 1
+    }
+  ],
+  "sourceUnchanged": true,
+  "samePage": true,
+  "sameTarget": true,
+  "baselineCount": 0,
+  "markerAtMs": 3592.454999999987,
+  "commandDoneAtMs": 3765.054999999993,
+  "terminalFailure": null,
+  "assertions": {
+    "freshTerminalMarker": true,
+    "shellPromptAfterMarker": true,
+    "runtimeRunThenIdle": true,
+    "runtimeReadyAndIdle": true,
+    "sameGeneration": true,
+    "noObservedNonzeroExit": true,
+    "exitCodeObserved": false,
+    "exitCodeZero": false
+  },
+  "interactionPassed": true,
+  "releaseGatePassed": false,
+  "elapsedMs": 3830.3949779999966
+}

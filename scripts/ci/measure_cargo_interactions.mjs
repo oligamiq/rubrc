@@ -176,6 +176,14 @@ export async function measureCargoInteractions(page, options = {}) {
         } else api.model.setValue(source);
       }, { source: workload.source, unchanged: index === 1, generation }), 'set Monaco workload');
       run.modelVersion = await bounded(page.evaluate(() => window.__rubrcLspTest.model.getVersionId()), 'read model version');
+      // Programmatic setValue can precede language-client didChange delivery.
+      // Require observed VFS acknowledgement, not a sleep or direct VFS injection.
+      // This is workload preparation, excluded from click-to-result timing.
+      await bounded(page.waitForFunction(source => {
+        const writes=window.__rubrcLspTest?.vfsWrites??[];
+        return writes.findLast(w=>w.path==='/src/main.rs')?.content===source;
+      }, {timeout:setupTimeoutMs}, workload.source), 'wait for workload VFS acknowledgement');
+      run.vfsSourceAcknowledged = true;
       // Startup diagnostics may print after the original prompt. Submit only an
       // empty shell line to obtain a fresh prompt before the timed Cargo click.
       await bounded(page.focus('.xterm-helper-textarea'), 'focus terminal for empty prompt');
