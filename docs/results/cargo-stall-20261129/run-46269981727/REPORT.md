@@ -1,5 +1,7 @@
 # Actual117stderr bytes are successful dep-info notification, not panic
 
+**Correction2026-11-29:** Candidate flagclear was NOT actually loaded: productionloader consumed original Brotli parts. The stderr observation below is valid for ORIGINALcore only; the finalparagraph's claim flagreset did not fix two runs is RETRACTED. Candidate efficacy remains untested. See [transport investigation](../run-46270954436/REPORT.md). Original wording retained below for audit.
+
 Run46269981727 ate5726af4,2026-11-29, private exact-core threadflag candidate still enabled. Cargo initial compile again180s incomplete. Pending stderr deque decoded read-only using func52/48-derived exact offsets:
 
 ```

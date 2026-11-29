@@ -1,4 +1,8 @@
-# Clearing entry flag changes worker state but does not resolve Cargo stall
+# RETRACTED candidate conclusion — original compressed core actually loaded
+
+**Correction2026-11-29:** This run did NOT execute the patchedcore. Rawfile was replaced but productionloader used original Brotli parts. Assertions below that flagclear failed or fresh abnormalexit happened after reset are INVALID. Original text retained for audit only. See [transport investigation](../run-46270954436/REPORT.md). Originalcore runtime observations remain valid; candidate efficacy is untested.
+
+## Original superseded interpretation
 
 Run46269336168 atf211d715,2026-11-29. Disposable exact-core patch only rustc thread entry185192 clears global9. ChangedSHA recorded host-diagnostic/thread-flag-fixed.patch.json; identity coreSha agrees. No production/pinnedWVL changes.
 
