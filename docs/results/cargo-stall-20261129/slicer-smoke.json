@@ -1,0 +1,13 @@
+{
+  "sourceSha256": "1448142480a5d35519f5eb7048e1a4b684cb94ae3bc31ad09ae6bb276a665d25",
+  "importedFunctions": 41,
+  "functions": [
+    {
+      "index": 41,
+      "originalBodyStart": 681314,
+      "originalBodyEnd": 681538,
+      "sliceBodyStart": 273057
+    }
+  ],
+  "warning": "NON-EXECUTABLE diagnostic slice; original indices, changed offsets"
+}
