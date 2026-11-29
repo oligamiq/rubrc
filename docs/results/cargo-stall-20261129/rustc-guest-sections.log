@@ -1,0 +1,19 @@
+  types                                  |        0xb -     0x131b |      4880 bytes | 358 count
+  imports                                |     0x131e -     0x177d |      1119 bytes | 30 count
+  functions                              |     0x1781 -    0x1e362 |    117729 bytes | 117353 count
+  tables                                 |    0x1e364 -    0x1e36d |         9 bytes | 1 count
+  globals                                |    0x1e36f -    0x1e37d |        14 bytes | 2 count
+  exports                                |    0x1e37f -    0x1e3a8 |        41 bytes | 3 count
+  start                                  |    0x1e3aa -    0x1e3ab |         1 bytes | 1 count
+  elements                               |    0x1e3af -    0x4b0f3 |    183620 bytes | 1 count
+  data count                             |    0x4b0f5 -    0x4b0f6 |         1 bytes | 1 count
+  code                                   |    0x4b0fb -  0x408b547 |  67372108 bytes | 117353 count
+  data                                   |  0x408b54c -  0x5820e99 |  24729933 bytes | 3 count
+  custom ".debug_loc"                    |  0x5820ea8 -  0x589a068 |    496064 bytes | 1 count
+  custom ".debug_abbrev"                 |  0x589a07a -  0x58b67b8 |    116542 bytes | 1 count
+  custom ".debug_info"                   |  0x58b67c8 -  0x5a34bfd |   1565749 bytes | 1 count
+  custom ".debug_str"                    |  0x5a34c0c -  0x5abdc3f |    561203 bytes | 1 count
+  custom ".debug_line"                   |  0x5abdc4f -  0x5ae51c3 |    161140 bytes | 1 count
+  custom ".debug_ranges"                 |  0x5ae51d5 -  0x5b01bcd |    117240 bytes | 1 count
+  custom "producers"                     |  0x5b01bda -  0x5b01c7f |       165 bytes | 1 count
+  custom "target_features"               |  0x5b01c91 -  0x5b01ce0 |        79 bytes | 1 count

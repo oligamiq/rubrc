@@ -1,0 +1,4 @@
+{
+  "rustcGuestSha256": "c6dccf3e5f01631b942a0a008b9f2f5312987e7d8590f8c61024cd00687a5791",
+  "warning": "Current checked-in guest, not yet matched independently to original CI input hash. Constants agree with retained merged frame callsites."
+}
