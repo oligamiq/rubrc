@@ -1,0 +1,9 @@
+# Verified runtime trace: flag1 originates in zero-exit fallback
+
+Run46274396186 atae1e6306,2026-11-29. Corrected transport decoded SHA498bb934... agrees traceSHA and actual runtime global19 now exists. Cargoinitial180s timeout; stderr still117byte dep-info. This is first VALID instrumentedcore run. Q4compression diagnosticnotbenchmark.
+
+All nonzero traces PC317845286, function185084 originalbody317845256–317845312. Slice maps to instructiondelta30=0xf760a (actual-exit-site.wat). Function takes i32, calls185082/185113 cleanup, sets global9 from parameter, then ifflagzero sets1. CapturedPC is THIS firstzero fallback, not final unconditional transformedunreachable. Mainflag0 with same historicaltrace proves trace survives reset; worker36TLS26602360 and38TLS26678616 flag1 and samehistoricalPC. Other LSPworkers mainTLSflag1 samePC. Thus NOT evidence panic: apparent exit(0) path can produce flag1 marker, later retained across worker reuse. LastPC not timestamped, so can't say when worker first hit it or whether it predates current Cargo.
+
+Pinnedpost_combine proc_exit forwards code to flag setter, thread reinit only invokes fleshstart; wrap_unreachable flags are per-instance. Entryclear candidate now deserves first valid trial, dispatched46275097273 with correctedtransport and patchonly, tracefalse. Before any fix claim inspect newtransport SHA and actual runtime differences. Need model normal-exit0 leavingflag1, prior probes on worker, then childentry prematurelyreturning. No productionfix/defaultenablement/deploy yet.
+
+Evidence: exit-sites.json maps actualcapturedglobals; frontend-pair/transport.json SHA/size; host-diagnostic trace metadata; raw stall.json. Original functiondisassembly and slicemetadata reproducible via extract_wasm_functions.py exactcore function185084. Callers/guest symbols not yet independentlymapped, so identification as process-exit remains structural inference, not named-symbol proof.

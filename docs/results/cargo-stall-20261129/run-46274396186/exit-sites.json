@@ -1,0 +1,241 @@
+[
+  {
+    "target": 23,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func184966",
+      "$func187003"
+    ],
+    "rustcTLS": 1048576,
+    "flag": 0,
+    "pc": 317845286,
+    "site": {
+      "afterOffset": 317845290,
+      "constantOffset": 317845286,
+      "function": 185084,
+      "globalSetOffset": 317845288
+    }
+  },
+  {
+    "target": 24,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221649",
+      "$func221667"
+    ],
+    "rustcTLS": 1048576,
+    "flag": 1,
+    "pc": 317845286,
+    "site": {
+      "afterOffset": 317845290,
+      "constantOffset": 317845286,
+      "function": 185084,
+      "globalSetOffset": 317845288
+    }
+  },
+  {
+    "target": 25,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func222138",
+      "$func222237"
+    ],
+    "rustcTLS": 0,
+    "flag": 0,
+    "pc": 0,
+    "site": null
+  },
+  {
+    "target": 26,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func210994",
+      "$func218011"
+    ],
+    "rustcTLS": 0,
+    "flag": 0,
+    "pc": 0,
+    "site": null
+  },
+  {
+    "target": 27,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func191971",
+      "$func191970"
+    ],
+    "rustcTLS": 0,
+    "flag": 0,
+    "pc": 0,
+    "site": null
+  },
+  {
+    "target": 28,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func216972",
+      "$func188897"
+    ],
+    "rustcTLS": 0,
+    "flag": 0,
+    "pc": 0,
+    "site": null
+  },
+  {
+    "target": 29,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func216972",
+      "$func188897"
+    ],
+    "rustcTLS": 0,
+    "flag": 0,
+    "pc": 0,
+    "site": null
+  },
+  {
+    "target": 30,
+    "top": [
+      "$func308",
+      "$__wasip1_vfs_lsp_opt_fd_read",
+      "$func222261"
+    ],
+    "rustcTLS": 0,
+    "flag": 0,
+    "pc": 0,
+    "site": null
+  },
+  {
+    "target": 31,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func222311",
+      "$func222314"
+    ],
+    "rustcTLS": 0,
+    "flag": 0,
+    "pc": 0,
+    "site": null
+  },
+  {
+    "target": 32,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221649",
+      "$func221667"
+    ],
+    "rustcTLS": 1048576,
+    "flag": 1,
+    "pc": 317845286,
+    "site": {
+      "afterOffset": 317845290,
+      "constantOffset": 317845286,
+      "function": 185084,
+      "globalSetOffset": 317845288
+    }
+  },
+  {
+    "target": 33,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221649",
+      "$func221667"
+    ],
+    "rustcTLS": 0,
+    "flag": 0,
+    "pc": 0,
+    "site": null
+  },
+  {
+    "target": 34,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221485",
+      "$func221529"
+    ],
+    "rustcTLS": 1048576,
+    "flag": 1,
+    "pc": 317845286,
+    "site": {
+      "afterOffset": 317845290,
+      "constantOffset": 317845286,
+      "function": 185084,
+      "globalSetOffset": 317845288
+    }
+  },
+  {
+    "target": 35,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221649",
+      "$func221667"
+    ],
+    "rustcTLS": 0,
+    "flag": 0,
+    "pc": 0,
+    "site": null
+  },
+  {
+    "target": 36,
+    "top": [
+      "$func252",
+      "$func352",
+      "$func1180"
+    ],
+    "rustcTLS": 26602360,
+    "flag": 1,
+    "pc": 317845286,
+    "site": {
+      "afterOffset": 317845290,
+      "constantOffset": 317845286,
+      "function": 185084,
+      "globalSetOffset": 317845288
+    }
+  },
+  {
+    "target": 37,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221485",
+      "$func221521"
+    ],
+    "rustcTLS": 1048576,
+    "flag": 1,
+    "pc": 317845286,
+    "site": {
+      "afterOffset": 317845290,
+      "constantOffset": 317845286,
+      "function": 185084,
+      "globalSetOffset": 317845288
+    }
+  },
+  {
+    "target": 38,
+    "top": [
+      "$func252",
+      "$func352",
+      "$func1180"
+    ],
+    "rustcTLS": 26678616,
+    "flag": 1,
+    "pc": 317845286,
+    "site": {
+      "afterOffset": 317845290,
+      "constantOffset": 317845286,
+      "function": 185084,
+      "globalSetOffset": 317845288
+    }
+  },
+  {
+    "target": 39,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221681",
+      "$func191526"
+    ],
+    "rustcTLS": 0,
+    "flag": 0,
+    "pc": 0,
+    "site": null
+  }
+]
