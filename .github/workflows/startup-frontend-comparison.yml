@@ -2,6 +2,10 @@ name: Single initialization frontend comparison
 on:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      diagnose_stall:
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -66,6 +70,7 @@ jobs:
       - name: Measure editor and Cargo behavior A-B-B-A
         env:
           RUBRC_MEASURE_CARGO: '1'
+          RUBRC_CARGO_STALL_DIAGNOSTIC: ${{ inputs.diagnose_stall && '1' || '0' }}
         run: timeout --signal=TERM --kill-after=15s 1800s node scripts/ci/measure_frontend_pair.mjs target/frontend-pair target/frontend-measurements
       - name: Preserve results even on failure
         if: always()

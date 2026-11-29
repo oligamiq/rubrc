@@ -4,11 +4,14 @@ import puppeteer from 'puppeteer';
 import {startBrowserStaticServer,closeBrowserStaticServer} from '../lsp_browser_static_server.mjs';
 import {measureEditorInteractions} from '../startup_interaction_measurement.mjs';
 import {measureCargoInteractions} from './measure_cargo_interactions.mjs';
+import {instrumentStallPreview,captureStall} from './cargo_stall_probe.mjs';
 const [pairArg,outArg]=process.argv.slice(2);if(!outArg)throw Error('usage: measure_frontend_pair pair-root fresh-results');
 const root=resolve(pairArg),out=resolve(outArg);await mkdir(out);
 const result={status:'fail',scope:'frontend flag A-B-B-A; not deployed baseline Cargo acceptance',sessions:[],startedAt:new Date().toISOString()};
 try{
- for(const [i,mode] of ['off','on','on','off'].entries()){
+ const diagnose=process.env.RUBRC_CARGO_STALL_DIAGNOSTIC==='1';
+ if(diagnose){await instrumentStallPreview(join(root,'off'));result.scope='single OFF diagnostic with memory capture bootstrap; NOT acceptance timings';}
+ for(const [i,mode] of (diagnose?['off']:['off','on','on','off']).entries()){
   const session={i,mode,visits:[],errors:[],console:[]};result.sessions.push(session);let server,browser,page;
   try{
    server=await startBrowserStaticServer({rootDirectory:join(root,mode),port:0});const url=`http://127.0.0.1:${server.address().port}/`;
@@ -35,6 +38,10 @@ try{
     await page.waitForFunction(()=>window.__rubrcLspTest?.runtime?.selectedTarget==='wasm32-wasip1'&&window.__rubrcLspTest.runtime.operation==='idle',{timeout:180000});
     session.cargo=await measureCargoInteractions(page,{outputDirectory:join(out,`${i}-${mode}-cargo`),metadata:{mode,session:i,baseline:'experimental frontend-off; NOT deployed version'}});
     await writeFile(join(out,'progress.json'),JSON.stringify(result,null,2));
+    if(diagnose&&session.cargo.status!=='pass-observed-interactions'){
+     session.stall=await captureStall(page,browser);
+     await writeFile(join(out,'stall.json'),JSON.stringify(session.stall,null,2));
+    }
     // Preserve failed baseline and still measure independent later arms.
     // Each browser is closed below, so a timed-out guest is never reused.
    }

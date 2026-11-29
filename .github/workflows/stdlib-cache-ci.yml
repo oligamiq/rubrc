@@ -8,7 +8,7 @@ on:
       mode:
         description: Validation, preview build, or replay measurements/profiling/optimization
         type: choice
-        options: [validation, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison]
+        options: [validation, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic]
         default: validation
       preview_run:
         description: Existing mobile-baseline run ID for replay/profiling/optimization (first attempt)
@@ -55,6 +55,11 @@ defaults:
     working-directory: rubrc
 
 jobs:
+  cargo-stall-diagnostic:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'cargo-stall-diagnostic'
+    uses: ./.github/workflows/startup-frontend-comparison.yml
+    with:
+      diagnose_stall: true
   frontend-init-comparison:
     if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'frontend-init-comparison'
     uses: ./.github/workflows/startup-frontend-comparison.yml
@@ -71,7 +76,7 @@ jobs:
       gate_run: ${{ inputs.memory_lock_gate_run }}
       checkpoint_run: ${{ inputs.memory_lock_checkpoint_run }}
   checks:
-    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison'
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison' && inputs.mode != 'cargo-stall-diagnostic'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
