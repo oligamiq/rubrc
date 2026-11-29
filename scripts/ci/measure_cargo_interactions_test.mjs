@@ -146,6 +146,18 @@ test('orchestrates three public clicks on one page, unchanged rerun, edit, resto
   } finally { fake.cleanup(); }
 });
 
+test('partial prompt repaint retries setup before any public click', async()=>{
+ const fake=fakePage();const evaluate=fake.page.evaluate.bind(fake.page);let captures=0;
+ fake.page.evaluate=async(fn,arg)=>{
+   if(fn===installCargoDomCapture){captures++;fake.setTerminal(captures===1?'/':'/ $');}
+   return evaluate(fn,arg);
+ };
+ try{
+  const result=await measureCargoInteractions(fake.page,{token:'unit',timeoutMs:100,pollMs:1,setupTimeoutMs:100});
+  assert.equal(result.status,'pass-observed-interactions',result.error);assert.equal(captures,4);assert.equal(fake.clicks,3);
+ }finally{fake.cleanup();}
+});
+
 test('source marker plus idle with no terminal stdout times out and preserves failed evidence', async () => {
   const fake = fakePage({ emitOutput: false });
   try {

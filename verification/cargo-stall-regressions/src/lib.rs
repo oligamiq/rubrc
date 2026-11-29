@@ -164,6 +164,33 @@ mod tests {
         assert!(fs.read_file(f).unwrap()[0] < 16);
     }
     #[test]
+    fn guest_output_clock_remains_older_than_realtime_workspace_source() {
+        use wasi_virt_layer::{
+            __private::{__self, wasip1},
+            wasi::file::Wasip1LFSBase,
+        };
+        let fs = StandardDynamicLFS::<DefaultStdIO>::new();
+        let root = fs.add_preopen("/");
+        let source = fs.add_file(root, "main.rs", b"old".to_vec()).unwrap();
+        let output = fs.add_file(root, "dep-info", vec![]).unwrap();
+        super::workspace_file_write::write_workspace_file(
+            &fs,
+            source,
+            b"new".to_vec(),
+            1_800_000_000_000_000_000,
+        )
+        .unwrap();
+        let payload = b"compiler output";
+        fs.fd_pwrite_raw::<__self>(&output, payload.as_ptr(), payload.len(), 0)
+            .unwrap();
+        let output_time = fs.metadata(output).unwrap().add_info.modification_time();
+        assert_eq!(output_time, 1);
+        fs.fd_filestat_set_times_raw::<__self>(&output, 0, 0, wasip1::FSTFLAGS_MTIM_NOW)
+            .unwrap();
+        assert_eq!(fs.metadata(output).unwrap().add_info.modification_time(), 2);
+        assert!(fs.metadata(source).unwrap().add_info.modification_time() > 2);
+    }
+    #[test]
     fn direct_workspace_write_preserves_old_mtime_despite_changed_bytes() {
         let fs = StandardDynamicLFS::<DefaultStdIO>::new();
         let root = fs.add_preopen("/");

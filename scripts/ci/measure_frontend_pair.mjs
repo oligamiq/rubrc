@@ -17,7 +17,10 @@ try{
   try{
    server=await startBrowserStaticServer({rootDirectory:join(root,mode),port:0});const url=`http://127.0.0.1:${server.address().port}/`;
    browser=await puppeteer.launch({headless:true,protocolTimeout:330000,args:['--no-sandbox','--disable-setuid-sandbox']});session.browser=await browser.version();
-   page=await browser.newPage();await page.setViewport({width:1280,height:900});await page.evaluateOnNewDocument(()=>Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>4}));
+   const height=Number(process.env.RUBRC_DIAGNOSTIC_VIEWPORT_HEIGHT??900);
+    if(!Number.isInteger(height)||height<900||height>12000||(!diagnose&&height!==900))throw Error('invalid diagnostic viewport height');
+    session.viewport={width:1280,height};
+    page=await browser.newPage();await page.setViewport(session.viewport);await page.evaluateOnNewDocument(()=>Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>4}));
    page.on('pageerror',e=>{session.errors.push(String(e.stack??e));event('pageerror',String(e.stack??e));});page.on('console',m=>{session.console.push({type:m.type(),text:m.text(),epochMs:Date.now()});if(session.console.length>2000)session.console.shift();});
    page.on('requestfailed',r=>session.errors.push('requestfailed '+r.url()+' '+r.failure()?.errorText));
    for(const visit of ['cold','reload']){
