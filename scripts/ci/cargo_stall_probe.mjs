@@ -10,6 +10,14 @@ export function installStallProbe(realm) {
  w.instantiate=function(...args){remember(args[1]);return Reflect.apply(original.instantiate,w,args);};
  if(original.instantiateStreaming)w.instantiateStreaming=function(...args){remember(args[1]);return Reflect.apply(original.instantiateStreaming,w,args);};
  realm.__rubrcStallProbe={snapshot:()=>({instances,memories:memories.map(m=>({bytes:m.buffer.byteLength,shared:m.buffer instanceof SharedArrayBuffer}))}),
+ inspectRustc:(tls,stack)=>{
+  // Exact retained core144814... only: rustc base descriptor1121844,
+  // read-lock1121964, thread TLS slot848 from func184966 disassembly.
+  const m=memories[0];if(!m)throw Error('no imported memory');const v=new DataView(m.buffer);
+  const read=(addr)=>{if(!Number.isSafeInteger(addr)||addr<0||addr+4>v.byteLength)throw Error('invalid diagnostic address');return v.getUint32(addr,true);};
+  const base=read(1121844),thread=read(base+tls+848),words=(addr,n)=>Array.from({length:n},(_,i)=>read(addr+4*i));
+  return {base,tls,stack,readLock:read(1121964),thread,tlsWords:words(base+tls+848,8),threadWords:words(base+thread,12),parkAddress:base+thread+28,parkState:read(base+thread+28),stackWords:words(base+stack,32),scope:'non-atomic diagnostic snapshot; exact retained-core offsets, not a generic ABI'};
+ },
  scan:()=>memories.slice(0,1).map(m=>{
   // Bounded diagnostic search; strings may be static, not executed error evidence.
   const b=new Uint8Array(m.buffer),matches=[];const needles=['panicked at','fatal runtime error','thread panicked','failed to spawn','Resource temporarily unavailable'];
@@ -38,17 +46,17 @@ export async function captureStall(page,browser){
    try{const [,paused]=await Promise.all([session.send('Debugger.pause'),event]);
     row.reason=paused.reason;row.frames=paused.callFrames.map(f=>({functionName:f.functionName,url:f.url,location:f.location}));
     row.scopes=[];
-    // Inspect bounded local/module properties to recover wait address and state.
+    // Tiny fixture verifies JSON globals unwraps wasmvalue objects even in an
+    // already optimized frame. Late-enabled locals may correctly be empty.
     for(const frame of paused.callFrames.slice(0,6)){
-     const entry={functionName:frame.functionName,scopes:[]};row.scopes.push(entry);
-     for(const scope of (frame.scopeChain??[]).filter(s=>['local','module'].includes(s.type))){
-      if(!scope.object.objectId)continue;
-      try{const props=await session.send('Runtime.getProperties',{objectId:scope.object.objectId,ownProperties:true});const values=[];
-       for(const p of (props.result??[]).slice(0,80)){
-        if(p.value?.objectId){const children=await session.send('Runtime.getProperties',{objectId:p.value.objectId,ownProperties:true});values.push({name:p.name,values:(children.result??[]).slice(0,80).map(c=>({name:c.name,type:c.value?.type,value:c.value?.value,description:c.value?.description}))});}
-        else values.push({name:p.name,type:p.value?.type,value:p.value?.value,description:p.value?.description});
-       }entry.scopes.push({type:scope.type,values});
-      }catch(e){entry.scopes.push({type:scope.type,error:String(e)});}
+     const entry={functionName:frame.functionName};row.scopes.push(entry);
+     if(!frame.functionName.startsWith('$'))continue;
+     try{const response=await session.send('Debugger.evaluateOnCallFrame',{callFrameId:frame.callFrameId,expression:'JSON.stringify({locals:Object.fromEntries(Object.entries(locals).slice(0,80)),globals:Object.fromEntries(Object.entries(globals).slice(0,32))})',returnByValue:true});entry.values=response.result.value?JSON.parse(response.result.value):null;entry.exception=response.exceptionDetails;}catch(e){entry.error=String(e);}
+    }
+    if(paused.callFrames.some(f=>f.functionName.includes('rustc_opt'))){
+     const g=row.scopes.find(s=>s.values?.globals)?.values.globals;
+     if(g?.$global8?.value!==undefined){
+      const response=await session.send('Debugger.evaluateOnCallFrame',{callFrameId:paused.callFrames[0].callFrameId,expression:`JSON.stringify(globalThis.__rubrcStallProbe.inspectRustc(${JSON.stringify(g.$global8.value)},${JSON.stringify(g.$global7?.value??0)}))`,returnByValue:true});row.rustcState=response.result.value?JSON.parse(response.result.value):null;
      }
     }
     if(paused.callFrames.length){const response=await session.send('Debugger.evaluateOnCallFrame',{callFrameId:paused.callFrames[0].callFrameId,expression:'JSON.stringify(globalThis.__rubrcStallProbe?.snapshot()??null)',returnByValue:true});row.probe=response.result.value?JSON.parse(response.result.value):null;}

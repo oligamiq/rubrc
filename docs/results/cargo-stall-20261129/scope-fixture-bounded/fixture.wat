@@ -1,0 +1,1 @@
+(module (import "env" "memory" (memory 1 1 shared)) (global $g (export "sample_global") (mut i32) (i32.const 123456)) (func (export "run") (param $addr i32) (local $expected i32) i32.const 42 local.set $expected local.get $addr local.get $expected i32.store local.get $addr local.get $expected i64.const -1 memory.atomic.wait32 drop))
