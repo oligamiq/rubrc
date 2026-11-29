@@ -10,6 +10,10 @@ on:
         type: choice
         options: [validation, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic]
         default: validation
+      cargo_thread_flag_patch:
+        description: Diagnostic-only exact-core stale thread flag experiment
+        type: boolean
+        default: false
       preview_run:
         description: Existing mobile-baseline run ID for replay/profiling/optimization (first attempt)
         type: string
@@ -60,6 +64,7 @@ jobs:
     uses: ./.github/workflows/startup-frontend-comparison.yml
     with:
       diagnose_stall: true
+      patch_thread_flag: ${{ inputs.cargo_thread_flag_patch }}
   frontend-init-comparison:
     if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'frontend-init-comparison'
     uses: ./.github/workflows/startup-frontend-comparison.yml

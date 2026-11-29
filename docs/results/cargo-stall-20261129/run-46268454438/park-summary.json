@@ -1,0 +1,1639 @@
+[
+  {
+    "target": 0,
+    "frames": [
+      "_detachRange",
+      "_readClientRects",
+      "readHorizontalRanges",
+      "_actualReadPixelOffset",
+      "_readPixelOffset",
+      "getVisibleRangesForRange"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": null
+  },
+  {
+    "target": 18,
+    "frames": [
+      "e.onmessage"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": null
+  },
+  {
+    "target": 23,
+    "frames": [
+      "$__vfs_atomic_wait32",
+      "$func184966",
+      "$func187003",
+      "$func84068",
+      "$func84133",
+      "$func78330"
+    ],
+    "rustcState": {
+      "base": 569507840,
+      "tls": 1048576,
+      "stack": 977808,
+      "readLock": 0,
+      "thread": 26241424,
+      "tlsWords": [
+        26241424,
+        1,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0
+      ],
+      "threadWords": [
+        3,
+        1,
+        1,
+        0,
+        0,
+        26079480,
+        0,
+        4294967295,
+        26079464,
+        26079464,
+        48,
+        115
+      ],
+      "parkAddress": 595749292,
+      "parkState": 4294967295,
+      "stackWords": [
+        48,
+        26241728,
+        0,
+        26241424,
+        808464432,
+        79374864,
+        26695600,
+        26686704,
+        1952544889,
+        1819373434,
+        1735746145,
+        913388390,
+        2,
+        0,
+        0,
+        0,
+        22,
+        0,
+        26536576,
+        0,
+        0,
+        2,
+        808464432,
+        808464432,
+        808464432,
+        808464432,
+        0,
+        0,
+        1000000000,
+        0,
+        0,
+        0
+      ],
+      "scope": "non-atomic diagnostic snapshot; exact retained-core offsets, not a generic ABI"
+    },
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 3223264
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 3224544
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 977808
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1028656
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 3601744
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 3602640
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  },
+  {
+    "target": 24,
+    "frames": [
+      "$__vfs_atomic_wait32",
+      "$func221649",
+      "$func221667",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+      "$func253"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 5322560
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 5322848
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 1040128
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 1
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 30297296
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 30297648
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 5721088
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 5721120
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  },
+  {
+    "target": 25,
+    "frames": [
+      "$__vfs_atomic_wait32",
+      "$func222138",
+      "$func222237",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+      "$func253"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 7420480
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 7420768
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 21907056
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 21908464
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 7852064
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 7852096
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  },
+  {
+    "target": 26,
+    "frames": [
+      "$__vfs_atomic_wait32",
+      "$func210994",
+      "$func218011",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+      "$func253"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 9518528
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 9518816
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 19810160
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 19810736
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 9949808
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 9949840
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  },
+  {
+    "target": 27,
+    "frames": [
+      "$__vfs_atomic_wait32",
+      "$func191971",
+      "$func191970",
+      "$func188885",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 11616496
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 11616784
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 11298816
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 11317856
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  },
+  {
+    "target": 28,
+    "frames": [
+      "$__vfs_atomic_wait32",
+      "$func216972",
+      "$func188897",
+      "$func188898",
+      "$func217006",
+      "$func221572"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 13714688
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 13714976
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 13414592
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 13415968
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  },
+  {
+    "target": 29,
+    "frames": [
+      "$__vfs_atomic_wait32",
+      "$func216972",
+      "$func188897",
+      "$func188898",
+      "$func217005",
+      "$func221572"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 15812544
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 15812832
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 15512544
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 15513872
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  },
+  {
+    "target": 30,
+    "frames": [
+      "$func308",
+      "$__wasip1_vfs_lsp_opt_fd_read",
+      "$func222261",
+      "$func217004",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 17910368
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 17910688
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 17610368
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 17611856
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  },
+  {
+    "target": 31,
+    "frames": [
+      "$__vfs_atomic_wait32",
+      "$func222311",
+      "$func222314",
+      "$func188454",
+      "$func188441",
+      "$func188944"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 147830384
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 147830496
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 1043808
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 2921776
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  },
+  {
+    "target": 32,
+    "frames": [
+      "$__vfs_atomic_wait32",
+      "$func221649",
+      "$func221667",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+      "$func253"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 149927728
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 149928016
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 1040128
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 1
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 38686480
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 38686832
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  },
+  {
+    "target": 33,
+    "frames": [
+      "$__vfs_atomic_wait32",
+      "$func221649",
+      "$func221667",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+      "$func253"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 152025248
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 152025536
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 47075664
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 47076016
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  },
+  {
+    "target": 34,
+    "frames": [
+      "$__vfs_atomic_wait32",
+      "$func221485",
+      "$func221521",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+      "$func253"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 154122768
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 154123056
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 1047552
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 1
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 254548576
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 254548992
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  },
+  {
+    "target": 35,
+    "frames": [
+      "$__vfs_atomic_wait32",
+      "$func221649",
+      "$func221667",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+      "$func253"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 156220288
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 156220576
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 55464848
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 55465200
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  },
+  {
+    "target": 36,
+    "frames": [
+      "$func252",
+      "$func352",
+      "$func1180",
+      "$wasi_thread_start",
+      "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+      "fn"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 158317936
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 158318096
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 26602320
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 26602360
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 1
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 81080784
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 81080816
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  },
+  {
+    "target": 37,
+    "frames": [
+      "$func252",
+      "$func352",
+      "$func1180",
+      "$wasi_thread_start",
+      "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start",
+      "fn"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 160415456
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 160415616
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 26678224
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 26678616
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 1
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 134571856
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 134571888
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1036224
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 101
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  },
+  {
+    "target": 38,
+    "frames": [
+      "$__vfs_atomic_wait32",
+      "$func221681",
+      "$func191526",
+      "$func211762",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 162512848
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 162513136
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 89931536
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 89931792
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  },
+  {
+    "target": 39,
+    "frames": [
+      "$__vfs_atomic_wait32",
+      "$func221485",
+      "$func221529",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start",
+      "$func253"
+    ],
+    "rustcState": null,
+    "error": null,
+    "globals": {
+      "$global0": {
+        "type": "i32",
+        "value": 164610368
+      },
+      "$global1": {
+        "type": "i32",
+        "value": 164610656
+      },
+      "$__wasip1_vfs_stack_handoff_targets": {
+        "type": "i32",
+        "value": 1123024
+      },
+      "$__wasip1_vfs_stack_handoff_vfs": {
+        "type": "i32",
+        "value": 1124048
+      },
+      "$global4": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global5": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global6": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global7": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global8": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global9": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global10": {
+        "type": "i32",
+        "value": 256646448
+      },
+      "$global11": {
+        "type": "i32",
+        "value": 256646720
+      },
+      "$global12": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global13": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global14": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global15": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global16": {
+        "type": "i32",
+        "value": 1048576
+      },
+      "$global17": {
+        "type": "i32",
+        "value": 0
+      },
+      "$global18": {
+        "type": "i32",
+        "value": 0
+      }
+    }
+  }
+]

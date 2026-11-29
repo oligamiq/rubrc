@@ -1,0 +1,21 @@
+error: func 1 failed to validate
+
+Caused by:
+    0: type mismatch: expected a type but nothing on stack (at offset 0x46)
+E
+======================================================================
+ERROR: test_reused_worker_preserves_first_result_and_clears_stale_exit (__main__.PatchTest.test_reused_worker_preserves_first_result_and_clears_stale_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/oligami/projects/rubrc/scripts/ci/patch_rustc_thread_flag_test.py", line 21, in test_reused_worker_preserves_first_result_and_clears_stale_exit
+    subprocess.run(['wasm-tools','validate',str(root/'fixed.wasm')],check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['wasm-tools', 'validate', '/mnt/hdd/chatgpt-dsh/tmp/tmpxlhcuu8c/fixed.wasm']' returned non-zero exit status 1.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.040s
+
+FAILED (errors=1)

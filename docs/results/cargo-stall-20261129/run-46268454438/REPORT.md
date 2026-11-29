@@ -1,0 +1,9 @@
+# Captured park state and stale worker flag candidate
+
+2026-11-29 run46268454438 atcfc41a88, exact original core144814..., expected Cargo180s timeout. Global-value method verified in tiny Chrome157fixture also works hostedChrome150.
+
+Main rustc:base569507840,TLS1048576,SP977808,Thread26241424,park physical595749292,state0xffffffff(-1),readLock1121964=0. Thus captured ordinary park wait not holding guest readlock at this instant. Main rustc global9 exitflag0. Not proof of absence of earlier race.
+
+Two captured returned hostpool workers(target36/37) have rustc global9=1 and nondefault rustcTLS26602360/26678616. Other workers show prior rustcflag1 with mainTLS1048576, possibly earlier RA probe failures. This establishes retained worker-local abnormal flag, not its cause or whether it caused31hang. Rustc thread wrapper185192 calls child then branches on global9, so stale flag can make transformed callees return prematurely; wrapper does not clear flag on entry. Handle-thread-exit741 empty in exactbinary. PinnedWVL post_combine __thread_start only invokes fleshstart, while full_reset explicitly clears flag. Candidate must be tested, not assumed.
+
+Next exact-core experiment prepends i32.const0 global.set9 only to185192 rustc thread-entry. SHA allowlist/refuseoverwrite, unchanged function indices/imports/memory/adapters; metadata records changed core hash. Small valid Wasm fixture firstcall7,poison→reuse baseline0,patched7; exact merged patchedcore wasm-tools validate passes. Initial fixture WAT had invalid if stack and failed validation, corrected fixture logs retained. This is a disposable diagnostic patch, NOT production solution or accepted fix. If Cargo still stalls, inspect actual worker failure instead of stacking speculative patches. No deployment/defaultchange/pinnedWVLedit.

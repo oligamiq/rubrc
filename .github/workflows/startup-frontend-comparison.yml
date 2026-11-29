@@ -6,6 +6,9 @@ on:
       diagnose_stall:
         type: boolean
         default: false
+      patch_thread_flag:
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -66,7 +69,12 @@ jobs:
           printf '%s  %s\n' 1c054b321970ade528428adfa23ece00d7bfac46d78820a9b63d80078f18fdf4 target/host-diagnostic/original-build/generated-vfs-bindings.txt | sha256sum --check -
           cp target/host-diagnostic/original-build/generated-vfs-bindings.txt page/src/worker_process/vfs_bindings/vfs.js
           node scripts/ci/restore_verified_preview_core.mjs target/host-diagnostic/preview target/host-diagnostic/artifact/artifact-sha256.txt page/src/worker_process/vfs_bindings/vfs.core.wasm
-          node scripts/ci/prepare_frontend_pair.mjs target/host-diagnostic/preview page/src/worker_process/vfs_bindings/vfs.core.wasm target/frontend-pair
+          CORE=page/src/worker_process/vfs_bindings/vfs.core.wasm
+          if [ '${{ inputs.patch_thread_flag }}' = 'true' ]; then
+            python3 scripts/ci/patch_rustc_thread_flag.py "$CORE" target/host-diagnostic/thread-flag-fixed.wasm
+            CORE=target/host-diagnostic/thread-flag-fixed.wasm
+          fi
+          node scripts/ci/prepare_frontend_pair.mjs target/host-diagnostic/preview "$CORE" target/frontend-pair
       - name: Measure editor and Cargo behavior A-B-B-A
         env:
           RUBRC_MEASURE_CARGO: '1'
@@ -79,6 +87,7 @@ jobs:
           name: frontend-init-comparison-${{ github.run_id }}
           path: |
             target/host-diagnostic/provenance.json
+            target/host-diagnostic/thread-flag-fixed.patch.json
             target/frontend-pair/identity.json
             target/frontend-measurements/
           retention-days: 30
