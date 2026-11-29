@@ -27,7 +27,9 @@ export async function instrumentStallPreview(root){
 }
 export async function captureStall(page,browser){
  const report={scope:'post-timeout debugger diagnostic; not acceptance timing',targets:[]};
- for(const target of browser.targets().filter(t=>['page','worker','service_worker'].includes(t.type()))){
+ // Puppeteer classifies dedicated worker targets as "other" on some versions.
+ // Select by this isolated preview's origin, not an incomplete type whitelist.
+ for(const target of browser.targets().filter(t=>t.url().startsWith(new URL(page.url()).origin+'/'))){
   const row={type:target.type(),url:target.url()};report.targets.push(row);let session;
   try{
    session=await target.createCDPSession();await session.send('Debugger.enable');
