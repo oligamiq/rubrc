@@ -27,10 +27,15 @@ jobs:
     timeout-minutes: 180
     steps:
       - name: Checkout exact candidate source
-        uses: actions/checkout@v4
-        with:
-          path: rubrc
-          persist-credentials: false
+        working-directory: ${{ github.workspace }}
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --no-tags --depth=1 origin "$SOURCE_SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
       - uses: ./rubrc/.github/actions/stdlib-cache-setup
       - name: Read immutable WVL revision
         id: pin
