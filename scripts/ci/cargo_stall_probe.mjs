@@ -10,6 +10,16 @@ export function installStallProbe(realm) {
  w.instantiate=function(...args){remember(args[1]);return Reflect.apply(original.instantiate,w,args);};
  if(original.instantiateStreaming)w.instantiateStreaming=function(...args){remember(args[1]);return Reflect.apply(original.instantiateStreaming,w,args);};
  realm.__rubrcStallProbe={snapshot:()=>({instances,memories:memories.map(m=>({bytes:m.buffer.byteLength,shared:m.buffer instanceof SharedArrayBuffer}))}),
+ inspectStderr:()=>{
+  const m=memories[0];if(!m)throw Error('no memory');const v=new DataView(m.buffer);
+  // Exact-core func52 routes stderr to VirtualPipe1120628; func48 proves
+  // deque layout capacity,ptr,head,len. Never mutate or drain the pipe.
+  const address=1120628,capacity=v.getUint32(address,true),ptr=v.getUint32(address+4,true),head=v.getUint32(address+8,true),length=v.getUint32(address+12,true);
+  if(length>capacity||(capacity&&head>=capacity)||ptr+capacity>v.byteLength)throw Error('invalid stderr deque');
+  const count=Math.min(length,4096),bytes=new Uint8Array(count);
+  for(let i=0;i<count;i++)bytes[i]=v.getUint8(ptr+(head+i)%capacity);
+  return {capacity,ptr,head,length,truncated:count<length,text:new TextDecoder().decode(bytes),hex:Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join(''),scope:'exact core child stderr deque; read-only non-atomic snapshot'};
+ },
  inspectRustc:(tls,stack)=>{
   // Exact retained core144814... only: rustc base descriptor1121844,
   // read-lock1121964, thread TLS slot848 from func184966 disassembly.
@@ -66,6 +76,9 @@ export async function captureStall(page,browser){
  // Utility worker is normally idle except servicing messages; scan one shared
  // memory only, not every worker's identical shared buffer.
  const utility=page.workers().find(w=>w.url().includes('util_cmd'));
- if(utility)try{report.memoryStrings=await utility.evaluate(()=>globalThis.__rubrcStallProbe?.scan());}catch(e){report.scanError=String(e);}
+ if(utility){
+  try{report.pendingStderr=await utility.evaluate(()=>globalThis.__rubrcStallProbe?.inspectStderr());}catch(e){report.stderrError=String(e);}
+  try{report.memoryStrings=await utility.evaluate(()=>globalThis.__rubrcStallProbe?.scan());}catch(e){report.scanError=String(e);}
+ }
  return report;
 }
