@@ -12,12 +12,13 @@ try{
  const diagnose=process.env.RUBRC_CARGO_STALL_DIAGNOSTIC==='1';
  if(diagnose){await instrumentStallPreview(join(root,'off'));result.scope='single OFF diagnostic with memory capture bootstrap; NOT acceptance timings';}
  for(const [i,mode] of (diagnose?['off']:['off','on','on','off']).entries()){
-  const session={i,mode,visits:[],errors:[],console:[]};result.sessions.push(session);let server,browser,page;
+  const session={i,mode,visits:[],errors:[],console:[],events:[]};
+   const event=(kind,detail)=>{session.events.push({epochMs:Date.now(),kind,detail});if(session.events.length>2000)session.events.shift();};result.sessions.push(session);let server,browser,page;
   try{
    server=await startBrowserStaticServer({rootDirectory:join(root,mode),port:0});const url=`http://127.0.0.1:${server.address().port}/`;
    browser=await puppeteer.launch({headless:true,protocolTimeout:330000,args:['--no-sandbox','--disable-setuid-sandbox']});session.browser=await browser.version();
    page=await browser.newPage();await page.setViewport({width:1280,height:900});await page.evaluateOnNewDocument(()=>Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>4}));
-   page.on('pageerror',e=>session.errors.push(String(e.stack??e)));page.on('console',m=>{session.console.push({type:m.type(),text:m.text()});if(session.console.length>2000)session.console.shift();});
+   page.on('pageerror',e=>{session.errors.push(String(e.stack??e));event('pageerror',String(e.stack??e));});page.on('console',m=>{session.console.push({type:m.type(),text:m.text(),epochMs:Date.now()});if(session.console.length>2000)session.console.shift();});
    page.on('requestfailed',r=>session.errors.push('requestfailed '+r.url()+' '+r.failure()?.errorText));
    for(const visit of ['cold','reload']){
     const start=performance.now();await page.goto(url,{waitUntil:'domcontentloaded',timeout:60000});
@@ -29,6 +30,7 @@ try{
     await writeFile(join(out,'progress.json'),JSON.stringify(result,null,2));
    }
    if(process.env.RUBRC_MEASURE_CARGO==='1'){
+     event('cargo-setup-start');
     const chooser=await page.evaluateHandle(()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Select target...'));
     try{if(!chooser.asElement())throw Error('target chooser missing');await chooser.asElement().click();}finally{await chooser.dispose();}
     await page.waitForSelector('input[placeholder="Search target..."]',{timeout:10000});
@@ -38,7 +40,9 @@ try{
     await page.waitForFunction(()=>window.__rubrcLspTest?.runtime?.selectedTarget==='wasm32-wasip1'&&window.__rubrcLspTest.runtime.operation==='idle',{timeout:180000});
     session.cargo=await measureCargoInteractions(page,{allowDebugPrompt:process.env.RUBRC_CARGO_DEBUG_PROMPT==='1',outputDirectory:join(out,`${i}-${mode}-cargo`),metadata:{mode,session:i,baseline:'experimental frontend-off; NOT deployed version'}});
     await writeFile(join(out,'progress.json'),JSON.stringify(result,null,2));
-    if(diagnose&&session.cargo.status!=='pass-observed-interactions'){
+    event('cargo-observation-returned',session.cargo.status);
+     if(diagnose&&session.cargo.status!=='pass-observed-interactions'){
+      event('debugger-capture-start');
      session.stall=await captureStall(page,browser,{exactCoreState:process.env.RUBRC_CARGO_EXACT_CORE_STATE!=='0'});
      await writeFile(join(out,'stall.json'),JSON.stringify(session.stall,null,2));
     }

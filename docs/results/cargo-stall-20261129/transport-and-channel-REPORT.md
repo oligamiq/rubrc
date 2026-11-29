@@ -1,0 +1,13 @@
+# Transport identity and secondary channel error mechanism
+
+2026-11-30JST; candidate sourceCI46296735187, harness38ed67a8 plus eventtimestamps. Localreplaybash-4f8ad5a93e56473a stillactive; no secondreplaystarted.
+
+## Delivered bytes
+Stream-concatenate all5 productionBrotliparts from extractedprivatepreview, verify eachpartsize, Brotli-decompress, hashall469322805decodedbytes. SHA25649bc33c27106c59fa42459e1ba936a666eca1dd15d735056e4dfa5f1afbf60aa matchesmanifestfilename andbuild artifactSHA. compressed102897624bytes. Saved run-46296735187/transport-verification.json. No rawcore substitution. PinnedCLI args VfsBuildOptions.features assignedbeforeguestpaths andcompile.rs joins/passesfeatures to actualVFSreleaseCargo build. Configurationinspection supportsfeatureactivation; dynamicentrybehavior stillpending.
+
+## Closed channel secondary exception
+Read package0.1.1 sourceSharedObject.func_call: invokeskeptcallback then postsreturn; onexception postserror. AppMyMessageReader decodeerrorbranch synchronouslyclosesunderlyingchannel. Independentfixture scripts/ci/closed_channel_repro.mjs transpilesactualinstalledbase.ts in-memory usingNode stripTypeScriptTypes, runswithsmallChanneltestdouble. It records callback→close→returnpost→errorpost andgetsInvalidStateError. This explains howanoriginaldecoderfailure canproduceobservedfunc_call/onmessagestack, but DOESNOTprovebrowserorderingorstreamcorruptioncause. Noapppatch,suppression,resync,orrecoveryadded.
+
+Initialfixtureimportsfailed: package main dist lacksnamedexport inlocalinstallation; directNode.ts importunder node_modules disallowed. Resolvedbyreadingandstrippingactualsourceinmemory, no dependencyedits. Successfuloutputclosed-channel-mechanism.json. Newmeasure_frontend_pair eventtimestamps onpageerror,Cargopreparation/return,debuggerstart,console helpdistinguishfuturecausalordering; runningreplaylaunchedbeforetimestampchange.
+
+Debuglogging isexplicit vfs-shell feature debug-log selectedby existing--dev buildpath, NOT evidenceRustdebugprofile (CLIalwaysrelease). Rebuiltpreview timingnotcomparabletomax-compatible retainedpreview. No publisheddeployment/defaultenablement.
