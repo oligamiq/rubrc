@@ -205,13 +205,23 @@ export async function measureCargoInteractions(page, options = {}) {
       }), 'find public button');
       try {
         run.historyOffset = await bounded(page.evaluate(() => window.__rubrcLspTest.runtimeHistory.length), 'history baseline');
-        const { baseline } = await bounded(page.evaluate(installCargoDomCapture, {
-          key: CAPTURE_KEY, maxSnapshots: 1024, maxChars: 4 * 1024 * 1024,
-        }), 'install terminal DOM capture');
-        captureInstalled = true;
-        run.baseline = baseline;
-        const lastLine = baseline.split('\n').filter(line => line.trim()).at(-1);
-        if (!isCargoPrompt(lastLine, allowDebugPrompt)) throw new Error('terminal must end at an empty absolute-directory shell prompt');
+        // xterm may repaint a row between the prompt wait and capture installation.
+        // Retry setup only; never click or accept a partial prompt as completion.
+        const promptDeadline = performance.now() + setupTimeoutMs;
+        let baseline, lastLine;
+        while (true) {
+          ({ baseline } = await bounded(page.evaluate(installCargoDomCapture, {
+            key: CAPTURE_KEY, maxSnapshots: 1024, maxChars: 4 * 1024 * 1024,
+          }), 'install terminal DOM capture'));
+          captureInstalled = true;
+          run.baseline = baseline;
+          lastLine = baseline.split('\n').filter(line => line.trim()).at(-1);
+          if (isCargoPrompt(lastLine, allowDebugPrompt)) break;
+          await bounded(page.evaluate(key => { window[key]?.dispose(); delete window[key]; }, CAPTURE_KEY), 'dispose partial prompt capture');
+          captureInstalled = false;
+          if (performance.now() >= promptDeadline) throw new Error('terminal must end at an empty absolute-directory shell prompt');
+          await delay(Math.min(pollMs, Math.max(1, promptDeadline-performance.now())));
+        }
         run.prompt = lastLine;
         // DOM event timestamps use the capture clock; elapsedMs is the host
         // click-to-observation clock and includes the real Puppeteer click.
