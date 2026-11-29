@@ -33,7 +33,7 @@ export async function captureStall(page,browser){
    session=await target.createCDPSession();await session.send('Debugger.enable');
    // Race handler installed before pause. Always disable debugger even after timeout.
    let timer;const event=new Promise((res,rej)=>{timer=setTimeout(()=>rej(Error('pause timeout')),3000);session.once('Debugger.paused',res);});
-   try{await session.send('Debugger.pause');const paused=await event;
+   try{const [,paused]=await Promise.all([session.send('Debugger.pause'),event]);
     row.reason=paused.reason;row.frames=paused.callFrames.map(f=>({functionName:f.functionName,url:f.url,location:f.location}));
     if(paused.callFrames.length){const response=await session.send('Debugger.evaluateOnCallFrame',{callFrameId:paused.callFrames[0].callFrameId,expression:'JSON.stringify(globalThis.__rubrcStallProbe?.snapshot()??null)',returnByValue:true});row.probe=response.result.value?JSON.parse(response.result.value):null;}
    }finally{clearTimeout(timer);}
