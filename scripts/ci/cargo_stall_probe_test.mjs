@@ -11,6 +11,16 @@ test('captures worker stack and disables debugger even when evaluate fails',asyn
  const session=new Session();const target={type:()=> 'other',url:()=> 'http://localhost:123/worker.js',createCDPSession:async()=>session};
  const result=await captureStall({url:()=> 'http://localhost:123/',workers:()=>[]},{targets:()=>[target]});assert.equal(result.targets[0].frames[0].functionName,'wasm-function[31]');assert.match(result.targets[0].error,/fixture evaluate failure/);assert.deepEqual(session.commands.slice(-3),['Debugger.resume','Debugger.disable','detach']);
 });
+test('rebuilt core never reads retained-core offsets when explicitly disabled',async()=>{
+ class Session extends EventEmitter{expressions=[];async send(cmd,arg){if(cmd==='Debugger.pause')this.emit('Debugger.paused',{reason:'other',callFrames:[{functionName:'$rustc_opt',url:'wasm://new-core',location:{lineNumber:0,columnNumber:128},callFrameId:'f'}]});if(cmd==='Debugger.evaluateOnCallFrame'){this.expressions.push(arg.expression);return {result:{value:JSON.stringify({globals:{$global8:{value:123},$global7:{value:456}}})}};}}async detach(){}}
+ const session=new Session(),utilityExpressions=[];
+ const page={url:()=> 'http://localhost:123/',workers:()=>[{url:()=> 'http://localhost:123/util_cmd.js',evaluate:async fn=>{utilityExpressions.push(fn.toString());return [];}}]};
+ const browser={targets:()=>[{type:()=> 'other',url:()=> 'http://localhost:123/worker.js',createCDPSession:async()=>session}]};
+ const result=await captureStall(page,browser,{exactCoreState:false});
+ assert.equal(result.targets[0].rustcState,undefined);assert.equal(result.pendingStderr,undefined);
+ assert.ok(session.expressions.every(x=>!x.includes('inspectRustc')));assert.ok(utilityExpressions.every(x=>!x.includes('inspectStderr')));
+ assert.ok(utilityExpressions.some(x=>x.includes('scan')));
+});
 test('records memory without replacing imports and scans bounded contexts',async()=>{
  const r=realm(),memory=new WebAssembly.Memory({initial:1});const text=new TextEncoder().encode('thread panicked due to sample');new Uint8Array(memory.buffer).set(text,1024);
  installStallProbe(r);const imports={env:{memory}};const instantiated=await r.WebAssembly.instantiate(bytes,imports);assert.ok(instantiated.instance instanceof WebAssembly.Instance);assert.equal(imports.env.memory,memory);

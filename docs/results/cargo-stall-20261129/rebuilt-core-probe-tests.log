@@ -1,0 +1,14 @@
+✔ exact-core stderr probe preserves wrapped deque and rejects invalid layout (7.143028ms)
+✔ exact-core diagnostic resolves bounded TLS park state without writing (1.153967ms)
+✔ captures worker stack and disables debugger even when evaluate fails (1.145328ms)
+✔ rebuilt core never reads retained-core offsets when explicitly disabled (0.726369ms)
+✔ records memory without replacing imports and scans bounded contexts (8.279929ms)
+✔ instantiation failure propagates and search count is capped (3.474997ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.621632
