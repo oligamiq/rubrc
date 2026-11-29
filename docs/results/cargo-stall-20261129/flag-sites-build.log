@@ -1,0 +1,20 @@
+    Updating crates.io index
+     Locking 18 packages to latest Rust 1.98.1 compatible versions
+      Adding serde_json v1.0.149 (available: v1.0.154)
+      Adding wasmparser v0.252.0 (available: v0.263.0)
+   Compiling serde_core v1.0.229
+   Compiling foldhash v0.2.0
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.149
+   Compiling equivalent v1.0.3
+   Compiling memchr v2.8.3
+   Compiling bitflags v2.13.2
+   Compiling semver v1.0.28
+   Compiling itoa v1.0.19
+   Compiling hashbrown v0.17.2
+   Compiling indexmap v2.14.2
+   Compiling wasmparser v0.252.0
+   Compiling cargo-stall-trace-scan v0.0.0 (/home/oligami/projects/rubrc/verification/cargo-stall-trace)
+    Finished `release` profile [optimized] target(s) in 16.59s
+     Running `verification/cargo-stall-trace/target/release/cargo-stall-trace-scan target/startup-js-boundary-20261126/restored-core.wasm`

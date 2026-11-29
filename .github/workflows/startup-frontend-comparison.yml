@@ -9,6 +9,9 @@ on:
       patch_thread_flag:
         type: boolean
         default: false
+      trace_thread_flag:
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -74,6 +77,10 @@ jobs:
             python3 scripts/ci/patch_rustc_thread_flag.py "$CORE" target/host-diagnostic/thread-flag-fixed.wasm
             CORE=target/host-diagnostic/thread-flag-fixed.wasm
           fi
+          if [ '${{ inputs.trace_thread_flag }}' = 'true' ]; then
+            python3 scripts/ci/trace_rustc_flag.py "$CORE" docs/results/cargo-stall-20261129/flag-sites.json target/host-diagnostic/thread-flag-traced.wasm
+            CORE=target/host-diagnostic/thread-flag-traced.wasm
+          fi
           node scripts/ci/prepare_frontend_pair.mjs target/host-diagnostic/preview "$CORE" target/frontend-pair
       - name: Measure editor and Cargo behavior A-B-B-A
         env:
@@ -88,6 +95,7 @@ jobs:
           path: |
             target/host-diagnostic/provenance.json
             target/host-diagnostic/thread-flag-fixed.patch.json
+            target/host-diagnostic/thread-flag-traced.trace.json
             target/frontend-pair/identity.json
             target/frontend-measurements/
           retention-days: 30

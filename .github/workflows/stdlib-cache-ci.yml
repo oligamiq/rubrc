@@ -14,6 +14,10 @@ on:
         description: Diagnostic-only exact-core stale thread flag experiment
         type: boolean
         default: false
+      cargo_thread_flag_trace:
+        description: Diagnostic-only record original rustc abnormal-exit instruction PC
+        type: boolean
+        default: false
       preview_run:
         description: Existing mobile-baseline run ID for replay/profiling/optimization (first attempt)
         type: string
@@ -65,6 +69,7 @@ jobs:
     with:
       diagnose_stall: true
       patch_thread_flag: ${{ inputs.cargo_thread_flag_patch }}
+      trace_thread_flag: ${{ inputs.cargo_thread_flag_trace }}
   frontend-init-comparison:
     if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'frontend-init-comparison'
     uses: ./.github/workflows/startup-frontend-comparison.yml
