@@ -12,6 +12,8 @@ stdio-profiling = []
 # Scoped Cargo lifecycle experiments; keep disabled until merged-core validation.
 rustc-worker-entry-reset = []
 workspace-write-mtime = []
+# In-progress coherent clock integration; not for preview/release use yet.
+mutable-file-clock = []
 default = []
 
 [dependencies]

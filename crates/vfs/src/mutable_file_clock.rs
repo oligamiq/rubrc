@@ -1,6 +1,6 @@
 //! Candidate timestamp policy for mutable VFS files.
 //!
-//! Not wired into the filesystem yet. Callers must serialize each content change
+//! Partial opt-in integration only. Callers must serialize each content change
 //! and metadata update with their metadata readers; a clock alone does not make
 //! those operations atomic. Explicit timestamps (including Cargo's dep-info
 //! rewind) must bypass this clock rather than being clamped to current time.

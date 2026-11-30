@@ -1,0 +1,71 @@
+   Compiling vfs v0.1.0 (/home/oligami/projects/rubrc/crates/vfs)
+warning: unused import: `StandardDynamicLFS`
+ --> crates/vfs/src/rust_src_squashfs.rs:7:38
+  |
+7 | use wasi_virt_layer::file::{InodeId, StandardDynamicLFS};
+  |                                      ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `append_write` is never read
+    --> crates/vfs/src/lib.rs:1498:5
+     |
+1492 | pub struct CwdAwareFileSystem<F> {
+     |            ------------------ field in this struct
+...
+1498 |     append_write: parking_lot::Mutex<()>,
+     |     ^^^^^^^^^^^^
+     |
+     = note: `CwdAwareFileSystem` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `ThreadPoolState` is never constructed
+  --> crates/vfs/src/debug_state.rs:54:12
+   |
+54 | pub struct ThreadPoolState {
+   |            ^^^^^^^^^^^^^^^
+
+warning: associated items `dropped_events`, `snapshot_line`, `snapshot_line_thread_pool_uninitialized`, and `optional_count` are never used
+   --> crates/vfs/src/debug_state.rs:128:12
+    |
+ 84 | impl DebugState {
+    | --------------- associated items in this implementation
+...
+128 |     pub fn dropped_events(&self) -> usize {
+    |            ^^^^^^^^^^^^^^
+...
+203 |     pub fn snapshot_line(&self, thread_pool: ThreadPoolState) -> String {
+    |            ^^^^^^^^^^^^^
+...
+240 |     pub fn snapshot_line_thread_pool_uninitialized(&self) -> String {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+318 |     fn optional_count(count: Option<usize>) -> String {
+    |        ^^^^^^^^^^^^^^
+
+warning: function `check_limits` is never used
+   --> crates/vfs/src/filesystem_sync.rs:180:4
+    |
+180 | fn check_limits(entries: usize, bytes: usize) -> Result<(), SyncError> {
+    |    ^^^^^^^^^^^^
+
+warning: function `reconcile_diff` is never used
+   --> crates/vfs/src/filesystem_sync.rs:218:4
+    |
+218 | fn reconcile_diff(
+    |    ^^^^^^^^^^^^^^
+
+warning: function `reconcile_authoritative` is never used
+   --> crates/vfs/src/filesystem_sync.rs:273:4
+    |
+273 | fn reconcile_authoritative(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `RUST_SRC_MOUNT_PATH` is never used
+ --> crates/vfs/src/rust_src_squashfs.rs:9:18
+  |
+9 | pub(crate) const RUST_SRC_MOUNT_PATH: &str = "/sysroot/lib/rustlib/src/rust/library";
+  |                  ^^^^^^^^^^^^^^^^^^^
+
+warning: `vfs` (lib) generated 8 warnings (run `cargo fix --lib -p vfs` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.43s

@@ -1,7 +1,8 @@
 //! Candidate atomic mutable-file operations on the existing pinned inode store.
 //! Inputs are host-owned bytes: never call guest memory accessors under an inode
 //! lock. Descriptor rights, mounted read-only checks, and fd cursor serialization
-//! remain the caller's responsibility. Not wired into the application yet.
+//! remain the caller's responsibility. Partial descriptor/editor integration is
+//! behind mutable-file-clock; path creation and path timestamps are still pending.
 use super::mutable_file_clock::{MutableFileClock, resolve_now_flags};
 use wasi_virt_layer::__private::wasip1;
 use wasi_virt_layer::wasi::file::{
