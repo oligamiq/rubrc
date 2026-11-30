@@ -892,6 +892,9 @@ impl Guest for Wit {
                                     );
                                 }
                             } else {
+                                #[cfg(feature = "mutable-file-clock")]
+                                let _ = mutable_file_ops::create_file(&VIRTUAL_FILE_SYSTEM.lfs, &MUTABLE_FILE_CLOCK, current_vfs_parent, &name_str, content_bytes, wasip1::RIGHTS_FD_READ | wasip1::RIGHTS_FD_WRITE | wasip1::RIGHTS_FD_FILESTAT_GET, mutable_file_now());
+                                #[cfg(not(feature = "mutable-file-clock"))]
                                 let _ = VIRTUAL_FILE_SYSTEM.lfs.add_file(
                                     current_vfs_parent,
                                     &name_str,
@@ -2474,6 +2477,19 @@ impl Wasip1FileSystem for CwdAwareFileSystem<StandardDynamicFileSystem<LFS>> {
             {
                 return wasip1::ERRNO_ROFS;
             }
+        }
+        #[cfg(feature = "mutable-file-clock")]
+        if o_flags & wasip1::OFLAGS_DIRECTORY == 0 {
+            let mut path = Vec::new();
+            if path.try_reserve(path_len).is_err() { return wasip1::ERRNO_NOMEM; }
+            path.resize(path_len, 0);
+            Wasm::memcpy_to(&mut path, path_ptr);
+            let directory = match self.inner.fd_map.get(&dir_fd) { Some(entry) => *entry.inode_id(), None => return wasip1::ERRNO_BADF };
+            let inode = match mutable_file_ops::open_file(&self.inner.lfs, &MUTABLE_FILE_CLOCK, directory, &path, o_flags, fs_rights_base, mutable_file_now()) { Ok(inode) => inode, Err(error) => return error };
+            let fd = self.inner.add_fd(inode, fs_rights_base, fs_rights_inheriting);
+            if let Some(mut entry) = self.inner.fd_map.get_mut(&fd) { entry.value_mut().set_fd_flags(fd_flags); }
+            Wasm::store_le(fd_ret, fd);
+            return wasip1::ERRNO_SUCCESS;
         }
         let result = self.inner.path_open_raw::<Wasm>(
             dir_fd,
@@ -4819,6 +4835,23 @@ mod cwd_aware_fs_tests {
             ),
             wasip1::ERRNO_ROFS,
         );
+        assert!(fixture.fs.lfs.read_file(inode).unwrap().is_empty());
+    }
+
+    #[cfg(feature = "mutable-file-clock")]
+    #[test]
+    fn path_open_empty_build_anchor_refreshes_only_on_truncate() {
+        let fixture=fixture(); let path=b"invoked.timestamp"; let mut fd=0;
+        assert_eq!(fixture.fs.path_open_raw::<MappedWasm>(fixture.root_fd,0,path.as_ptr(),path.len(),wasip1::OFLAGS_CREAT,!0,!0,0,&mut fd),wasip1::ERRNO_SUCCESS);
+        let inode=fixture.fs.inode_for_fd(fd).unwrap();
+        let first=fixture.fs.lfs.metadata(inode).unwrap().add_info.modification_time();
+        assert!(first>1_000_000_000_000_000_000);
+        assert_eq!(fixture.fs.fd_close_raw::<MappedWasm>(fd),wasip1::ERRNO_SUCCESS);
+        assert_eq!(fixture.fs.path_open_raw::<MappedWasm>(fixture.root_fd,0,path.as_ptr(),path.len(),wasip1::OFLAGS_CREAT,!0,!0,0,&mut fd),wasip1::ERRNO_SUCCESS);
+        assert_eq!(fixture.fs.lfs.metadata(inode).unwrap().add_info.modification_time(),first);
+        assert_eq!(fixture.fs.fd_close_raw::<MappedWasm>(fd),wasip1::ERRNO_SUCCESS);
+        assert_eq!(fixture.fs.path_open_raw::<MappedWasm>(fixture.root_fd,0,path.as_ptr(),path.len(),wasip1::OFLAGS_CREAT|wasip1::OFLAGS_TRUNC,!0,!0,0,&mut fd),wasip1::ERRNO_SUCCESS);
+        assert!(fixture.fs.lfs.metadata(inode).unwrap().add_info.modification_time()>first);
         assert!(fixture.fs.lfs.read_file(inode).unwrap().is_empty());
     }
 

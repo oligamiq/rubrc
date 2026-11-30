@@ -14,6 +14,72 @@ fn mtime(fs: &Fs, f: usize) -> u64 {
     fs.metadata(f).unwrap().add_info.modification_time()
 }
 #[test]
+fn open_create_existing_exclusive_and_empty_truncate_clock() {
+    let (fs, root, existing, c) = fixture();
+    assert_eq!(
+        ops::open_file(&fs, &c, root, b"file", wasip1::OFLAGS_CREAT, !0, 100),
+        Ok(existing)
+    );
+    assert_eq!(mtime(&fs, existing), 0);
+    assert_eq!(
+        ops::open_file(
+            &fs,
+            &c,
+            root,
+            b"file",
+            wasip1::OFLAGS_CREAT | wasip1::OFLAGS_EXCL,
+            !0,
+            100
+        ),
+        Err(wasip1::ERRNO_EXIST)
+    );
+    let dir = fs.add_dir(root, "nested").unwrap();
+    let anchor = ops::open_file(
+        &fs,
+        &c,
+        root,
+        b"nested/invoked.timestamp",
+        wasip1::OFLAGS_CREAT,
+        !0,
+        100,
+    )
+    .unwrap();
+    assert_eq!(mtime(&fs, anchor), 100);
+    assert_eq!(
+        ops::open_file(
+            &fs,
+            &c,
+            dir,
+            b"invoked.timestamp",
+            wasip1::OFLAGS_TRUNC,
+            !0,
+            100
+        ),
+        Ok(anchor)
+    );
+    assert_eq!(
+        mtime(&fs, anchor),
+        101,
+        "truncate-empty must refresh next build anchor"
+    );
+    assert_eq!(
+        ops::open_file(&fs, &c, dir, b"../file", 0, !0, 100),
+        Ok(existing)
+    );
+    assert_eq!(
+        ops::open_file(&fs, &c, dir, b"/file", 0, !0, 100),
+        Ok(existing)
+    );
+    assert_eq!(
+        ops::open_file(&fs, &c, root, b"absent", 0, !0, 100),
+        Err(wasip1::ERRNO_NOENT)
+    );
+    ops::open_file(&fs, &c, root, b"file", wasip1::OFLAGS_TRUNC, !0, 100).unwrap();
+    assert!(fs.read_file(existing).unwrap().is_empty());
+    assert_eq!(mtime(&fs, existing), 102);
+}
+
+#[test]
 fn creation_publishes_timestamp_and_never_overwrites_existing_name() {
     let (fs, root, original, c) = fixture();
     let count = fs.inodes.len();

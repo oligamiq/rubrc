@@ -65,6 +65,67 @@ pub(crate) fn create_file<S: StdIO + 'static>(
     result
 }
 
+/// Open a regular-file path using the pinned resolver on host-owned bytes.
+/// Directory creation remains delegated by the caller. Existing files are not
+/// touched by CREAT alone. Truncation uses the same atomic data/metadata path.
+pub(crate) fn open_file<S: StdIO + 'static>(
+    fs: &StandardDynamicLFS<S>,
+    clock: &MutableFileClock,
+    directory: InodeId,
+    path: &[u8],
+    flags: wasip1::Oflags,
+    rights: wasip1::Rights,
+    now: u64,
+) -> Result<InodeId, wasip1::Errno> {
+    use wasi_virt_layer::__private::__self;
+    let lookup = || fs.get_inode_for_path::<__self>(&directory, path.as_ptr(), path.len());
+    let existing = lookup();
+    let inode = if let Some(inode) = existing {
+        if flags & wasip1::OFLAGS_EXCL != 0 {
+            return Err(wasip1::ERRNO_EXIST);
+        }
+        inode
+    } else {
+        if flags & wasip1::OFLAGS_CREAT == 0 {
+            return Err(wasip1::ERRNO_NOENT);
+        }
+        let text = std::str::from_utf8(path).map_err(|_| wasip1::ERRNO_ILSEQ)?;
+        let path = std::path::Path::new(text);
+        let name = path
+            .file_name()
+            .and_then(|n| n.to_str())
+            .ok_or(wasip1::ERRNO_INVAL)?;
+        let parent_path = path.parent().and_then(|p| p.to_str()).unwrap_or("");
+        let parent = if parent_path.is_empty() {
+            directory
+        } else {
+            fs.get_inode_for_path::<__self>(&directory, parent_path.as_ptr(), parent_path.len())
+                .ok_or(wasip1::ERRNO_NOENT)?
+        };
+        match create_file(fs, clock, parent, name, Vec::new(), rights, now) {
+            Ok(inode) => inode,
+            Err(e) if e == wasip1::ERRNO_EXIST && flags & wasip1::OFLAGS_EXCL == 0 => {
+                lookup().ok_or(wasip1::ERRNO_NOENT)?
+            }
+            Err(e) => return Err(e),
+        }
+    };
+    if flags & wasip1::OFLAGS_TRUNC != 0 {
+        // Match the pinned resolver's non-file handling; never clear then stamp.
+        let regular = fs.metadata(inode)?.filetype == wasip1::FILETYPE_REGULAR_FILE;
+        if regular {
+            let mut node = fs.inodes.get_mut(&inode).ok_or(wasip1::ERRNO_BADF)?;
+            let time = clock.reserve(now, node.meta.add_info.modification_time())?;
+            if let InodeData::File(bytes) = &mut node.data {
+                bytes.clear();
+            }
+            node.meta.add_info.set_modification_time(time);
+            node.meta.add_info.set_creation_time(time);
+        }
+    }
+    Ok(inode)
+}
+
 /// None means append atomically at the inode's current length. Returns the new
 /// write cursor. Empty writes do not extend the file or advance its timestamp.
 pub(crate) fn write<S: StdIO + 'static>(
