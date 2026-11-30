@@ -14,6 +14,57 @@ fn mtime(fs: &Fs, f: usize) -> u64 {
     fs.metadata(f).unwrap().add_info.modification_time()
 }
 #[test]
+fn creation_publishes_timestamp_and_never_overwrites_existing_name() {
+    let (fs, root, original, c) = fixture();
+    let count = fs.inodes.len();
+    assert_eq!(
+        ops::create_file(&fs, &c, root, "file", vec![], !0, 100),
+        Err(wasip1::ERRNO_EXIST)
+    );
+    assert_eq!(fs.inodes.len(), count);
+    assert_eq!(fs.read_file(original).unwrap(), b"old");
+    assert_eq!(mtime(&fs, original), 0);
+    let anchor = ops::create_file(&fs, &c, root, "invoked.timestamp", vec![], !0, 100).unwrap();
+    assert!(mtime(&fs, anchor) >= 100);
+    assert!(fs.read_file(anchor).unwrap().is_empty());
+    for parent in [original, usize::MAX] {
+        assert!(ops::create_file(&fs, &c, parent, "bad", vec![], !0, 100).is_err());
+    }
+    assert_eq!(fs.inodes.len(), count + 1);
+}
+
+#[test]
+fn concurrent_creators_publish_one_complete_file_without_leaking_inodes() {
+    let (fs, root, _, c) = fixture();
+    let count = fs.inodes.len();
+    let results = std::thread::scope(|scope| {
+        let threads: Vec<_> = (0..32u8)
+            .map(|i| {
+                let fs = &fs;
+                let c = &c;
+                scope.spawn(move || ops::create_file(fs, c, root, "race", vec![i; 8], !0, 100))
+            })
+            .collect();
+        threads
+            .into_iter()
+            .map(|t| t.join().unwrap())
+            .collect::<Vec<_>>()
+    });
+    assert_eq!(results.iter().filter(|r| r.is_ok()).count(), 1);
+    assert!(
+        results
+            .iter()
+            .filter(|r| r.is_err())
+            .all(|r| *r == Err(wasip1::ERRNO_EXIST))
+    );
+    assert_eq!(fs.inodes.len(), count + 1);
+    let inode = results.into_iter().find_map(Result::ok).unwrap();
+    assert!(mtime(&fs, inode) >= 100);
+    let data = fs.read_file(inode).unwrap();
+    assert!(data.iter().all(|x| *x == data[0]));
+}
+
+#[test]
 fn replace_write_resize_and_now_share_one_ordered_clock() {
     let (fs, _, f, c) = fixture();
     ops::replace(&fs, &c, f, b"new".to_vec(), 100).unwrap();

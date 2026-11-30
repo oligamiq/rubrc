@@ -6,13 +6,64 @@
 use super::mutable_file_clock::{MutableFileClock, resolve_now_flags};
 use wasi_virt_layer::__private::wasip1;
 use wasi_virt_layer::wasi::file::{
-    WasiAddInfo,
+    DefaultAddInfo, WasiAddInfo,
     dynamic::{
-        inode::{InodeData, InodeId},
+        inode::{Inode, InodeData, InodeId, InodeMetadata},
         lfs::StandardDynamicLFS,
     },
     stdio::StdIO,
 };
+
+/// Publish a fully timestamped regular file. Allocate before locking the parent:
+/// DashMap parent/child shards may coincide, so nested inode guards can deadlock.
+/// A raced existing name is never overwritten; the unlinked candidate is removed
+/// only after dropping the parent guard. Caller retries lookup on EXIST.
+pub(crate) fn create_file<S: StdIO + 'static>(
+    fs: &StandardDynamicLFS<S>,
+    clock: &MutableFileClock,
+    parent: InodeId,
+    name: &str,
+    content: Vec<u8>,
+    rights: wasip1::Rights,
+    now: u64,
+) -> Result<InodeId, wasip1::Errno> {
+    if name.is_empty() || name == "." || name == ".." || name.contains('/') || name.contains('\0') {
+        return Err(wasip1::ERRNO_INVAL);
+    }
+    let time = clock.reserve(now, 0)?;
+    let inode = fs.allocate_inode(Inode {
+        meta: InodeMetadata::new(
+            wasip1::FILETYPE_REGULAR_FILE,
+            rights,
+            DefaultAddInfo {
+                atim: time,
+                mtim: time,
+                ctim: time,
+            },
+        ),
+        data: InodeData::File(content),
+    });
+    let result = {
+        match fs.inodes.get_mut(&parent) {
+            None => Err(wasip1::ERRNO_BADF),
+            Some(mut parent_node) => match &mut parent_node.data {
+                InodeData::Dir(entries) => {
+                    if entries.contains_key(name) {
+                        Err(wasip1::ERRNO_EXIST)
+                    } else {
+                        entries.insert(name.into(), inode);
+                        Ok(inode)
+                    }
+                }
+                _ => Err(wasip1::ERRNO_NOTDIR),
+            },
+        }
+    };
+    if result.is_err() {
+        fs.inodes.remove(&inode);
+    }
+    result
+}
 
 /// None means append atomically at the inode's current length. Returns the new
 /// write cursor. Empty writes do not extend the file or advance its timestamp.

@@ -2159,9 +2159,19 @@ impl Wasip1FileSystem for CwdAwareFileSystem<StandardDynamicFileSystem<LFS>> {
         if self.rust_src_path_touches_mount::<Wasm>(fd, path_ptr, path_len) {
             return wasip1::ERRNO_ROFS;
         }
-        self.inner.path_filestat_set_times_raw::<Wasm>(
+        #[cfg(feature = "mutable-file-clock")]
+        {
+            let Some(entry) = self.inner.fd_map.get(&fd) else { return wasip1::ERRNO_BADF; };
+            let Some(mut inode) = self.inner.lfs.get_inode_for_path::<Wasm>(entry.inode_id(), path_ptr, path_len) else { return wasip1::ERRNO_NOENT; };
+            if flags & wasip1::LOOKUPFLAGS_SYMLINK_FOLLOW != 0 {
+                inode = match self.inner.lfs.resolve_inode(inode, 0) { Some(inode) => inode, None => return wasip1::ERRNO_LOOP };
+            }
+            match mutable_file_ops::set_times(&self.inner.lfs, &MUTABLE_FILE_CLOCK, inode, atim, mtim, fst_flags, mutable_file_now()) { Ok(()) => wasip1::ERRNO_SUCCESS, Err(error) => error }
+        }
+        #[cfg(not(feature = "mutable-file-clock"))]
+        { self.inner.path_filestat_set_times_raw::<Wasm>(
             fd, flags, path_ptr, path_len, atim, mtim, fst_flags,
-        )
+        ) }
     }
 
     fn path_symlink_raw<Wasm: WasmAccess + WasmAccessName + 'static>(
@@ -4840,6 +4850,10 @@ mod cwd_aware_fs_tests {
         assert_eq!(fixture.fs.fd_filestat_set_times_raw::<MappedWasm>(fd, 0, 0, wasip1::FSTFLAGS_MTIM_NOW | wasip1::FSTFLAGS_MTIM), wasip1::ERRNO_INVAL);
         assert_eq!(fixture.fs.fd_allocate_raw::<MappedWasm>(fd, u64::MAX, 1), wasip1::ERRNO_FBIG);
         assert_eq!(fixture.fs.lfs.read_file(inode).unwrap(), b"a");
+        assert_eq!(fixture.fs.path_filestat_set_times_raw::<MappedWasm>(fixture.root_fd, 0, path.as_ptr(), path.len(), 0, first, wasip1::FSTFLAGS_MTIM), wasip1::ERRNO_SUCCESS);
+        assert_eq!(fixture.fs.lfs.metadata(inode).unwrap().add_info.modification_time(), first);
+        assert_eq!(fixture.fs.path_filestat_set_times_raw::<MappedWasm>(fixture.root_fd, 0, path.as_ptr(), path.len(), 0, 0, wasip1::FSTFLAGS_MTIM_NOW), wasip1::ERRNO_SUCCESS);
+        assert!(fixture.fs.lfs.metadata(inode).unwrap().add_info.modification_time() > first);
     }
 
     #[test]

@@ -1,0 +1,572 @@
+warning: unused import: `crate::wasip1`
+  --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:13:5
+   |
+13 | use crate::wasip1;
+   |     ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `alloc::vec::Vec`
+  --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:17:5
+   |
+17 | use alloc::vec::Vec;
+   |     ^^^^^^^^^^^^^^^
+
+warning: method `add_queue_with` is never used
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/thread.rs:560:8
+    |
+468 | / impl<ThreadAccessor: ThreadAccess, Generator: ThreadIdGenerator>
+469 | |     VirtualThreadPool<ThreadAccessor, Generator>
+    | |________________________________________________- method in this implementation
+...
+560 |       fn add_queue_with<T>(
+    |          ^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: missing documentation for a module
+  --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:24:1
+   |
+24 | pub mod stdio;
+   | ^^^^^^^^^^^^^
+   |
+note: the lint level is defined here
+  --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/lib.rs:1:9
+   |
+ 1 | #![warn(missing_docs)]
+   |         ^^^^^^^^^^^^
+
+warning: missing documentation for a trait
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:416:1
+    |
+416 | pub trait DynamicLFS: Wasip1LFSBase {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:417:5
+    |
+417 |     fn pre_open_inodes(&self) -> impl IntoIterator<Item = (Self::Inode, impl DerefToStrCustom)>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a trait
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:422:1
+    |
+422 | pub trait DerefToStrCustom {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:423:5
+    |
+423 |     fn deref_to_str<'a>(&'a self) -> &'a str;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:528:5
+    |
+528 |     fn pre_open_inodes(&self, f: &mut dyn for<'a> FnMut(&'a dyn Wasip1DynCompatibleLFSSlice));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:530:5
+    |
+530 | /     fn fd_write_raw_dyn_compatible(
+531 | |         &self,
+532 | |         access: &dyn WasmAccessDynCompatibleRaw,
+533 | |         inode: &dyn InodeIdCommon,
+534 | |         data: *const u8,
+535 | |         data_len: usize,
+536 | |     ) -> Result<Size, wasip1::Errno>;
+    | |_____________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:538:5
+    |
+538 | /     fn fd_write_stdout_raw_dyn_compatible(
+539 | |         &self,
+540 | |         access: &dyn WasmAccessDynCompatibleRaw,
+541 | |         data: *const u8,
+542 | |         data_len: usize,
+543 | |     ) -> Result<Size, wasip1::Errno>;
+    | |_____________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:545:5
+    |
+545 | /     fn fd_write_stderr_raw_dyn_compatible(
+546 | |         &self,
+547 | |         access: &dyn WasmAccessDynCompatibleRaw,
+548 | |         data: *const u8,
+549 | |         data_len: usize,
+550 | |     ) -> Result<Size, wasip1::Errno>;
+    | |_____________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:552:5
+    |
+552 | /     fn fd_readdir_raw_dyn_compatible(
+553 | |         &self,
+554 | |         access: &dyn WasmAccessDynCompatibleRaw,
+555 | |         inode: &dyn InodeIdCommon,
+...   |
+558 | |         cookie: Dircookie,
+559 | |     ) -> Result<(Size, Dircookie), wasip1::Errno>;
+    | |__________________________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:561:5
+    |
+561 | /     fn path_filestat_get_raw_dyn_compatible(
+562 | |         &self,
+563 | |         access: &dyn WasmAccessDynCompatibleRaw,
+564 | |         inode: &dyn InodeIdCommon,
+...   |
+567 | |         path_len: usize,
+568 | |     ) -> Result<FilestatWithoutDevice, wasip1::Errno>;
+    | |______________________________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:570:5
+    |
+570 | /     fn fd_prestat_get_raw_dyn_compatible(
+571 | |         &self,
+572 | |         access: &dyn WasmAccessDynCompatibleRaw,
+573 | |         inode: &dyn InodeIdCommon,
+574 | |     ) -> Result<wasip1::Prestat, wasip1::Errno>;
+    | |________________________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:576:5
+    |
+576 | /     fn fd_prestat_dir_name_raw_dyn_compatible(
+577 | |         &self,
+578 | |         access: &dyn WasmAccessDynCompatibleRaw,
+579 | |         inode: &dyn InodeIdCommon,
+580 | |         dir_path_ptr: *mut u8,
+581 | |         dir_path_len: usize,
+582 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:584:5
+    |
+584 | /     fn fd_filestat_get_raw_dyn_compatible(
+585 | |         &self,
+586 | |         access: &dyn WasmAccessDynCompatibleRaw,
+587 | |         inode: &dyn InodeIdCommon,
+588 | |     ) -> Result<FilestatWithoutDevice, wasip1::Errno>;
+    | |______________________________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:590:5
+    |
+590 | /     fn fd_pread_raw_dyn_compatible(
+591 | |         &self,
+592 | |         access: &dyn WasmAccessDynCompatibleRaw,
+593 | |         inode: &dyn InodeIdCommon,
+...   |
+596 | |         offset: usize,
+597 | |     ) -> Result<Size, wasip1::Errno>;
+    | |_____________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:599:5
+    |
+599 | /     fn fd_read_stdin_raw_dyn_compatible(
+600 | |         &self,
+601 | |         access: &dyn WasmAccessDynCompatibleRaw,
+602 | |         buf: *mut u8,
+603 | |         buf_len: usize,
+604 | |     ) -> Result<Size, wasip1::Errno>;
+    | |_____________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:606:5
+    |
+606 | /     fn path_open_raw_dyn_compatible(
+607 | |         &self,
+608 | |         access: &dyn WasmAccessDynCompatibleRaw,
+609 | |         dir_ino: &dyn InodeIdCommon,
+...   |
+616 | |         fd_flags: wasip1::Fdflags,
+617 | |     ) -> Result<B, wasip1::Errno>;
+    | |__________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:619:5
+    |
+619 | /     fn path_readlink_raw_dyn_compatible(
+620 | |         &self,
+621 | |         access: &dyn WasmAccessDynCompatibleRaw,
+622 | |         inode: &dyn InodeIdCommon,
+...   |
+626 | |         buf_len: usize,
+627 | |     ) -> Result<Size, wasip1::Errno>;
+    | |_____________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:629:5
+    |
+629 | /     fn path_create_directory_raw_dyn_compatible(
+630 | |         &self,
+631 | |         access: &dyn WasmAccessDynCompatibleRaw,
+632 | |         dir_inode: &dyn InodeIdCommon,
+633 | |         path_ptr: *const u8,
+634 | |         path_len: usize,
+635 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:637:5
+    |
+637 | /     fn path_link_raw_dyn_compatible(
+638 | |         &self,
+639 | |         access: &dyn WasmAccessDynCompatibleRaw,
+640 | |         old_dir_inode: &dyn InodeIdCommon,
+...   |
+646 | |         new_path_len: usize,
+647 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:649:5
+    |
+649 | /     fn path_remove_directory_raw_dyn_compatible(
+650 | |         &self,
+651 | |         access: &dyn WasmAccessDynCompatibleRaw,
+652 | |         dir_inode: &dyn InodeIdCommon,
+653 | |         path_ptr: *const u8,
+654 | |         path_len: usize,
+655 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:657:5
+    |
+657 | /     fn path_rename_raw_dyn_compatible(
+658 | |         &self,
+659 | |         access: &dyn WasmAccessDynCompatibleRaw,
+660 | |         old_dir_inode: &dyn InodeIdCommon,
+...   |
+665 | |         new_path_len: usize,
+666 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:668:5
+    |
+668 | /     fn path_unlink_file_raw_dyn_compatible(
+669 | |         &self,
+670 | |         access: &dyn WasmAccessDynCompatibleRaw,
+671 | |         dir_inode: &dyn InodeIdCommon,
+672 | |         path_ptr: *const u8,
+673 | |         path_len: usize,
+674 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:676:5
+    |
+676 | /     fn fd_pwrite_raw_dyn_compatible(
+677 | |         &self,
+678 | |         access: &dyn WasmAccessDynCompatibleRaw,
+679 | |         inode: &dyn InodeIdCommon,
+...   |
+682 | |         offset: usize,
+683 | |     ) -> Result<Size, wasip1::Errno>;
+    | |_____________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:685:5
+    |
+685 | /     fn fd_advise_raw_dyn_compatible(
+686 | |         &self,
+687 | |         access: &dyn WasmAccessDynCompatibleRaw,
+688 | |         inode: &dyn InodeIdCommon,
+...   |
+691 | |         advice: wasip1::Advice,
+692 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:694:5
+    |
+694 | /     fn fd_allocate_raw_dyn_compatible(
+695 | |         &self,
+696 | |         access: &dyn WasmAccessDynCompatibleRaw,
+697 | |         inode: &dyn InodeIdCommon,
+698 | |         offset: u64,
+699 | |         len: u64,
+700 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:702:5
+    |
+702 | /     fn fd_datasync_raw_dyn_compatible(
+703 | |         &self,
+704 | |         access: &dyn WasmAccessDynCompatibleRaw,
+705 | |         inode: &dyn InodeIdCommon,
+706 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:708:5
+    |
+708 | /     fn fd_sync_raw_dyn_compatible(
+709 | |         &self,
+710 | |         access: &dyn WasmAccessDynCompatibleRaw,
+711 | |         inode: &dyn InodeIdCommon,
+712 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:714:5
+    |
+714 | /     fn fd_filestat_set_size_raw_dyn_compatible(
+715 | |         &self,
+716 | |         access: &dyn WasmAccessDynCompatibleRaw,
+717 | |         inode: &dyn InodeIdCommon,
+718 | |         size: u64,
+719 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:721:5
+    |
+721 | /     fn fd_filestat_set_times_raw_dyn_compatible(
+722 | |         &self,
+723 | |         access: &dyn WasmAccessDynCompatibleRaw,
+724 | |         inode: &dyn InodeIdCommon,
+...   |
+727 | |         fst_flags: wasip1::Fstflags,
+728 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:730:5
+    |
+730 | /     fn path_filestat_set_times_raw_dyn_compatible(
+731 | |         &self,
+732 | |         access: &dyn WasmAccessDynCompatibleRaw,
+733 | |         inode: &dyn InodeIdCommon,
+...   |
+739 | |         fst_flags: wasip1::Fstflags,
+740 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/wasi/file/mod.rs:742:5
+    |
+742 | /     fn path_symlink_raw_dyn_compatible(
+743 | |         &self,
+744 | |         access: &dyn WasmAccessDynCompatibleRaw,
+745 | |         inode: &dyn InodeIdCommon,
+...   |
+749 | |         new_path_len: usize,
+750 | |     ) -> Result<(), wasip1::Errno>;
+    | |___________________________________^
+
+warning: missing documentation for a method
+  --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:58:5
+   |
+58 |     pub fn build(self) -> SharedMemoryManager {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:75:5
+   |
+75 |     pub lock_ptr: *const u8,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:76:5
+   |
+76 |     pub metadata_ptr: *const TargetMemoryMetadata,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:77:5
+   |
+77 |     pub target_count: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:78:5
+   |
+78 |     pub register_target_ptr: fn(*const TargetMemoryMetadata, i32, i32, u32) -> i32,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:79:5
+   |
+79 |     pub grow_memory_ptr: fn(i32, u32) -> i32,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:80:5
+   |
+80 |     pub get_lock_ptr: fn(i32) -> *const u8,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated type
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:109:5
+    |
+109 |     type Generated;
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:123:5
+    |
+123 |     pub once: AtomicBool,
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:124:5
+    |
+124 |     pub manager: core::cell::UnsafeCell<Option<SharedMemoryManager>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:131:5
+    |
+131 |     pub const fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:139:5
+    |
+139 |     pub fn get(&self) -> Option<&SharedMemoryManager> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:143:5
+    |
+143 |     pub fn get_or_panic(&self) -> &SharedMemoryManager {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:186:5
+    |
+186 |     pub managers: RwLock<SmallVec<[SharedMemoryManager; 4]>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+   --> /home/oligami/projects/rubrc/.worktrees/wvl-lock-batching/wasi_virt_layer/src/shared_memory.rs:196:5
+    |
+196 |     pub const fn new() -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `wasi_virt_layer` (lib) generated 50 warnings (run `cargo fix --lib -p wasi_virt_layer` to apply 2 suggestions)
+   Compiling cargo-stall-regressions v0.0.0 (/home/oligami/projects/rubrc/verification/cargo-stall-regressions)
+warning: struct `MutableFileClock` is never constructed
+  --> src/../../../crates/vfs/src/mutable_file_clock.rs:13:19
+   |
+13 | pub(crate) struct MutableFileClock(AtomicU64);
+   |                   ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `new` and `reserve` are never used
+  --> src/../../../crates/vfs/src/mutable_file_clock.rs:16:25
+   |
+15 | impl MutableFileClock {
+   | --------------------- associated items in this implementation
+16 |     pub(crate) const fn new() -> Self {
+   |                         ^^^
+...
+23 |     pub(crate) fn reserve(&self, now_ns: u64, previous: u64) -> Result<u64, wasip1::Errno> {
+   |                   ^^^^^^^
+
+warning: function `resolve_now_flags` is never used
+  --> src/../../../crates/vfs/src/mutable_file_clock.rs:44:15
+   |
+44 | pub(crate) fn resolve_now_flags(
+   |               ^^^^^^^^^^^^^^^^^
+
+warning: function `create_file` is never used
+  --> src/../../../crates/vfs/src/mutable_file_ops.rs:21:15
+   |
+21 | pub(crate) fn create_file<S: StdIO + 'static>(
+   |               ^^^^^^^^^^^
+
+warning: function `write` is never used
+  --> src/../../../crates/vfs/src/mutable_file_ops.rs:70:15
+   |
+70 | pub(crate) fn write<S: StdIO + 'static>(
+   |               ^^^^^
+
+warning: function `resize` is never used
+   --> src/../../../crates/vfs/src/mutable_file_ops.rs:104:15
+    |
+104 | pub(crate) fn resize<S: StdIO + 'static>(
+    |               ^^^^^^
+
+warning: function `replace` is never used
+   --> src/../../../crates/vfs/src/mutable_file_ops.rs:136:15
+    |
+136 | pub(crate) fn replace<S: StdIO + 'static>(
+    |               ^^^^^^^
+
+warning: function `set_times` is never used
+   --> src/../../../crates/vfs/src/mutable_file_ops.rs:159:15
+    |
+159 | pub(crate) fn set_times<S: StdIO + 'static>(
+    |               ^^^^^^^^^
+
+warning: trait `ResetGuestEntry` is never used
+ --> src/../../../crates/vfs/src/reused_guest_thread.rs:7:18
+  |
+7 | pub(crate) trait ResetGuestEntry: ThreadAccess {
+  |                  ^^^^^^^^^^^^^^^
+
+warning: struct `CleanGuestAccessor` is never constructed
+  --> src/../../../crates/vfs/src/reused_guest_thread.rs:12:19
+   |
+12 | pub(crate) struct CleanGuestAccessor<A: ResetGuestEntry>(pub A);
+   |                   ^^^^^^^^^^^^^^^^^^
+
+warning: struct `CleanGuestPool` is never constructed
+  --> src/../../../crates/vfs/src/reused_guest_thread.rs:34:19
+   |
+34 | pub(crate) struct CleanGuestPool<A: ResetGuestEntry>(pub VirtualThreadPool<CleanGuestAccessor<A>>);
+   |                   ^^^^^^^^^^^^^^
+
+warning: function `write_workspace_file` is never used
+  --> src/../../../crates/vfs/src/workspace_file_write.rs:14:15
+   |
+14 | pub(crate) fn write_workspace_file<S: StdIO + 'static>(
+   |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: `cargo-stall-regressions` (lib) generated 12 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.77s
+     Running unittests src/lib.rs (verification/cargo-stall-regressions/target/debug/deps/cargo_stall_regressions-8121157e3e5db931)
+
+running 19 tests
+test clock_tests::cross_inode_same_tick_and_backward_clock_are_ordered ... ok
+test clock_tests::now_fields_share_one_time_and_preserve_explicit_fields ... ok
+test clock_tests::explicit_dep_info_rewind_keeps_mid_build_edit_stale ... ok
+test clock_tests::overflow_and_invalid_flags_fail_without_consuming_ticks ... ok
+test file_ops_tests::actual_mutations_preserve_cargo_rewind_and_next_build_freshness ... ok
+test file_ops_tests::creation_publishes_timestamp_and_never_overwrites_existing_name ... ok
+test file_ops_tests::empty_write_and_failures_preserve_contents_and_metadata ... ok
+test clock_tests::concurrent_reservations_are_unique_and_contiguous ... ok
+test file_ops_tests::concurrent_append_keeps_all_records_and_timestamp_steps ... ok
+test file_ops_tests::replace_write_resize_and_now_share_one_ordered_clock ... ok
+test file_ops_tests::concurrent_creators_publish_one_complete_file_without_leaking_inodes ... ok
+test tests::changed_file_is_newer_and_identical_write_stays_fresh ... ok
+test tests::adapter_dispatches_through_actual_pool_and_preserves_lifecycle ... ok
+test tests::direct_workspace_write_preserves_old_mtime_despite_changed_bytes ... ok
+test tests::guest_output_clock_remains_older_than_realtime_workspace_source ... ok
+test tests::overflow_and_missing_inode_leave_contents_unchanged ... ok
+test tests::reused_entry_clears_old_flag_but_preserves_current_exit ... ok
+test tests::concurrent_changed_writes_serialize_timestamp_and_bytes ... ok
+test file_ops_tests::locked_metadata_read_never_observes_half_replacement ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests cargo_stall_regressions
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
