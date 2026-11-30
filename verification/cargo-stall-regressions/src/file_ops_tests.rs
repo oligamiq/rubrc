@@ -1,0 +1,144 @@
+use super::{mutable_file_clock::MutableFileClock, mutable_file_ops as ops};
+use wasi_virt_layer::__private::wasip1;
+use wasi_virt_layer::wasi::file::{
+    WasiAddInfo, dynamic::lfs::StandardDynamicLFS, stdio::DefaultStdIO,
+};
+type Fs = StandardDynamicLFS<DefaultStdIO>;
+fn fixture() -> (Fs, usize, usize, MutableFileClock) {
+    let fs = Fs::new();
+    let root = fs.add_preopen("/");
+    let f = fs.add_file(root, "file", b"old".to_vec()).unwrap();
+    (fs, root, f, MutableFileClock::new())
+}
+fn mtime(fs: &Fs, f: usize) -> u64 {
+    fs.metadata(f).unwrap().add_info.modification_time()
+}
+#[test]
+fn replace_write_resize_and_now_share_one_ordered_clock() {
+    let (fs, _, f, c) = fixture();
+    ops::replace(&fs, &c, f, b"new".to_vec(), 100).unwrap();
+    assert_eq!(mtime(&fs, f), 100);
+    ops::replace(&fs, &c, f, b"new".to_vec(), 200).unwrap();
+    assert_eq!(mtime(&fs, f), 100);
+    assert_eq!(ops::write(&fs, &c, f, Some(5), b"!", 100), Ok(6));
+    assert_eq!(fs.read_file(f).unwrap(), b"new\0\0!");
+    assert_eq!(mtime(&fs, f), 101);
+    ops::resize(&fs, &c, f, 2, false, 100).unwrap();
+    assert_eq!(fs.read_file(f).unwrap(), b"ne");
+    assert_eq!(mtime(&fs, f), 102);
+    ops::resize(&fs, &c, f, 1, true, 100).unwrap();
+    assert_eq!(mtime(&fs, f), 102);
+    ops::resize(&fs, &c, f, 4, true, 100).unwrap();
+    assert_eq!(fs.read_file(f).unwrap(), b"ne\0\0");
+    assert_eq!(mtime(&fs, f), 103);
+    ops::set_times(&fs, &c, f, 7, 8, wasip1::FSTFLAGS_MTIM_NOW, 100).unwrap();
+    assert_eq!(mtime(&fs, f), 104);
+    ops::set_times(&fs, &c, f, 7, 1, wasip1::FSTFLAGS_MTIM, 100).unwrap();
+    assert_eq!(mtime(&fs, f), 1);
+    ops::write(&fs, &c, f, None, b"!", 100).unwrap();
+    assert_eq!(mtime(&fs, f), 105);
+}
+#[test]
+fn empty_write_and_failures_preserve_contents_and_metadata() {
+    let (fs, root, f, c) = fixture();
+    assert_eq!(
+        ops::write(&fs, &c, f, Some(usize::MAX), b"", 100),
+        Ok(usize::MAX)
+    );
+    assert_eq!(mtime(&fs, f), 0);
+    assert_eq!(fs.read_file(f).unwrap(), b"old");
+    assert_eq!(
+        ops::write(&fs, &c, f, Some(usize::MAX), b"x", 100),
+        Err(wasip1::ERRNO_FBIG)
+    );
+    assert_eq!(
+        ops::write(&fs, &c, root, None, b"x", 100),
+        Err(wasip1::ERRNO_ISDIR)
+    );
+    assert_eq!(
+        ops::resize(&fs, &c, usize::MAX, 1, false, 100),
+        Err(wasip1::ERRNO_BADF)
+    );
+    ops::set_times(&fs, &c, f, 0, u64::MAX, wasip1::FSTFLAGS_MTIM, 100).unwrap();
+    assert_eq!(
+        ops::write(&fs, &c, f, Some(0), b"x", 100),
+        Err(wasip1::ERRNO_OVERFLOW)
+    );
+    assert_eq!(
+        ops::resize(&fs, &c, f, 0, false, 100),
+        Err(wasip1::ERRNO_OVERFLOW)
+    );
+    assert_eq!(
+        ops::replace(&fs, &c, f, b"x".to_vec(), 100),
+        Err(wasip1::ERRNO_OVERFLOW)
+    );
+    assert_eq!(fs.read_file(f).unwrap(), b"old");
+    assert_eq!(mtime(&fs, f), u64::MAX);
+}
+#[test]
+fn actual_mutations_preserve_cargo_rewind_and_next_build_freshness() {
+    let (fs, root, source, clock) = fixture();
+    let anchor = fs.add_file(root, "invoked.timestamp", vec![]).unwrap();
+    let dep = fs.add_file(root, "dep-info", vec![]).unwrap();
+    ops::replace(&fs, &clock, source, b"base".to_vec(), 100).unwrap();
+    ops::write(&fs, &clock, anchor, Some(0), b"build started", 100).unwrap();
+    let start = mtime(&fs, anchor);
+    ops::replace(&fs, &clock, source, b"edit during build".to_vec(), 100).unwrap();
+    ops::write(&fs, &clock, dep, Some(0), b"dep-info", 100).unwrap();
+    ops::set_times(&fs, &clock, dep, 0, start, wasip1::FSTFLAGS_MTIM, 100).unwrap();
+    assert!(mtime(&fs, source) > mtime(&fs, dep));
+    ops::write(&fs, &clock, anchor, Some(0), b"next build", 100).unwrap();
+    let next_start = mtime(&fs, anchor);
+    ops::write(&fs, &clock, dep, Some(0), b"next dep-info", 100).unwrap();
+    ops::set_times(&fs, &clock, dep, 0, next_start, wasip1::FSTFLAGS_MTIM, 100).unwrap();
+    ops::replace(&fs, &clock, source, b"edit during build".to_vec(), 500).unwrap();
+    assert!(mtime(&fs, source) < mtime(&fs, dep));
+}
+
+#[test]
+fn concurrent_append_keeps_all_records_and_timestamp_steps() {
+    let (fs, _, f, c) = fixture();
+    ops::resize(&fs, &c, f, 0, false, 100).unwrap();
+    std::thread::scope(|scope| {
+        for i in 0..32u8 {
+            let fs = &fs;
+            let c = &c;
+            scope.spawn(move || {
+                ops::write(fs, c, f, None, &[i; 8], 100).unwrap();
+            });
+        }
+    });
+    let bytes = fs.read_file(f).unwrap();
+    assert_eq!(bytes.len(), 256);
+    let mut records = vec![];
+    for record in bytes.chunks_exact(8) {
+        assert!(record.iter().all(|b| *b == record[0]));
+        records.push(record[0]);
+    }
+    records.sort_unstable();
+    assert_eq!(records, (0..32).collect::<Vec<_>>());
+    assert_eq!(mtime(&fs, f), 132);
+}
+#[test]
+fn locked_metadata_read_never_observes_half_replacement() {
+    let (fs, _, f, c) = fixture();
+    std::thread::scope(|scope| {
+        scope.spawn(|| {
+            for i in 1..=1000u64 {
+                ops::replace(&fs, &c, f, i.to_le_bytes().to_vec(), i).unwrap();
+            }
+        });
+        for _ in 0..2000 {
+            let node = fs.inodes.get(&f).unwrap();
+            let t = node.meta.add_info.modification_time();
+            if t > 0 {
+                let wasi_virt_layer::wasi::file::dynamic::inode::InodeData::File(bytes) =
+                    &node.data
+                else {
+                    panic!()
+                };
+                assert_eq!(bytes.as_slice(), t.to_le_bytes());
+            }
+        }
+    });
+}

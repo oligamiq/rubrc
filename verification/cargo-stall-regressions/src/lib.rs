@@ -1,7 +1,11 @@
 #[cfg(test)]
 mod clock_tests;
+#[cfg(test)]
+mod file_ops_tests;
 #[path = "../../../crates/vfs/src/mutable_file_clock.rs"]
 mod mutable_file_clock;
+#[path = "../../../crates/vfs/src/mutable_file_ops.rs"]
+mod mutable_file_ops;
 #[path = "../../../crates/vfs/src/reused_guest_thread.rs"]
 mod reused_guest_thread;
 #[path = "../../../crates/vfs/src/workspace_file_write.rs"]
