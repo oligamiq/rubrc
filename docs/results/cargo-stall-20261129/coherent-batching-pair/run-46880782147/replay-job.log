@@ -1,0 +1,321 @@
+﻿2026-12-02T12:58:05.5625924Z Current runner version: '2.338.2'
+2026-12-02T12:58:05.5664287Z ##[group]Runner Image Provisioner
+2026-12-02T12:58:05.5665603Z Hosted Compute Agent
+2026-12-02T12:58:05.5666778Z Version: 20261111.635
+2026-12-02T12:58:05.5668054Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T12:58:05.5669482Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T12:58:05.5670747Z Worker ID: {2579d940-ebc3-4593-a70f-f0fd48d4519e}
+2026-12-02T12:58:05.5672258Z Region: eastus
+2026-12-02T12:58:05.5673396Z Cloud: Azure
+2026-12-02T12:58:05.5674282Z ##[endgroup]
+2026-12-02T12:58:05.5676871Z ##[group]Operating System
+2026-12-02T12:58:05.5677916Z Ubuntu
+2026-12-02T12:58:05.5678741Z 24.04.5
+2026-12-02T12:58:05.5679763Z LTS
+2026-12-02T12:58:05.5680630Z ##[endgroup]
+2026-12-02T12:58:05.5681704Z ##[group]Runner Image
+2026-12-02T12:58:05.5682977Z Image: ubuntu-24.04
+2026-12-02T12:58:05.5684053Z Version: 20261122.23.1
+2026-12-02T12:58:05.5686294Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-02T12:58:05.5689063Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-02T12:58:05.5690772Z ##[endgroup]
+2026-12-02T12:58:05.5693160Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T12:58:05.5695886Z Actions: read
+2026-12-02T12:58:05.5697038Z Contents: read
+2026-12-02T12:58:05.5697980Z Metadata: read
+2026-12-02T12:58:05.5699087Z ##[endgroup]
+2026-12-02T12:58:05.5702946Z Secret source: Actions
+2026-12-02T12:58:05.5704709Z Cache mode: write
+2026-12-02T12:58:05.5706023Z Prepare workflow directory
+2026-12-02T12:58:05.6323962Z Prepare all required actions
+2026-12-02T12:58:05.6427793Z Getting action download info
+2026-12-02T12:58:05.9476318Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-02T12:58:06.2849114Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+2026-12-02T12:58:06.4203699Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-02T12:58:06.5801316Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-02T12:58:06.8640228Z Uses: oligamiq/rubrc/.github/workflows/coherent-batching-pair.yml@refs/heads/perf/memory-lock-batching (8d384abbe649e14d4d03be0695be4d4a1d32b74b)
+2026-12-02T12:58:06.8645334Z ##[group] Inputs
+2026-12-02T12:58:06.8645929Z   gate_run: 45130504077
+2026-12-02T12:58:06.8646494Z   mode: coherent-batching-pair
+2026-12-02T12:58:06.8647501Z   cargo_thread_flag_patch: false
+2026-12-02T12:58:06.8648137Z   cargo_thread_flag_trace: false
+2026-12-02T12:58:06.8648717Z   core_opt: none
+2026-12-02T12:58:06.8649212Z   initial_vfs_heap: false
+2026-12-02T12:58:06.8649786Z   memory_lock_gate_run: 45130504077
+2026-12-02T12:58:06.8650369Z ##[endgroup]
+2026-12-02T12:58:06.8650936Z Complete job name: coherent-batching-pair / replay
+2026-12-02T12:58:06.9480002Z ##[group]Run [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+2026-12-02T12:58:06.9480870Z [36;1m[[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]][0m
+2026-12-02T12:58:06.9481525Z [36;1mgit init rubrc[0m
+2026-12-02T12:58:06.9482540Z [36;1mgit -C rubrc remote add origin https://github.com/oligamiq/rubrc.git[0m
+2026-12-02T12:58:06.9483549Z [36;1mgit -C rubrc fetch --no-tags --depth=1 origin "$SOURCE_SHA"[0m
+2026-12-02T12:58:06.9484391Z [36;1mgit -C rubrc checkout --detach FETCH_HEAD[0m
+2026-12-02T12:58:06.9533059Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T12:58:06.9534176Z env:
+2026-12-02T12:58:06.9534698Z   RA_TOOLCHAIN: nightly-2026-09-13
+2026-12-02T12:58:06.9535369Z   RUSTUP_TOOLCHAIN: nightly-2026-09-13
+2026-12-02T12:58:06.9536004Z   CARGO_BUILD_JOBS: 2
+2026-12-02T12:58:06.9536536Z   CARGO_INCREMENTAL: 0
+2026-12-02T12:58:06.9537064Z   BINARYEN_CORES: 2
+2026-12-02T12:58:06.9537595Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-02T12:58:06.9538265Z   VFS_CORE_OPT_LEVEL: none
+2026-12-02T12:58:06.9538874Z   ACTUAL_VFS_CORE_OPT_LEVEL: none
+2026-12-02T12:58:06.9539743Z   CORE_OPT_FAILED: 0
+2026-12-02T12:58:06.9540309Z   RUBRC_VFS_INITIAL_HEAP_BYTES: 536870912
+2026-12-02T12:58:06.9541246Z   RUBRC_CARGO_LIFECYCLE_FEATURES: rustc-worker-entry-reset,mutable-file-clock
+2026-12-02T12:58:06.9542434Z   SOURCE_SHA: 8d384abbe649e14d4d03be0695be4d4a1d32b74b
+2026-12-02T12:58:06.9543160Z ##[endgroup]
+2026-12-02T12:58:07.0104072Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T12:58:07.0106127Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T12:58:07.0107512Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T12:58:07.0108542Z hint: call:
+2026-12-02T12:58:07.0109080Z hint:
+2026-12-02T12:58:07.0109765Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T12:58:07.0110613Z hint:
+2026-12-02T12:58:07.0111440Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T12:58:07.0113053Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T12:58:07.0114115Z hint:
+2026-12-02T12:58:07.0114671Z hint: 	git branch -m <name>
+2026-12-02T12:58:07.0115317Z hint:
+2026-12-02T12:58:07.0116167Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T12:58:07.0117540Z Initialized empty Git repository in /home/runner/work/rubrc/rubrc/rubrc/.git/
+2026-12-02T12:58:13.7512081Z From https://github.com/oligamiq/rubrc
+2026-12-02T12:58:13.7513564Z  * branch            8d384abbe649e14d4d03be0695be4d4a1d32b74b -> FETCH_HEAD
+2026-12-02T12:58:14.9427122Z HEAD is now at 8d384ab ci: build matched coherent waiter-aware batching arms and replay ABBA privately
+2026-12-02T12:58:14.9670541Z ##[group]Run actions/setup-node@v4
+2026-12-02T12:58:14.9670906Z with:
+2026-12-02T12:58:14.9671159Z   node-version: 22.22.1
+2026-12-02T12:58:14.9671436Z   always-auth: false
+2026-12-02T12:58:14.9671705Z   check-latest: false
+2026-12-02T12:58:14.9674362Z   token: ***
+2026-12-02T12:58:14.9674616Z env:
+2026-12-02T12:58:14.9674889Z   RA_TOOLCHAIN: nightly-2026-09-13
+2026-12-02T12:58:14.9675221Z   RUSTUP_TOOLCHAIN: nightly-2026-09-13
+2026-12-02T12:58:14.9675533Z   CARGO_BUILD_JOBS: 2
+2026-12-02T12:58:14.9675798Z   CARGO_INCREMENTAL: 0
+2026-12-02T12:58:14.9676075Z   BINARYEN_CORES: 2
+2026-12-02T12:58:14.9676356Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-02T12:58:14.9676651Z   VFS_CORE_OPT_LEVEL: none
+2026-12-02T12:58:14.9676934Z   ACTUAL_VFS_CORE_OPT_LEVEL: none
+2026-12-02T12:58:14.9677225Z   CORE_OPT_FAILED: 0
+2026-12-02T12:58:14.9677505Z   RUBRC_VFS_INITIAL_HEAP_BYTES: 536870912
+2026-12-02T12:58:14.9677962Z   RUBRC_CARGO_LIFECYCLE_FEATURES: rustc-worker-entry-reset,mutable-file-clock
+2026-12-02T12:58:14.9678452Z ##[endgroup]
+2026-12-02T12:58:15.2986728Z Attempting to download 22.22.1...
+2026-12-02T12:58:15.3138993Z (node:2221) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T12:58:15.3140467Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T12:58:16.1569833Z Acquiring 22.22.1 - x64 from https://github.com/actions/node-versions/releases/download/22.22.1-22746712011/node-22.22.1-linux-x64.tar.gz
+2026-12-02T12:58:16.5894959Z Extracting ...
+2026-12-02T12:58:16.6120613Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/7a10aa17-6e35-4d84-b670-8549a3558db2 -f /home/runner/work/_temp/a8b50b8d-edf2-420f-ae5e-c43c8308882d
+2026-12-02T12:58:17.8333411Z Adding to the cache ...
+2026-12-02T12:58:19.6479743Z ##[group]Environment details
+2026-12-02T12:58:19.8863341Z node: v22.22.1
+2026-12-02T12:58:19.8863771Z npm: 10.9.4
+2026-12-02T12:58:19.8864332Z yarn: 1.22.22
+2026-12-02T12:58:19.8865274Z ##[endgroup]
+2026-12-02T12:58:19.9132569Z ##[group]Run oven-sh/setup-bun@v2
+2026-12-02T12:58:19.9132883Z with:
+2026-12-02T12:58:19.9133087Z   bun-version: 1.4.2
+2026-12-02T12:58:19.9133337Z   no-cache: false
+2026-12-02T12:58:19.9136621Z   token: ***
+2026-12-02T12:58:19.9137007Z env:
+2026-12-02T12:58:19.9137602Z   RA_TOOLCHAIN: nightly-2026-09-13
+2026-12-02T12:58:19.9138019Z   RUSTUP_TOOLCHAIN: nightly-2026-09-13
+2026-12-02T12:58:19.9138558Z   CARGO_BUILD_JOBS: 2
+2026-12-02T12:58:19.9138994Z   CARGO_INCREMENTAL: 0
+2026-12-02T12:58:19.9139361Z   BINARYEN_CORES: 2
+2026-12-02T12:58:19.9139711Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-02T12:58:19.9140099Z   VFS_CORE_OPT_LEVEL: none
+2026-12-02T12:58:19.9140475Z   ACTUAL_VFS_CORE_OPT_LEVEL: none
+2026-12-02T12:58:19.9140873Z   CORE_OPT_FAILED: 0
+2026-12-02T12:58:19.9141202Z   RUBRC_VFS_INITIAL_HEAP_BYTES: 536870912
+2026-12-02T12:58:19.9142021Z   RUBRC_CARGO_LIFECYCLE_FEATURES: rustc-worker-entry-reset,mutable-file-clock
+2026-12-02T12:58:19.9142694Z ##[endgroup]
+2026-12-02T12:58:20.2789769Z Cache hit for: bun-gmoqYqdUbaYsI0KujeXt7Zg/p0I=
+2026-12-02T12:58:20.6474382Z Received 35684133 of 35684133 (100.0%), 111.9 MBs/sec
+2026-12-02T12:58:20.6475456Z Cache Size: ~34 MB (35684133 B)
+2026-12-02T12:58:20.6515769Z [command]/usr/bin/tar -xf /home/runner/work/_temp/f0927f89-c137-4fa5-bf38-9eeb4ba081fa/cache.tzst -P -C /home/runner/work/rubrc/rubrc --use-compress-program unzstd
+2026-12-02T12:58:20.8045742Z Cache restored successfully
+2026-12-02T12:58:20.8071637Z [command]/home/runner/.bun/bin/bun --revision
+2026-12-02T12:58:20.8152873Z 1.4.2+744846f84
+2026-12-02T12:58:20.8158325Z Using a cached version of Bun: 1.4.2+744846f84
+2026-12-02T12:58:20.8352401Z ##[group]Run actions/download-artifact@v4
+2026-12-02T12:58:20.8352750Z with:
+2026-12-02T12:58:20.8352969Z   name: coherent-preview-off
+2026-12-02T12:58:20.8353232Z   path: preview-off
+2026-12-02T12:58:20.8353458Z   merge-multiple: false
+2026-12-02T12:58:20.8353698Z   repository: oligamiq/rubrc
+2026-12-02T12:58:20.8353949Z   run-id: 46880782147
+2026-12-02T12:58:20.8354163Z env:
+2026-12-02T12:58:20.8354366Z   RA_TOOLCHAIN: nightly-2026-09-13
+2026-12-02T12:58:20.8354655Z   RUSTUP_TOOLCHAIN: nightly-2026-09-13
+2026-12-02T12:58:20.8354945Z   CARGO_BUILD_JOBS: 2
+2026-12-02T12:58:20.8355169Z   CARGO_INCREMENTAL: 0
+2026-12-02T12:58:20.8355413Z   BINARYEN_CORES: 2
+2026-12-02T12:58:20.8355643Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-02T12:58:20.8355917Z   VFS_CORE_OPT_LEVEL: none
+2026-12-02T12:58:20.8356169Z   ACTUAL_VFS_CORE_OPT_LEVEL: none
+2026-12-02T12:58:20.8356430Z   CORE_OPT_FAILED: 0
+2026-12-02T12:58:20.8356667Z   RUBRC_VFS_INITIAL_HEAP_BYTES: 536870912
+2026-12-02T12:58:20.8357145Z   RUBRC_CARGO_LIFECYCLE_FEATURES: rustc-worker-entry-reset,mutable-file-clock
+2026-12-02T12:58:20.8357585Z ##[endgroup]
+2026-12-02T12:58:20.9938295Z Downloading single artifact
+2026-12-02T12:58:21.0131649Z (node:2279) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T12:58:21.0133805Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T12:58:21.0891452Z Preparing to download the following artifacts:
+2026-12-02T12:58:21.0893738Z - coherent-preview-off (ID: 15602424195, Size: 119287453, Expected Digest: sha256:24700f85212125f22aa83efda2033b3f8d66bb86c2b3da35f9b29ce5486a39e1)
+2026-12-02T12:58:21.2037670Z Redirecting to blob download url: https://productionresultssa6.blob.core.windows.net/actions-results/7ca046b8-4cd1-4f15-90c8-c17424d7adcc/workflow-job-run-1857e057-91bf-5a28-abb6-42cea0cf9b00/artifacts/296dd7df61e552abe44884409b819d23863974577397d7252120585959846d08.zip
+2026-12-02T12:58:21.2040370Z Starting download of artifact to: /home/runner/work/rubrc/rubrc/preview-off
+2026-12-02T12:58:21.3124303Z (node:2279) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-02T12:58:22.5834660Z SHA256 digest of downloaded artifact is 24700f85212125f22aa83efda2033b3f8d66bb86c2b3da35f9b29ce5486a39e1
+2026-12-02T12:58:22.5836107Z Artifact download completed successfully.
+2026-12-02T12:58:22.5837083Z Total of 1 artifact(s) downloaded
+2026-12-02T12:58:22.5843807Z Download artifact has finished successfully
+2026-12-02T12:58:22.6031965Z ##[group]Run actions/download-artifact@v4
+2026-12-02T12:58:22.6032501Z with:
+2026-12-02T12:58:22.6032727Z   name: coherent-preview-on
+2026-12-02T12:58:22.6033007Z   path: preview-on
+2026-12-02T12:58:22.6033240Z   merge-multiple: false
+2026-12-02T12:58:22.6033499Z   repository: oligamiq/rubrc
+2026-12-02T12:58:22.6033758Z   run-id: 46880782147
+2026-12-02T12:58:22.6033977Z env:
+2026-12-02T12:58:22.6034194Z   RA_TOOLCHAIN: nightly-2026-09-13
+2026-12-02T12:58:22.6034499Z   RUSTUP_TOOLCHAIN: nightly-2026-09-13
+2026-12-02T12:58:22.6034784Z   CARGO_BUILD_JOBS: 2
+2026-12-02T12:58:22.6035021Z   CARGO_INCREMENTAL: 0
+2026-12-02T12:58:22.6035250Z   BINARYEN_CORES: 2
+2026-12-02T12:58:22.6035492Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-02T12:58:22.6035757Z   VFS_CORE_OPT_LEVEL: none
+2026-12-02T12:58:22.6036022Z   ACTUAL_VFS_CORE_OPT_LEVEL: none
+2026-12-02T12:58:22.6036293Z   CORE_OPT_FAILED: 0
+2026-12-02T12:58:22.6036534Z   RUBRC_VFS_INITIAL_HEAP_BYTES: 536870912
+2026-12-02T12:58:22.6037009Z   RUBRC_CARGO_LIFECYCLE_FEATURES: rustc-worker-entry-reset,mutable-file-clock
+2026-12-02T12:58:22.6037460Z ##[endgroup]
+2026-12-02T12:58:22.7566383Z Downloading single artifact
+2026-12-02T12:58:22.7716959Z (node:2291) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T12:58:22.7718453Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T12:58:22.8485546Z Preparing to download the following artifacts:
+2026-12-02T12:58:22.8487556Z - coherent-preview-on (ID: 15606126957, Size: 115851410, Expected Digest: sha256:ebec770f81e8e609acd1f553a6d56f86f80806a05334ae7ab6113b297de16a39)
+2026-12-02T12:58:23.0120083Z Redirecting to blob download url: https://productionresultssa6.blob.core.windows.net/actions-results/7ca046b8-4cd1-4f15-90c8-c17424d7adcc/workflow-job-run-2994ceba-419d-530c-96e2-2e263f174650/artifacts/c03ae9075c4a57619aeeb19179099ca268063ac920aabd258c4f50cb425ce5b1.zip
+2026-12-02T12:58:23.0124808Z Starting download of artifact to: /home/runner/work/rubrc/rubrc/preview-on
+2026-12-02T12:58:23.1057827Z (node:2291) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-02T12:58:24.3405957Z SHA256 digest of downloaded artifact is ebec770f81e8e609acd1f553a6d56f86f80806a05334ae7ab6113b297de16a39
+2026-12-02T12:58:24.3407082Z Artifact download completed successfully.
+2026-12-02T12:58:24.3407702Z Total of 1 artifact(s) downloaded
+2026-12-02T12:58:24.3413855Z Download artifact has finished successfully
+2026-12-02T12:58:24.3607720Z ##[group]Run for mode in off on; do
+2026-12-02T12:58:24.3608328Z [36;1mfor mode in off on; do[0m
+2026-12-02T12:58:24.3608892Z [36;1m  mkdir -p "target/coherent-pair/$mode"[0m
+2026-12-02T12:58:24.3609748Z [36;1m  tar -xzf "../preview-$mode/preview.tar.gz" -C "target/coherent-pair/$mode"[0m
+2026-12-02T12:58:24.3610534Z [36;1mdone[0m
+2026-12-02T12:58:24.3610955Z [36;1mbun install --frozen-lockfile[0m
+2026-12-02T12:58:24.3611575Z [36;1mbunx puppeteer browsers install chrome[0m
+2026-12-02T12:58:24.3612452Z [36;1mmkdir -p ci-logs[0m
+2026-12-02T12:58:24.3682382Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T12:58:24.3682759Z env:
+2026-12-02T12:58:24.3682982Z   RA_TOOLCHAIN: nightly-2026-09-13
+2026-12-02T12:58:24.3683298Z   RUSTUP_TOOLCHAIN: nightly-2026-09-13
+2026-12-02T12:58:24.3683592Z   CARGO_BUILD_JOBS: 2
+2026-12-02T12:58:24.3683921Z   CARGO_INCREMENTAL: 0
+2026-12-02T12:58:24.3684243Z   BINARYEN_CORES: 2
+2026-12-02T12:58:24.3684696Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-02T12:58:24.3685149Z   VFS_CORE_OPT_LEVEL: none
+2026-12-02T12:58:24.3685530Z   ACTUAL_VFS_CORE_OPT_LEVEL: none
+2026-12-02T12:58:24.3685788Z   CORE_OPT_FAILED: 0
+2026-12-02T12:58:24.3686052Z   RUBRC_VFS_INITIAL_HEAP_BYTES: 536870912
+2026-12-02T12:58:24.3686483Z   RUBRC_CARGO_LIFECYCLE_FEATURES: rustc-worker-entry-reset,mutable-file-clock
+2026-12-02T12:58:24.3686918Z ##[endgroup]
+2026-12-02T12:58:26.2733526Z bun install v1.4.2 (744846f84)
+2026-12-02T12:58:28.6573813Z 
+2026-12-02T12:58:28.6574771Z + @biomejs/biome@2.5.2
+2026-12-02T12:58:28.6575638Z + @swc/cli@0.8.1
+2026-12-02T12:58:28.6576440Z + @swc/core@1.15.43
+2026-12-02T12:58:28.6577283Z + @types/tar-stream@3.1.4
+2026-12-02T12:58:28.6578083Z + autoprefixer@10.5.2
+2026-12-02T12:58:28.6578839Z + better-typescript-lib@2.12.0
+2026-12-02T12:58:28.6579580Z + npm-watch@0.13.0
+2026-12-02T12:58:28.6580188Z + puppeteer@25.3.0
+2026-12-02T12:58:28.6580825Z + solid-devtools@0.34.5
+2026-12-02T12:58:28.6581584Z + tailwindcss@4.3.2
+2026-12-02T12:58:28.6582373Z + typescript@6.0.3
+2026-12-02T12:58:28.6582948Z + unplugin-swc@1.5.9
+2026-12-02T12:58:28.6583488Z + vite@8.1.3
+2026-12-02T12:58:28.6584023Z + vite-plugin-dts@5.0.3
+2026-12-02T12:58:28.6584677Z + vite-plugin-solid@2.11.12
+2026-12-02T12:58:28.6585423Z + @oligami/browser_wasi_shim-threads@0.5.0
+2026-12-02T12:58:28.6586116Z + tsx@4.23.0
+2026-12-02T12:58:28.6586401Z 
+2026-12-02T12:58:28.6586740Z 453 packages installed [2.38s]
+2026-12-02T12:58:28.6587100Z 
+2026-12-02T12:58:28.6587539Z Blocked 1 postinstall. Run `bun pm untrusted` for details.
+2026-12-02T12:58:32.9973300Z chrome@150.0.7871.24 /home/runner/.cache/puppeteer/chrome/linux-150.0.7871.24/chrome-linux64/chrome
+2026-12-02T12:58:33.0561916Z ##[group]Run node scripts/ci/measure_frontend_pair.mjs target/coherent-pair ci-logs/coherent-paired
+2026-12-02T12:58:33.0562932Z [36;1mnode scripts/ci/measure_frontend_pair.mjs target/coherent-pair ci-logs/coherent-paired[0m
+2026-12-02T12:58:33.0606616Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T12:58:33.0607121Z env:
+2026-12-02T12:58:33.0607430Z   RA_TOOLCHAIN: nightly-2026-09-13
+2026-12-02T12:58:33.0607848Z   RUSTUP_TOOLCHAIN: nightly-2026-09-13
+2026-12-02T12:58:33.0608257Z   CARGO_BUILD_JOBS: 2
+2026-12-02T12:58:33.0608583Z   CARGO_INCREMENTAL: 0
+2026-12-02T12:58:33.0608910Z   BINARYEN_CORES: 2
+2026-12-02T12:58:33.0609237Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-02T12:58:33.0609620Z   VFS_CORE_OPT_LEVEL: none
+2026-12-02T12:58:33.0610003Z   ACTUAL_VFS_CORE_OPT_LEVEL: none
+2026-12-02T12:58:33.0610393Z   CORE_OPT_FAILED: 0
+2026-12-02T12:58:33.0610742Z   RUBRC_VFS_INITIAL_HEAP_BYTES: 536870912
+2026-12-02T12:58:33.0611420Z   RUBRC_CARGO_LIFECYCLE_FEATURES: rustc-worker-entry-reset,mutable-file-clock
+2026-12-02T12:58:33.0612291Z   RUBRC_COHERENT_BATCHING_PAIR: 1
+2026-12-02T12:58:33.0612681Z   RUBRC_MEASURE_CARGO: 1
+2026-12-02T12:58:33.0613031Z   RUBRC_CARGO_DEBUG_PROMPT: 1
+2026-12-02T12:58:33.0613427Z   RUBRC_DIAGNOSTIC_VIEWPORT_HEIGHT: 12000
+2026-12-02T12:58:33.0613857Z   RUBRC_CARGO_REPEAT_AFTER_EDIT: 1
+2026-12-02T12:58:33.0614247Z   RUBRC_CARGO_REQUIRE_CACHED: 1
+2026-12-02T12:58:33.0614621Z   RUBRC_POST_CARGO_EDITOR: 1
+2026-12-02T12:58:33.0614970Z ##[endgroup]
+2026-12-02T13:00:03.4775052Z {"i":0,"mode":"off","visit":"cold","readyMs":80033.90471599999,"endToEndMs":83873.032996}
+2026-12-02T13:01:23.7915134Z {"i":0,"mode":"off","visit":"reload","readyMs":76267.778686,"endToEndMs":80307.964745}
+2026-12-02T13:05:31.9383751Z {"i":1,"mode":"on","visit":"cold","readyMs":55077.14253200003,"endToEndMs":58402.754279999994}
+2026-12-02T13:06:30.8031483Z {"i":1,"mode":"on","visit":"reload","readyMs":56366.819258,"endToEndMs":58852.51585800003}
+2026-12-02T13:07:41.7228879Z {"i":2,"mode":"on","visit":"cold","readyMs":56769.306328999985,"endToEndMs":58980.044238}
+2026-12-02T13:08:39.9599203Z {"i":2,"mode":"on","visit":"reload","readyMs":55113.72220099997,"endToEndMs":58216.15795999998}
+2026-12-02T13:10:14.1606723Z {"i":3,"mode":"off","visit":"cold","readyMs":77823.15607599996,"endToEndMs":81701.13438499998}
+2026-12-02T13:11:35.4233520Z {"i":3,"mode":"off","visit":"reload","readyMs":76643.59158700006,"endToEndMs":81231.02069600008}
+2026-12-02T13:14:46.3998710Z ##[error]Process completed with exit code 1.
+2026-12-02T13:14:46.4089965Z ##[group]Run actions/upload-artifact@v4
+2026-12-02T13:14:46.4090309Z with:
+2026-12-02T13:14:46.4090561Z   name: coherent-paired-evidence
+2026-12-02T13:14:46.4090869Z   path: rubrc/ci-logs
+2026-12-02T13:14:46.4091317Z   retention-days: 30
+2026-12-02T13:14:46.4091582Z   if-no-files-found: warn
+2026-12-02T13:14:46.4092082Z   compression-level: 6
+2026-12-02T13:14:46.4092346Z   overwrite: false
+2026-12-02T13:14:46.4092609Z   include-hidden-files: false
+2026-12-02T13:14:46.4092891Z env:
+2026-12-02T13:14:46.4093131Z   RA_TOOLCHAIN: nightly-2026-09-13
+2026-12-02T13:14:46.4093447Z   RUSTUP_TOOLCHAIN: nightly-2026-09-13
+2026-12-02T13:14:46.4093765Z   CARGO_BUILD_JOBS: 2
+2026-12-02T13:14:46.4094018Z   CARGO_INCREMENTAL: 0
+2026-12-02T13:14:46.4094272Z   BINARYEN_CORES: 2
+2026-12-02T13:14:46.4094522Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-02T13:14:46.4094820Z   VFS_CORE_OPT_LEVEL: none
+2026-12-02T13:14:46.4095100Z   ACTUAL_VFS_CORE_OPT_LEVEL: none
+2026-12-02T13:14:46.4095420Z   CORE_OPT_FAILED: 0
+2026-12-02T13:14:46.4095685Z   RUBRC_VFS_INITIAL_HEAP_BYTES: 536870912
+2026-12-02T13:14:46.4096174Z   RUBRC_CARGO_LIFECYCLE_FEATURES: rustc-worker-entry-reset,mutable-file-clock
+2026-12-02T13:14:46.4096651Z ##[endgroup]
+2026-12-02T13:14:46.5863374Z (node:3977) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T13:14:46.5864859Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T13:14:46.6092962Z With the provided path, there will be 39 files uploaded
+2026-12-02T13:14:46.6095266Z Artifact name is valid!
+2026-12-02T13:14:46.6097806Z Root directory input is valid!
+2026-12-02T13:14:46.9033492Z Beginning upload of artifact content to blob storage
+2026-12-02T13:14:47.2834196Z (node:3977) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-02T13:14:47.5895949Z Uploaded bytes 7118762
+2026-12-02T13:14:47.6113861Z Finished uploading artifact content to blob storage!
+2026-12-02T13:14:47.6115551Z SHA256 digest of uploaded artifact zip is 2cd76488604a449577f0b3e2eb01fb6d29db56168b3a0f343c9815efda84a62d
+2026-12-02T13:14:47.6117365Z Finalizing artifact upload
+2026-12-02T13:14:47.9729373Z Artifact coherent-paired-evidence.zip successfully finalized. Artifact ID 15608014434
+2026-12-02T13:14:47.9732496Z Artifact coherent-paired-evidence has been successfully uploaded! Final size is 7118762 bytes. Artifact ID is 15608014434
+2026-12-02T13:14:47.9738484Z Artifact download URL: https://github.com/oligamiq/rubrc/actions/runs/46880782147/artifacts/15608014434
+2026-12-02T13:14:48.0035720Z Cleaning up orphan processes
+2026-12-02T13:14:48.0525276Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

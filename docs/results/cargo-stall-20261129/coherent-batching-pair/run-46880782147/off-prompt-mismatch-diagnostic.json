@@ -1,0 +1,92 @@
+[
+  {
+    "session": 0,
+    "name": "unchanged-rerun",
+    "baselinePrompt": "/ $",
+    "returnedPrompt": "/ $ [vfs-shell-debug] prompt:return tid=ThreadId(2)",
+    "original": {
+      "baselineCount": 1,
+      "markerAtMs": 1338.164999999979,
+      "commandDoneAtMs": null,
+      "exitCode": null,
+      "terminalFailure": null,
+      "assertions": {
+        "freshTerminalMarker": true,
+        "shellPromptAfterMarker": false,
+        "runtimeRunThenIdle": true,
+        "runtimeReadyAndIdle": true,
+        "sameGeneration": true,
+        "noObservedNonzeroExit": true,
+        "exitCodeObserved": false,
+        "exitCodeZero": false
+      },
+      "interactionPassed": false,
+      "releaseGatePassed": false
+    },
+    "diagnostic": {
+      "baselineCount": 1,
+      "markerAtMs": 1338.164999999979,
+      "commandDoneAtMs": 1366.4199999999837,
+      "exitCode": null,
+      "terminalFailure": null,
+      "assertions": {
+        "freshTerminalMarker": true,
+        "shellPromptAfterMarker": true,
+        "runtimeRunThenIdle": true,
+        "runtimeReadyAndIdle": true,
+        "sameGeneration": true,
+        "noObservedNonzeroExit": true,
+        "exitCodeObserved": false,
+        "exitCodeZero": false
+      },
+      "interactionPassed": true,
+      "releaseGatePassed": false
+    },
+    "scope": "counterfactual parser diagnostic only; original failed run unchanged; not replacement timing or completed ABBA"
+  },
+  {
+    "session": 3,
+    "name": "edit-rebuild",
+    "baselinePrompt": "/ $",
+    "returnedPrompt": "/ $ [vfs-shell-debug] prompt:return tid=ThreadId(2)",
+    "original": {
+      "baselineCount": 0,
+      "markerAtMs": 1707.9649999999674,
+      "commandDoneAtMs": null,
+      "exitCode": null,
+      "terminalFailure": null,
+      "assertions": {
+        "freshTerminalMarker": true,
+        "shellPromptAfterMarker": false,
+        "runtimeRunThenIdle": true,
+        "runtimeReadyAndIdle": true,
+        "sameGeneration": true,
+        "noObservedNonzeroExit": true,
+        "exitCodeObserved": false,
+        "exitCodeZero": false
+      },
+      "interactionPassed": false,
+      "releaseGatePassed": false
+    },
+    "diagnostic": {
+      "baselineCount": 0,
+      "markerAtMs": 1707.9649999999674,
+      "commandDoneAtMs": 1850.045000000042,
+      "exitCode": null,
+      "terminalFailure": null,
+      "assertions": {
+        "freshTerminalMarker": true,
+        "shellPromptAfterMarker": true,
+        "runtimeRunThenIdle": true,
+        "runtimeReadyAndIdle": true,
+        "sameGeneration": true,
+        "noObservedNonzeroExit": true,
+        "exitCodeObserved": false,
+        "exitCodeZero": false
+      },
+      "interactionPassed": true,
+      "releaseGatePassed": false
+    },
+    "scope": "counterfactual parser diagnostic only; original failed run unchanged; not replacement timing or completed ABBA"
+  }
+]

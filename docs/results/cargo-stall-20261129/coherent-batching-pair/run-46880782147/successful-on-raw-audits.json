@@ -1,0 +1,110 @@
+[
+  {
+    "i": 1,
+    "mode": "on",
+    "audit": [
+      {
+        "name": "initial-compile",
+        "sourceSha256": "4e553f52fe6debcecfe931cfdd74074631770bc89e3e63d020ee1a9fbfac1bf5",
+        "baselineMarkerCount": 0,
+        "markerAtMs": 4220.525000000023,
+        "promptAtMs": 4643.055000000051,
+        "baselineCompiles": 0,
+        "maximumCompiles": 1,
+        "observedRecompile": true,
+        "exitCode": null,
+        "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+      },
+      {
+        "name": "unchanged-rerun",
+        "sourceSha256": "4e553f52fe6debcecfe931cfdd74074631770bc89e3e63d020ee1a9fbfac1bf5",
+        "baselineMarkerCount": 1,
+        "markerAtMs": 919.875,
+        "promptAtMs": 1001.5250000000233,
+        "baselineCompiles": 1,
+        "maximumCompiles": 1,
+        "observedRecompile": false,
+        "exitCode": null,
+        "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+      },
+      {
+        "name": "edit-rebuild",
+        "sourceSha256": "90c191cb4afeae87600f255190da755a1a3d939661f40f866afc15da4b3ec708",
+        "baselineMarkerCount": 0,
+        "markerAtMs": 1031.4300000000512,
+        "promptAtMs": 1068.2150000000838,
+        "baselineCompiles": 1,
+        "maximumCompiles": 2,
+        "observedRecompile": true,
+        "exitCode": null,
+        "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+      },
+      {
+        "name": "edited-unchanged-rerun",
+        "sourceSha256": "90c191cb4afeae87600f255190da755a1a3d939661f40f866afc15da4b3ec708",
+        "baselineMarkerCount": 1,
+        "markerAtMs": 304.1600000000326,
+        "promptAtMs": 393.45000000006985,
+        "baselineCompiles": 2,
+        "maximumCompiles": 2,
+        "observedRecompile": false,
+        "exitCode": null,
+        "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+      }
+    ]
+  },
+  {
+    "i": 2,
+    "mode": "on",
+    "audit": [
+      {
+        "name": "initial-compile",
+        "sourceSha256": "f3fb243b7549e337cc4f5bc97132b2346bb07068231fa8239a25f19aa8162b4a",
+        "baselineMarkerCount": 0,
+        "markerAtMs": 3969.54999999993,
+        "promptAtMs": 5497.709999999963,
+        "baselineCompiles": 0,
+        "maximumCompiles": 1,
+        "observedRecompile": true,
+        "exitCode": null,
+        "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+      },
+      {
+        "name": "unchanged-rerun",
+        "sourceSha256": "f3fb243b7549e337cc4f5bc97132b2346bb07068231fa8239a25f19aa8162b4a",
+        "baselineMarkerCount": 1,
+        "markerAtMs": 610.1000000000931,
+        "promptAtMs": 648.1900000000605,
+        "baselineCompiles": 1,
+        "maximumCompiles": 1,
+        "observedRecompile": false,
+        "exitCode": null,
+        "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+      },
+      {
+        "name": "edit-rebuild",
+        "sourceSha256": "ba10f10cbc9d2c99a01eb770bf70704950dd5670323774facaeb41ee447ef55c",
+        "baselineMarkerCount": 0,
+        "markerAtMs": 1271.6149999999907,
+        "promptAtMs": 1307.704999999958,
+        "baselineCompiles": 1,
+        "maximumCompiles": 2,
+        "observedRecompile": true,
+        "exitCode": null,
+        "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+      },
+      {
+        "name": "edited-unchanged-rerun",
+        "sourceSha256": "ba10f10cbc9d2c99a01eb770bf70704950dd5670323774facaeb41ee447ef55c",
+        "baselineMarkerCount": 1,
+        "markerAtMs": 440.76499999989755,
+        "promptAtMs": 690.1199999999953,
+        "baselineCompiles": 2,
+        "maximumCompiles": 2,
+        "observedRecompile": false,
+        "exitCode": null,
+        "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+      }
+    ]
+  }
+]
