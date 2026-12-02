@@ -68,6 +68,7 @@ jobs:
     uses: ./.github/workflows/coherent-batching-pair.yml
     with:
       gate_run: ${{ inputs.memory_lock_gate_run }}
+      preview_run: ${{ inputs.preview_run }}
   cargo-lifecycle-build:
     if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'cargo-lifecycle-build'
     uses: ./.github/workflows/cargo-lifecycle-build.yml

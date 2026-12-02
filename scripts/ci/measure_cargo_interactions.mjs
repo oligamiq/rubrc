@@ -25,7 +25,14 @@ export function countMarker(text, marker) {
   return text.split('\n').filter(line => line.trim() === marker).length;
 }
 
-export function inspectCargoEvidence({ baseline, snapshots, marker, history, runtime, generation, prompt }) {
+// Only new opt-in captures use this policy. Historical captures retain exact
+// matching when normalizeDebugPrompt is absent, including recorded failures.
+function normalizedCargoPrompt(line) {
+  const bare = line.replace(/ \[vfs-shell-debug\] prompt:return tid=ThreadId\(\d+\)$/, '');
+  return isCargoPrompt(bare) ? bare : null;
+}
+
+export function inspectCargoEvidence({ baseline, snapshots, marker, history, runtime, generation, prompt, normalizeDebugPrompt = false }) {
   const baselineCount = countMarker(baseline, marker);
   let markerAtMs = null;
   let commandDoneAtMs = null;
@@ -56,7 +63,9 @@ export function inspectCargoEvidence({ baseline, snapshots, marker, history, run
     }
     // The shell emits this prompt only after handle_parallel returns. Idle alone
     // only acknowledges input dispatch and is deliberately insufficient.
-    if (after.some(line => line === promptLine)) commandDoneAtMs ??= snapshot.atMs;
+    if (after.some(line => normalizeDebugPrompt
+      ? normalizedCargoPrompt(promptLine) !== null && normalizedCargoPrompt(line) === normalizedCargoPrompt(promptLine)
+      : line === promptLine)) commandDoneAtMs ??= snapshot.atMs;
   }
   const runIndex = history.findIndex(state => state.operation === 'run');
   const runtimeRunThenIdle = runIndex >= 0 && history.slice(runIndex + 1).some(state => state.operation === 'idle');
@@ -225,6 +234,7 @@ export async function measureCargoInteractions(page, options = {}) {
           await delay(Math.min(pollMs, Math.max(1, promptDeadline-performance.now())));
         }
         run.prompt = lastLine;
+        run.normalizeDebugPrompt = allowDebugPrompt;
         // DOM event timestamps use the capture clock; elapsedMs is the host
         // click-to-observation clock and includes the real Puppeteer click.
         run.domTimestampOrigin = 'observer installation before public button click';
@@ -244,7 +254,7 @@ export async function measureCargoInteractions(page, options = {}) {
               samePage: performance.timeOrigin === timeOrigin, sameTarget: api?.runtime?.selectedTarget === target };
           }, { key: CAPTURE_KEY, historyOffset: run.historyOffset, source: workload.source, timeOrigin: result.environment.timeOrigin, target }), remaining(), `${name} terminal observation`);
           Object.assign(run, capture);
-          const evidence = inspectCargoEvidence({ ...capture, marker: workload.marker, generation, prompt: run.prompt });
+          const evidence = inspectCargoEvidence({ ...capture, marker: workload.marker, generation, prompt: run.prompt, normalizeDebugPrompt: run.normalizeDebugPrompt });
           Object.assign(run, evidence);
           run.elapsedMs = performance.now() - started;
           if (capture.captureError || !capture.sourceUnchanged || !capture.samePage || !capture.sameTarget || !evidence.assertions.sameGeneration) throw new Error(capture.captureError ?? 'page/model/target/generation changed');

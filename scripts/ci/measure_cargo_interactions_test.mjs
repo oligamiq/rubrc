@@ -14,6 +14,33 @@ const runtime = { generation: 'g1', phase: 'ready', operation: 'idle', selectedT
 const history = [{ ...runtime, operation: 'run' }, runtime];
 const evidence = overrides => inspectCargoEvidence({ baseline: '/ $', snapshots: [{ atMs: 42, text: `${marker}\n/ $` }], marker, history, runtime, generation: 'g1', prompt: '/ $', ...overrides });
 
+test('known debug suffix normalizes only with explicit policy and identical directory', () => {
+  const decorated='/ $ [vfs-shell-debug] prompt:return tid=ThreadId(2)';
+  for(const [prompt,returned] of [['/ $',decorated],[decorated,'/ $']]){
+    const input={prompt,snapshots:[{atMs:42,text:`${marker}\n${returned}`}]};
+    assert.equal(evidence(input).interactionPassed,false);
+    assert.equal(evidence({...input,normalizeDebugPrompt:true}).interactionPassed,true);
+  }
+  for(const returned of ['/other $',decorated+' extra','/ $ [vfs-shell-debug] prompt:enter tid=ThreadId(2)','/ $ [vfs-shell-debug] prompt:return tid=ThreadId(x)','/']){
+    assert.equal(evidence({normalizeDebugPrompt:true,snapshots:[{atMs:42,text:`${marker}\n${returned}`}]}).interactionPassed,false);
+  }
+  assert.equal(evidence({normalizeDebugPrompt:true,snapshots:[{atMs:42,text:`${decorated}\n${marker}`}]}).interactionPassed,false);
+  assert.equal(evidence({normalizeDebugPrompt:true,snapshots:[{atMs:42,text:`${marker}\nCommand exited with status: 7\n${decorated}`}]}).interactionPassed,false);
+});
+
+test('retained OFF failures require explicit new policy without rewriting historical observations',async()=>{
+  const root='../../docs/results/cargo-stall-20261129/coherent-batching-pair/run-46880782147/replay-evidence/coherent-paired/';
+  for(const name of ['0-off-cargo','3-off-cargo']){
+    const cargo=JSON.parse(await readFile(new URL(`${root}${name}/result.json`,import.meta.url),'utf8'));
+    const run=cargo.runs.at(-1),input={...run,generation:cargo.environment.runtime.generation};
+    const old=inspectCargoEvidence(input);assert.equal(old.interactionPassed,false);
+    assert.deepEqual(old.assertions,run.assertions);
+    const fixed=inspectCargoEvidence({...input,normalizeDebugPrompt:true});
+    assert.equal(fixed.interactionPassed,true);assert.equal(fixed.exitCode,null);
+    assert.equal(run.status,'fail');assert.equal(run.normalizeDebugPrompt,undefined);
+  }
+});
+
 test('std-only deterministic checked workloads use different values and unique markers', () => {
   const base = cargoWorkload('repro');
   const edited = cargoWorkload('repro', true);
@@ -82,7 +109,7 @@ test('stale failure status is not attributed to the next run', () => {
 });
 
 // Minimal DOM/Monaco/Puppeteer contract fake, NOT browser performance evidence.
-function fakePage({ emitOutput = true, domRenderer = true, recompile = false } = {}) {
+function fakePage({ emitOutput = true, domRenderer = true, recompile = false, debugOutput = false } = {}) {
   const saved = Object.fromEntries(['window', 'document', 'navigator', 'location', 'crossOriginIsolated', 'MutationObserver'].map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
   const rows = { isConnected: true, children: [] };
   const setTerminal = text => { rows.children = text.split('\n').map(textContent => ({ textContent })); };
@@ -98,7 +125,7 @@ function fakePage({ emitOutput = true, domRenderer = true, recompile = false } =
     api.runtimeHistory.push({ ...runtime, operation: 'run' }, { ...runtime });
     if (emitOutput) {
       const outputMarker = source.match(/println!\("([^"]+)"\)/)[1];
-      setTerminal(`${rows.children.map(row => row.textContent).join('\n')} cargo run --target wasm32-wasip1\n${recompile ? '   Compiling main v0.1.0 (/)\n' : ''}${outputMarker}\n/ $`);
+      setTerminal(`${rows.children.map(row => row.textContent).join('\n')} cargo run --target wasm32-wasip1\n${recompile ? '   Compiling main v0.1.0 (/)\n' : ''}${outputMarker}\n/ $${debugOutput ? ' [vfs-shell-debug] prompt:return tid=ThreadId(2)' : ''}`);
     }
   } };
   const globals = {
@@ -144,6 +171,17 @@ test('orchestrates three public clicks on one page, unchanged rerun, edit, resto
     assert.equal(fake.api.model.getValue(), 'fn main() {}');
     assert.equal(window.__rubrcCargoDomMeasurement, undefined);
   } finally { fake.cleanup(); }
+});
+
+test('public-click orchestration records explicit debug normalization policy',async()=>{
+ const fake=fakePage({debugOutput:true});
+ // Each setup sees the bare intermediate row, like the retained failures.
+ fake.page.keyboard.press=async()=>fake.setTerminal(fake.rows.children.map(r=>r.textContent).join('\n')+'\n/ $');
+ try {
+  const r=await measureCargoInteractions(fake.page,{token:'unit',timeoutMs:100,pollMs:1,allowDebugPrompt:true,repeatAfterEdit:true});
+  assert.equal(r.status,'pass-observed-interactions',r.error);assert.equal(fake.clicks,4);
+  assert.ok(r.runs.every(run=>run.normalizeDebugPrompt===true&&run.prompt==='/ $'));
+ }finally{fake.cleanup();}
 });
 
 test('four workloads preserve edited model and reject unexpected recompilation',async()=>{

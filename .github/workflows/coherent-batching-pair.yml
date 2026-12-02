@@ -5,6 +5,10 @@ on:
       gate_run:
         type: string
         required: true
+      preview_run:
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: read
   actions: read
@@ -26,6 +30,7 @@ defaults:
     working-directory: rubrc
 jobs:
   build:
+    if: inputs.preview_run == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
@@ -96,6 +101,7 @@ jobs:
           path: rubrc/ci-logs
           retention-days: 30
   replay:
+    if: always() && !cancelled() && (needs.build.result == 'success' || (needs.build.result == 'skipped' && inputs.preview_run != ''))
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -110,6 +116,25 @@ jobs:
           git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
           git -C rubrc fetch --no-tags --depth=1 origin "$SOURCE_SHA"
           git -C rubrc checkout --detach FETCH_HEAD
+      - name: Validate preview-only source run
+        if: inputs.preview_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_RUN: ${{ inputs.preview_run }}
+        run: |
+          [[ "$PREVIEW_RUN" =~ ^[1-9][0-9]{7,14}$ ]]
+          mkdir -p ci-logs
+          gh api "repos/${{ github.repository }}/actions/runs/$PREVIEW_RUN" > ci-logs/preview-source-run.json
+          gh api "repos/${{ github.repository }}/actions/runs/$PREVIEW_RUN/jobs?per_page=100" > ci-logs/preview-source-jobs.json
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const run=JSON.parse(readFileSync('ci-logs/preview-source-run.json'));
+          const jobs=JSON.parse(readFileSync('ci-logs/preview-source-jobs.json')).jobs;
+          assert.equal(run.status,'completed');
+          assert.equal(run.repository.full_name,'oligamiq/rubrc');
+          for(const arm of ['off','on'])assert.ok(jobs.some(j=>j.name===`coherent-batching-pair / build (${arm})`&&j.conclusion==='success'));
+          JS
       - uses: actions/setup-node@v4
         with:
           node-version: 22.22.1
@@ -120,10 +145,14 @@ jobs:
         with:
           name: coherent-preview-off
           path: preview-off
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.preview_run || github.run_id }}
       - uses: actions/download-artifact@v4
         with:
           name: coherent-preview-on
           path: preview-on
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.preview_run || github.run_id }}
       - name: Prepare isolated previews
         run: |
           for mode in off on; do
@@ -133,6 +162,16 @@ jobs:
           bun install --frozen-lockfile
           bunx puppeteer browsers install chrome
           mkdir -p ci-logs
+          node --input-type=module <<'JS'
+          import {readFileSync,existsSync,writeFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {readCoherentPair} from './scripts/ci/coherent_pair_identity.mjs';
+          const pair=await readCoherentPair('target/coherent-pair');
+          if(existsSync('ci-logs/preview-source-run.json'))assert.equal(pair.off.sourceSha,JSON.parse(readFileSync('ci-logs/preview-source-run.json')).head_sha);
+          writeFileSync('ci-logs/replay-pair-identity.json',JSON.stringify(pair,null,2));
+          JS
+          node --test scripts/ci/measure_cargo_interactions_test.mjs > ci-logs/replay-harness-tests.log 2>&1
+          git rev-parse HEAD > ci-logs/replay-harness-sha.txt
       - name: Same-runner A-B-B-A Cargo and editor diagnostic
         env:
           RUBRC_COHERENT_BATCHING_PAIR: '1'
