@@ -110,7 +110,7 @@ case "${1:-}" in
       fi
       cargo_lifecycle_features=()
       if [[ -n "${RUBRC_CARGO_LIFECYCLE_FEATURES:-}" ]]; then
-        [[ "$RUBRC_CARGO_LIFECYCLE_FEATURES" == 'rustc-worker-entry-reset,workspace-write-mtime' ]] || { printf 'Unsupported Cargo lifecycle feature selection\n' >&2; exit 2; }
+        [[ "$RUBRC_CARGO_LIFECYCLE_FEATURES" == 'rustc-worker-entry-reset,workspace-write-mtime' || "$RUBRC_CARGO_LIFECYCLE_FEATURES" == 'rustc-worker-entry-reset,mutable-file-clock' ]] || { printf 'Unsupported Cargo lifecycle feature selection\n' >&2; exit 2; }
         cargo_lifecycle_features=(--features "$RUBRC_CARGO_LIFECYCLE_FEATURES")
       fi
       RUBRC_OPT_STAGE=wvl wasi_virt_layer build -p vfs "${lock_features[@]}" "${cargo_lifecycle_features[@]}" \

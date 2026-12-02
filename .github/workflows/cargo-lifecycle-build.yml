@@ -15,7 +15,7 @@ env:
   ACTUAL_VFS_CORE_OPT_LEVEL: none
   CORE_OPT_FAILED: '0'
   RUBRC_VFS_INITIAL_HEAP_BYTES: '536870912'
-  RUBRC_CARGO_LIFECYCLE_FEATURES: rustc-worker-entry-reset,workspace-write-mtime
+  RUBRC_CARGO_LIFECYCLE_FEATURES: rustc-worker-entry-reset,mutable-file-clock
   WVL_MEMORY_LOCK_BATCHING: 'off'
 defaults:
   run:
@@ -74,6 +74,11 @@ jobs:
           RUBRC_MEASURE_CARGO: '1'
           RUBRC_CARGO_STALL_DIAGNOSTIC: '1'
           RUBRC_CARGO_EXACT_CORE_STATE: '0'
+          RUBRC_CARGO_DEBUG_PROMPT: '1'
+          RUBRC_DIAGNOSTIC_VIEWPORT_HEIGHT: '12000'
+          RUBRC_CARGO_REPEAT_AFTER_EDIT: '1'
+          RUBRC_CARGO_REQUIRE_CACHED: '1'
+          RUBRC_POST_CARGO_EDITOR: '1'
         run: |
           bunx puppeteer browsers install chrome
           mkdir -p target/cargo-source-pair

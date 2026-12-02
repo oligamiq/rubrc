@@ -120,7 +120,7 @@ export async function measureCargoInteractions(page, options = {}) {
   const {
     outputDirectory, token = randomBytes(6).toString('hex'), timeoutMs = 180000,
     setupTimeoutMs = 15000, pollMs = 100, target = 'wasm32-wasip1',
-    metadata = {}, allowDebugPrompt = false,
+    metadata = {}, allowDebugPrompt = false, repeatAfterEdit = false, requireCachedReruns = false,
   } = options;
   for (const [name, value] of Object.entries({ timeoutMs, setupTimeoutMs, pollMs })) {
     if (!Number.isSafeInteger(value) || value <= 0 || value > 600000) throw new Error(`invalid ${name}`);
@@ -130,7 +130,7 @@ export async function measureCargoInteractions(page, options = {}) {
   const edit = cargoWorkload(token, true);
   const result = {
     schemaVersion: 1, status: 'fail', startedAt: new Date().toISOString(), metadata,
-    configuration: { token, timeoutMs, setupTimeoutMs, pollMs, target, allowDebugPrompt, stockManifest: STOCK_MANIFEST },
+    configuration: { token, timeoutMs, setupTimeoutMs, pollMs, target, allowDebugPrompt, repeatAfterEdit, requireCachedReruns, stockManifest: STOCK_MANIFEST },
     scope: 'Same-loaded-page public Compile and Run; terminal DOM + shell prompt; NOT an exit-status or release gate',
     work: { base, edit }, runs: [], errors: [], releaseGatePassed: false,
     limitations: [
@@ -169,7 +169,9 @@ export async function measureCargoInteractions(page, options = {}) {
     delete result.environment.original;
     generation = result.environment.runtime.generation;
     if (result.environment.runtime.selectedTarget !== target) throw new Error(`select ${target} before measuring`);
-    for (const [index, name, workload] of [[0, 'initial-compile', base], [1, 'unchanged-rerun', base], [2, 'edit-rebuild', edit]]) {
+    const workloads = [[0, 'initial-compile', base], [1, 'unchanged-rerun', base], [2, 'edit-rebuild', edit]];
+    if (repeatAfterEdit) workloads.push([3, 'edited-unchanged-rerun', edit]);
+    for (const [index, name, workload] of workloads) {
       const run = { index, name, marker: workload.marker, sourceSha256: workload.sha256, status: 'fail', exitCode: null };
       result.runs.push(run);
       await bounded(page.evaluate(({ source, unchanged, generation }) => {
@@ -178,7 +180,7 @@ export async function measureCargoInteractions(page, options = {}) {
         if (unchanged) {
           if (api.model.getValue() !== source) throw new Error('unchanged rerun source changed');
         } else api.model.setValue(source);
-      }, { source: workload.source, unchanged: index === 1, generation }), 'set Monaco workload');
+      }, { source: workload.source, unchanged: index === 1 || index === 3, generation }), 'set Monaco workload');
       run.modelVersion = await bounded(page.evaluate(() => window.__rubrcLspTest.model.getVersionId()), 'read model version');
       // Programmatic setValue can precede language-client didChange delivery.
       // Require observed VFS acknowledgement, not a sleep or direct VFS injection.
@@ -248,7 +250,12 @@ export async function measureCargoInteractions(page, options = {}) {
           if (capture.captureError || !capture.sourceUnchanged || !capture.samePage || !capture.sameTarget || !evidence.assertions.sameGeneration) throw new Error(capture.captureError ?? 'page/model/target/generation changed');
           if (result.errors.length) throw new Error('page error observed');
           if (evidence.terminalFailure) throw new Error(evidence.terminalFailure);
-          if (evidence.interactionPassed) { run.status = 'pass-observed-interaction'; break; }
+          if (evidence.interactionPassed) {
+              const countCompiling = text => text.split('\n').filter(line => /^\s*Compiling main v0\.1\.0/.test(line)).length;
+              run.observedRecompile = capture.snapshots.some(s => countCompiling(s.text) > countCompiling(capture.baseline));
+              if (requireCachedReruns && (index === 1 || index === 3) && run.observedRecompile) throw new Error('unchanged workload unexpectedly recompiled');
+              run.status = 'pass-observed-interaction'; break;
+            }
           if (performance.now() >= deadline) throw new Error(`${name} timed out waiting for fresh terminal marker + returned prompt + runtime run/idle`);
           await delay(Math.min(pollMs, remaining()));
         }
@@ -275,6 +282,7 @@ export async function measureCargoInteractions(page, options = {}) {
     }
     if (result.runs[0].modelVersion !== result.runs[1].modelVersion) throw new Error('unchanged rerun changed Monaco model version');
     if (result.runs[2].modelVersion <= result.runs[1].modelVersion) throw new Error('edit did not advance Monaco model version');
+    if (repeatAfterEdit && result.runs[2].modelVersion !== result.runs[3].modelVersion) throw new Error('edited unchanged rerun changed Monaco model version');
     result.status = 'pass-observed-interactions';
   } catch (error) {
     result.error = String(error);

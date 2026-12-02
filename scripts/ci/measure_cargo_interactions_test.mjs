@@ -82,7 +82,7 @@ test('stale failure status is not attributed to the next run', () => {
 });
 
 // Minimal DOM/Monaco/Puppeteer contract fake, NOT browser performance evidence.
-function fakePage({ emitOutput = true, domRenderer = true } = {}) {
+function fakePage({ emitOutput = true, domRenderer = true, recompile = false } = {}) {
   const saved = Object.fromEntries(['window', 'document', 'navigator', 'location', 'crossOriginIsolated', 'MutationObserver'].map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
   const rows = { isConnected: true, children: [] };
   const setTerminal = text => { rows.children = text.split('\n').map(textContent => ({ textContent })); };
@@ -98,7 +98,7 @@ function fakePage({ emitOutput = true, domRenderer = true } = {}) {
     api.runtimeHistory.push({ ...runtime, operation: 'run' }, { ...runtime });
     if (emitOutput) {
       const outputMarker = source.match(/println!\("([^"]+)"\)/)[1];
-      setTerminal(`${rows.children.map(row => row.textContent).join('\n')} cargo run --target wasm32-wasip1\n${outputMarker}\n/ $`);
+      setTerminal(`${rows.children.map(row => row.textContent).join('\n')} cargo run --target wasm32-wasip1\n${recompile ? '   Compiling main v0.1.0 (/)\n' : ''}${outputMarker}\n/ $`);
     }
   } };
   const globals = {
@@ -144,6 +144,17 @@ test('orchestrates three public clicks on one page, unchanged rerun, edit, resto
     assert.equal(fake.api.model.getValue(), 'fn main() {}');
     assert.equal(window.__rubrcCargoDomMeasurement, undefined);
   } finally { fake.cleanup(); }
+});
+
+test('four workloads preserve edited model and reject unexpected recompilation',async()=>{
+ for(const recompile of [false,true]) {
+  const fake=fakePage({recompile});
+  try {
+   const r=await measureCargoInteractions(fake.page,{token:'unit',timeoutMs:100,pollMs:1,repeatAfterEdit:true,requireCachedReruns:true});
+   if(recompile){assert.equal(r.status,'fail');assert.match(r.error,/unexpectedly recompiled/);assert.equal(fake.clicks,2);}
+   else {assert.equal(r.status,'pass-observed-interactions',r.error);assert.equal(fake.clicks,4);assert.equal(r.runs[2].modelVersion,r.runs[3].modelVersion);}
+  }finally{fake.cleanup();}
+ }
 });
 
 test('partial prompt repaint retries setup before any public click', async()=>{

@@ -41,9 +41,14 @@ try{
     const target=await page.evaluateHandle(()=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='wasm32-wasip1'));
     try{if(!target.asElement())throw Error('target option missing');await target.asElement().click();}finally{await target.dispose();}
     await page.waitForFunction(()=>window.__rubrcLspTest?.runtime?.selectedTarget==='wasm32-wasip1'&&window.__rubrcLspTest.runtime.operation==='idle',{timeout:180000});
-    session.cargo=await measureCargoInteractions(page,{allowDebugPrompt:process.env.RUBRC_CARGO_DEBUG_PROMPT==='1',outputDirectory:join(out,`${i}-${mode}-cargo`),metadata:{mode,session:i,baseline:'experimental frontend-off; NOT deployed version'}});
+    session.cargo=await measureCargoInteractions(page,{repeatAfterEdit:process.env.RUBRC_CARGO_REPEAT_AFTER_EDIT==='1',requireCachedReruns:process.env.RUBRC_CARGO_REQUIRE_CACHED==='1',allowDebugPrompt:process.env.RUBRC_CARGO_DEBUG_PROMPT==='1',outputDirectory:join(out,`${i}-${mode}-cargo`),metadata:{mode,session:i,baseline:'experimental frontend-off; NOT deployed version'}});
     await writeFile(join(out,'progress.json'),JSON.stringify(result,null,2));
     event('cargo-observation-returned',session.cargo.status);
+     if(session.cargo.status==='pass-observed-interactions'&&process.env.RUBRC_POST_CARGO_EDITOR==='1'){
+      event('post-cargo-editor-start');
+      session.postCargoEditor=await measureEditorInteractions(page,join(out,`${i}-${mode}-post-cargo`));
+      event('post-cargo-editor-finished');
+     }
      if(diagnose&&session.cargo.status!=='pass-observed-interactions'){
       event('debugger-capture-start');
      session.stall=await captureStall(page,browser,{exactCoreState:process.env.RUBRC_CARGO_EXACT_CORE_STATE!=='0'});
