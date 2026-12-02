@@ -96,6 +96,11 @@ case "${1:-}" in
       else
         RUSTFLAGS='-Copt-level=2 -Ccodegen-units=1' bun run lsp:build
       fi
+      if [[ "${RUBRC_SYSROOT_READ_COALESCING:-0}" == 1 ]]; then
+        shell_features+=(--features sysroot-read-coalescing)
+      elif [[ "${RUBRC_SYSROOT_READ_COALESCING:-0}" != 0 ]]; then
+        printf 'Invalid explicit sysroot read coalescing flag\n' >&2; exit 2
+      fi
       lock_features=()
       if [[ -n "${RUBRC_MEMORY_LOCK_MODE:-}" ]]; then
         # WVL assigns features by position; these belong before all guest paths.

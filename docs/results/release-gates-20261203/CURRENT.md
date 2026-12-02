@@ -16,4 +16,6 @@ Round8: publicCargo probe completed but source syntaxerror/nooutput; nottiming e
 
 Round9: single-initdiagnosticDONEcold112.7s/reload94.3s actualeditorPASS,not30s. SamehostoriginalONcontrolRUNNINGbash-7a56a6e6665c4703 outputsingle-init-control;onlyactivejob. Correction: sendCharacter==CDPinsertText,previousreplacementNOTfix. Newpublicclipboardpaste/copyexactsourcevalidation helper+3testsPASS; publicCargoretrypendingcontrolfinish. ROUND9.md. Newworkuncommitted, needscopedcommit.
 
+Round11: originalONcontrolDONE107.6/98.2s vs single-init112.7/94.3s;activation14s→9sbutnot30s/fullspeedclaim(single-init-comparison.json). Sysroot36–39sdominant,existingvfs-shell sysroot-read-coalescing64KiBnotenabledincandidate. Trace-offdiagnosticRUNNINGbash-f15b6f05f17e40ee outputtrace-off-diagnostic;onlyactivejob. ROUND11.md. Next publicCargo clipboardprobe afterfinish.
+
 Delegation pool/standard refused authorization; do not bypass. No publicdeployment/defaultenablement. Preserve unrelated dirty/untracked from prior investigation. PLAN.md/PUBLISHED-DISCOVERY.md contain prior facts.

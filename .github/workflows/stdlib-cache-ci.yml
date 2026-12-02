@@ -8,7 +8,7 @@ on:
       mode:
         description: Validation, preview build, or replay measurements/profiling/optimization
         type: choice
-        options: [validation, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic, cargo-lifecycle-build, coherent-batching-pair]
+        options: [validation, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic, cargo-lifecycle-build, coherent-batching-pair, release-startup-candidate]
         default: validation
       cargo_thread_flag_patch:
         description: Diagnostic-only exact-core stale thread flag experiment
@@ -63,6 +63,9 @@ defaults:
     working-directory: rubrc
 
 jobs:
+  release-startup-candidate:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'release-startup-candidate'
+    uses: ./.github/workflows/release-startup-candidate.yml
   coherent-batching-pair:
     if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'coherent-batching-pair'
     uses: ./.github/workflows/coherent-batching-pair.yml
@@ -95,7 +98,7 @@ jobs:
       gate_run: ${{ inputs.memory_lock_gate_run }}
       checkpoint_run: ${{ inputs.memory_lock_checkpoint_run }}
   checks:
-    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison' && inputs.mode != 'cargo-stall-diagnostic' && inputs.mode != 'cargo-lifecycle-build' && inputs.mode != 'coherent-batching-pair'
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison' && inputs.mode != 'cargo-stall-diagnostic' && inputs.mode != 'cargo-lifecycle-build' && inputs.mode != 'coherent-batching-pair' && inputs.mode != 'release-startup-candidate'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

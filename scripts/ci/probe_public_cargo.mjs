@@ -7,7 +7,7 @@ const out=resolve(process.argv[2]);await mkdir(out,{recursive:true});
 const r={scope:'public UI exploratory Cargo only; no nonregression claim',url:'https://rubrc.pages.dev/',startedAt:new Date().toISOString(),runs:[],errors:[]};let browser,page;
 try{
  browser=await puppeteer.launch({headless:true,protocolTimeout:240000,args:['--no-sandbox']});page=await browser.newPage();await page.setViewport({width:1280,height:900});await page.evaluateOnNewDocument(()=>Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>4}));r.browser=await browser.version();page.on('pageerror',e=>r.errors.push(String(e)));
- await browser.defaultBrowserContext().overridePermissions(r.url,['clipboard-read','clipboard-write']);
+ await browser.defaultBrowserContext().overridePermissions(r.url,['clipboard-read','clipboard-write','clipboard-sanitized-write']);
  await page.goto(r.url,{waitUntil:'domcontentloaded',timeout:60000});
  await page.waitForFunction(()=>[...document.querySelectorAll('.xterm-rows>div')].some(x=>/^\/.* \$\s*$/.test(x.textContent.replace(/\u00a0/g,' '))),{timeout:180000});
  const work=cargoWorkload('public_probe');r.workload=work;

@@ -1,0 +1,92 @@
+name: Private startup source candidate
+on:
+  workflow_call:
+permissions:
+  contents: read
+  actions: read
+env:
+  RA_TOOLCHAIN: nightly-2026-09-13
+  RUSTUP_TOOLCHAIN: nightly-2026-09-13
+  CARGO_BUILD_JOBS: '2'
+  CARGO_INCREMENTAL: '0'
+  BINARYEN_CORES: '2'
+  PUPPETEER_SKIP_DOWNLOAD: 'true'
+  VFS_CORE_OPT_LEVEL: none
+  ACTUAL_VFS_CORE_OPT_LEVEL: none
+  CORE_OPT_FAILED: '0'
+  RUBRC_VFS_INITIAL_HEAP_BYTES: '536870912'
+  RUBRC_CARGO_LIFECYCLE_FEATURES: rustc-worker-entry-reset,mutable-file-clock
+  RUBRC_MEMORY_LOCK_MODE: batching-on
+  WVL_MEMORY_LOCK_BATCHING: 'on'
+  RUBRC_SYSROOT_READ_COALESCING: '1'
+  VITE_RUBRC_MEASUREMENT_TRACE: '0'
+  VITE_RUBRC_RA_SINGLE_PROJECT_INIT: '1'
+defaults:
+  run:
+    shell: bash
+    working-directory: rubrc
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout immutable source without generated local artifacts
+        working-directory: ${{ github.workspace }}
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --no-tags --depth=1 origin "$SOURCE_SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+      - uses: ./rubrc/.github/actions/stdlib-cache-setup
+      - name: Read WVL pin
+        id: pin
+        run: printf 'revision=%s\n' "$(<.github/stdlib-cache-wvl-revision)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: oligamiq/wasi_virt_layer
+          ref: ${{ steps.pin.outputs.revision }}
+          path: wasi_virt_layer
+          persist-credentials: false
+      - name: Configure waiter-aware dependency
+        run: node scripts/ci/wvl_experiment.mjs configure ../wasi_virt_layer batching-on
+      - name: Install and compile pinned tools
+        run: |
+          bash scripts/ci/stdlib_cache.sh tools 2>&1 | tee ci-logs/tools.log
+          cargo build --locked --release --manifest-path ../wasi_virt_layer/Cargo.toml -p wasi_virt_layer-cli
+          printf '%s\n' "$GITHUB_WORKSPACE/wasi_virt_layer/target/release" >> "$GITHUB_PATH"
+      - name: Verify candidate native and measurement regressions
+        run: |
+          cargo test -p vfs --lib --features "$RUBRC_CARGO_LIFECYCLE_FEATURES" 2>&1 | tee ci-logs/vfs-native.log
+          cargo test -p vfs-shell --features sysroot-read-coalescing 2>&1 | tee ci-logs/shell-native.log
+          node --test scripts/ci/measurement_trace_policy_test.mjs scripts/ci/editor_ui_source_test.mjs > ci-logs/measurement-tests.log 2>&1
+      - name: Build source core and matching cache
+        run: bash scripts/ci/stdlib_cache.sh build 2>&1 | tee ci-logs/build.log
+      - name: Record source settings and preserve preview
+        run: |
+          node --input-type=module <<'JS'
+          import {writeFile} from 'node:fs/promises';
+          const m={sourceSha:process.env.GITHUB_SHA,scope:'private combined startup experiment, not published baseline',assembly:'dev',heapBytes:536870912,batching:'on',lock:'waiter-aware',features:process.env.RUBRC_CARGO_LIFECYCLE_FEATURES,sysrootReadCoalescing:true,singleInitialization:true,measurementTrace:false};
+          await writeFile('page/dist/__startup_candidate.json',JSON.stringify(m,null,2));
+          await writeFile('ci-logs/startup-candidate.json',JSON.stringify(m,null,2));
+          JS
+          tar -czf "$RUNNER_TEMP/startup-preview.tar.gz" -C page/dist .
+          sha256sum "$RUNNER_TEMP/startup-preview.tar.gz" > ci-logs/preview-sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: startup-source-preview
+          path: ${{ runner.temp }}/startup-preview.tar.gz
+          compression-level: 0
+          retention-days: 7
+      - name: Measure actual cold and reload editor interactions
+        run: |
+          bunx puppeteer browsers install chrome
+          node scripts/ci/measure_startup_diagnostic.mjs page/dist ci-logs/startup-measurement
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: startup-source-evidence
+          path: rubrc/ci-logs
+          retention-days: 30
