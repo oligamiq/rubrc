@@ -1,0 +1,16 @@
+✔ only actual interactions below bound pass, release stays false (1.978038ms)
+✔ ready flag under30s does not excuse late diagnostic interaction (0.25832ms)
+✔ reject incomplete, fake or inconsistent functional evidence (6.695844ms)
+✔ parse required fields and accept sufficient RAM even with full swap (1.176537ms)
+✔ reject missing or inconsistent memory counters (6.890989ms)
+✔ refuse low headroom before launching Chrome (0.412411ms)
+✔ report separate navigation medians without release claim (139.279349ms)
+✔ reject malformed ABBA identity, phase or timing evidence (2.584575ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.230783
