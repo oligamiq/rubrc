@@ -1,0 +1,23 @@
+{
+  "status": "verified-compiler-features",
+  "compilations": [
+    {
+      "crate": "vfs",
+      "type": "cdylib",
+      "features": [
+        "feature=\"default\"",
+        "feature=\"mutable-file-clock\"",
+        "feature=\"rustc-worker-entry-reset\"",
+        "feature=\"waiter-aware-memory-lock\""
+      ]
+    },
+    {
+      "crate": "vfs_shell",
+      "type": "bin",
+      "features": [
+        "feature=\"sysroot-read-coalescing\""
+      ]
+    }
+  ],
+  "scope": "actual VFS and shell compile features; not frontend flags, final artifact, or runtime acceptance"
+}

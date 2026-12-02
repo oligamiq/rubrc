@@ -1,0 +1,7 @@
+# Verify requested runtime fixes reached actual compiler invocations
+
+2026-12-03 JST. GraphCI46998508427 stillABBAmeasurement atsingle round37query; noartifactyet. Savedgraph-poll-round37-status/artifacts.json. No blindredispatch. Optimizerwatchbash-3779f68ed4704256 andgraphwatchbash-1ecdaa94886c4675 remainactive.
+
+Independentlyauditedseedcompilerinvocationsbeyondworkflowenv. Actualvfs cdylib/wasm32-wasip1-threadscompile containsmutable-file-clock,rustc-worker-entry-reset,waiter-aware-memory-lock. Actualvfs_shell bincompilecontains sysroot-read-coalescing andNOdebug-log. Rejectlegacyworkspace-write-mtimealias,wrongtarget,missingfeature,failedcompile. startup_feature_evidence.mjs+2testsPASS;checkpoint-seed-feature-audit.json confirms. Thisclosesrequested-vs-compiledflagverification,notfinaldelivery/functionalacceptance. Existinglowerpassactualbatchingevidencealreadyverifiedseed.
+
+No additionalbrowserexperimentsunderhostmemorypressure. Needcompletionnotificationsandrawgraphresults/lowercheckpoint. Don'tclaimphasecount/startupimprovementbeforemeasured. SourceCargoexistingcomparisondone;actual30sobjectiveunmet. No user-facingdeployment/defaultchanges.
