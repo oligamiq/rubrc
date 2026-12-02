@@ -1,0 +1,1004 @@
+{
+  "scope": "CDP sampling attribution, not CPU utilization; blocking Wasm waits may retain sampled frames",
+  "elapsedMs": 25743.84000003338,
+  "errors": [],
+  "workers": [
+    {
+      "id": 0,
+      "url": "http://127.0.0.1:39403/",
+      "samples": 2229,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "microseconds": 22292428
+        },
+        {
+          "functionName": "(program)",
+          "microseconds": 3011158
+        },
+        {
+          "functionName": "(garbage collector)",
+          "microseconds": 230936
+        },
+        {
+          "functionName": "requestAnimationFrame",
+          "microseconds": 82075
+        },
+        {
+          "functionName": "getClientRects",
+          "microseconds": 20009
+        },
+        {
+          "functionName": "LT",
+          "microseconds": 14642
+        },
+        {
+          "functionName": "setTimeout",
+          "microseconds": 13744
+        },
+        {
+          "functionName": "set",
+          "microseconds": 12612
+        },
+        {
+          "functionName": "",
+          "microseconds": 10078
+        },
+        {
+          "functionName": "sy",
+          "microseconds": 9222
+        },
+        {
+          "functionName": "s.e",
+          "microseconds": 8851
+        },
+        {
+          "functionName": "e.onmessage",
+          "microseconds": 8594
+        }
+      ],
+      "hottestStack": [
+        "(idle)",
+        "(root)"
+      ]
+    },
+    {
+      "id": 1,
+      "url": "http://127.0.0.1:39403/assets/util_cmd-C1bP2kTl.js",
+      "samples": 2426,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "microseconds": 25761327
+        }
+      ],
+      "hottestStack": [
+        "(idle)",
+        "(root)"
+      ]
+    },
+    {
+      "id": 2,
+      "url": "http://127.0.0.1:39403/assets/lifecycle_worker-CZPLsQru.js",
+      "samples": 2457,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "microseconds": 25786554
+        }
+      ],
+      "hottestStack": [
+        "(idle)",
+        "(root)"
+      ]
+    },
+    {
+      "id": 3,
+      "url": "http://127.0.0.1:39403/assets/editor.worker-SaMjm6gF.js",
+      "samples": 2419,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "microseconds": 25796762
+        }
+      ],
+      "hottestStack": [
+        "(idle)",
+        "(root)"
+      ]
+    },
+    {
+      "id": 4,
+      "url": "http://127.0.0.1:39403/assets/worker-DaAnB4HI.js",
+      "samples": 2430,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "microseconds": 25794401
+        }
+      ],
+      "hottestStack": [
+        "(idle)",
+        "(root)"
+      ]
+    },
+    {
+      "id": 5,
+      "url": "http://127.0.0.1:39403/assets/worker_background_worker-rC4lQbhG.js",
+      "samples": 2429,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "microseconds": 25796717
+        }
+      ],
+      "hottestStack": [
+        "(idle)",
+        "(root)"
+      ]
+    },
+    {
+      "id": 6,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2438,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[280437]",
+          "microseconds": 25792867
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[280437]",
+        "wasm-function[1705]",
+        "wasm-function[280388]",
+        "wasm-function[279888]",
+        "wasm-function[277274]",
+        "wasm-function[277277]",
+        "wasm-function[277088]",
+        "wasm-function[277205]",
+        "wasm-function[277257]",
+        "wasm-function[279857]",
+        "wasm-function[280171]",
+        "wasm-function[280387]",
+        "wasm-function[280178]",
+        "wasm-function[138]",
+        "wasm-function[570]",
+        "wasm-function[571]",
+        "wasm-function[905]",
+        "wasm-function[1850]",
+        "wasm-function[2108]",
+        "wasm-function[2115]",
+        "wasm-function[1670]",
+        "js-to-wasm:i:",
+        "fn",
+        "u",
+        "Ye",
+        "wasi_thread_start",
+        "wasi_thread_start",
+        "It",
+        "(root)"
+      ]
+    },
+    {
+      "id": 7,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2445,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[280437]",
+          "microseconds": 25792845
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[280437]",
+        "wasm-function[1705]",
+        "wasm-function[258085]",
+        "wasm-function[257635]",
+        "wasm-function[204304]",
+        "wasm-function[204318]",
+        "wasm-function[257561]",
+        "wasm-function[258084]",
+        "wasm-function[257841]",
+        "wasm-function[138]",
+        "wasm-function[570]",
+        "wasm-function[571]",
+        "wasm-function[905]",
+        "wasm-function[1850]",
+        "wasm-function[2108]",
+        "wasm-function[2115]",
+        "wasm-function[1670]",
+        "js-to-wasm:i:",
+        "fn",
+        "u",
+        "Ye",
+        "wasi_thread_start",
+        "wasi_thread_start",
+        "It",
+        "(root)"
+      ]
+    },
+    {
+      "id": 8,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2438,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[280437]",
+          "microseconds": 25401178
+        },
+        {
+          "functionName": "wasm-function[1699]",
+          "microseconds": 110526
+        },
+        {
+          "functionName": "wasm-function[1694]",
+          "microseconds": 62786
+        },
+        {
+          "functionName": "wasm-function[257843]",
+          "microseconds": 21559
+        },
+        {
+          "functionName": "wasm-function[206217]",
+          "microseconds": 19966
+        },
+        {
+          "functionName": "(garbage collector)",
+          "microseconds": 11244
+        },
+        {
+          "functionName": "wasm-function[256272]",
+          "microseconds": 11169
+        },
+        {
+          "functionName": "wasm-function[202323]",
+          "microseconds": 10574
+        },
+        {
+          "functionName": "wasm-function[213590]",
+          "microseconds": 10355
+        },
+        {
+          "functionName": "wasm-function[213581]",
+          "microseconds": 10318
+        },
+        {
+          "functionName": "wasm-function[226151]",
+          "microseconds": 10160
+        },
+        {
+          "functionName": "wasm-function[255938]",
+          "microseconds": 10110
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[280437]",
+        "wasm-function[1705]",
+        "wasm-function[258085]",
+        "wasm-function[257558]",
+        "wasm-function[257079]",
+        "wasm-function[256114]",
+        "wasm-function[255873]",
+        "wasm-function[255997]",
+        "wasm-function[226287]",
+        "wasm-function[213459]",
+        "wasm-function[213458]",
+        "wasm-function[213581]",
+        "wasm-function[207377]",
+        "wasm-function[202312]",
+        "wasm-function[202311]",
+        "wasm-function[256684]",
+        "wasm-function[257561]",
+        "wasm-function[258084]",
+        "wasm-function[257841]",
+        "wasm-function[138]",
+        "wasm-function[570]",
+        "wasm-function[571]",
+        "wasm-function[905]",
+        "wasm-function[1850]",
+        "wasm-function[2108]",
+        "wasm-function[2115]",
+        "wasm-function[1670]",
+        "js-to-wasm:i:",
+        "fn",
+        "u",
+        "Ye",
+        "wasi_thread_start",
+        "wasi_thread_start",
+        "It",
+        "(root)"
+      ]
+    },
+    {
+      "id": 9,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2437,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[280437]",
+          "microseconds": 25725520
+        },
+        {
+          "functionName": "wasm-function[1699]",
+          "microseconds": 38936
+        },
+        {
+          "functionName": "wasm-function[215762]",
+          "microseconds": 12105
+        },
+        {
+          "functionName": "wasm-function[257026]",
+          "microseconds": 11212
+        },
+        {
+          "functionName": "wasm-function[215789]",
+          "microseconds": 10084
+        },
+        {
+          "functionName": "wasm-function[257844]",
+          "microseconds": 10037
+        },
+        {
+          "functionName": "wasm-function[215759]",
+          "microseconds": 10034
+        },
+        {
+          "functionName": "wasm-function[1694]",
+          "microseconds": 9751
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[280437]",
+        "wasm-function[1705]",
+        "wasm-function[258085]",
+        "wasm-function[257558]",
+        "wasm-function[257026]",
+        "wasm-function[257021]",
+        "wasm-function[257561]",
+        "wasm-function[258084]",
+        "wasm-function[257841]",
+        "wasm-function[138]",
+        "wasm-function[570]",
+        "wasm-function[571]",
+        "wasm-function[905]",
+        "wasm-function[1850]",
+        "wasm-function[2108]",
+        "wasm-function[2115]",
+        "wasm-function[1670]",
+        "js-to-wasm:i:",
+        "fn",
+        "u",
+        "Ye",
+        "wasi_thread_start",
+        "wasi_thread_start",
+        "It",
+        "(root)"
+      ]
+    },
+    {
+      "id": 10,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2445,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[280437]",
+          "microseconds": 25675615
+        },
+        {
+          "functionName": "wasm-function[217404]",
+          "microseconds": 38696
+        },
+        {
+          "functionName": "wasm-function[1699]",
+          "microseconds": 31950
+        },
+        {
+          "functionName": "wasm-function[217561]",
+          "microseconds": 21804
+        },
+        {
+          "functionName": "wasm-function[1694]",
+          "microseconds": 20188
+        },
+        {
+          "functionName": "wasm-function[250379]",
+          "microseconds": 10734
+        },
+        {
+          "functionName": "wasm-function[224563]",
+          "microseconds": 10340
+        },
+        {
+          "functionName": "wasm-function[217554]",
+          "microseconds": 10075
+        },
+        {
+          "functionName": "wait_fd_func",
+          "microseconds": 10045
+        },
+        {
+          "functionName": "wasm-function[244877]",
+          "microseconds": 9834
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[280437]",
+        "wasm-function[1705]",
+        "wasm-function[258085]",
+        "wasm-function[257635]",
+        "wasm-function[257413]",
+        "wasm-function[257414]",
+        "wasm-function[257561]",
+        "wasm-function[258084]",
+        "wasm-function[257841]",
+        "wasm-function[138]",
+        "wasm-function[570]",
+        "wasm-function[571]",
+        "wasm-function[905]",
+        "wasm-function[1850]",
+        "wasm-function[2108]",
+        "wasm-function[2115]",
+        "wasm-function[1670]",
+        "js-to-wasm:i:",
+        "fn",
+        "u",
+        "Ye",
+        "wasi_thread_start",
+        "wasi_thread_start",
+        "It",
+        "(root)"
+      ]
+    },
+    {
+      "id": 11,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2431,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[280437]",
+          "microseconds": 25749684
+        },
+        {
+          "functionName": "waitForTerminalBlocking",
+          "microseconds": 61307
+        },
+        {
+          "functionName": "wasm-function[1699]",
+          "microseconds": 10221
+        },
+        {
+          "functionName": "wasm-function[1694]",
+          "microseconds": 10163
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[280437]",
+        "wasm-function[1705]",
+        "wasm-function[258085]",
+        "wasm-function[257635]",
+        "wasm-function[257270]",
+        "wasm-function[257286]",
+        "wasm-function[257246]",
+        "wasm-function[257276]",
+        "wasm-function[257561]",
+        "wasm-function[258084]",
+        "wasm-function[257841]",
+        "wasm-function[138]",
+        "wasm-function[570]",
+        "wasm-function[571]",
+        "wasm-function[905]",
+        "wasm-function[1850]",
+        "wasm-function[2108]",
+        "wasm-function[2115]",
+        "wasm-function[1670]",
+        "js-to-wasm:i:",
+        "fn",
+        "u",
+        "Ye",
+        "wasi_thread_start",
+        "wasi_thread_start",
+        "It",
+        "(root)"
+      ]
+    },
+    {
+      "id": 12,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2435,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[280437]",
+          "microseconds": 25822799
+        },
+        {
+          "functionName": "wasm-function[1694]",
+          "microseconds": 9807
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[280437]",
+        "wasm-function[1705]",
+        "wasm-function[258085]",
+        "wasm-function[257635]",
+        "wasm-function[257270]",
+        "wasm-function[257286]",
+        "wasm-function[257246]",
+        "wasm-function[257278]",
+        "wasm-function[257561]",
+        "wasm-function[258084]",
+        "wasm-function[257841]",
+        "wasm-function[138]",
+        "wasm-function[570]",
+        "wasm-function[571]",
+        "wasm-function[905]",
+        "wasm-function[1850]",
+        "wasm-function[2108]",
+        "wasm-function[2115]",
+        "wasm-function[1670]",
+        "js-to-wasm:i:",
+        "fn",
+        "u",
+        "Ye",
+        "wasi_thread_start",
+        "wasi_thread_start",
+        "It",
+        "(root)"
+      ]
+    },
+    {
+      "id": 13,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2417,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1732]",
+          "microseconds": 25838071
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[1732]",
+        "wasm-function[84]",
+        "wasm-function[874]",
+        "wasm-function[653]",
+        "wasm-function[265]",
+        "wasm-function[257788]",
+        "wasm-function[257781]",
+        "wasm-function[257482]",
+        "wasm-function[257583]",
+        "wasm-function[257277]",
+        "wasm-function[257561]",
+        "wasm-function[258084]",
+        "wasm-function[257841]",
+        "wasm-function[138]",
+        "wasm-function[570]",
+        "wasm-function[571]",
+        "wasm-function[905]",
+        "wasm-function[1850]",
+        "wasm-function[2108]",
+        "wasm-function[2115]",
+        "wasm-function[1670]",
+        "js-to-wasm:ii:i",
+        "fn",
+        "u",
+        "Ye",
+        "wasi_thread_start",
+        "wasi_thread_start",
+        "It",
+        "(root)"
+      ]
+    },
+    {
+      "id": 14,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2447,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[280437]",
+          "microseconds": 25861475
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[280437]",
+        "wasm-function[1705]",
+        "wasm-function[258085]",
+        "wasm-function[257838]",
+        "wasm-function[257840]",
+        "wasm-function[257562]",
+        "wasm-function[199478]",
+        "wasm-function[199474]",
+        "wasm-function[199874]",
+        "wasm-function[199863]",
+        "wasm-function[258083]",
+        "wasm-function[200133]",
+        "wasm-function[280430]",
+        "wasm-function[572]",
+        "wasm-function[906]",
+        "wasm-function[1850]",
+        "wasm-function[2108]",
+        "wasm-function[2115]",
+        "wasm-function[1670]",
+        "js-to-wasm:i:",
+        "fn",
+        "u",
+        "Ye",
+        "wasi_thread_start",
+        "wasi_thread_start",
+        "It",
+        "(root)"
+      ]
+    },
+    {
+      "id": 15,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2474,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1694]",
+          "microseconds": 8731645
+        },
+        {
+          "functionName": "wasm-function[1699]",
+          "microseconds": 6852418
+        },
+        {
+          "functionName": "wasm-function[271]",
+          "microseconds": 1098415
+        },
+        {
+          "functionName": "wasm-function[257843]",
+          "microseconds": 1007797
+        },
+        {
+          "functionName": "wasm-function[280437]",
+          "microseconds": 506104
+        },
+        {
+          "functionName": "wasm-function[255107]",
+          "microseconds": 412731
+        },
+        {
+          "functionName": "wasm-function[245177]",
+          "microseconds": 386652
+        },
+        {
+          "functionName": "wasm-function[256273]",
+          "microseconds": 330980
+        },
+        {
+          "functionName": "wasm-function[255110]",
+          "microseconds": 278693
+        },
+        {
+          "functionName": "wasm-function[256939]",
+          "microseconds": 272104
+        },
+        {
+          "functionName": "wasm-function[256817]",
+          "microseconds": 205178
+        },
+        {
+          "functionName": "wasm-function[250656]",
+          "microseconds": 185157
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[271]",
+        "(root)"
+      ]
+    },
+    {
+      "id": 16,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2448,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[280437]",
+          "microseconds": 25987386
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[280437]",
+        "wasm-function[1705]",
+        "wasm-function[258085]",
+        "wasm-function[257635]",
+        "wasm-function[256678]",
+        "wasm-function[256684]",
+        "wasm-function[257561]",
+        "wasm-function[258084]",
+        "wasm-function[257841]",
+        "wasm-function[138]",
+        "wasm-function[570]",
+        "wasm-function[571]",
+        "wasm-function[905]",
+        "wasm-function[1850]",
+        "wasm-function[2108]",
+        "wasm-function[2115]",
+        "wasm-function[1670]",
+        "js-to-wasm:i:",
+        "fn",
+        "u",
+        "Ye",
+        "wasi_thread_start",
+        "wasi_thread_start",
+        "It",
+        "(root)"
+      ]
+    },
+    {
+      "id": 17,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2446,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[280437]",
+          "microseconds": 26035622
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[280437]",
+        "wasm-function[1705]",
+        "wasm-function[258085]",
+        "wasm-function[257635]",
+        "wasm-function[256678]",
+        "wasm-function[256684]",
+        "wasm-function[257561]",
+        "wasm-function[258084]",
+        "wasm-function[257841]",
+        "wasm-function[138]",
+        "wasm-function[570]",
+        "wasm-function[571]",
+        "wasm-function[905]",
+        "wasm-function[1850]",
+        "wasm-function[2108]",
+        "wasm-function[2115]",
+        "wasm-function[1670]",
+        "js-to-wasm:i:",
+        "fn",
+        "u",
+        "Ye",
+        "wasi_thread_start",
+        "wasi_thread_start",
+        "It",
+        "(root)"
+      ]
+    },
+    {
+      "id": 18,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2443,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[280433]",
+          "microseconds": 23832790
+        },
+        {
+          "functionName": "wasm-function[280437]",
+          "microseconds": 1603183
+        },
+        {
+          "functionName": "wasm-function[1699]",
+          "microseconds": 271020
+        },
+        {
+          "functionName": "wasm-function[1694]",
+          "microseconds": 193858
+        },
+        {
+          "functionName": "wasm-function[257844]",
+          "microseconds": 40281
+        },
+        {
+          "functionName": "wasm-function[256710]",
+          "microseconds": 30746
+        },
+        {
+          "functionName": "wasm-function[271]",
+          "microseconds": 20775
+        },
+        {
+          "functionName": "wasm-function[256186]",
+          "microseconds": 20121
+        },
+        {
+          "functionName": "wasm-function[256715]",
+          "microseconds": 10535
+        },
+        {
+          "functionName": "k",
+          "microseconds": 10067
+        },
+        {
+          "functionName": "T",
+          "microseconds": 10021
+        },
+        {
+          "functionName": "(garbage collector)",
+          "microseconds": 10003
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[280433]",
+        "wasm-function[788]",
+        "wasm-function[291]",
+        "wasm-function[257636]",
+        "wasm-function[256186]",
+        "wasm-function[206185]",
+        "wasm-function[257561]",
+        "wasm-function[258084]",
+        "wasm-function[257841]",
+        "wasm-function[138]",
+        "wasm-function[570]",
+        "wasm-function[571]",
+        "wasm-function[905]",
+        "wasm-function[1850]",
+        "wasm-function[2108]",
+        "wasm-function[2115]",
+        "wasm-function[1670]",
+        "js-to-wasm:i:",
+        "fn",
+        "u",
+        "Ye",
+        "wasi_thread_start",
+        "wasi_thread_start",
+        "It",
+        "(root)"
+      ]
+    },
+    {
+      "id": 19,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2449,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1921]",
+          "microseconds": 26067132
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[1921]",
+        "wasm-function[1718]",
+        "wasm-function[1003]",
+        "wasm-function[571]",
+        "wasm-function[905]",
+        "wasm-function[1850]",
+        "wasm-function[2108]",
+        "wasm-function[2115]",
+        "wasm-function[1670]",
+        "js-to-wasm:i:",
+        "fn",
+        "u",
+        "Ye",
+        "wasi_thread_start",
+        "wasi_thread_start",
+        "It",
+        "(root)"
+      ]
+    },
+    {
+      "id": 20,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2461,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1921]",
+          "microseconds": 26076684
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[1921]",
+        "wasm-function[1718]",
+        "wasm-function[1003]",
+        "wasm-function[571]",
+        "wasm-function[905]",
+        "wasm-function[1850]",
+        "wasm-function[2108]",
+        "wasm-function[2115]",
+        "wasm-function[1670]",
+        "js-to-wasm:i:",
+        "fn",
+        "u",
+        "Ye",
+        "wasi_thread_start",
+        "wasi_thread_start",
+        "It",
+        "(root)"
+      ]
+    },
+    {
+      "id": 21,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2458,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1921]",
+          "microseconds": 25490254
+        },
+        {
+          "functionName": "wasm-function[280437]",
+          "microseconds": 315607
+        },
+        {
+          "functionName": "wasm-function[280433]",
+          "microseconds": 203522
+        },
+        {
+          "functionName": "wasm-function[1699]",
+          "microseconds": 48893
+        },
+        {
+          "functionName": "wasm-function[1694]",
+          "microseconds": 31548
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[1921]",
+        "wasm-function[1718]",
+        "wasm-function[1003]",
+        "wasm-function[571]",
+        "wasm-function[905]",
+        "wasm-function[1850]",
+        "wasm-function[2108]",
+        "wasm-function[2115]",
+        "wasm-function[1670]",
+        "js-to-wasm:i:",
+        "fn",
+        "u",
+        "Ye",
+        "wasi_thread_start",
+        "wasi_thread_start",
+        "It",
+        "(root)"
+      ]
+    },
+    {
+      "id": 22,
+      "url": "http://127.0.0.1:39403/assets/thread_spawn-CRBRwogk.js",
+      "samples": 2468,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1921]",
+          "microseconds": 25495379
+        },
+        {
+          "functionName": "wasm-function[280437]",
+          "microseconds": 335675
+        },
+        {
+          "functionName": "wasm-function[280433]",
+          "microseconds": 201133
+        },
+        {
+          "functionName": "wasm-function[1699]",
+          "microseconds": 30005
+        },
+        {
+          "functionName": "wasm-function[1694]",
+          "microseconds": 20121
+        },
+        {
+          "functionName": "createSubtask",
+          "microseconds": 10644
+        }
+      ],
+      "hottestStack": [
+        "wasm-function[1921]",
+        "wasm-function[1718]",
+        "wasm-function[1003]",
+        "wasm-function[571]",
+        "wasm-function[905]",
+        "wasm-function[1850]",
+        "wasm-function[2108]",
+        "wasm-function[2115]",
+        "wasm-function[1670]",
+        "js-to-wasm:i:",
+        "fn",
+        "u",
+        "Ye",
+        "wasi_thread_start",
+        "wasi_thread_start",
+        "It",
+        "(root)"
+      ]
+    }
+  ]
+}
