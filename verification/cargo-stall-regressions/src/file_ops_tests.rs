@@ -136,6 +136,57 @@ fn coherent_open_matches_pinned_path_resolution_for_regular_workloads() {
 }
 
 #[test]
+fn generated_path_components_match_pinned_open_without_namespace_mutation_on_error() {
+    use wasi_virt_layer::{__private::__self, wasi::file::Wasip1LFSBase};
+    for a in ["", ".", "..", "nested", "file", "missing"] {
+        for b in ["", ".", "..", "nested", "file", "fresh"] {
+            for c in ["", ".", "..", "file", "fresh"] {
+                let path = format!("{a}/{b}/{c}");
+                let (baseline, root, _, _) = fixture();
+                let (candidate, root2, _, clock) = fixture();
+                baseline.add_dir(root, "nested").unwrap();
+                candidate.add_dir(root2, "nested").unwrap();
+                let flags = wasip1::OFLAGS_CREAT;
+                let expected = baseline.path_open_raw::<__self>(
+                    &root,
+                    0,
+                    path.as_ptr(),
+                    path.len(),
+                    flags,
+                    !0,
+                    !0,
+                    0,
+                );
+                let before = candidate.inodes.len();
+                let actual =
+                    ops::open_file(&candidate, &clock, root2, path.as_bytes(), flags, !0, 100);
+                if actual.is_err() {
+                    assert_eq!(candidate.inodes.len(), before, "failed path={path}");
+                }
+                // Pinned create can allocate an orphan and return success when
+                // its parent is a regular file. Do not reproduce that defect.
+                if actual == Err(wasip1::ERRNO_NOTDIR) && expected.is_ok() {
+                    assert_eq!(baseline.inodes.len(), before + 1);
+                    assert_eq!(
+                        baseline.get_inode_for_path::<__self>(&root, path.as_ptr(), path.len()),
+                        None,
+                        "pinned success must be an unlinked orphan"
+                    );
+                    continue;
+                }
+                match (expected, actual) {
+                    (Ok(a), Ok(b)) => {
+                        assert_eq!(baseline.read_file(a), candidate.read_file(b), "path={path}")
+                    }
+                    (Err(a), Err(b)) => assert_eq!(a, b, "path={path}"),
+                    (a, b) => panic!("path={path}: pinned={a:?},candidate={b:?}"),
+                }
+            }
+        }
+    }
+}
+
+#[test]
 fn creation_publishes_timestamp_and_never_overwrites_existing_name() {
     let (fs, root, original, c) = fixture();
     let count = fs.inodes.len();
