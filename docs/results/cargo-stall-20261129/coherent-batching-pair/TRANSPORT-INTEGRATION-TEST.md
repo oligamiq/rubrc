@@ -1,0 +1,7 @@
+# Test actual replay transport verification seam
+
+2026-12-02JST source25975393 plus test-only addition. ExistingreadCoherentPair wascoveredbyseparateparserandstreamverifiertests; nowaddcombineddiskfixturetest. Freshoff/on directorieseachcontainactualBrotlipayload,manifest,andmetadata. Validmatchedpairpasses; metadataSHAchangedwhilepayloadunchangedmustfail; secondcoremanifestmustfail. No modifyingrealpreview,notbrowserperformanceevidence.
+
+Command: node --test scripts/ci/coherent_pair_identity_test.mjs scripts/ci/summarize_coherent_pair_test.mjs. PASS inactual-transport-identity-tests.log. Fixturetempdirectorieskept; durabletest+loghere. No runtimecodechange,norunningCIrestart.
+
+CI46880782147 source8d384abb last6min:OFFnative/gatepass,corebuildinprogress; ONqueued. Watchbash-039becbdc0464a71 remainsactive. Goalreadrevision3active/armed; notcompleteuntilmatchedcomparisonattemptresults+remainingissuespreserved. Release30sandpublishednonregressionstillunmet/unproven,separatefromboundedstallinvestigationcompletion.

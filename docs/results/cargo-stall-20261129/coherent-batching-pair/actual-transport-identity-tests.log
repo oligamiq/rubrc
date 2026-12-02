@@ -1,0 +1,12 @@
+✔ actual transport bytes must match both arm identities before replay (1129.93532ms)
+✔ accept only matched coherent dev arms with actual lowering evidence (1.778085ms)
+✔ summarizes completed ABBA without certifying release (3.204046ms)
+✔ rejects incomplete, mismatched or invalid observation evidence (5.473037ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1216.118421
