@@ -1,0 +1,24 @@
+{
+  "manifest": "/home/oligami/projects/rubrc/target/release-gates-20261203/public/assets/vfs.core-G3YEEGQv.wasm.br.json",
+  "parts": [
+    {
+      "file": "vfs.core-G3YEEGQv.wasm.br.part-000",
+      "size": 25165824
+    },
+    {
+      "file": "vfs.core-G3YEEGQv.wasm.br.part-001",
+      "size": 25165824
+    },
+    {
+      "file": "vfs.core-G3YEEGQv.wasm.br.part-002",
+      "size": 5583525
+    }
+  ],
+  "compressedSize": 55915173,
+  "compressedSha256": "2dbd45b4cc53febcc0c977dba90212f24824581f03b0b933ca897655c29c12f5",
+  "decodedSize": 384235902,
+  "decodedSha256": "17e8b0d6e94d414d77cb713f8e6a788279961a3cc05f1b67b33ebd628adc3c62",
+  "raw": null,
+  "verifiedAt": "2026-12-02T18:26:33.688Z",
+  "scope": "read-only loader transport identity; not runtime or release acceptance"
+}

@@ -1,6 +1,10 @@
 name: Private startup source candidate
 on:
   workflow_call:
+    inputs:
+      optimized:
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -11,7 +15,8 @@ env:
   CARGO_INCREMENTAL: '0'
   BINARYEN_CORES: '2'
   PUPPETEER_SKIP_DOWNLOAD: 'true'
-  VFS_CORE_OPT_LEVEL: none
+  RUBRC_OPTIMIZATION_PROFILE: ${{ inputs.optimized && 'strong-compatible-v1' || '' }}
+  VFS_CORE_OPT_LEVEL: ${{ inputs.optimized && 'O3' || 'none' }}
   ACTUAL_VFS_CORE_OPT_LEVEL: none
   CORE_OPT_FAILED: '0'
   RUBRC_VFS_INITIAL_HEAP_BYTES: '536870912'
@@ -28,7 +33,7 @@ defaults:
 jobs:
   candidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 360
     steps:
       - name: Checkout immutable source without generated local artifacts
         working-directory: ${{ github.workspace }}
@@ -68,7 +73,7 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import {writeFile} from 'node:fs/promises';
-          const m={sourceSha:process.env.GITHUB_SHA,scope:'private combined startup experiment, not published baseline',assembly:'dev',heapBytes:536870912,batching:'on',lock:'waiter-aware',features:process.env.RUBRC_CARGO_LIFECYCLE_FEATURES,sysrootReadCoalescing:true,singleInitialization:true,measurementTrace:false};
+          const m={sourceSha:process.env.GITHUB_SHA,scope:'private combined startup experiment, not published baseline',assembly:process.env.RUBRC_OPTIMIZATION_PROFILE?'production':'dev',optimizationProfile:process.env.RUBRC_OPTIMIZATION_PROFILE||null,finalCoreOptimization:process.env.VFS_CORE_OPT_LEVEL,heapBytes:536870912,batching:'on',lock:'waiter-aware',features:process.env.RUBRC_CARGO_LIFECYCLE_FEATURES,sysrootReadCoalescing:true,singleInitialization:true,measurementTrace:false};
           await writeFile('page/dist/__startup_candidate.json',JSON.stringify(m,null,2));
           await writeFile('ci-logs/startup-candidate.json',JSON.stringify(m,null,2));
           JS

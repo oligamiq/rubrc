@@ -18,4 +18,10 @@ Round9: single-initdiagnosticDONEcold112.7s/reload94.3s actualeditorPASS,not30s.
 
 Round11: originalONcontrolDONE107.6/98.2s vs single-init112.7/94.3s;activation14s→9sbutnot30s/fullspeedclaim(single-init-comparison.json). Sysroot36–39sdominant,existingvfs-shell sysroot-read-coalescing64KiBnotenabledincandidate. Trace-offdiagnosticRUNNINGbash-f15b6f05f17e40ee outputtrace-off-diagnostic;onlyactivejob. ROUND11.md. Next publicCargo clipboardprobe afterfinish.
 
+Round12: shellnativecoalescingtestPASS. Sourcecombinedprivateworkflowcommitted/pushed5d5bbcdf andghdispatchrelease-startup-candidateexit0; immediatelyqueriedrunlistreturnedOLD46903989541,NOTnewrun! Mustresolvebyhead5d5bbcdfwithoutredispatch. publicclipboardprobe failedwritepermissionbeforeCargo; addclipboard-sanitized-write;retryRUNNINGbash-48cda809d5784339 outputpublic-cargo-clipboard-permissions. Onlyactivebashjob. trace-offDONE115.6/84.0s not30s. ROUND12.md.
+
+Round13 actualCI46938130534at5d5bbcdf inprogress watchbash-f742ad3c23e34569active. PublicclipboardprobeSUCCESS15.0/2.4s(firstincludestargetload),notcomparison. Common4runUIharnessrunningbash-6a27a3dc6af74b1e outputpublic-common-ui-first;needsindependentaudit+matchedpair. ROUND13.md. Twoactivejobs.
+
+Round14 CI46938130534SUCCESSactualstartup45.5/45.3s,not30s;semantic24sdominant. Downloadedsource-run-46938130534 andtargetsource-candidate-46938130534. Public4runeditedSTALEOUTPUTfailure(clipboardmatched),initial6.98s/unchanged1.43s; PUBLIC-EDIT-FAILURE.md. Public83assetslocalfixedsnapshotverified. CandidatecommonUIRUNNINGbash-6a6fdfb93dd946cb outputcandidate-common-ui-first;onlyjob. ROUND14.mddetails. NeedmatchedlocalABBA+semanticprofiling/sourceopt.
+
 Delegation pool/standard refused authorization; do not bypass. No publicdeployment/defaultenablement. Preserve unrelated dirty/untracked from prior investigation. PLAN.md/PUBLISHED-DISCOVERY.md contain prior facts.

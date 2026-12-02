@@ -1,0 +1,111 @@
+{
+  "run": 46938130534,
+  "source": "5d5bbcdf14685f34994b634686f34c4635a94750",
+  "status": "complete",
+  "errors": [],
+  "visits": [
+    {
+      "visit": "cold",
+      "readyMs": 42480.258784000005,
+      "endToEndMs": 45515.239951,
+      "phases": [
+        {
+          "phase": "vfs-starting",
+          "ms": 593.1400000001304
+        },
+        {
+          "phase": "sysroots-loading",
+          "ms": 4986.75
+        },
+        {
+          "phase": "analyzer-initializing",
+          "ms": 9334.725000000093
+        },
+        {
+          "phase": "project-activating",
+          "ms": 9834.729999999981
+        },
+        {
+          "phase": "semantic-warming",
+          "ms": 18962.25
+        },
+        {
+          "phase": "ready",
+          "ms": 42484.669999999925
+        }
+      ],
+      "interaction": {
+        "completionMs": 2225.219781,
+        "completionCount": 12,
+        "completionSample": [
+          "alloc::",
+          "any::",
+          "arch::",
+          "array::",
+          "ascii::",
+          "assert!(…)macro_rules! assert",
+          "assert_eq!(…)macro_rules! assert_eq",
+          "assert_matches::",
+          "assert_ne!(…)macro_rules! assert_ne",
+          "async_iter::"
+        ],
+        "diagnosticMs": 286.1818029999995,
+        "diagnostics": [
+          "expected u32, found &'static str"
+        ]
+      }
+    },
+    {
+      "visit": "reload",
+      "readyMs": 40623.856979,
+      "endToEndMs": 45255.427250999994,
+      "phases": [
+        {
+          "phase": "vfs-starting",
+          "ms": 409.2299999999814
+        },
+        {
+          "phase": "sysroots-loading",
+          "ms": 4727.380000000354
+        },
+        {
+          "phase": "analyzer-initializing",
+          "ms": 8225.814999999944
+        },
+        {
+          "phase": "project-activating",
+          "ms": 8725.870000000112
+        },
+        {
+          "phase": "semantic-warming",
+          "ms": 16528.28000000026
+        },
+        {
+          "phase": "ready",
+          "ms": 40577.185000000056
+        }
+      ],
+      "interaction": {
+        "completionMs": 3175.031224999999,
+        "completionCount": 12,
+        "completionSample": [
+          "alloc::",
+          "any::",
+          "arch::",
+          "array::",
+          "ascii::",
+          "assert!(…)macro_rules! assert",
+          "assert_eq!(…)macro_rules! assert_eq",
+          "assert_matches::",
+          "assert_ne!(…)macro_rules! assert_ne",
+          "async_iter::"
+        ],
+        "diagnosticMs": 889.9541969999991,
+        "diagnostics": [
+          "expected u32, found &'static str"
+        ]
+      }
+    }
+  ],
+  "under30s": false
+}

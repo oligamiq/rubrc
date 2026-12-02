@@ -10,6 +10,10 @@ on:
         type: choice
         options: [validation, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic, cargo-lifecycle-build, coherent-batching-pair, release-startup-candidate]
         default: validation
+      startup_optimized:
+        description: Private startup candidate production O3 experiment (no deployment)
+        type: boolean
+        default: false
       cargo_thread_flag_patch:
         description: Diagnostic-only exact-core stale thread flag experiment
         type: boolean
@@ -66,6 +70,8 @@ jobs:
   release-startup-candidate:
     if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'release-startup-candidate'
     uses: ./.github/workflows/release-startup-candidate.yml
+    with:
+      optimized: ${{ inputs.startup_optimized }}
   coherent-batching-pair:
     if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'coherent-batching-pair'
     uses: ./.github/workflows/coherent-batching-pair.yml

@@ -1,0 +1,11 @@
+✔ accept complete four-run UI evidence (7.042491ms)
+✔ reject stale marker, wrong prompt, altered source, extra compilation and missing run (8.411504ms)
+✔ public source roundtrip uses paste copy and rejects altered text (10.648277ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136.339887
