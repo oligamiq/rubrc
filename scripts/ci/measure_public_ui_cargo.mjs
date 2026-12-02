@@ -1,13 +1,17 @@
 // Common public-UI-only Cargo measurement; no private test API/model access.
 import puppeteer from 'puppeteer';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
-import {randomBytes} from 'node:crypto';
+import {randomBytes,createHash} from 'node:crypto';
 import {cargoWorkload} from './measure_cargo_interactions.mjs';
 import {replaceAndVerifyEditorSource} from './editor_ui_source.mjs';
 import {startBrowserStaticServer,closeBrowserStaticServer} from '../lsp_browser_static_server.mjs';
 const [target,outArg]=process.argv.slice(2),out=resolve(outArg);await mkdir(out);
 const r={scope:'common UI Cargo measurement; source roundtrip + fresh marker + returned prompt; no structured exit code',startedAt:new Date().toISOString(),viewport:{width:1280,height:900},hardwareConcurrencyHint:4,token:randomBytes(6).toString('hex'),runs:[],errors:[],responses:[]};let browser,page,server;
+r.harnessFiles=[];
+for(const name of ['measure_public_ui_cargo.mjs','editor_ui_source.mjs','measure_cargo_interactions.mjs']){const bytes=await readFile(new URL(name,import.meta.url));r.harnessFiles.push({name,sha256:createHash('sha256').update(bytes).digest('hex')});await writeFile(join(out,name),bytes);}
+r.runCount=Number(process.env.RUBRC_UI_CARGO_RUNS??4);if(![2,4].includes(r.runCount))throw Error('RUBRC_UI_CARGO_RUNS must be 2 or 4');
+r.startedEpochMs=Date.now();
 try{
  if(/^https?:/.test(target))r.url=target;else{server=await startBrowserStaticServer({rootDirectory:resolve(target),port:0});r.url=`http://127.0.0.1:${server.address().port}/`;r.root=resolve(target);}
  browser=await puppeteer.launch({headless:true,protocolTimeout:240000,args:['--no-sandbox']});page=await browser.newPage();await page.setViewport(r.viewport);await page.evaluateOnNewDocument(()=>Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>4}));r.browser=await browser.version();page.on('pageerror',e=>r.errors.push(String(e)));page.on('response',x=>r.responses.push({url:x.url(),status:x.status()}));
@@ -26,9 +30,15 @@ try{
  await page.click('.xterm-helper-textarea');await page.keyboard.type(`echo ${barrier}`,{delay:2});await page.keyboard.press('Enter');
  await page.waitForFunction(({barrier,pattern})=>{const lines=[...document.querySelectorAll('.xterm-rows>div')].map(x=>x.textContent.replace(/\u00a0/g,' ').trimEnd());const i=lines.findLastIndex(x=>x===barrier);return i>=0&&lines.slice(i+1).some(x=>new RegExp(pattern).test(x));},{timeout:180000},{barrier,pattern:promptSource});
  r.targetAfter=await terminal();
- for(let i=0;i<4;i++){
+ for(let i=0;i<r.runCount;i++){
   const work=cargoWorkload(r.token,i>=2),row={i,kind:['initial','unchanged','edited','edited-unchanged'][i],workload:work,exitCode:null,snapshots:[]};r.runs.push(row);
   if(i===0||i===2)row.sourceRoundtrip=await replaceAndVerifyEditorSource(page,work.source);
+  // Flush rendered history through the ordinary shell before each timed run.
+  // Otherwise an old marker can scroll out while a new one arrives, leaving count=1.
+  await page.click('.xterm-helper-textarea');await page.keyboard.type('clear',{delay:1});await page.keyboard.press('Enter');
+  await page.waitForFunction(pattern=>{const lines=[...document.querySelectorAll('.xterm-rows>div')].map(x=>x.textContent.replace(/\u00a0/g,' ').trimEnd()).filter(x=>x.trim());return lines.length<=5&&lines.some(x=>new RegExp(pattern).test(x));},{timeout:30000},promptSource);
+  await page.keyboard.type(`echo CAPTURE_READY_${r.token}_${i}`,{delay:1});await page.keyboard.press('Enter');
+  await page.waitForFunction(({marker,pattern,ready})=>{const lines=[...document.querySelectorAll('.xterm-rows>div')].map(x=>x.textContent.replace(/\u00a0/g,' ').trimEnd());return !lines.some(x=>x.trim()===marker)&&lines.includes(ready)&&new RegExp(pattern).test(lines.filter(x=>x.trim()).at(-1)||'');},{timeout:30000},{marker:work.marker,pattern:promptSource,ready:`CAPTURE_READY_${r.token}_${i}`});
   row.baseline=await terminal();row.baselineCount=row.baseline.split('\n').filter(x=>x.trim()===work.marker).length;
   await page.evaluate(()=>{globalThis.__uiCargoCapture=[];globalThis.__uiCargoCaptureError=null;let last,chars=0;globalThis.__uiCargoObserver=new MutationObserver(()=>{const text=[...document.querySelectorAll('.xterm-rows>div')].map(x=>x.textContent.replace(/\u00a0/g,' ').trimEnd()).join('\n');if(text!==last){last=text;if(__uiCargoCapture.length>=4000||chars+text.length>20000000){__uiCargoCaptureError='DOM capture bound exceeded';__uiCargoObserver.disconnect();return;}chars+=text.length;__uiCargoCapture.push({atMs:performance.now(),text});}});__uiCargoObserver.observe(document.querySelector('.xterm-rows'),{subtree:true,childList:true,characterData:true});});
   await page.waitForFunction(()=>[...document.querySelectorAll('button')].some(x=>x.textContent.trim()==='Compile and Run'&&!x.disabled),{timeout:300000});

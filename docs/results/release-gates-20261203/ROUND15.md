@@ -1,0 +1,9 @@
+# Production optimization dispatched; target-ready measurement bug corrected
+
+2026-12-03 JST. Candidate-common-ui-first failed beforeCargo: harness expectedfreshsysrootload+lastlineprompt likepublic,butcandidatepreloadsout-of-bandanddoesnotreprintprompt. Failurebodyshowsreadyeditorandselectedwasm32-wasip1, noruns. NoCargo performance claim. Commonharnessnowwaitssysrootloadedtext+enabledCompilebutton thenexecutespublicshell`echo TARGET_READY_<nonce>`andrequireswholenewmarker+returnedprompt. Botharmsuseidenticalbarrierbeforetiming. Retrybash-ff8fcafc1e9141a3 active, outputcandidate-common-ui-barrier. Preserve firstfailure.
+
+Source45.5sstartupremainsabove30s. Preparedexplicitstartup_optimizedboolean(defaultfalse) toinvokeexistingstrong-compatible-v1pipeline: opt3analyzer,nondevassembly,no debug-log, finalcoreO3,matchingcache. Samecoherentfixes,batching,readcoalescing,single-init,traceoff. Jobtimeout360min includes existingbounded180minoptimizerstage. No deploymentordefaultfeatureenablement.
+
+YAMLparse,JSsyntax,5measurementregressiontestsPASS. Committed/pushed44c63ee9; gh workflow dispatchmode release-startup-candidate startup_optimized=true exit0. NewrunIDnotyetresolved: queryrepoAPIbyhead44c63ee9withoutredispatch; prior46938130534alreadycompleted. Needwatchonceidentified. Alljobscollectedexceptlocalcandidatebarrierprobe. Newrawmeasurementdirectoriesexistbutnotallcommittedyet.
+
+Next: collectcandidateprobe,runlocalsnapshotpublicsameharness, auditandpair. Recordeditedpublicstaleoutputindependently ofspeed. WhileoptimizedCIbuilds, inspectsemanticphasecost/testthreadsettingswithoutweakeningreadiness. Wholeobjectiveunfinished.
