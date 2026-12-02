@@ -1,0 +1,17 @@
+{
+  "status": "verified-isolated-diagnostic",
+  "threads": 4,
+  "unchangedFiles": 230,
+  "changedFiles": [
+    "assets/workspace_sync-BwfNlM32.js"
+  ],
+  "scope": "exact frontend-only intervention, not release acceptance",
+  "metadata": {
+    "source": "/home/oligami/projects/rubrc/target/release-gates-20261203/source-candidate-46938130534",
+    "file": "assets/workspace_sync-BwfNlM32.js",
+    "threads": 4,
+    "beforeSha256": "2d85407ed33ad8a523cc700da659b17ac04062b0d40bb0549d69a81d34483ff2",
+    "afterSha256": "539ec220000317f9a528ad5d312fb005d6f26ff188d5d4493a4a94af7d29e269",
+    "scope": "exact frontend experiment only; HC hint remains4, core/cache/lock/readiness unchanged; not release identity"
+  }
+}

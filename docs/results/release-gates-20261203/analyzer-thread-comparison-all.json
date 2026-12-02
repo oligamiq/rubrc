@@ -1,0 +1,87 @@
+{
+  "scope": "sequential exploratory thread probes, no confidence interval or release acceptance",
+  "releaseAcceptance": false,
+  "arms": [
+    {
+      "root": "/home/oligami/projects/rubrc/docs/results/release-gates-20261203/analyzer-one-thread",
+      "browser": "Chrome/150.0.7871.24",
+      "startedAt": "2026-12-02T22:55:17.265Z",
+      "finishedAt": "2026-12-02T22:57:47.138Z",
+      "startupAudit": "over-budget",
+      "visits": [
+        {
+          "visit": "cold",
+          "readyMs": 83888.52901099999,
+          "endToEndMs": 86344.19344999999,
+          "activationMs": 39799.955000042915,
+          "semanticMs": 950.1000000238419,
+          "activationAndSemanticMs": 40750.05500006676
+        },
+        {
+          "visit": "reload",
+          "readyMs": 56841.463451,
+          "endToEndMs": 59035.448132000005,
+          "activationMs": 39238.625,
+          "semanticMs": 1178.2400000095367,
+          "activationAndSemanticMs": 40416.86500000954
+        }
+      ]
+    },
+    {
+      "root": "/home/oligami/projects/rubrc/docs/results/release-gates-20261203/analyzer-two-thread-control",
+      "browser": "Chrome/150.0.7871.24",
+      "startedAt": "2026-12-02T22:58:37.293Z",
+      "finishedAt": "2026-12-02T23:01:04.937Z",
+      "startupAudit": "over-budget",
+      "visits": [
+        {
+          "visit": "cold",
+          "readyMs": 70273.78207500001,
+          "endToEndMs": 75690.193747,
+          "activationMs": 11957.370000004768,
+          "semanticMs": 30303.924999952316,
+          "activationAndSemanticMs": 42261.294999957085
+        },
+        {
+          "visit": "reload",
+          "readyMs": 58740.10935300001,
+          "endToEndMs": 64397.42893699999,
+          "activationMs": 8453.519999980927,
+          "semanticMs": 28696.324999928474,
+          "activationAndSemanticMs": 37149.8449999094
+        }
+      ]
+    },
+    {
+      "root": "/home/oligami/projects/rubrc/docs/results/release-gates-20261203/analyzer-four-thread",
+      "browser": "Chrome/150.0.7871.24",
+      "startedAt": "2026-12-02T23:09:41.300Z",
+      "finishedAt": "2026-12-02T23:12:28.032Z",
+      "startupAudit": "over-budget",
+      "visits": [
+        {
+          "visit": "cold",
+          "readyMs": 88106.220497,
+          "endToEndMs": 91062.46659,
+          "activationMs": 14499.965000033379,
+          "semanticMs": 29099.979999899864,
+          "activationAndSemanticMs": 43599.94499993324
+        },
+        {
+          "visit": "reload",
+          "readyMs": 55850.25017,
+          "endToEndMs": 58903.790616,
+          "activationMs": 8901.44000005722,
+          "semanticMs": 29380.77999997139,
+          "activationAndSemanticMs": 38282.22000002861
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Unbalanced order; one cold/reload browser per arm.",
+    "Bundled diagnostic alterations are not a source-built production artifact.",
+    "Earlier phase timings can absorb semantic work; total actual interaction time remains the gate.",
+    "Local results cannot be directly compared with hosted runner durations."
+  ]
+}
