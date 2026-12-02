@@ -18,6 +18,12 @@ export function summarizeCoherentPair(result){
   assert.deepEqual(s.visits.map(v=>v.visit),['cold','reload']);
   for(const v of s.visits){positive(v.endToEndMs);positive(v.interaction.completionMs);positive(v.interaction.diagnosticMs);assert.ok(v.interaction.completionCount>0&&v.interaction.diagnostics.length>0);}
   const cargo=s.cargo;assert.equal(cargo.status,'pass-observed-interactions');assert.deepEqual(cargo.errors,[]);
+  assert.equal(cargo.environment.hardwareConcurrency,4,'unexpected CPU hint');
+  assert.equal(cargo.environment.crossOriginIsolated,true);
+  assert.equal(cargo.configuration.target,'wasm32-wasip1');
+  assert.equal(cargo.configuration.repeatAfterEdit,true);
+  assert.equal(cargo.configuration.requireCachedReruns,true);
+  for(const key of ['timeoutMs','setupTimeoutMs','pollMs','allowDebugPrompt','stockManifest'])assert.equal(cargo.configuration[key],sessions[0].cargo.configuration[key],`measurement configuration mismatch: ${key}`);
   assert.deepEqual(cargo.runs.map(r=>r.name),names);
   for(const [i,r] of cargo.runs.entries()){
    assert.equal(r.status,'pass-observed-interaction');assert.ok(!r.error);positive(r.elapsedMs);
