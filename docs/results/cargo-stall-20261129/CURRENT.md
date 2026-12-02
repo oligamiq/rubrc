@@ -1,6 +1,8 @@
 # Current Cargo stall investigation
 
-Updated2026-11-30; branch perf/memory-lock-batching. Goal active, sourcefix candidates opt-in only, no publicdeploy/defaultenablement. PinnedWVL77f45543 read-only.
+Updated2026-12-03 JST; branch perf/memory-lock-batching. Scoped investigation and matched replay complete; release gates NOT met. Sourcefix candidates opt-in only, no publicdeploy/defaultenablement. PinnedWVL77f45543 read-only. Historical checkpoints below are chronological, not current pending jobs.
+
+Final: CI46903989541 SUCCESS; same artifacts46880782147/source8d384abb, harness8294507f. All16Cargo+4posteditor PASS; strict raw audit/summary PASS. OFF/ON medians(ms): initial5078.53/4247.99,unchanged736.21/655.33,edit1478.95/1028.14,editedunchanged1335.16/421.04. All8startup visits >30s (OFF63–78s,ON47–57s); 2samples/arm/devonly,notpublishednonregression. Final report coherent-batching-pair/run-46903989541/REPORT.md; raw evidence/audited-summary.json/identity audit preserved. All relevant jobs collected, none active. CAUSAL-EVIDENCE.md updated. No further deployment/default changes authorized.
 
 - Valid originalcore Cargo initial times out180s; main rustc parks in MPMC, readlock0 at capture. Childstderr117bytes only dep-infoartifact, not panic.
 - Previous flagclear experiments46269336168/46269981727 and trace46270954436 INVALID interventions: rawcore changed but production loaded original retainedBrotli. Explicit corrections in eachREPORT. Do not reuse negativeefficacy claims.

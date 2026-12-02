@@ -1,0 +1,131 @@
+{
+  "status": "complete",
+  "startedAt": "2026-12-02T14:34:13.968Z",
+  "finishedAt": "2026-12-02T14:42:53.099Z",
+  "resultSha256": "942d63343ddc7344130250854ddc2cee782ff7916d069bb016942502f7fca35c",
+  "artifactSource": "8d384abbe649e14d4d03be0695be4d4a1d32b74b",
+  "harnessSource": "8294507f51d008b99e8e9061f24ed2e911973b5c",
+  "sameVerifiedPair": true,
+  "sessions": [
+    {
+      "i": 0,
+      "mode": "off",
+      "runs": 4,
+      "compilePattern": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "exitCodes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "visits": [
+        {
+          "visit": "cold",
+          "endToEndMs": 77856.312222
+        },
+        {
+          "visit": "reload",
+          "endToEndMs": 63167.459682
+        }
+      ],
+      "postCompletionMs": 1433.4527970000054,
+      "postDiagnosticMs": 640.8228510000044,
+      "errors": []
+    },
+    {
+      "i": 1,
+      "mode": "on",
+      "runs": 4,
+      "compilePattern": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "exitCodes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "visits": [
+        {
+          "visit": "cold",
+          "endToEndMs": 46913.05102700001
+        },
+        {
+          "visit": "reload",
+          "endToEndMs": 56907.874630000006
+        }
+      ],
+      "postCompletionMs": 758.3264370000106,
+      "postDiagnosticMs": 877.2804580000229,
+      "errors": []
+    },
+    {
+      "i": 2,
+      "mode": "on",
+      "runs": 4,
+      "compilePattern": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "exitCodes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "visits": [
+        {
+          "visit": "cold",
+          "endToEndMs": 46787.04324999999
+        },
+        {
+          "visit": "reload",
+          "endToEndMs": 46678.13351199997
+        }
+      ],
+      "postCompletionMs": 562.1813970000367,
+      "postDiagnosticMs": 952.1268719999935,
+      "errors": []
+    },
+    {
+      "i": 3,
+      "mode": "off",
+      "runs": 4,
+      "compilePattern": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "exitCodes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "visits": [
+        {
+          "visit": "cold",
+          "endToEndMs": 64726.061679999984
+        },
+        {
+          "visit": "reload",
+          "endToEndMs": 63292.60108599998
+        }
+      ],
+      "postCompletionMs": 854.4356609999668,
+      "postDiagnosticMs": 942.2094010000001,
+      "errors": []
+    }
+  ]
+}

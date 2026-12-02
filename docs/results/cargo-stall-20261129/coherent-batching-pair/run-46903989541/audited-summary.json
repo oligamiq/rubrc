@@ -1,0 +1,473 @@
+{
+  "scope": "coherent-clock waiter-aware dev pair; NOT published baseline or release acceptance",
+  "sourceSha": "8d384abbe649e14d4d03be0695be4d4a1d32b74b",
+  "browser": "Chrome/150.0.7871.24",
+  "viewport": {
+    "width": 1280,
+    "height": 12000
+  },
+  "cargo": [
+    {
+      "name": "initial-compile",
+      "off": {
+        "samples": [
+          5097.1452859999845,
+          5059.91682600003
+        ],
+        "medianMs": 5078.531056000007,
+        "minMs": 5059.91682600003,
+        "maxMs": 5097.1452859999845
+      },
+      "on": {
+        "samples": [
+          4028.081829999981,
+          4467.895424000046
+        ],
+        "medianMs": 4247.988627000013,
+        "minMs": 4028.081829999981,
+        "maxMs": 4467.895424000046
+      },
+      "onOverOffMedian": 0.8364601063099234
+    },
+    {
+      "name": "unchanged-rerun",
+      "off": {
+        "samples": [
+          778.6906560000207,
+          693.7293599999975
+        ],
+        "medianMs": 736.2100080000091,
+        "minMs": 693.7293599999975,
+        "maxMs": 778.6906560000207
+      },
+      "on": {
+        "samples": [
+          653.3738739999826,
+          657.293330000015
+        ],
+        "medianMs": 655.3336019999988,
+        "minMs": 653.3738739999826,
+        "maxMs": 657.293330000015
+      },
+      "onOverOffMedian": 0.8901449245172319
+    },
+    {
+      "name": "edit-rebuild",
+      "off": {
+        "samples": [
+          1410.8367839999846,
+          1547.0626629999606
+        ],
+        "medianMs": 1478.9497234999726,
+        "minMs": 1410.8367839999846,
+        "maxMs": 1547.0626629999606
+      },
+      "on": {
+        "samples": [
+          1064.0853469999856,
+          992.1923109999625
+        ],
+        "medianMs": 1028.138828999974,
+        "minMs": 992.1923109999625,
+        "maxMs": 1064.0853469999856
+      },
+      "onOverOffMedian": 0.6951817311050014
+    },
+    {
+      "name": "edited-unchanged-rerun",
+      "off": {
+        "samples": [
+          1157.3979799999797,
+          1512.9144710000255
+        ],
+        "medianMs": 1335.1562255000026,
+        "minMs": 1157.3979799999797,
+        "maxMs": 1512.9144710000255
+      },
+      "on": {
+        "samples": [
+          359.6717929999577,
+          482.4047019999707
+        ],
+        "medianMs": 421.0382474999642,
+        "minMs": 359.6717929999577,
+        "maxMs": 482.4047019999707
+      },
+      "onOverOffMedian": 0.3153475521879768
+    }
+  ],
+  "editorVisits": [
+    {
+      "i": 0,
+      "mode": "off",
+      "visits": [
+        {
+          "visit": "cold",
+          "endToEndMs": 77856.312222,
+          "under30s": false
+        },
+        {
+          "visit": "reload",
+          "endToEndMs": 63167.459682,
+          "under30s": false
+        }
+      ],
+      "postCargo": {
+        "completionMs": 1433.4527970000054,
+        "completionCount": 12,
+        "completionSample": [
+          "alloc::",
+          "any::",
+          "arch::",
+          "array::",
+          "ascii::",
+          "assert!(…)macro_rules! assert",
+          "assert_eq!(…)macro_rules! assert_eq",
+          "assert_matches::",
+          "assert_ne!(…)macro_rules! assert_ne",
+          "async_iter::"
+        ],
+        "diagnosticMs": 640.8228510000044,
+        "diagnostics": [
+          "Syntax Error: expected SEMICOLON",
+          "expected u32, found &'static str"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "mode": "on",
+      "visits": [
+        {
+          "visit": "cold",
+          "endToEndMs": 46913.05102700001,
+          "under30s": false
+        },
+        {
+          "visit": "reload",
+          "endToEndMs": 56907.874630000006,
+          "under30s": false
+        }
+      ],
+      "postCargo": {
+        "completionMs": 758.3264370000106,
+        "completionCount": 12,
+        "completionSample": [
+          "alloc::",
+          "any::",
+          "arch::",
+          "array::",
+          "ascii::",
+          "assert!(…)macro_rules! assert",
+          "assert_eq!(…)macro_rules! assert_eq",
+          "assert_matches::",
+          "assert_ne!(…)macro_rules! assert_ne",
+          "async_iter::"
+        ],
+        "diagnosticMs": 877.2804580000229,
+        "diagnostics": [
+          "expected u32, found &'static str"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "mode": "on",
+      "visits": [
+        {
+          "visit": "cold",
+          "endToEndMs": 46787.04324999999,
+          "under30s": false
+        },
+        {
+          "visit": "reload",
+          "endToEndMs": 46678.13351199997,
+          "under30s": false
+        }
+      ],
+      "postCargo": {
+        "completionMs": 562.1813970000367,
+        "completionCount": 12,
+        "completionSample": [
+          "alloc::",
+          "any::",
+          "arch::",
+          "array::",
+          "ascii::",
+          "assert!(…)macro_rules! assert",
+          "assert_eq!(…)macro_rules! assert_eq",
+          "assert_matches::",
+          "assert_ne!(…)macro_rules! assert_ne",
+          "async_iter::"
+        ],
+        "diagnosticMs": 952.1268719999935,
+        "diagnostics": [
+          "expected u32, found &'static str"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "mode": "off",
+      "visits": [
+        {
+          "visit": "cold",
+          "endToEndMs": 64726.061679999984,
+          "under30s": false
+        },
+        {
+          "visit": "reload",
+          "endToEndMs": 63292.60108599998,
+          "under30s": false
+        }
+      ],
+      "postCargo": {
+        "completionMs": 854.4356609999668,
+        "completionCount": 12,
+        "completionSample": [
+          "alloc::",
+          "any::",
+          "arch::",
+          "array::",
+          "ascii::",
+          "assert!(…)macro_rules! assert",
+          "assert_eq!(…)macro_rules! assert_eq",
+          "assert_matches::",
+          "assert_ne!(…)macro_rules! assert_ne",
+          "async_iter::"
+        ],
+        "diagnosticMs": 942.2094010000001,
+        "diagnostics": [
+          "Syntax Error: expected SEMICOLON",
+          "expected u32, found &'static str"
+        ]
+      }
+    }
+  ],
+  "allVisitsUnder30s": false,
+  "releaseGatePassed": false,
+  "limitations": [
+    "Two samples per arm are descriptive only; no statistical non-inferiority claim.",
+    "Dev assembly and diagnostic viewport are not the published baseline.",
+    "Successful command exit status may be unavailable; observed interactions are not release certification.",
+    "Transport identities were verified by the replay harness, not re-fetched by this offline summary."
+  ],
+  "rawCaptureAudits": [
+    {
+      "i": 0,
+      "mode": "off",
+      "runs": [
+        {
+          "name": "initial-compile",
+          "sourceSha256": "5e66deb56231293ef2d7a430bad1f10651eb3513285bb07c241c8a8ac376d9aa",
+          "baselineMarkerCount": 0,
+          "markerAtMs": 4865.5350000000035,
+          "promptAtMs": 5049.7300000000105,
+          "baselineCompiles": 0,
+          "maximumCompiles": 1,
+          "observedRecompile": true,
+          "exitCode": null,
+          "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+        },
+        {
+          "name": "unchanged-rerun",
+          "sourceSha256": "5e66deb56231293ef2d7a430bad1f10651eb3513285bb07c241c8a8ac376d9aa",
+          "baselineMarkerCount": 1,
+          "markerAtMs": 666.6750000000175,
+          "promptAtMs": 693.7300000000105,
+          "baselineCompiles": 1,
+          "maximumCompiles": 1,
+          "observedRecompile": false,
+          "exitCode": null,
+          "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+        },
+        {
+          "name": "edit-rebuild",
+          "sourceSha256": "7a14655656439b12a88757d95a5cfb4663c5ea5187e2fb92570f42d6d0df7b4c",
+          "baselineMarkerCount": 0,
+          "markerAtMs": 1308.734999999986,
+          "promptAtMs": 1373.2749999999942,
+          "baselineCompiles": 1,
+          "maximumCompiles": 2,
+          "observedRecompile": true,
+          "exitCode": null,
+          "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+        },
+        {
+          "name": "edited-unchanged-rerun",
+          "sourceSha256": "7a14655656439b12a88757d95a5cfb4663c5ea5187e2fb92570f42d6d0df7b4c",
+          "baselineMarkerCount": 1,
+          "markerAtMs": 1007.4349999999977,
+          "promptAtMs": 1105.3300000000163,
+          "baselineCompiles": 2,
+          "maximumCompiles": 2,
+          "observedRecompile": false,
+          "exitCode": null,
+          "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "mode": "on",
+      "runs": [
+        {
+          "name": "initial-compile",
+          "sourceSha256": "064338c581a278b1dc60361836b24aed0d1283fcffb087fcbd385c2a9f35b6b0",
+          "baselineMarkerCount": 0,
+          "markerAtMs": 3774.9500000000116,
+          "promptAtMs": 3838.2949999999837,
+          "baselineCompiles": 0,
+          "maximumCompiles": 1,
+          "observedRecompile": true,
+          "exitCode": null,
+          "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+        },
+        {
+          "name": "unchanged-rerun",
+          "sourceSha256": "064338c581a278b1dc60361836b24aed0d1283fcffb087fcbd385c2a9f35b6b0",
+          "baselineMarkerCount": 1,
+          "markerAtMs": 532.4349999999977,
+          "promptAtMs": 576.0200000000186,
+          "baselineCompiles": 1,
+          "maximumCompiles": 1,
+          "observedRecompile": false,
+          "exitCode": null,
+          "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+        },
+        {
+          "name": "edit-rebuild",
+          "sourceSha256": "822a936a634d04ef407bcda05984b291dd100be6e9152e607b0582487383a64d",
+          "baselineMarkerCount": 0,
+          "markerAtMs": 987.5899999999674,
+          "promptAtMs": 1019.4599999999627,
+          "baselineCompiles": 1,
+          "maximumCompiles": 2,
+          "observedRecompile": true,
+          "exitCode": null,
+          "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+        },
+        {
+          "name": "edited-unchanged-rerun",
+          "sourceSha256": "822a936a634d04ef407bcda05984b291dd100be6e9152e607b0582487383a64d",
+          "baselineMarkerCount": 1,
+          "markerAtMs": 243.92499999998836,
+          "promptAtMs": 301.53999999997905,
+          "baselineCompiles": 2,
+          "maximumCompiles": 2,
+          "observedRecompile": false,
+          "exitCode": null,
+          "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "mode": "on",
+      "runs": [
+        {
+          "name": "initial-compile",
+          "sourceSha256": "8f911be1a8933bcbc731833fb000c7be46ceb45549cf842d850fbe3002ed6ef0",
+          "baselineMarkerCount": 0,
+          "markerAtMs": 4291.674999999988,
+          "promptAtMs": 4382.159999999974,
+          "baselineCompiles": 0,
+          "maximumCompiles": 1,
+          "observedRecompile": true,
+          "exitCode": null,
+          "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+        },
+        {
+          "name": "unchanged-rerun",
+          "sourceSha256": "8f911be1a8933bcbc731833fb000c7be46ceb45549cf842d850fbe3002ed6ef0",
+          "baselineMarkerCount": 1,
+          "markerAtMs": 514.5500000000466,
+          "promptAtMs": 561.695000000007,
+          "baselineCompiles": 1,
+          "maximumCompiles": 1,
+          "observedRecompile": false,
+          "exitCode": null,
+          "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+        },
+        {
+          "name": "edit-rebuild",
+          "sourceSha256": "c4082b9e337a47629bb729093a3804e49b3bd616fb3de41659d4f02941460767",
+          "baselineMarkerCount": 0,
+          "markerAtMs": 896.3699999999953,
+          "promptAtMs": 922.0650000000023,
+          "baselineCompiles": 1,
+          "maximumCompiles": 2,
+          "observedRecompile": true,
+          "exitCode": null,
+          "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+        },
+        {
+          "name": "edited-unchanged-rerun",
+          "sourceSha256": "c4082b9e337a47629bb729093a3804e49b3bd616fb3de41659d4f02941460767",
+          "baselineMarkerCount": 1,
+          "markerAtMs": 322.44999999995343,
+          "promptAtMs": 367.15499999996973,
+          "baselineCompiles": 2,
+          "maximumCompiles": 2,
+          "observedRecompile": false,
+          "exitCode": null,
+          "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "mode": "off",
+      "runs": [
+        {
+          "name": "initial-compile",
+          "sourceSha256": "d86475ba75866ea15c6f3f8b9b6b9a9dec6476f3c10958adcd137cc84ff5eab6",
+          "baselineMarkerCount": 0,
+          "markerAtMs": 4969.150000000023,
+          "promptAtMs": 5031.9400000000605,
+          "baselineCompiles": 0,
+          "maximumCompiles": 1,
+          "observedRecompile": true,
+          "exitCode": null,
+          "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+        },
+        {
+          "name": "unchanged-rerun",
+          "sourceSha256": "d86475ba75866ea15c6f3f8b9b6b9a9dec6476f3c10958adcd137cc84ff5eab6",
+          "baselineMarkerCount": 1,
+          "markerAtMs": 623.1149999999907,
+          "promptAtMs": 660.8950000000186,
+          "baselineCompiles": 1,
+          "maximumCompiles": 1,
+          "observedRecompile": false,
+          "exitCode": null,
+          "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+        },
+        {
+          "name": "edit-rebuild",
+          "sourceSha256": "4309cc88c9293c8af377f9306903462b57d0116adb030d0f7ed4ce26f26d467a",
+          "baselineMarkerCount": 0,
+          "markerAtMs": 1410,
+          "promptAtMs": 1486.509999999893,
+          "baselineCompiles": 1,
+          "maximumCompiles": 2,
+          "observedRecompile": true,
+          "exitCode": null,
+          "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+        },
+        {
+          "name": "edited-unchanged-rerun",
+          "sourceSha256": "4309cc88c9293c8af377f9306903462b57d0116adb030d0f7ed4ce26f26d467a",
+          "baselineMarkerCount": 1,
+          "markerAtMs": 1172.109999999986,
+          "promptAtMs": 1254.6649999999208,
+          "baselineCompiles": 2,
+          "maximumCompiles": 2,
+          "observedRecompile": false,
+          "exitCode": null,
+          "scope": "recomputed saved DOM/history evidence; not an independent browser run"
+        }
+      ]
+    }
+  ]
+}
