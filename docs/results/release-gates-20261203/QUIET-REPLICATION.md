@@ -1,0 +1,7 @@
+# Completed common-preparation ABBA replication
+
+2026-12-03 JST. Job bash-9115834a2ee94f8e completed exit0 and collected. Independent command `node scripts/ci/summarize_published_cargo_pair.mjs docs/results/release-gates-20261203/published-source-candidate-abba-quiet` exit0. Raw captures, exact harness snapshots and audited-summary.json retained in that directory. Same source candidate CI46938130534, same local public snapshot, serial ABBA fresh Chrome per visit, HC4/1280x900. Shared visible startup-overlay disappearance and 1s terminal quiet after source edit before timed Cargo click. No private API or artifact mutation.
+
+Initial published median7488.937ms/candidate7418.307ms ratio0.990569; unchanged1094.587/942.437 ratio0.860998. Candidate individual values7956.309/6880.306 initial,475.375/1409.499 unchanged. Do NOT selectively retain earlier faster run: previous43.4%/69.1% savings did not replicate under this preparation. Eachproduct2visits only, no statistical assurance; medians are descriptive, some individualcandidatevisits slower. Separate preparation and machine-time variability cannot be isolated here. Report updated transparently, no pooled estimate.
+
+Only remaining active background job is CI watch bash-3779f68ed4704256 (run46986660946). SourcecandidateCargo comparison/correctness done. Goal still requires actual30s and comparison for any changedfinalartifact. No further baseline replication needed now.
