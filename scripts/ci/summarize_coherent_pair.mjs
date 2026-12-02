@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {validateCoherentPair} from './coherent_pair_identity.mjs';
+import {auditCargoCapture} from './audit_cargo_capture.mjs';
 const names=['initial-compile','unchanged-rerun','edit-rebuild','edited-unchanged-rerun'];
 const positive=n=>assert.ok(Number.isFinite(n)&&n>0,'positive completed duration required');
 function stats(values){values.forEach(positive);const sorted=[...values].sort((a,b)=>a-b);return {samples:values,medianMs:(sorted[0]+sorted[1])/2,minMs:sorted[0],maxMs:sorted[1]};}
@@ -51,7 +52,12 @@ export function summarizeCoherentPair(result){
   allVisitsUnder30s:sessions.every(s=>s.visits.every(v=>v.endToEndMs<=30000)),releaseGatePassed:false,
   limitations:['Two samples per arm are descriptive only; no statistical non-inferiority claim.','Dev assembly and diagnostic viewport are not the published baseline.','Successful command exit status may be unavailable; observed interactions are not release certification.','Transport identities were verified by the replay harness, not re-fetched by this offline summary.']};
 }
+export function auditAndSummarizeCoherentPair(result){
+ const summary=summarizeCoherentPair(result);
+ const rawCaptureAudits=result.sessions.map(s=>({i:s.i,mode:s.mode,runs:auditCargoCapture(s.cargo)}));
+ return {...summary,rawCaptureAudits};
+}
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  const [file]=process.argv.slice(2);if(!file)throw Error('usage: summarize_coherent_pair.mjs result.json');
- console.log(JSON.stringify(summarizeCoherentPair(JSON.parse(await readFile(file,'utf8'))),null,2));
+ console.log(JSON.stringify(auditAndSummarizeCoherentPair(JSON.parse(await readFile(file,'utf8'))),null,2));
 }
