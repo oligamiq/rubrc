@@ -1,0 +1,8 @@
+{
+  "status": "same-source-candidate-confirmed",
+  "candidateRoot": "/home/oligami/projects/rubrc/target/release-gates-20261203/source-candidate-46938130534",
+  "archiveSha256": "3fe09abe8c58bf06cae9c84fb4cf3ad021c7be4f40830b37b98212540cb8cdf4",
+  "oldPair": "published-candidate-abba-dev",
+  "fullCorrectness": "candidate-common-ui-clear",
+  "correction": "Round28 narration incorrectly implied an artifact identity gap. Earlier dev-named comparison already used source CI46938130534, not the older coherent-batching preview. New run is a preparation-policy replication, not first comparison for this candidate."
+}

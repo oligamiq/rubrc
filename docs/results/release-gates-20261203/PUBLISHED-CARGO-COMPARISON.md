@@ -2,6 +2,12 @@
 
 測定: 2026-12-03 JST。集計: scripts/ci/summarize_published_cargo_pair.mjs docs/results/release-gates-20261203/published-candidate-abba-dev（exit0）。候補 source5d5bbcdf14685f34994b634686f34c4635a94750/CI46938130534、測定コード2178ba22。最終リリース受入れではない。
 
+## 同一性についての訂正（round30）
+
+round28の進捗説明で、以前のdev比較とソースビルド候補の間に未解決の同一性の差があると説明したが、これは誤り。元のpair.arms.candidate、4回正しさ測定のroot、231ファイルを照合したCIアーカイブのrootはすべてsource-candidate-46938130534で一致した（comparison-identity-correction.json）。本報告は最初から、起動45.5/45.3秒を測ったソースビルド候補の比較である。quiet準備条件で実行中の新測定は追加検証であり、この候補の初比較ではない。
+
+既存4回測定も有限の時刻・DOM記録順序を追加監査してPASS（candidate-common-ui-clear/reaudit-clock-validation.json）。将来のO3成果物には転用しない。
+
 ## 条件と同一性
 
 - 公開中 https://rubrc.pages.dev/ の実配信83資産を無変更で保存。同じ静的サーバー実装から公開版・候補をローカル配信。公開entry SHA8f5abd14585292f82605c918f518d2cd06897827b6d23b1cd9b186452744bbde、復号core17e8b0d6e94d414d77cb713f8e6a788279961a3cc05f1b67b33ebd628adc3c62。公開ソースcommitは不明。
