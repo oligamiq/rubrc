@@ -80,6 +80,62 @@ fn open_create_existing_exclusive_and_empty_truncate_clock() {
 }
 
 #[test]
+fn coherent_open_matches_pinned_path_resolution_for_regular_workloads() {
+    use wasi_virt_layer::{__private::__self, wasi::file::Wasip1LFSBase};
+    for path in [
+        "fresh",
+        "./fresh",
+        "nested/fresh",
+        "nested/../fresh",
+        "/fresh",
+        "nested//fresh",
+        "file",
+        "nested/../file",
+        "missing/fresh",
+        "nested/./fresh",
+        "fresh/",
+        "fresh/.",
+        "nested/../fresh/.",
+        "",
+        ".",
+        "..",
+        "nested/..",
+    ] {
+        for flags in [
+            0,
+            wasip1::OFLAGS_CREAT,
+            wasip1::OFLAGS_CREAT | wasip1::OFLAGS_EXCL,
+            wasip1::OFLAGS_CREAT | wasip1::OFLAGS_TRUNC,
+        ] {
+            let (baseline, root, _, _) = fixture();
+            let (candidate, root2, _, clock) = fixture();
+            baseline.add_dir(root, "nested").unwrap();
+            candidate.add_dir(root2, "nested").unwrap();
+            let expected = baseline.path_open_raw::<__self>(
+                &root,
+                0,
+                path.as_ptr(),
+                path.len(),
+                flags,
+                !0,
+                !0,
+                0,
+            );
+            let actual = ops::open_file(&candidate, &clock, root2, path.as_bytes(), flags, !0, 100);
+            match (expected, actual) {
+                (Ok(a), Ok(b)) => assert_eq!(
+                    baseline.read_file(a),
+                    candidate.read_file(b),
+                    "path={path},flags={flags}"
+                ),
+                (Err(a), Err(b)) => assert_eq!(a, b, "path={path},flags={flags}"),
+                (a, b) => panic!("path={path},flags={flags}: pinned={a:?},candidate={b:?}"),
+            }
+        }
+    }
+}
+
+#[test]
 fn creation_publishes_timestamp_and_never_overwrites_existing_name() {
     let (fs, root, original, c) = fixture();
     let count = fs.inodes.len();

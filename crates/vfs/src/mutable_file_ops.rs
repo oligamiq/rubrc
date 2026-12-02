@@ -90,6 +90,14 @@ pub(crate) fn open_file<S: StdIO + 'static>(
             return Err(wasip1::ERRNO_NOENT);
         }
         let text = std::str::from_utf8(path).map_err(|_| wasip1::ERRNO_ILSEQ)?;
+        // std::path removes trailing `/.`, unlike the pinned parent resolver.
+        // A missing final special component must not create a regular file.
+        if matches!(
+            text.trim_end_matches('/').rsplit('/').next(),
+            Some("." | ".." | "")
+        ) {
+            return Err(wasip1::ERRNO_NOENT);
+        }
         let path = std::path::Path::new(text);
         let name = path
             .file_name()
