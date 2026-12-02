@@ -1,0 +1,170 @@
+{
+  "scope": "single sequential diagnostic pair, not balanced performance acceptance",
+  "arms": [
+    {
+      "arm": "analyzer-one-thread",
+      "browser": "Chrome/150.0.7871.24",
+      "status": "complete",
+      "errors": [],
+      "visits": [
+        {
+          "visit": "cold",
+          "endToEndMs": 86344.19344999999,
+          "phases": [
+            {
+              "phase": "vfs-starting",
+              "ms": 8735.479999899864,
+              "durationToNextMs": 28382.62999999523
+            },
+            {
+              "phase": "sysroots-loading",
+              "ms": 37118.109999895096,
+              "durationToNextMs": 5248.965000033379
+            },
+            {
+              "phase": "analyzer-initializing",
+              "ms": 42367.074999928474,
+              "durationToNextMs": 750.0099999904633
+            },
+            {
+              "phase": "project-activating",
+              "ms": 43117.08499991894,
+              "durationToNextMs": 39799.955000042915
+            },
+            {
+              "phase": "semantic-warming",
+              "ms": 82917.03999996185,
+              "durationToNextMs": 950.1000000238419
+            },
+            {
+              "phase": "ready",
+              "ms": 83867.1399999857,
+              "durationToNextMs": null
+            }
+          ]
+        },
+        {
+          "visit": "reload",
+          "endToEndMs": 59035.448132000005,
+          "phases": [
+            {
+              "phase": "vfs-starting",
+              "ms": 806.2850000858307,
+              "durationToNextMs": 10071
+            },
+            {
+              "phase": "sysroots-loading",
+              "ms": 10877.28500008583,
+              "durationToNextMs": 4900.009999990463
+            },
+            {
+              "phase": "analyzer-initializing",
+              "ms": 15777.295000076294,
+              "durationToNextMs": 711.2799999713898
+            },
+            {
+              "phase": "project-activating",
+              "ms": 16488.575000047684,
+              "durationToNextMs": 39238.625
+            },
+            {
+              "phase": "semantic-warming",
+              "ms": 55727.200000047684,
+              "durationToNextMs": 1178.2400000095367
+            },
+            {
+              "phase": "ready",
+              "ms": 56905.44000005722,
+              "durationToNextMs": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "analyzer-two-thread-control",
+      "browser": "Chrome/150.0.7871.24",
+      "status": "complete",
+      "errors": [],
+      "visits": [
+        {
+          "visit": "cold",
+          "endToEndMs": 75690.193747,
+          "phases": [
+            {
+              "phase": "vfs-starting",
+              "ms": 9470.745000004768,
+              "durationToNextMs": 12174.834999918938
+            },
+            {
+              "phase": "sysroots-loading",
+              "ms": 21645.579999923706,
+              "durationToNextMs": 5051.405000090599
+            },
+            {
+              "phase": "analyzer-initializing",
+              "ms": 26696.985000014305,
+              "durationToNextMs": 756.4850000143051
+            },
+            {
+              "phase": "project-activating",
+              "ms": 27453.47000002861,
+              "durationToNextMs": 11957.370000004768
+            },
+            {
+              "phase": "semantic-warming",
+              "ms": 39410.84000003338,
+              "durationToNextMs": 30303.924999952316
+            },
+            {
+              "phase": "ready",
+              "ms": 69714.7649999857,
+              "durationToNextMs": null
+            }
+          ]
+        },
+        {
+          "visit": "reload",
+          "endToEndMs": 64397.42893699999,
+          "phases": [
+            {
+              "phase": "vfs-starting",
+              "ms": 3512.4550000429153,
+              "durationToNextMs": 11430.77999997139
+            },
+            {
+              "phase": "sysroots-loading",
+              "ms": 14943.235000014305,
+              "durationToNextMs": 4843.070000052452
+            },
+            {
+              "phase": "analyzer-initializing",
+              "ms": 19786.305000066757,
+              "durationToNextMs": 701.5
+            },
+            {
+              "phase": "project-activating",
+              "ms": 20487.805000066757,
+              "durationToNextMs": 8453.519999980927
+            },
+            {
+              "phase": "semantic-warming",
+              "ms": 28941.325000047684,
+              "durationToNextMs": 28696.324999928474
+            },
+            {
+              "phase": "ready",
+              "ms": 57637.64999997616,
+              "durationToNextMs": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "one-thread bundle modified explicitly, not source-built candidate",
+    "sequential order and one browser per arm; no confidence interval",
+    "same host differs from hosted CI"
+  ]
+}

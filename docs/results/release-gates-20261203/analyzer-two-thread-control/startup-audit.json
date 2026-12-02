@@ -1,0 +1,24 @@
+{
+  "status": "over-budget",
+  "limitMs": 30000,
+  "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+  "releaseAcceptance": false,
+  "visits": [
+    {
+      "visit": "cold",
+      "readyMs": 70273.78207500001,
+      "completionMs": 1620.5472730000038,
+      "diagnosticMs": 402.85144699999364,
+      "endToEndMs": 75690.193747,
+      "withinLimit": false
+    },
+    {
+      "visit": "reload",
+      "readyMs": 58740.10935300001,
+      "completionMs": 2490.9044510000094,
+      "diagnosticMs": 369.6451470000029,
+      "endToEndMs": 64397.42893699999,
+      "withinLimit": false
+    }
+  ]
+}
