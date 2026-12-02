@@ -4,6 +4,7 @@ import {
   type SysrootArchiveMetaResponse,
   validateExactSysrootChunk,
 } from "../../sysroot_protocol.ts";
+import { enableMeasurementTrace } from "../../measurement_trace_policy.ts";
 import { traceVfsHostCall } from "../../vfs_debug_trace.ts";
 import { createChildProcessImports } from "./child_process_import.ts";
 import { createHttpImports } from "./http_import.ts";
@@ -65,7 +66,7 @@ export const custom_instantiate = async (
   },
   onCoreExports?: (exports: WebAssembly.Exports) => void,
 ): Promise<VfsInstance> => {
-  const debugTraceEnabled = import.meta.env?.VITE_RUBRC_LSP_TEST === "1";
+  const debugTraceEnabled = enableMeasurementTrace(import.meta.env?.VITE_RUBRC_LSP_TEST, import.meta.env?.VITE_RUBRC_MEASUREMENT_TRACE);
   let hostCallId = 0;
   const tracedCallUnknownFn = (idx: number, unknown: unknown): unknown => {
     const name =

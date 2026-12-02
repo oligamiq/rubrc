@@ -1,0 +1,190 @@
+{
+  "assets": [
+    {
+      "url": "https://rubrc.pages.dev/assets/vfs.core-G3YEEGQv.wasm.br.json",
+      "status": 200
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/brotli_dec_wasm_bg-Dn-Szc7i.wasm?wasm",
+      "status": 200
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/rust-DdL9SqIa.js",
+      "status": 200
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/vfs.core-G3YEEGQv.wasm.br.part-000",
+      "status": 200
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/vfs.core-G3YEEGQv.wasm.br.part-001",
+      "status": 200
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/vfs.core-G3YEEGQv.wasm.br.part-002",
+      "status": 200
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/brotli_dec_wasm_bg-Dn-Szc7i.wasm?wasm",
+      "status": 304
+    },
+    {
+      "url": "https://oligamiq.github.io/rust_wasm/v0.2.0/wasm32-wasip1.tar.br",
+      "status": 200
+    }
+  ],
+  "signals": [
+    {
+      "type": "log",
+      "text": "[App] Monaco Editor mounted. Starting LSP client..."
+    },
+    {
+      "type": "log",
+      "text": "[LSP Bridge] Creating MessageWriter with input_string_id: 655a139d-83c7-4841-80c6-85b3131b3ee8"
+    },
+    {
+      "type": "log",
+      "text": "[App] LSP connection created."
+    },
+    {
+      "type": "log",
+      "text": "[LSP Bridge] MessageReader listening on ls_id: 2f3b5c6b-3c5a-4586-8a07-5e17a75f3100"
+    },
+    {
+      "type": "log",
+      "text": "[LSP Bridge] Writing message to worker (session LSP): {\"jsonrpc\":\"2.0\",\"id\":0,\"method\":\"initialize\",\"params\":{\"processId\":null,\"clientInfo\":{\"name\":\"Code - OSS\",\"version\":\"1.108.2\"},\"locale\":\"en\",\"rootPath\":null,\"rootUri\":null,\"capabilities\":{\"workspace\":{\"applyEdit\":true,\"workspaceEdit\":{\"documentChanges\":true,\"resourceOperations\":[\"create\",\"rename\",\"delete\"],\"failureHandling\":\"textOnlyTransactional\",\"normalizesLineEndings\":true,\"changeAnnotationSupport\":{\"groupsOnLabel\":true}},\"configuration\":true,\"didChangeWatchedFiles\":{\"dynamicRegistration\":true,\"relativePatternSupport\":true},\"symbol\":{\"dynamicRegistration\":true,\"symbolKind\":{\"valueSet\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26]},\"tagSupport\":{\"valueSet\":[1]},\"resolveSupport\":{\"properties\":[\"location.range\"]}},\"codeLens\":{\"refreshSupport\":true},\"executeCommand\":{\"dynamicRegistration\":true},\"didChangeConfiguration\":{\"dynamicRegistration\":true},\"workspaceFolders\":true,\"foldingRange\":{\"refreshSupport\":true"
+    },
+    {
+      "type": "log",
+      "text": "Sysroot fetch start [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    },
+    {
+      "type": "log",
+      "text": "sysrootGetNextFileMeta returned [object Object]"
+    }
+  ]
+}

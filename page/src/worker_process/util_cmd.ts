@@ -1,3 +1,4 @@
+import { enableMeasurementTrace } from "../measurement_trace_policy.ts";
 import { SharedObject, SharedObjectRef } from "@oligami/shared-object";
 import { WASIFarmAnimal } from "@oligami/browser_wasi_shim-threads";
 import { wasi } from "@bjorn3/browser_wasi_shim";
@@ -479,7 +480,7 @@ async function startUtilityGuest(
     set_end_of_exec: (_end_of_exec: boolean) => Promise<void>;
   }>();
 
-  const debugTraceEnabled = import.meta.env.VITE_RUBRC_LSP_TEST === "1";
+  const debugTraceEnabled = enableMeasurementTrace(import.meta.env.VITE_RUBRC_LSP_TEST, import.meta.env.VITE_RUBRC_MEASUREMENT_TRACE);
   const emitDebugTrace = (chunk: string) => {
     console.debug("[vfs-stall-trace]", chunk);
   };

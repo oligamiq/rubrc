@@ -1,0 +1,13 @@
+import {cp,readFile,writeFile,mkdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {resolve,join} from 'node:path';
+import assert from 'node:assert/strict';
+const [input,output]=process.argv.slice(2);const src=resolve(input),out=resolve(output);assert.notEqual(src,out);
+await mkdir(out);await cp(src,out,{recursive:true});
+const file='assets/index-UPanYOVB.js',path=join(out,file),text=await readFile(path,'utf8');
+const needle='singleProjectInitialization:gV(void 0,r)';assert.equal(text.split(needle).length,2);
+const changed=text.replace(needle,'singleProjectInitialization:gV(`1`,r)');
+await writeFile(path,changed);
+const sha=t=>createHash('sha256').update(t).digest('hex');
+await writeFile(join(out,'__single_init_diagnostic.json'),JSON.stringify({source:src,file,beforeSha256:sha(text),afterSha256:sha(changed),replacement:{before:needle,after:'singleProjectInitialization:gV(`1`,r)'},scope:'exact bundle intervention, not source-build release candidate; underlying core and cache unchanged'},null,2)+'\n');
+console.log(out);

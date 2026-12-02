@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "encoding": "br",
+  "originalFile": "vfs.core-G3YEEGQv.wasm",
+  "originalSize": 384235902,
+  "compressedSize": 55915173,
+  "parts": [
+    {
+      "file": "vfs.core-G3YEEGQv.wasm.br.part-000",
+      "size": 25165824
+    },
+    {
+      "file": "vfs.core-G3YEEGQv.wasm.br.part-001",
+      "size": 25165824
+    },
+    {
+      "file": "vfs.core-G3YEEGQv.wasm.br.part-002",
+      "size": 5583525
+    }
+  ]
+}
