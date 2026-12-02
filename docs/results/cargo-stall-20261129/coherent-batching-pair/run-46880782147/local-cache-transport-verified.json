@@ -1,0 +1,13 @@
+{
+  "off": {
+    "hash": "d3b36a123e37e871d7d4671b1e7cac11c594612d52f8f84aab5513924fcacfbb",
+    "size": 34545186,
+    "parts": 2
+  },
+  "on": {
+    "hash": "2b17ba1f380a853a24098f4f2ee52935e42ad3aafcd9437c1439bb6c5287bcec",
+    "size": 34545186,
+    "parts": 2
+  },
+  "scope": "Local cache transport integrity and correspondence to each build; not semantic equivalence or runtime cache-hit proof."
+}
