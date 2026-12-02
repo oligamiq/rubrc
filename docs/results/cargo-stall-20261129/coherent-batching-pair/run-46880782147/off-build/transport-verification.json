@@ -1,0 +1,32 @@
+{
+  "manifest": "/home/runner/work/rubrc/rubrc/rubrc/page/dist/assets/vfs.core-63e91da4c67ee0c8706cf4724a2265a8bd912372a81248fe23af49e37a7a7544.wasm.br.json",
+  "parts": [
+    {
+      "file": "vfs.core-63e91da4c67ee0c8706cf4724a2265a8bd912372a81248fe23af49e37a7a7544.wasm.br.part-000",
+      "size": 25165824
+    },
+    {
+      "file": "vfs.core-63e91da4c67ee0c8706cf4724a2265a8bd912372a81248fe23af49e37a7a7544.wasm.br.part-001",
+      "size": 25165824
+    },
+    {
+      "file": "vfs.core-63e91da4c67ee0c8706cf4724a2265a8bd912372a81248fe23af49e37a7a7544.wasm.br.part-002",
+      "size": 25165824
+    },
+    {
+      "file": "vfs.core-63e91da4c67ee0c8706cf4724a2265a8bd912372a81248fe23af49e37a7a7544.wasm.br.part-003",
+      "size": 25165824
+    },
+    {
+      "file": "vfs.core-63e91da4c67ee0c8706cf4724a2265a8bd912372a81248fe23af49e37a7a7544.wasm.br.part-004",
+      "size": 2255790
+    }
+  ],
+  "compressedSize": 102919086,
+  "compressedSha256": "b1c88d6a41603cf8fd839b7307bb80218f6d0b53320661a6508b7245ecb3ffa8",
+  "decodedSize": 469333340,
+  "decodedSha256": "63e91da4c67ee0c8706cf4724a2265a8bd912372a81248fe23af49e37a7a7544",
+  "raw": null,
+  "verifiedAt": "2026-12-02T12:41:06.866Z",
+  "scope": "read-only loader transport identity; not runtime or release acceptance"
+}
