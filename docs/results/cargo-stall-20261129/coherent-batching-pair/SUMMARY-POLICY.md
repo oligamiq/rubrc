@@ -1,0 +1,9 @@
+# Pre-specified descriptive summary policy
+
+2026-12-02 JST, runningexperiment46880782147 source8d384abb. Addedoffline summarize_coherent_pair.mjs AFTERlaunch; doesnotchangebuild/replayorreplaceevidence. No resultsavailablewhenpolicywritten.
+
+RequirecompleteOFF/ON/ON/OFF,matchedidentity, samebrowser+viewport,noerrors,2successfulcold/reloadeditorvisits/session,4successfulCargoworkloads/sessionwithVFSack,freshmarker,prompt,run→idle,samegeneration,expectedcompilepatterntrue/false/true/false,unchangedmodelversions+sourcehash,editmodelincrement,livepostCargoeditor. Failures/timeoutsarenotnumericcompletiontimes; missingarm/evidencecausessummaryfailure ratherthanexcludedfastsample. No claimsuccessfulstructuredexitifnull.
+
+Report2samples/arm for eachworkload withmedian(arithmeticmidpointfortwo),min/max andON/OFFmedianratio. No p-values/noninferiority/releasepass. Reportall8actualeditorvisitdurationsandunder30s individually, pluspostCargohealth. Force releaseGatePassed=falseevenifvisitsunder30becausepublishedbaselineabsent. OnlineharnessverifiedBrotliparts; offlinesummaryvalidatesrecordedidentitynotnetworkbytes.
+
+Tests: node --test scripts/ci/summarize_coherent_pair_test.mjs scripts/ci/coherent_pair_identity_test.mjs PASS, summary-tests.log. Syntheticfixturesonly, notperformanceevidence. Rejectincomplete/order/browser/errors/posteditor/missingack/sourcechanged/timeout/nonfinite/recompilingcachedruns. Nextuseonactualdownloadedresult.jsonafterCIcompletes. Do notcancelrunningCIjusttoincludeofflineutility.
