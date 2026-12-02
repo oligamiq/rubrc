@@ -1,0 +1,7 @@
+{
+  "archiveSha256": "9dedb446db663fca9e2b38f811f8abc81b15522bff4031a1f58be7df51da5d32",
+  "sourceSha": "8d384abbe649e14d4d03be0695be4d4a1d32b74b",
+  "decodedSha256": "63e91da4c67ee0c8706cf4724a2265a8bd912372a81248fe23af49e37a7a7544",
+  "decodedSize": 469333340,
+  "scope": "expected CI identities before independent download verification"
+}
