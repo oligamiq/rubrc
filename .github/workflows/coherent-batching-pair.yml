@@ -1,0 +1,151 @@
+name: Private coherent-clock batching diagnostic
+on:
+  workflow_call:
+    inputs:
+      gate_run:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+env:
+  RA_TOOLCHAIN: nightly-2026-09-13
+  RUSTUP_TOOLCHAIN: nightly-2026-09-13
+  CARGO_BUILD_JOBS: '2'
+  CARGO_INCREMENTAL: '0'
+  BINARYEN_CORES: '2'
+  PUPPETEER_SKIP_DOWNLOAD: 'true'
+  VFS_CORE_OPT_LEVEL: none
+  ACTUAL_VFS_CORE_OPT_LEVEL: none
+  CORE_OPT_FAILED: '0'
+  RUBRC_VFS_INITIAL_HEAP_BYTES: '536870912'
+  RUBRC_CARGO_LIFECYCLE_FEATURES: rustc-worker-entry-reset,mutable-file-clock
+defaults:
+  run:
+    shell: bash
+    working-directory: rubrc
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        batching: ['off', 'on']
+    env:
+      RUBRC_MEMORY_LOCK_MODE: batching-${{ matrix.batching }}
+      WVL_MEMORY_LOCK_BATCHING: ${{ matrix.batching }}
+    steps:
+      - name: Checkout exact common source
+        working-directory: ${{ github.workspace }}
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --no-tags --depth=1 origin "$SOURCE_SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+      - uses: ./rubrc/.github/actions/stdlib-cache-setup
+      - name: Verify pinned gate and harness
+        id: pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GATE_RUN: ${{ inputs.gate_run }}
+        run: |
+          [[ "$GATE_RUN" =~ ^[1-9][0-9]{7,14}$ ]]
+          mkdir -p ci-logs
+          gh api "repos/oligamiq/wasi_virt_layer/actions/runs/$GATE_RUN" > ci-logs/wvl-gate.json
+          node scripts/ci/wvl_experiment.mjs gate .github/stdlib-cache-wvl-revision ci-logs/wvl-gate.json
+          node --test scripts/ci/coherent_pair_identity_test.mjs scripts/ci/verify_core_transport_test.mjs scripts/ci/measure_cargo_interactions_test.mjs
+          printf 'revision=%s\n' "$(<.github/stdlib-cache-wvl-revision)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: oligamiq/wasi_virt_layer
+          ref: ${{ steps.pin.outputs.revision }}
+          path: wasi_virt_layer
+          persist-credentials: false
+      - name: Resolve same waiter-aware lock for both arms
+        run: node scripts/ci/wvl_experiment.mjs configure ../wasi_virt_layer "$RUBRC_MEMORY_LOCK_MODE"
+      - name: Install pinned build tools
+        run: bash scripts/ci/stdlib_cache.sh tools 2>&1 | tee ci-logs/tools.log
+      - name: Build immutable CLI
+        run: |
+          cargo build --locked --release --manifest-path ../wasi_virt_layer/Cargo.toml -p wasi_virt_layer-cli
+          printf '%s\n' "$GITHUB_WORKSPACE/wasi_virt_layer/target/release" >> "$GITHUB_PATH"
+      - name: Test common candidate with waiter-aware lock
+        run: cargo test -p vfs --lib --features "$RUBRC_CARGO_LIFECYCLE_FEATURES,waiter-aware-memory-lock" 2>&1 | tee ci-logs/native.log
+      - name: Build dev core and same-module cache
+        run: bash scripts/ci/stdlib_cache.sh build 2>&1 | tee ci-logs/build.log
+      - name: Verify actual lowering and transported core identity
+        run: |
+          node scripts/ci/package_coherent_pair.mjs "$WVL_MEMORY_LOCK_BATCHING"
+          tar -czf "$RUNNER_TEMP/preview.tar.gz" -C page/dist .
+          sha256sum "$RUNNER_TEMP/preview.tar.gz" > ci-logs/preview-sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coherent-preview-${{ matrix.batching }}
+          path: ${{ runner.temp }}/preview.tar.gz
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coherent-build-evidence-${{ matrix.batching }}
+          path: rubrc/ci-logs
+          retention-days: 30
+  replay:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout exact measurement harness
+        working-directory: ${{ github.workspace }}
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --no-tags --depth=1 origin "$SOURCE_SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.1
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: coherent-preview-off
+          path: preview-off
+      - uses: actions/download-artifact@v4
+        with:
+          name: coherent-preview-on
+          path: preview-on
+      - name: Prepare isolated previews
+        run: |
+          for mode in off on; do
+            mkdir -p "target/coherent-pair/$mode"
+            tar -xzf "../preview-$mode/preview.tar.gz" -C "target/coherent-pair/$mode"
+          done
+          bun install --frozen-lockfile
+          bunx puppeteer browsers install chrome
+          mkdir -p ci-logs
+      - name: Same-runner A-B-B-A Cargo and editor diagnostic
+        env:
+          RUBRC_COHERENT_BATCHING_PAIR: '1'
+          RUBRC_MEASURE_CARGO: '1'
+          RUBRC_CARGO_DEBUG_PROMPT: '1'
+          RUBRC_DIAGNOSTIC_VIEWPORT_HEIGHT: '12000'
+          RUBRC_CARGO_REPEAT_AFTER_EDIT: '1'
+          RUBRC_CARGO_REQUIRE_CACHED: '1'
+          RUBRC_POST_CARGO_EDITOR: '1'
+        run: node scripts/ci/measure_frontend_pair.mjs target/coherent-pair ci-logs/coherent-paired
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coherent-paired-evidence
+          path: rubrc/ci-logs
+          retention-days: 30
