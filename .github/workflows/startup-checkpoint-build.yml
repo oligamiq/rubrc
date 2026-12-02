@@ -1,0 +1,106 @@
+name: Checkpointed private startup candidate
+on:
+  workflow_call:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  identity:
+    runs-on: ubuntu-24.04
+    outputs:
+      source: ${{ steps.identity.outputs.source }}
+      wvl: ${{ steps.identity.outputs.wvl }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: identity
+        shell: bash
+        run: |
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          wvl=$(<.github/stdlib-cache-wvl-revision)
+          [[ "$wvl" =~ ^[a-f0-9]{40}$ ]]
+          printf 'source=%s\nwvl=%s\n' "$GITHUB_SHA" "$wvl" >> "$GITHUB_OUTPUT"
+  seed:
+    needs: identity
+    uses: ./.github/workflows/memory-lock-build.yml
+    with:
+      mode: batching-on
+      phase: seed
+      miss_budget: '8'
+      source_sha: ${{ needs.identity.outputs.source }}
+      wvl_revision: ${{ needs.identity.outputs.wvl }}
+      startup_candidate: true
+  lower:
+    needs: [identity, seed]
+    uses: ./.github/workflows/memory-lock-build.yml
+    with:
+      mode: batching-on
+      phase: lower
+      restore_phase: seed
+      miss_budget: '1'
+      source_sha: ${{ needs.identity.outputs.source }}
+      wvl_revision: ${{ needs.identity.outputs.wvl }}
+      startup_candidate: true
+  component:
+    needs: [identity, lower]
+    uses: ./.github/workflows/memory-lock-build.yml
+    with:
+      mode: batching-on
+      phase: component
+      restore_phase: lower
+      miss_budget: '1'
+      source_sha: ${{ needs.identity.outputs.source }}
+      wvl_revision: ${{ needs.identity.outputs.wvl }}
+      startup_candidate: true
+  finish:
+    needs: [identity, component]
+    uses: ./.github/workflows/memory-lock-build.yml
+    with:
+      mode: batching-on
+      phase: finish
+      restore_phase: component
+      miss_budget: unlimited
+      source_sha: ${{ needs.identity.outputs.source }}
+      wvl_revision: ${{ needs.identity.outputs.wvl }}
+      startup_candidate: true
+  measure:
+    needs: finish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: lock-preview-batching-on
+          path: preview-archive
+      - name: Verify archive and measure actual editor readiness
+        shell: bash
+        run: |
+          mkdir -p ci-logs preview
+          sha256sum preview-archive/preview.tar.gz > ci-logs/downloaded-preview-sha256.txt
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile} from 'node:fs/promises';
+          const expected=(await readFile('preview-archive/preview-sha256.txt','utf8')).trim().split(/\s+/)[0];
+          const actual=(await readFile('ci-logs/downloaded-preview-sha256.txt','utf8')).trim().split(/\s+/)[0];
+          assert.match(expected,/^[a-f0-9]{64}$/);assert.equal(actual,expected);
+          JS
+          tar -xzf preview-archive/preview.tar.gz -C preview
+          bun install --frozen-lockfile
+          bunx puppeteer browsers install chrome
+          node scripts/ci/measure_startup_diagnostic.mjs preview ci-logs/startup
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checkpoint-startup-measurements
+          path: ci-logs
+          retention-days: 30

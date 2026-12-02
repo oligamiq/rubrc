@@ -21,6 +21,9 @@ on:
       source_sha:
         type: string
         required: true
+      startup_candidate:
+        type: boolean
+        default: false
       restore_run:
         type: string
         default: ""
@@ -51,6 +54,10 @@ env:
   WVL_MEMORY_LOCK_BATCHING: ${{ inputs.mode == 'batching-on' && 'on' || 'off' }}
   RUBRC_OPTIMIZER_CACHE_DIR: ${{ github.workspace }}/.optimizer-checkpoints
   RUBRC_OPTIMIZER_MISS_BUDGET: ${{ inputs.miss_budget }}
+  RUBRC_CARGO_LIFECYCLE_FEATURES: ${{ inputs.startup_candidate && 'rustc-worker-entry-reset,mutable-file-clock' || '' }}
+  RUBRC_SYSROOT_READ_COALESCING: ${{ inputs.startup_candidate && '1' || '0' }}
+  VITE_RUBRC_MEASUREMENT_TRACE: ${{ inputs.startup_candidate && '0' || '1' }}
+  VITE_RUBRC_RA_SINGLE_PROJECT_INIT: ${{ inputs.startup_candidate && '1' || '0' }}
   RUBRC_BUILD_PHASE: ${{ inputs.phase }}
   RUBRC_BUILD_SOURCE_SHA: ${{ inputs.source_sha }}
 defaults:
