@@ -1,0 +1,7 @@
+# Semantic remaining cost localized, no acceptance shortcuts
+
+2026-12-03 JST. Profilebash-4a16332ee44a4a93completedexit0,23targets,noerrors,25.744sinstrumentedsemanticinterval. Coredecoded/hashverified3a4bd9a5..., non-executableslicedfunctions+wasm-toolsdisassemblyverified. Aggregateworker15function1694acquire8.732s/1699release6.852s sampleweights;manyotherworkers280437atomicwait,NOTCPUspincost. SEMANTIC-PROFILE.mdfullfindings/caveats. Rawprofiles+compactdisasm+scriptscommitted/pushed58893889. Nobaseline/coremutation.
+
+Broadglob /home/oligami/projects timedout; nofilesinspectedfromthatoperation. No needretrybroadglob. Existinglocalexactcore sufficientforhotfunctionmapping.
+
+CheckpointCI46986660946watchbash-3779f68ed4704256onlyactivejob. Needcollectcompletion/evidence, O3mayinlinehelpers; donotclaim15.58sremovableor30sachieved. Nextsourceoptimizationifneededmustpreservelocksemanticsandreadiness, no independentmemoryrewrite. CurrentdevCargoABBAalreadyaudited. Goalactive.

@@ -1,6 +1,15 @@
-import {readFile,writeFile} from 'node:fs/promises';
-import {join,resolve} from 'node:path';
-const dir=resolve(process.argv[2]);const r=JSON.parse(await readFile(join(dir,'result.json'),'utf8'));
-const output={scope:'CDP sampling attribution, not CPU utilization; blocking Wasm waits may retain sampled frames',elapsedMs:r.endState.ms-r.startState.ms,errors:r.errors,workers:[]};
-for(const t of r.targets){const p=JSON.parse(await readFile(join(dir,`worker-${t.id}.cpuprofile`),'utf8'));const nodes=new Map(p.nodes.map(n=>[n.id,n]));const parent=new Map();for(const n of p.nodes)for(const c of n.children??[])parent.set(c,n.id);const totals=new Map();for(let i=0;i<(p.samples??[]).length;i++){const frame=nodes.get(p.samples[i]).callFrame;const key=frame.functionName;totals.set(key,(totals.get(key)??0)+(p.timeDeltas?.[i]??0));}const hottest=t.hot[0];const stack=[];for(let id=hottest?.id;id!==undefined;id=parent.get(id))stack.push(nodes.get(id).callFrame.functionName);output.workers.push({id:t.id,url:t.url,samples:t.samples,topFrames:[...totals].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([functionName,microseconds])=>({functionName,microseconds})),hottestStack:stack});}
-await writeFile(join(dir,'summary.json'),JSON.stringify(output,null,2)+'\n');console.log(JSON.stringify(output.workers.map(x=>({id:x.id,top:x.topFrames.slice(0,3),stack:x.hottestStack})),null,2));
+import {readFile, writeFile} from 'node:fs/promises';
+import {join, resolve} from 'node:path';
+import {summarizeCpuSamples} from './semantic_profile_summary.mjs';
+const dir = resolve(process.argv[2]);
+const r = JSON.parse(await readFile(join(dir, 'result.json'), 'utf8'));
+const output = {
+  scope: 'CDP sampling attribution, not CPU utilization; blocking Wasm waits may retain sampled frames',
+  elapsedMs: r.endState.ms - r.startState.ms, errors: r.errors, workers: [],
+};
+for (const target of r.targets) {
+  const profile = JSON.parse(await readFile(join(dir, `worker-${target.id}.cpuprofile`), 'utf8'));
+  output.workers.push({id: target.id, url: target.url, ...summarizeCpuSamples(profile)});
+}
+await writeFile(join(dir, 'summary-v2.json'), JSON.stringify(output, null, 2) + '\n');
+console.log(JSON.stringify(output.workers.map(worker => ({id: worker.id, samples: worker.samples, top: worker.topFrames.slice(0, 3)})), null, 2));

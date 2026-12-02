@@ -1,0 +1,9 @@
+# Strengthened acceptance audit and profile validation while checkpoint build runs
+
+2026-12-03 JST. No newruntimecandidateyet. Existingcheckpointwatchbash-3779f68ed4704256stillactiveCI46986660946(seedstep). Didnotpollsamejoboutputorredispatch. Readpinnedbatchingallowlistonly:noWVLchanges. Existing64opbound/boundariespreventcalls/atomics/globals/trappingnonmemoryinstructionscrossinglock; donotexpandbasedonprofilealone.
+
+Added independentlytestableaudit_startup_gate.mjs: requirescompletedcold+reload,realstdcompletion,actualtypeerrordiagnostic,freshdiagnostic/inlayversion,consistentclockboundsandendToEnd<=30000. Readyflagaloneinsufficient. Currentdevcaptureaudits explicitlyover-budget(source-candidate-startup-audit.json). CLIreturns2foroverbudgettoavoidfalsegreen. No automaticreleaseacceptance.
+
+Profileaggregatorrefactoredtotestablesemantic_profile_summary.mjs; keys(scriptId,url,functionName,line,column),notfunctionNamealone;rejectunknownnodes,badweights,lengthmismatch,duplicateIDs. Newsummary-v2.jsonpreservesoldsummary. Worker15lockweightsunchanged8.732+6.852s/~60.26%sampleweight,notCPUcounters/removablecost. Tests6PASScombinedround22-gate-tests.log;profile-only3PASS. Archiveproducerhash3fe09abe...matchedlocalpreviewarchive.
+
+Nextcollectcheckpointprogress/completionandartifacts; runstrictstartupgateonnewsourcecandidate thenrepeatpublishedCargo iffinalcandidatechanges. Newaudit/profilecodeuncommitted. OnlyactivejobCIwatch. Goalnotcomplete.
