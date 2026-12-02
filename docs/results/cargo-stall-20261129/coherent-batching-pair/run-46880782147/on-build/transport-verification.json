@@ -1,0 +1,28 @@
+{
+  "manifest": "/home/runner/work/rubrc/rubrc/rubrc/page/dist/assets/vfs.core-8fac4d3cd459a286ab1098bf525857eb0277dfd5c382107e047249acb277728c.wasm.br.json",
+  "parts": [
+    {
+      "file": "vfs.core-8fac4d3cd459a286ab1098bf525857eb0277dfd5c382107e047249acb277728c.wasm.br.part-000",
+      "size": 25165824
+    },
+    {
+      "file": "vfs.core-8fac4d3cd459a286ab1098bf525857eb0277dfd5c382107e047249acb277728c.wasm.br.part-001",
+      "size": 25165824
+    },
+    {
+      "file": "vfs.core-8fac4d3cd459a286ab1098bf525857eb0277dfd5c382107e047249acb277728c.wasm.br.part-002",
+      "size": 25165824
+    },
+    {
+      "file": "vfs.core-8fac4d3cd459a286ab1098bf525857eb0277dfd5c382107e047249acb277728c.wasm.br.part-003",
+      "size": 23978359
+    }
+  ],
+  "compressedSize": 99475831,
+  "compressedSha256": "bf601ad7a6afa83b2e9206c1e9b8a84630302db62e3952ceb1b293be41068180",
+  "decodedSize": 403548772,
+  "decodedSha256": "8fac4d3cd459a286ab1098bf525857eb0277dfd5c382107e047249acb277728c",
+  "raw": null,
+  "verifiedAt": "2026-12-02T12:57:53.293Z",
+  "scope": "read-only loader transport identity; not runtime or release acceptance"
+}

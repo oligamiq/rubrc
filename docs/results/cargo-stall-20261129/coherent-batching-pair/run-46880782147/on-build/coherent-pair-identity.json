@@ -1,0 +1,19 @@
+{
+  "sourceSha": "8d384abbe649e14d4d03be0695be4d4a1d32b74b",
+  "wvlRevision": "77f45543eb976e4e7843e78fcd67bd837acac6bd",
+  "analyzerSha": "07e8d30e340e504655ebace245a8df17f7f91fbf",
+  "features": "rustc-worker-entry-reset,mutable-file-clock",
+  "lockMode": "waiter-aware",
+  "batching": "on",
+  "assembly": "dev",
+  "heapBytes": 536870912,
+  "finalCoreOptimization": "none",
+  "decodedSha256": "8fac4d3cd459a286ab1098bf525857eb0277dfd5c382107e047249acb277728c",
+  "batchingEvidence": {
+    "acquires": 4460930,
+    "elidedAcquires": 6661262,
+    "enabled": true,
+    "maxBatchOperators": 64,
+    "scalarAccesses": 11122192
+  }
+}
