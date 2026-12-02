@@ -11,6 +11,10 @@ export function auditCargoCapture(cargo){
  assert.equal(cargo.runs.length,4);
  const generation=cargo.environment.runtime.generation;
  return cargo.runs.map((run,index)=>{
+  if(run.normalizeDebugPrompt !== undefined){
+   assert.equal(typeof run.normalizeDebugPrompt,'boolean','invalid prompt normalization policy');
+   assert.equal(run.normalizeDebugPrompt,cargo.configuration.allowDebugPrompt,'prompt policy differs from explicit configuration');
+  }
   const expected=cargoWorkload(cargo.configuration.token,index>=2);
   assert.equal(run.sourceSha256,expected.sha256);
   assert.equal(run.marker,expected.marker);
