@@ -1,0 +1,11 @@
+✔ accept seed and exact restored lower continuation (1.296357ms)
+✔ reject incomplete prefix, repeated keys, wrong continuation and altered outputs (2.486484ms)
+✔ reject unknown phase and wrong miss budget (0.303211ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68.186498
