@@ -1,0 +1,11 @@
+# Verify batching really exists in semantic hot functions
+
+2026-12-03 JST. CI46986660946 stillseed/buildinprogress, identitysuccess. Existingwatchbash-3779f68ed4704256remainssoleactivebackgroundjob. No redispatch/duplicatebuild.
+
+Objective: determinewhetherprofiledread-lockoverheadmeansbatchingmissingversusconservativeboundaries. ReadpinnedWVLpassonly; no modifications. MAX_BATCH_OPERATORS64 bounds ORIGINALoperators, notnumberofaccesses. Passreleasesbeforecalls/control/atomics/globals/unknownortrappingbridges.
+
+Procedure: extract_wasm_functions.py target/release-gates-20261203/source-decoded.wasm semantic-cpu-profile/active-functions.wasm 257843 255107 245177 256273 255110 256939 256817 250656; wasm-tools print; summarize_lock_regions.py. ExactoriginalcoreSHArecordedactive-functions.json. Rawnon-executableslice+fullWATlocal,compactactive-functions-excerpt.watandactive-lock-regions.jsondurable.
+
+Function257843showsseveralscalarsstoreswithinone1694→1699pair, so batchingpresent. Scalarchecks/controlandatomicexchangeareseparatelylocked.8selectedfunctions1612emittedlockregions,1001singlecountedaccess(~62.1%). Classifiercountsscalarload/storeandatomicoperators; SIMD/bulknotcounted,zerosdonotproveemptylock. Nounknowncallswithinregionsobserved(basehelper271excluded). Thisisstaticoccurrencecount,NOTdynamicfrequency/CPUtime/safetyproof. Raising64boundnotjustifiedfromthisevidencebecausemanyboundariesnotbudget. KeepcurrentsemanticsuntilO3result.
+
+3classifiertestsPASS(round26-region-tests.log): groupedscalar/atomic,unbalancedfailclosed,unknowncallreport. Nolockelision/independentmemory/defaultchanges. Goal30sunmet;Cargoauditedcurrentdevnotfinaloptimizedcandidate.
