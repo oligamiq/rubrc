@@ -1,0 +1,7 @@
+# Binary-level common input check
+
+2026-12-02 JST, actualbuildsource8d384abb. Comparedbothartifact-sha256.txt, notjustGitmetadata: analyzer,rustc,Cargo,LLVM guestWasmhashesallidentical. Differentmergedcorehashesexpectedfrombatching. guest-binary-pair-audit.json containsallhashes. Pythonassertsall4guestequalityandcoreinequalityPASS.
+
+std.salsa hashesdiffer. Eacharmgeneratescacheusingitsownbundledcore; don'treplaceonecachewithotherorclaimcachebytesidentical. ONbuild.log confirms generate-std-cache anddownloadusingbundledanalyzer (34545186bytes). Hashdifferencealonecannotestablishsemanticcorruptionnoritsabsence. Actualbrowsercacheconsumption/editorstartup+postCargohealthremainrequired. OfflineguestchecksumcomparisonisCIevidenceaudit,notlocalrawguestrebuild.
+
+No CIchange/newmeasurements; ONpreviewdownloadbash-252c51bdc9b541ffongoing; fullCIwatchbash-039becbdc0464a71awaitscompletion. No repeatedmonitorpoll thisstep.
