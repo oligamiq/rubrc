@@ -12,6 +12,10 @@ export function auditPublicUiCargo(r,{scope='full'}={}){
  const normalize=x=>x.replace(/ \[vfs-shell-debug\] prompt:return tid=ThreadId\(\d+\)$/,'');
  for(const [i,row] of (prefixOnly?r.runs.slice(0,2):r.runs).entries()){
   assert.equal(row.i,i);assert.equal(row.status,'observed');assert.ok(!row.error&&!row.captureError);assert.equal(row.exitCode,null);
+  assert.ok(Number.isFinite(row.elapsedMs)&&row.elapsedMs>0,'invalid elapsed duration');
+  assert.ok(Number.isFinite(row.browserStartMs)&&row.browserStartMs>=0,'invalid browser clock');
+  assert.ok(Array.isArray(row.snapshots)&&row.snapshots.length>0,'missing snapshots');
+  assert.ok(row.snapshots.every((s,j)=>Number.isFinite(s.atMs)&&typeof s.text==='string'&&(j===0||s.atMs>=row.snapshots[j-1].atMs)),'invalid or nonmonotonic snapshots');
   const work=row.workload;assert.equal(createHash('sha256').update(work.source).digest('hex'),work.sha256);
   const prior=i%2===0?row:r.runs[i-1];assert.equal(prior.sourceRoundtrip?.source.replaceAll('\r\n','\n'),work.source);
   const base=row.baseline.split('\n'),baseCount=base.filter(x=>x.trim()===work.marker).length;assert.equal(baseCount,row.baselineCount);

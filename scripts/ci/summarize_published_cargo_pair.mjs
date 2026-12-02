@@ -24,7 +24,7 @@ export async function summarizePair(dir){
   const visitDir=join(dir,`${index+1}-${arm}`),capture=JSON.parse(await readFile(join(visitDir,'result.json'),'utf8'));
   assert.equal(capture.runCount,2);assert.equal(capture.runs.length,2);
   const audit=auditPublicUiCargo(capture,{scope:'initial-and-unchanged'});
-  const env={browser:capture.browser,viewport:capture.viewport,hardwareConcurrencyHint:capture.hardwareConcurrencyHint,promptPolicy:capture.promptPolicy};
+  const env={browser:capture.browser,viewport:capture.viewport,hardwareConcurrencyHint:capture.hardwareConcurrencyHint,promptPolicy:capture.promptPolicy,preparationPolicy:capture.preparationPolicy??'legacy target-and-clear barriers'};
   if(environment)assert.deepEqual(env,environment);else environment=env;
   if(files)assert.deepEqual(capture.harnessFiles,files);else files=capture.harnessFiles;
   assert.ok(files?.length===3);

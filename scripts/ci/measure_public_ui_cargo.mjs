@@ -33,9 +33,21 @@ try{
  await page.click('.xterm-helper-textarea');await page.keyboard.type(`echo ${barrier}`,{delay:2});await page.keyboard.press('Enter');
  await page.waitForFunction(({barrier,pattern})=>{const lines=[...document.querySelectorAll('.xterm-rows>div')].map(x=>x.textContent.replace(/\u00a0/g,' ').trimEnd());const i=lines.findLastIndex(x=>x===barrier);return i>=0&&lines.slice(i+1).some(x=>new RegExp(pattern).test(x));},{timeout:180000},{barrier,pattern:promptSource});
  r.targetAfter=await terminal();
+ // Use only visible UI in both arms; exclude startup activity from Cargo timing.
+ await page.waitForFunction(()=>![...document.querySelectorAll('span')].some(x=>x.textContent==='Starting rust-analyzer'),{timeout:300000});
+ r.preparationPolicy='target barrier, no visible Starting rust-analyzer overlay, then 1000ms terminal quiet after source changes';
  for(let i=0;i<r.runCount;i++){
   const work=cargoWorkload(r.token,i>=2),row={i,kind:['initial','unchanged','edited','edited-unchanged'][i],workload:work,exitCode:null,snapshots:[]};r.runs.push(row);
-  if(i===0||i===2)row.sourceRoundtrip=await replaceAndVerifyEditorSource(page,work.source);
+  if(i===0||i===2){
+   row.sourceRoundtrip=await replaceAndVerifyEditorSource(page,work.source);
+   row.preparationQuietMs=await page.evaluate(()=>new Promise((resolve,reject)=>{
+    const start=performance.now();let quiet,deadline;const node=document.querySelector('.xterm-rows');
+    const finish=()=>{observer.disconnect();clearTimeout(deadline);resolve(performance.now()-start);};
+    const observer=new MutationObserver(()=>{clearTimeout(quiet);quiet=setTimeout(finish,1000);});
+    observer.observe(node,{subtree:true,childList:true,characterData:true});quiet=setTimeout(finish,1000);
+    deadline=setTimeout(()=>{observer.disconnect();clearTimeout(quiet);reject(Error('terminal did not become quiet before measurement'));},30000);
+   }));
+  }
   // Flush rendered history through the ordinary shell before each timed run.
   // Otherwise an old marker can scroll out while a new one arrives, leaving count=1.
   await page.click('.xterm-helper-textarea');await page.keyboard.type('clear',{delay:1});await page.keyboard.press('Enter');

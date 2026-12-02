@@ -10,6 +10,9 @@ test('prefix audit cannot turn failed edits into full acceptance',()=>{
  r.runs[0].captureError='capture limit';assert.throws(()=>auditPublicUiCargo(r,{scope:'initial-and-unchanged'}));
 });
 test('accept complete four-run UI evidence',()=>assert.equal(auditPublicUiCargo(capture()).status,'pass'));
+test('reject invalid elapsed clocks and reordered snapshots',()=>{
+ for(const mutate of [r=>r.runs[0].elapsedMs=-1,r=>r.runs[0].elapsedMs=NaN,r=>r.runs[0].browserStartMs=Infinity,r=>r.runs[0].snapshots.push({atMs:109,text:'/ $'})]){const r=capture();mutate(r);assert.throws(()=>auditPublicUiCargo(r));}
+});
 test('reject stale marker, wrong prompt, altered source, extra compilation and missing run',()=>{
  for(const mutate of [r=>r.runs[0].snapshots[0].atMs=99,r=>r.runs[0].snapshots[0].text=r.runs[0].snapshots[0].text.replace(/\/ \$$/,'/other $'),r=>r.runs[0].sourceRoundtrip.source+='}',r=>r.runs[1].snapshots[0].text+='\n   Compiling main v0.1.0',r=>r.runs.pop()]){const r=capture();mutate(r);assert.throws(()=>auditPublicUiCargo(r));}
 });
