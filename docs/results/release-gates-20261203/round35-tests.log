@@ -1,0 +1,14 @@
+✔ only actual interactions below bound pass, release stays false (2.176154ms)
+✔ ready flag under30s does not excuse late diagnostic interaction (0.267143ms)
+✔ reject incomplete, fake or inconsistent functional evidence (7.202031ms)
+✔ parse required fields and accept sufficient RAM even with full swap (1.16299ms)
+✔ reject missing or inconsistent memory counters (6.03043ms)
+✔ refuse low headroom before launching Chrome (0.406509ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.482115

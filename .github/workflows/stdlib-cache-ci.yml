@@ -8,7 +8,7 @@ on:
       mode:
         description: Validation, preview build, or replay measurements/profiling/optimization
         type: choice
-        options: [validation, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic, cargo-lifecycle-build, coherent-batching-pair, release-startup-candidate, startup-checkpoint-build]
+        options: [validation, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic, cargo-lifecycle-build, coherent-batching-pair, release-startup-candidate, startup-checkpoint-build, graph-poll-diagnostic]
         default: validation
       startup_optimized:
         description: Private startup candidate production O3 experiment (no deployment)
@@ -67,6 +67,9 @@ defaults:
     working-directory: rubrc
 
 jobs:
+  graph-poll-diagnostic:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'graph-poll-diagnostic'
+    uses: ./.github/workflows/graph-poll-diagnostic.yml
   startup-checkpoint-build:
     if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'startup-checkpoint-build'
     uses: ./.github/workflows/startup-checkpoint-build.yml
@@ -107,7 +110,7 @@ jobs:
       gate_run: ${{ inputs.memory_lock_gate_run }}
       checkpoint_run: ${{ inputs.memory_lock_checkpoint_run }}
   checks:
-    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison' && inputs.mode != 'cargo-stall-diagnostic' && inputs.mode != 'cargo-lifecycle-build' && inputs.mode != 'coherent-batching-pair' && inputs.mode != 'release-startup-candidate' && inputs.mode != 'startup-checkpoint-build'
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison' && inputs.mode != 'cargo-stall-diagnostic' && inputs.mode != 'cargo-lifecycle-build' && inputs.mode != 'coherent-batching-pair' && inputs.mode != 'release-startup-candidate' && inputs.mode != 'startup-checkpoint-build' && inputs.mode != 'graph-poll-diagnostic'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

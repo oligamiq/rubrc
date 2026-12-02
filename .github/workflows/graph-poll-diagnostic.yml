@@ -1,0 +1,65 @@
+name: Isolated graph polling diagnostic
+on:
+  workflow_call:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact diagnostic harness
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --depth=1 origin "$SOURCE_SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.2'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.2'
+      - uses: actions/download-artifact@v4
+        with:
+          name: startup-source-preview
+          run-id: 46938130534
+          github-token: ${{ github.token }}
+          path: rubrc/target/graph-poll/artifact
+      - name: Verify pinned archive and prepare isolated frontend
+        working-directory: rubrc
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' 3fe09abe8c58bf06cae9c84fb4cf3ad021c7be4f40830b37b98212540cb8cdf4 target/graph-poll/artifact/startup-preview.tar.gz | sha256sum --check -
+          mkdir -p target/graph-poll/original ci-logs
+          python3 - <<'PY'
+          import tarfile
+          with tarfile.open('target/graph-poll/artifact/startup-preview.tar.gz') as archive:
+              archive.extractall('target/graph-poll/original', filter='data')
+          PY
+          python3 scripts/ci/verify_preview_archive.py target/graph-poll/artifact/startup-preview.tar.gz target/graph-poll/original ci-logs/preview-identity.json
+          bun install --frozen-lockfile
+          bunx puppeteer browsers install chrome
+          node scripts/ci/prepare_graph_poll_diagnostic.mjs target/graph-poll/original target/graph-poll/fast
+          cp target/graph-poll/fast/__graph_poll_diagnostic.json ci-logs/intervention.json
+      - name: Measure original and interval-only variant serially ABBA
+        working-directory: rubrc
+        env:
+          RUBRC_DIAGNOSTIC_MEMORY_GUARD: '1'
+        run: |
+          set -euo pipefail
+          node scripts/ci/measure_startup_diagnostic.mjs target/graph-poll/original ci-logs/1-original
+          node scripts/ci/measure_startup_diagnostic.mjs target/graph-poll/fast ci-logs/2-fast
+          node scripts/ci/measure_startup_diagnostic.mjs target/graph-poll/fast ci-logs/3-fast
+          node scripts/ci/measure_startup_diagnostic.mjs target/graph-poll/original ci-logs/4-original
+          node scripts/ci/summarize_graph_poll_pair.mjs ci-logs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graph-poll-diagnostic-${{ github.run_id }}
+          path: rubrc/ci-logs
+          retention-days: 30
