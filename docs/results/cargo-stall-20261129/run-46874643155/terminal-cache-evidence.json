@@ -1,0 +1,87 @@
+[
+  {
+    "name": "initial-compile",
+    "sourceSha256": "a532bdb99f245240d83904cf693d4650d0a48e62e7fc06da1dcc547e0f00675b",
+    "baselineLines": [],
+    "finalLines": [
+      "   Compiling main v0.1.0 (/)",
+      "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.92s",
+      "     Running `target/wasm32-wasip1/debug/main.wasm`"
+    ],
+    "vfsWrite": {
+      "vfsSourceAcknowledged": true
+    }
+  },
+  {
+    "name": "unchanged-rerun",
+    "sourceSha256": "a532bdb99f245240d83904cf693d4650d0a48e62e7fc06da1dcc547e0f00675b",
+    "baselineLines": [
+      "   Compiling main v0.1.0 (/)",
+      "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.92s",
+      "     Running `target/wasm32-wasip1/debug/main.wasm`"
+    ],
+    "finalLines": [
+      "   Compiling main v0.1.0 (/)",
+      "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.92s",
+      "     Running `target/wasm32-wasip1/debug/main.wasm`",
+      "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.40s",
+      "     Running `target/wasm32-wasip1/debug/main.wasm`"
+    ],
+    "vfsWrite": {
+      "vfsSourceAcknowledged": true
+    }
+  },
+  {
+    "name": "edit-rebuild",
+    "sourceSha256": "d67f42bedef323286838d8b2cca42eaa8296bc168a62e0db8b3e44ea5d666aae",
+    "baselineLines": [
+      "   Compiling main v0.1.0 (/)",
+      "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.92s",
+      "     Running `target/wasm32-wasip1/debug/main.wasm`",
+      "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.40s",
+      "     Running `target/wasm32-wasip1/debug/main.wasm`"
+    ],
+    "finalLines": [
+      "   Compiling main v0.1.0 (/)",
+      "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.92s",
+      "     Running `target/wasm32-wasip1/debug/main.wasm`",
+      "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.40s",
+      "     Running `target/wasm32-wasip1/debug/main.wasm`",
+      "   Compiling main v0.1.0 (/)",
+      "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.69s",
+      "     Running `target/wasm32-wasip1/debug/main.wasm`"
+    ],
+    "vfsWrite": {
+      "vfsSourceAcknowledged": true
+    }
+  },
+  {
+    "name": "edited-unchanged-rerun",
+    "sourceSha256": "d67f42bedef323286838d8b2cca42eaa8296bc168a62e0db8b3e44ea5d666aae",
+    "baselineLines": [
+      "   Compiling main v0.1.0 (/)",
+      "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.92s",
+      "     Running `target/wasm32-wasip1/debug/main.wasm`",
+      "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.40s",
+      "     Running `target/wasm32-wasip1/debug/main.wasm`",
+      "   Compiling main v0.1.0 (/)",
+      "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.69s",
+      "     Running `target/wasm32-wasip1/debug/main.wasm`"
+    ],
+    "finalLines": [
+      "   Compiling main v0.1.0 (/)",
+      "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.92s",
+      "     Running `target/wasm32-wasip1/debug/main.wasm`",
+      "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.40s",
+      "     Running `target/wasm32-wasip1/debug/main.wasm`",
+      "   Compiling main v0.1.0 (/)",
+      "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.69s",
+      "     Running `target/wasm32-wasip1/debug/main.wasm`",
+      "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.50s",
+      "     Running `target/wasm32-wasip1/debug/main.wasm`"
+    ],
+    "vfsWrite": {
+      "vfsSourceAcknowledged": true
+    }
+  }
+]

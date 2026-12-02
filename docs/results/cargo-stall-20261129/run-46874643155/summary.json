@@ -1,0 +1,217 @@
+{
+  "status": "complete",
+  "allVisitsUnder30s": false,
+  "browser": "Chrome/150.0.7871.24",
+  "viewport": {
+    "width": 1280,
+    "height": 12000
+  },
+  "errors": [],
+  "visits": [
+    {
+      "visit": "cold",
+      "readyMs": 149400.16192699998,
+      "endToEndMs": 159409.59178100002,
+      "under30s": false,
+      "state": {
+        "phase": "ready",
+        "history": [
+          "editor-visible",
+          "vfs-starting",
+          "sysroots-loading",
+          "analyzer-initializing",
+          "project-activating",
+          "semantic-warming",
+          "ready"
+        ],
+        "overlayVisible": false,
+        "crateGraphReady": true,
+        "diagnosticsVersion": 1,
+        "inlayHintVersion": 1,
+        "cargoCallsBeforeProjectActivation": 0,
+        "projectProgress": {
+          "attempt": 2,
+          "elapsedMs": 15563.674999999814,
+          "remainingMs": 284436.3250000002,
+          "labels": [
+            "rubrc_main",
+            "core",
+            "alloc",
+            "std"
+          ],
+          "ready": true
+        }
+      },
+      "interaction": {
+        "completionMs": 8104.946143000008,
+        "completionCount": 12,
+        "completionSample": [
+          "alloc::",
+          "any::",
+          "arch::",
+          "array::",
+          "ascii::",
+          "assert!(\u2026)macro_rules! assert",
+          "assert_eq!(\u2026)macro_rules! assert_eq",
+          "assert_matches::",
+          "assert_ne!(\u2026)macro_rules! assert_ne",
+          "async_iter::"
+        ],
+        "diagnosticMs": 1073.8209550000029,
+        "diagnostics": [
+          "expected u32, found &'static str"
+        ]
+      }
+    },
+    {
+      "visit": "reload",
+      "readyMs": 132330.97722799997,
+      "endToEndMs": 142369.205138,
+      "under30s": false,
+      "state": {
+        "phase": "ready",
+        "history": [
+          "editor-visible",
+          "vfs-starting",
+          "sysroots-loading",
+          "analyzer-initializing",
+          "project-activating",
+          "semantic-warming",
+          "ready"
+        ],
+        "overlayVisible": false,
+        "crateGraphReady": true,
+        "diagnosticsVersion": 1,
+        "inlayHintVersion": 1,
+        "cargoCallsBeforeProjectActivation": 0,
+        "projectProgress": {
+          "attempt": 2,
+          "elapsedMs": 15848.089999999851,
+          "remainingMs": 284151.91000000015,
+          "labels": [
+            "rubrc_main",
+            "core",
+            "alloc",
+            "std"
+          ],
+          "ready": true
+        }
+      },
+      "interaction": {
+        "completionMs": 8222.03080399998,
+        "completionCount": 12,
+        "completionSample": [
+          "alloc::",
+          "any::",
+          "arch::",
+          "array::",
+          "ascii::",
+          "assert!(\u2026)macro_rules! assert",
+          "assert_eq!(\u2026)macro_rules! assert_eq",
+          "assert_matches::",
+          "assert_ne!(\u2026)macro_rules! assert_ne",
+          "async_iter::"
+        ],
+        "diagnosticMs": 1025.5409779999754,
+        "diagnostics": [
+          "expected u32, found &'static str"
+        ]
+      }
+    }
+  ],
+  "cargoStatus": "pass-observed-interactions",
+  "runs": [
+    {
+      "name": "initial-compile",
+      "status": "pass-observed-interaction",
+      "exitCode": null,
+      "modelVersion": 74,
+      "assertions": {
+        "freshTerminalMarker": true,
+        "shellPromptAfterMarker": true,
+        "runtimeRunThenIdle": true,
+        "runtimeReadyAndIdle": true,
+        "sameGeneration": true,
+        "noObservedNonzeroExit": true,
+        "exitCodeObserved": false,
+        "exitCodeZero": false
+      },
+      "elapsedMs": 8407.349618000037,
+      "observedRecompile": true
+    },
+    {
+      "name": "unchanged-rerun",
+      "status": "pass-observed-interaction",
+      "exitCode": null,
+      "modelVersion": 74,
+      "assertions": {
+        "freshTerminalMarker": true,
+        "shellPromptAfterMarker": true,
+        "runtimeRunThenIdle": true,
+        "runtimeReadyAndIdle": true,
+        "sameGeneration": true,
+        "noObservedNonzeroExit": true,
+        "exitCodeObserved": false,
+        "exitCodeZero": false
+      },
+      "elapsedMs": 742.7829659999697,
+      "observedRecompile": false
+    },
+    {
+      "name": "edit-rebuild",
+      "status": "pass-observed-interaction",
+      "exitCode": null,
+      "modelVersion": 75,
+      "assertions": {
+        "freshTerminalMarker": true,
+        "shellPromptAfterMarker": true,
+        "runtimeRunThenIdle": true,
+        "runtimeReadyAndIdle": true,
+        "sameGeneration": true,
+        "noObservedNonzeroExit": true,
+        "exitCodeObserved": false,
+        "exitCodeZero": false
+      },
+      "elapsedMs": 3004.3977360000135,
+      "observedRecompile": true
+    },
+    {
+      "name": "edited-unchanged-rerun",
+      "status": "pass-observed-interaction",
+      "exitCode": null,
+      "modelVersion": 75,
+      "assertions": {
+        "freshTerminalMarker": true,
+        "shellPromptAfterMarker": true,
+        "runtimeRunThenIdle": true,
+        "runtimeReadyAndIdle": true,
+        "sameGeneration": true,
+        "noObservedNonzeroExit": true,
+        "exitCodeObserved": false,
+        "exitCodeZero": false
+      },
+      "elapsedMs": 1049.4216420000303,
+      "observedRecompile": false
+    }
+  ],
+  "postCargoEditor": {
+    "completionMs": 498.1656249999651,
+    "completionCount": 12,
+    "completionSample": [
+      "alloc::",
+      "any::",
+      "arch::",
+      "array::",
+      "ascii::",
+      "assert!(\u2026)macro_rules! assert",
+      "assert_eq!(\u2026)macro_rules! assert_eq",
+      "assert_matches::",
+      "assert_ne!(\u2026)macro_rules! assert_ne",
+      "async_iter::"
+    ],
+    "diagnosticMs": 424.7983930000337,
+    "diagnostics": [
+      "expected u32, found &'static str"
+    ]
+  }
+}

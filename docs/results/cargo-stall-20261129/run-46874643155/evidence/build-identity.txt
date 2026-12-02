@@ -1,0 +1,25 @@
+f42fc1610297d289b0f34347dccf4e3630366842
+07e8d30e340e504655ebace245a8df17f7f91fbf
+rustc 1.100.0-nightly (809936eac 2026-09-12)
+binary: rustc
+commit-hash: 809936eac66c547a5127ce1da805f0d3a6789b98
+commit-date: 2026-09-12
+host: x86_64-unknown-linux-gnu
+release: 1.100.0-nightly
+LLVM version: 23.1.1
+cargo 1.100.0-nightly (7941be6fb 2026-09-11)
+v22.22.1
+1.4.2
+deno 2.9.7 (stable, release, x86_64-unknown-linux-gnu)
+v8 15.0.245.2-rusty
+typescript 6.0.3
+wasi_virt_layer-cli 0.10.0
+wasm-tools 1.252.0 (d66d4364c 2026-06-12)
+wasm-opt version 131 (version_131)
+VFS_CORE_OPT_LEVEL=none
+RUBRC_VFS_INITIAL_HEAP_BYTES=536870912
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.2Gi       8.8Gi        49Mi       5.7Gi        14Gi
+Swap:          3.0Gi          0B       3.0Gi
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   61G   85G  42% /
