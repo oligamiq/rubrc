@@ -2,6 +2,9 @@ name: Isolated analyzer impl index persistence probe
 on:
   workflow_call:
     inputs:
+      full_sysroot:
+        type: boolean
+        default: false
       persist_inherent:
         type: boolean
         default: false
@@ -76,6 +79,32 @@ jobs:
         run: |
           set -euo pipefail
           cargo test --locked -p ide-db semantic_cache_tests -- --nocapture 2>&1 | tee ../evidence/persistence-tests.log
+      - name: Prepare native full sysroot generation and roundtrip probe
+        if: inputs.full_sysroot
+        working-directory: rubrc
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup component add rust-src
+          python3 scripts/ci/prepare_impl_index_sysroot_probe.py ../rust-analyzer
+          git -C ../rust-analyzer diff > ../evidence/full-sysroot-probe.patch
+          export SYSROOT="$(rustc --print sysroot)"
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          root=os.environ['SYSROOT']
+          Path('../evidence/rust-project.json').write_text(json.dumps({'sysroot':root,'sysroot_src':root+'/lib/rustlib/src/rust/library','crates':[]}))
+          PY
+      - name: Build and validate native real sysroot index cache
+        if: inputs.full_sysroot
+        working-directory: rust-analyzer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --locked -p rust-analyzer --bin rust-analyzer 2>&1 | tee ../evidence/native-build.log
+          (ulimit -v 12582912; /usr/bin/time -v timeout --kill-after=30s 900s target/debug/rust-analyzer generate-std-cache ../evidence/rust-project.json ../native-sysroot-cache.bin) 2>&1 | tee ../evidence/full-sysroot.log
+          sha256sum ../native-sysroot-cache.bin > ../evidence/native-cache.sha256
+          stat -c '%s' ../native-sysroot-cache.bin > ../evidence/native-cache-bytes.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
