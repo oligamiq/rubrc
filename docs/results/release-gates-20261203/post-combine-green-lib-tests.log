@@ -1,0 +1,27 @@
+   Compiling wasi_virt_layer-cli v0.10.0 (/home/oligami/projects/rubrc/target/release-gates-20261203/wvl-order-regression/wasi_virt_layer-cli)
+    Finished `test` profile [optimized] target(s) in 9.36s
+     Running unittests src/lib.rs (target/debug/deps/wasi_virt_layer_cli-4484b677be558e12)
+
+running 19 tests
+test wasm_stream::passes::post_combine::tests::drops_pipeline_exports_but_keeps_late_link_exports ... ok
+test wasm_stream::passes::post_combine::tests::filters_invalid_and_duplicate_custom_sections ... ok
+test wasm_stream::passes::post_combine::tests::emits_synthesized_start_section_and_export ... ok
+test wasm_stream::passes::post_combine::tests::detector_helper_imports_are_intentional_when_unresolved ... ok
+test wasm_stream::passes::post_combine::tests::implements_poll_wait_as_timeout_without_threads ... ok
+test wasm_stream::passes::post_combine::tests::preserves_tag_section_referenced_by_exception_handlers ... ok
+test wasm_stream::passes::post_combine::tests::implements_poll_wait_with_atomic_wait_for_threads ... ok
+test wasm_stream::passes::post_combine::tests::reset_body_calls_atomic_reset_target ... ok
+test wasm_stream::passes::post_combine::tests::non_threaded_build_does_not_emit_start_section ... ok
+test wasm_stream::passes::post_combine::tests::reset_body_restores_target_own_memory_logical_size ... ok
+test wasm_stream::passes::post_combine::tests::synthesized_start_uses_flesh_target_start_export ... ok
+test wasm_stream::passes::post_combine::tests::reset_data_segments_are_scoped_to_the_target_memory ... ok
+test wasm_stream::passes::post_combine::tests::target_defined_bulk_memory_ops_are_scoped_to_target_memory ... ok
+test wasm_stream::passes::post_combine::tests::target_defined_generic_thread_spawn_wrapper_call_resolves_to_target_hook ... ok
+test wasm_stream::passes::post_combine::tests::target_wasi_thread_start_import_resolves_to_target_export ... ok
+test wasm_stream::passes::post_combine::tests::target_thread_spawn_import_resolves_to_target_specific_hook ... ok
+test wasm_stream::passes::post_combine::tests::unresolved_detector_notify_stub_returns_zero ... ok
+test wasm_stream::passes::post_combine::tests::vfs_thread_spawn_wrapper_uses_real_thread_spawn ... ok
+test wasm_stream::passes::post_combine::tests::repeated_host_wrappers_emit_identical_bytes ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 69 filtered out; finished in 0.00s
+

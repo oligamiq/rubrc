@@ -87,6 +87,18 @@ function validateIdentity(identity) {
   assert.deepEqual(parseArgs(dummy).canonicalArgs, identity.args, 'invalid canonical args');
 }
 
+/** Bind a stopped invocation preimage to its recorded content key and flags. */
+export function validateCheckpointIdentity(identity, key, {args, stage, sourceSha, mode, profile, binaryenCores} = {}) {
+  validateIdentity(identity);
+  assert.match(key, HASH);
+  assert.equal(key, sha256(JSON.stringify(identity)), 'checkpoint identity/key mismatch');
+  if (args !== undefined) assert.deepEqual(parseArgs(args).canonicalArgs, identity.args, 'checkpoint args mismatch');
+  for (const [field, expected] of Object.entries({stage, sourceSha, mode, profile, binaryenCores})) {
+    if (expected !== undefined) assert.equal(identity[field], expected, `checkpoint ${field} mismatch`);
+  }
+  return identity;
+}
+
 /** Validate evidence without IO. Optional expectations bind it to its trace row.
  * This is integrity evidence, not a signature: cache storage must be trusted.
  */
