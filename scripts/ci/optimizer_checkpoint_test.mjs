@@ -159,7 +159,11 @@ test('budget zero stops before native execution and does not create or modify ou
   assert.deepEqual(await f.calls(), []);
   await missing(f.output);
   const marker = JSON.parse(await readFile(join(f.options.traceDir, 'optimizer-checkpoint.json'), 'utf8'));
-  assert.deepEqual({...marker, nextKey: 'key'}, {schemaVersion: 1, phase: 'build', misses: 0, budget: 0, nextKey: 'key'});
+  const {nextIdentity, ...markerWithoutIdentity} = marker;
+  assert.deepEqual({...markerWithoutIdentity, nextKey: 'key'}, {schemaVersion: 1, phase: 'build', misses: 0, budget: 0, nextKey: 'key'});
+  assert.equal(nextIdentity.sourceSha, f.options.env.GITHUB_SHA);
+  assert.match(nextIdentity.inputSha256, /^[0-9a-f]{64}$/);
+  assert.match(nextIdentity.programSha256, /^[0-9a-f]{64}$/);
   assert.match(marker.nextKey, /^[0-9a-f]{64}$/);
   assert.equal(result.checkpointKey, marker.nextKey);
   await writeFile(f.output, 'untouched');
@@ -181,6 +185,7 @@ test('budget persists across calls/phases, hits are free, fresh traceDir resumes
   assert.equal(marker.phase, 'other');
   const resumed = await f.run({args, budget: 1, traceDir: join(f.root, 'next-job-trace')});
   assert.equal(resumed.cacheProof.key, marker.nextKey);
+  assert.deepEqual(resumed.cacheProof.identity, marker.nextIdentity);
   assert.equal(resumed.cacheProof.hit, false);
 });
 

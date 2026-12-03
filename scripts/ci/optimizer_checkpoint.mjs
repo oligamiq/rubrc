@@ -209,7 +209,7 @@ export async function runCheckpointedOptimizer({program, args, cacheDir, traceDi
   const misses = await readMisses(statePath);
   if (budget !== null && misses >= budget) {
     await atomicJson(join(traceDir, 'optimizer-checkpoint.json'), {
-      schemaVersion: 1, phase: envValue(env, 'RUBRC_BUILD_PHASE'), misses, budget, nextKey: key,
+      schemaVersion: 1, phase: envValue(env, 'RUBRC_BUILD_PHASE'), misses, budget, nextKey: key, nextIdentity: identity,
     });
     return {status: 75, signal: null, elapsedMs: Date.now() - startedAt, checkpoint: true, checkpointKey: key};
   }

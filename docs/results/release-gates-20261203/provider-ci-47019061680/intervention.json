@@ -1,0 +1,9 @@
+{
+  "source": "/home/runner/work/rubrc/rubrc/rubrc/target/graph-poll/original",
+  "file": "assets/index-B6KbuuWM.js",
+  "beforeSha256": "885afe1a5dc7c5d5ad7dc39ba70d535622e32f44e690c242cb93f44a01f14265",
+  "afterSha256": "c9cce35586c98f0e124a7c9c4267c038f0b68858eba01b3f06c5c7450f6addef",
+  "needle": "semanticWarming:()=>{c.open(),i()},reportProjectProgress:a}),o.throwIfAborted(),r.throwIfAborted(),vG(u,e.getVersionId())",
+  "replacement": "semanticWarming:()=>{i()},reportProjectProgress:a}),o.throwIfAborted(),r.throwIfAborted(),c.open(),vG(u,e.getVersionId())",
+  "scope": "ordinary codeAction/inlayHint middleware released after direct readiness proof; same diagnostics, graph and reopen; no release identity"
+}
