@@ -1,0 +1,77 @@
+name: Final private candidate same-condition Cargo comparison
+on:
+  workflow_call:
+    inputs:
+      preview_run:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      RUBRC_DIAGNOSTIC_MEMORY_GUARD: '1'
+    steps:
+      - name: Checkout exact comparison harness
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --depth=1 origin "$SOURCE_SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+          mkdir -p rubrc/ci-logs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.2'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.2'
+      - uses: actions/download-artifact@v4
+        with:
+          name: lock-preview-batching-on
+          run-id: ${{ inputs.preview_run }}
+          github-token: ${{ github.token }}
+          path: rubrc/preview-archive
+      - name: Verify candidate archive and exact public snapshot
+        working-directory: rubrc
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, pathlib, tarfile
+          root=pathlib.Path('preview-archive')
+          expected=(root/'preview-sha256.txt').read_text().split()[0]
+          archive=root/'preview.tar.gz'
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()==expected
+          pathlib.Path('candidate').mkdir()
+          with tarfile.open(archive) as f: f.extractall('candidate',filter='data')
+          PY
+          python3 scripts/ci/verify_preview_archive.py preview-archive/preview.tar.gz candidate ci-logs/candidate-identity.json
+          node scripts/ci/restore_published_snapshot.mjs docs/results/release-gates-20261203/public-snapshot.json public ci-logs/public-identity.json
+          bun install --frozen-lockfile
+          bunx puppeteer browsers install chrome
+      - name: Compare public and candidate serially with identical preparation
+        working-directory: rubrc
+        run: |
+          set -euo pipefail
+          node scripts/ci/measure_published_cargo_pair.mjs public candidate ci-logs/cargo-abba
+          node scripts/ci/summarize_published_cargo_pair.mjs ci-logs/cargo-abba
+      - name: Verify candidate initial unchanged edit and edited unchanged sequence
+        working-directory: rubrc
+        env:
+          RUBRC_UI_CARGO_RUNS: '4'
+        run: |
+          set -euo pipefail
+          node scripts/ci/measure_public_ui_cargo.mjs candidate ci-logs/candidate-four-run
+          node scripts/ci/audit_public_ui_cargo.mjs ci-logs/candidate-four-run/result.json ci-logs/candidate-four-run/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-candidate-cargo-${{ github.run_id }}
+          path: rubrc/ci-logs
+          retention-days: 30
