@@ -1,7 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {replaceAndVerifyEditorSource} from './editor_ui_source.mjs';
-function fake(actual){const calls=[];return {calls,keyboard:{async down(k){calls.push(['down',k]);},async up(k){calls.push(['up',k]);},async press(k){calls.push(['press',k]);}},async focus(s){calls.push(['focus',s]);},async evaluate(fn,arg){const text=String(fn);if(text.includes('querySelector'))return '.monaco-editor .native-edit-context';if(text.includes('readText'))return actual;calls.push(['evaluate',arg]);},async waitForFunction(){calls.push(['wait']);}};}
+function fake(actual,native=true){const calls=[];return {calls,keyboard:{async down(k){calls.push(['down',k]);},async up(k){calls.push(['up',k]);},async press(k){calls.push(['press',k]);}},async focus(s){calls.push(['focus',s]);},async evaluate(fn,arg){const text=String(fn);if(text.includes('querySelector')){const previous=globalThis.document;globalThis.document={querySelector:()=>native?{}:null};try{return fn();}finally{globalThis.document=previous;}}if(text.includes('readText'))return actual;calls.push(['evaluate',arg]);},async waitForFunction(){calls.push(['wait']);}};}
+test('legacy textarea fallback excludes readonly and hidden IME input',async()=>{
+ const p=fake('fn main() {}',false);await replaceAndVerifyEditorSource(p,'fn main() {}');
+ assert.equal(p.calls.find(c=>c[0]==='focus')[1],'.monaco-editor textarea:not([readonly]):not([aria-hidden="true"])');
+});
 test('public source roundtrip uses paste copy and rejects altered text',async()=>{
  const source='fn main() {\n println!("x");\n}\n',p=fake(source);
  assert.equal((await replaceAndVerifyEditorSource(p,source)).source,source);
