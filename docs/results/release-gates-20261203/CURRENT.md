@@ -1,5 +1,7 @@
 # Current release-gates investigation
 
+LATEST ROUND122:STOPrepeatedidenticalwaitcalls(userflagged). Managedwatchbash-0519e71a75314f02stillactive47177831619;waitnotification. Priorseedoptimizers39.69min/lower91.50minexcludingcompile =>50minnotalonehangproof. ROUND122.md. Goal30sunmet.
+
 LATEST ROUND111:startupoverlayfalseexplicitgateadded9testsPASS/existingwitnessvalidstilloverbudget. Build47177831619unchangedonlywatchbash-0519e71a75314f02(lastseedactive). ROUND111.md;goal30sunmet.
 
 LATEST ROUND107:47177831619seedactualbuildinprogress/artifactsAPIempty. Onlywatchbash-0519e71a75314f02;nextcollectseedartifactwhenavailable. No newtimings/duplicatebuild. ROUND107.md;goal30sunmet.

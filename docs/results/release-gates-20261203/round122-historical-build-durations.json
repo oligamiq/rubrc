@@ -1,0 +1,8 @@
+{
+  "scope": "historical failed run 47138281780; optimizer execution durations only, not current progress or ETA",
+  "seedOptimizerMinutes": 39.685583333333334,
+  "lowerFreshOptimizerMinutes": 91.49921666666667,
+  "excluded": "Rust compilation, source checkout, setup, packing, memory pressure, non-optimizer processing",
+  "currentRun": "47177831619",
+  "decision": "50 minutes without seed artifact alone is not evidence of a hang; rely on managed completion notification and existing job timeout, not repeated wait calls"
+}
