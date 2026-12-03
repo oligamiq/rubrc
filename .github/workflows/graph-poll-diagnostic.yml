@@ -2,6 +2,9 @@ name: Isolated graph polling diagnostic
 on:
   workflow_call:
     inputs:
+      provider_gate:
+        type: boolean
+        default: false
       protocol_trace:
         type: boolean
         default: false
@@ -53,6 +56,10 @@ jobs:
             node scripts/ci/prepare_protocol_trace_diagnostic.mjs target/graph-poll/original target/graph-poll/trace
             node --check target/graph-poll/trace/assets/index-B6KbuuWM.js
             cp target/graph-poll/trace/__protocol_trace_diagnostic.json ci-logs/intervention.json
+          elif [[ '${{ inputs.provider_gate }}' == 'true' ]]; then
+            node scripts/ci/prepare_provider_gate_diagnostic.mjs target/graph-poll/original target/graph-poll/fast
+            node --check target/graph-poll/fast/assets/index-B6KbuuWM.js
+            cp target/graph-poll/fast/__provider_gate_diagnostic.json ci-logs/intervention.json
           else
             node scripts/ci/prepare_graph_poll_diagnostic.mjs target/graph-poll/original target/graph-poll/fast
             cp target/graph-poll/fast/__graph_poll_diagnostic.json ci-logs/intervention.json

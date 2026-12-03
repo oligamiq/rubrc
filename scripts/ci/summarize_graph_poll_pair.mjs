@@ -31,7 +31,7 @@ export function summarizeGraphPollPair(captures) {
     const medianOfTwo=x=>{assert.equal(x.length,2);return (x[0]+x[1])/2;};
     return {visit,originalMs:original,fastMs:fast,originalMedianMs:medianOfTwo(original),fastMedianMs:medianOfTwo(fast),fastToOriginal:medianOfTwo(fast)/medianOfTwo(original)};
   });
-  return {status:'audited',scope:'guarded interval-only ABBA diagnostic, two visits per arm per navigation type; not source-built release acceptance',releaseAcceptance:false,browser,runs,rows};
+  return {status:'audited',scope:'guarded single-intervention frontend ABBA diagnostic, two visits per arm per navigation type; not source-built release acceptance',releaseAcceptance:false,browser,runs,rows};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const root=process.argv[2],captures=[];
