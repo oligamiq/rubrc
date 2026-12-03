@@ -60,6 +60,9 @@ jobs:
           git -C ../wvl diff > ci-logs/applied.patch
           rustc -Vv > ci-logs/rustc-version.txt
           free -m > ci-logs/memory-before.txt
+      - name: Add read-only barrier census to isolated manual replay
+        working-directory: rubrc
+        run: python3 scripts/ci/prepare_batching_census.py ../wvl
       - name: Install checksum-pinned Binaryen required by library regressions
         run: |
           set -euo pipefail
@@ -82,11 +85,22 @@ jobs:
           export WVL_REPLAY_CONTEXT="$GITHUB_WORKSPACE/rubrc/ci-logs/replay-context.json"
           for attempt in 1 2; do
             export WVL_REPLAY_OUTPUT="$GITHUB_WORKSPACE/rubrc/replay-$attempt.wasm"
+            export WVL_BATCH_CENSUS="$GITHUB_WORKSPACE/rubrc/ci-logs/barrier-census-$attempt.json"
             # Limit this diagnostic process tree, never kill unrelated tasks.
             (ulimit -v 12582912; /usr/bin/time -v timeout --kill-after=30s 900s cargo test --offline -p wasi_virt_layer-cli --lib replay_verified_ci_lowering -- --ignored --nocapture) > "../rubrc/ci-logs/replay-$attempt.log" 2>&1
             test -s "$WVL_REPLAY_OUTPUT"
             sha256sum "$WVL_REPLAY_OUTPUT" > "../rubrc/ci-logs/replay-$attempt.sha256"
           done
+          cmp ../rubrc/ci-logs/barrier-census-1.json ../rubrc/ci-logs/barrier-census-2.json
+          node --input-type=module <<'JS'
+          import {readFile} from 'node:fs/promises';
+          import assert from 'node:assert/strict';
+          import {parseBatchingEvidence} from '../rubrc/scripts/ci/wvl_experiment.mjs';
+          const census=JSON.parse(await readFile('../rubrc/ci-logs/barrier-census-1.json'));
+          const actual=parseBatchingEvidence(await readFile('../rubrc/ci-logs/replay-1.log','utf8'),'on');
+          assert.equal(census.accesses,actual.scalarAccesses);
+          assert.equal(census.acquires,actual.acquires);
+          JS
           cmp ../rubrc/replay-1.wasm ../rubrc/replay-2.wasm
           printf '%s\n' 'Exact protected optimizer-input bytes equal across two full lowering replays; no optimizer run or startup acceptance.' > ../rubrc/ci-logs/replay-equality.txt
       - name: Apply original-global batching experiment after baseline replays
