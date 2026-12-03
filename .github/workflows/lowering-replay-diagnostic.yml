@@ -1,6 +1,10 @@
 name: Isolated deterministic lowering replay
 on:
   workflow_call:
+    inputs:
+      original_globals:
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -79,12 +83,29 @@ jobs:
           for attempt in 1 2; do
             export WVL_REPLAY_OUTPUT="$GITHUB_WORKSPACE/rubrc/replay-$attempt.wasm"
             # Limit this diagnostic process tree, never kill unrelated tasks.
-            (ulimit -v 12582912; /usr/bin/time -v timeout --kill-after=30s 900s cargo test --offline -p wasi_virt_layer-cli --lib replay_verified_ci_lowering -- --ignored) > "../rubrc/ci-logs/replay-$attempt.log" 2>&1
+            (ulimit -v 12582912; /usr/bin/time -v timeout --kill-after=30s 900s cargo test --offline -p wasi_virt_layer-cli --lib replay_verified_ci_lowering -- --ignored --nocapture) > "../rubrc/ci-logs/replay-$attempt.log" 2>&1
             test -s "$WVL_REPLAY_OUTPUT"
             sha256sum "$WVL_REPLAY_OUTPUT" > "../rubrc/ci-logs/replay-$attempt.sha256"
           done
           cmp ../rubrc/replay-1.wasm ../rubrc/replay-2.wasm
           printf '%s\n' 'Exact protected optimizer-input bytes equal across two full lowering replays; no optimizer run or startup acceptance.' > ../rubrc/ci-logs/replay-equality.txt
+      - name: Apply original-global batching experiment after baseline replays
+        if: inputs.original_globals
+        working-directory: wvl
+        run: |
+          set -euo pipefail
+          git apply "$GITHUB_WORKSPACE/rubrc/docs/results/release-gates-20261203/original-global-batching-experiment.patch"
+          git diff > ../rubrc/ci-logs/global-variant.patch
+          cargo test --offline -p wasi_virt_layer-cli --lib > ../rubrc/ci-logs/global-library-tests.log 2>&1
+          export WVL_REPLAY_CONTEXT="$GITHUB_WORKSPACE/rubrc/ci-logs/replay-context.json"
+          for attempt in 1 2; do
+            export WVL_REPLAY_OUTPUT="$GITHUB_WORKSPACE/rubrc/global-$attempt.wasm"
+            (ulimit -v 12582912; /usr/bin/time -v timeout --kill-after=30s 900s cargo test --offline -p wasi_virt_layer-cli --lib replay_verified_ci_lowering -- --ignored --nocapture) > "../rubrc/ci-logs/global-$attempt.log" 2>&1
+            test -s "$WVL_REPLAY_OUTPUT"
+            sha256sum "$WVL_REPLAY_OUTPUT" > "../rubrc/ci-logs/global-$attempt.sha256"
+          done
+          cmp ../rubrc/global-1.wasm ../rubrc/global-2.wasm
+          node ../rubrc/scripts/ci/summarize_global_batching_replay.mjs ../rubrc/ci-logs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
