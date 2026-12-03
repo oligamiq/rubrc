@@ -1,0 +1,84 @@
+name: Isolated deterministic lowering replay
+on:
+  workflow_call:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    steps:
+      - name: Checkout diagnostic harness and pinned upstream
+        env:
+          HARNESS_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$HARNESS_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --depth=1 origin "$HARNESS_SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+          git init wvl
+          git -C wvl remote add origin https://github.com/oligamiq/wasi_virt_layer.git
+          git -C wvl fetch --depth=1 origin 77f45543eb976e4e7843e78fcd67bd837acac6bd
+          git -C wvl checkout --detach FETCH_HEAD
+          mkdir -p rubrc/ci-logs
+          git -C wvl rev-parse HEAD > rubrc/ci-logs/wvl-revision.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/download-artifact@v4
+        with:
+          name: checkpoint-batching-on-seed
+          run-id: 46986660946
+          github-token: ${{ github.token }}
+          path: rubrc/replay-cache
+      - uses: actions/download-artifact@v4
+        with:
+          name: lock-build-batching-on-seed
+          run-id: 46986660946
+          github-token: ${{ github.token }}
+          path: rubrc/seed-evidence
+      - name: Audit original input provenance and apply isolated tested patches
+        working-directory: rubrc
+        run: |
+          set -euo pipefail
+          node scripts/ci/audit_optimizer_checkpoint.mjs seed-evidence replay-cache ddd0be33af6d92edc8b8a4b4d3d68912138788a5 seed 8 ci-logs/seed-audit.json
+          python3 scripts/ci/prepare_lowering_replay.py replay-cache seed-evidence ci-logs/replay-context.json
+          git -C ../wvl apply "$PWD/docs/results/release-gates-20261203/post-combine-complete-fix.patch"
+          git -C ../wvl apply "$PWD/docs/results/release-gates-20261203/post-combine-replay-test.patch"
+          git -C ../wvl diff > ci-logs/applied.patch
+          rustc -Vv > ci-logs/rustc-version.txt
+          free -m > ci-logs/memory-before.txt
+      - name: Compile and test isolated library
+        working-directory: wvl
+        run: |
+          set -euo pipefail
+          cargo test -p wasi_virt_layer-cli --lib 2>&1 | tee ../rubrc/ci-logs/library-tests.log
+          cp Cargo.lock ../rubrc/ci-logs/Cargo.lock
+      - name: Replay real merged input twice with bounded resources
+        working-directory: wvl
+        run: |
+          set -euo pipefail
+          export WVL_REPLAY_CONTEXT="$GITHUB_WORKSPACE/rubrc/ci-logs/replay-context.json"
+          for attempt in 1 2; do
+            export WVL_REPLAY_OUTPUT="$GITHUB_WORKSPACE/rubrc/replay-$attempt.wasm"
+            # Limit this diagnostic process tree, never kill unrelated tasks.
+            (ulimit -v 12582912; /usr/bin/time -v timeout --kill-after=30s 900s cargo test --offline -p wasi_virt_layer-cli --lib replay_verified_ci_lowering -- --ignored) > "../rubrc/ci-logs/replay-$attempt.log" 2>&1
+            test -s "$WVL_REPLAY_OUTPUT"
+            sha256sum "$WVL_REPLAY_OUTPUT" > "../rubrc/ci-logs/replay-$attempt.sha256"
+          done
+          cmp ../rubrc/replay-1.wasm ../rubrc/replay-2.wasm
+          printf '%s\n' 'Exact protected optimizer-input bytes equal across two full lowering replays; no optimizer run or startup acceptance.' > ../rubrc/ci-logs/replay-equality.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lowering-replay-diagnostic-${{ github.run_id }}
+          path: rubrc/ci-logs
+          retention-days: 30
