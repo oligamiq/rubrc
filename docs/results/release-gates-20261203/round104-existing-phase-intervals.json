@@ -1,0 +1,65 @@
+{
+  "scope": "existing candidate only; timestamps differenced into intervals; no new candidate results",
+  "visits": [
+    {
+      "visit": "cold",
+      "endToEndMs": 42809.737714999996,
+      "intervals": [
+        {
+          "interval": "navigation-to-vfs-start",
+          "ms": 589.5750000000698
+        },
+        {
+          "interval": "vfs-starting",
+          "ms": 4994.409999999916
+        },
+        {
+          "interval": "sysroots-loading",
+          "ms": 3746
+        },
+        {
+          "interval": "analyzer-initializing",
+          "ms": 469.29000000003725
+        },
+        {
+          "interval": "project-activating",
+          "ms": 7782.114999999991
+        },
+        {
+          "interval": "semantic-warming",
+          "ms": 21788.51000000001
+        }
+      ]
+    },
+    {
+      "visit": "reload",
+      "endToEndMs": 41601.741358,
+      "intervals": [
+        {
+          "interval": "navigation-to-vfs-start",
+          "ms": 392.5899999999674
+        },
+        {
+          "interval": "vfs-starting",
+          "ms": 5184.680000000051
+        },
+        {
+          "interval": "sysroots-loading",
+          "ms": 3545.8850000000093
+        },
+        {
+          "interval": "analyzer-initializing",
+          "ms": 500.0349999999162
+        },
+        {
+          "interval": "project-activating",
+          "ms": 8535.23999999999
+        },
+        {
+          "interval": "semantic-warming",
+          "ms": 20201.725000000093
+        }
+      ]
+    }
+  ]
+}
