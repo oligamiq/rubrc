@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "initial",
+    "publishedMs": [
+      6647.3151020000005,
+      6747.920119999999
+    ],
+    "candidateMs": [
+      3947.2971739999994,
+      4064.5322730000044
+    ],
+    "publishedMedianMs": 6697.617611,
+    "candidateMedianMs": 4005.914723500002,
+    "candidateToPublished": 0.5981103962878961,
+    "observedMedianNonRegression": true
+  },
+  {
+    "kind": "unchanged",
+    "publishedMs": [
+      1094.1099649999996,
+      1322.6516370000027
+    ],
+    "candidateMs": [
+      1945.9531100000022,
+      791.6267129999978
+    ],
+    "publishedMedianMs": 1208.3808010000012,
+    "candidateMedianMs": 1368.7899115,
+    "candidateToPublished": 1.1327471525261337,
+    "observedMedianNonRegression": false
+  }
+]

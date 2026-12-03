@@ -1,0 +1,9 @@
+# Final Cargo comparison complete; exact optimized semantic profile running
+
+2026-12-03 17:51JST. Cargo47069515441success/head79d31c62. Downloadcollectedbash-88493ff3edae436fexit0. Re-ranrawpairsummaryandcandidate4runauditlocallyexit0round63. FINAL-OPTIMIZED-CARGO-COMPARISON.md containsresults/limits/links. Initialmedian6697.62→4005.91ms(-40.2%),unchanged1208.38→1368.79ms(+13.3%,highvariance);2visits/productnotstatisticalassurance. Candidate4runcompilationtrue,false,true,falsePASS. No structuredexitcodeclaimed/publicsysroot0.2.0vscandidate0.2.1wholeproductcomparison. Archivedfailedsetupattemptsnotpooled.
+
+Round61resolvedMonacoIMEreadonlytextareavs.native-edit-contextpublicinput. DOMfocusandlegacyfallbacktestsPASS. Errorstack+DOMfocusonfailureadded. CargoSUCCESSdemonstratessourceclipboardroundtripbotharms;no productcodemodification.
+
+Addedguardedprofile_semantic_startup.mjs+optimized-semantic-profile.yml,umbrellamode. ExactarchiveSHA8d4e2...234files/sourceSHA/profilemetadataauditthenuninstrumentedfixedwitnesscold/reload,thenNEWbrowserCPUprofileonlysemanticphase. Profilesnotacceptancetimings. CI47070404325headb8153854 onNEWperf/optimized-semantic-profile-20261203,watchbash-ed99d9aa6c3742d3ONLYactive. Allshortjobscollected. 25minjob/memoryguard;local~4GiBavailable/nearlyfullswap,no localbrowser.
+
+Goal30snotachieved:oldoptimized42.05/41.05s,coldwitnessrejected;semanticwarming21sdominant. Nextcollectnewactualstartup+profileandtargetmeasuredbottleneck. Newstartupfixedobservernotweakenedreadiness;no deploy/defaulttoggle. No claim checkpoint phase continuity (oldlowerdrift known). Cargo comparison part nowCOMPLETE forcurrentoptimizedcandidate;repeatifnewcandidatechanges.
