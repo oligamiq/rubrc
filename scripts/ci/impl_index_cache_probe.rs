@@ -15,7 +15,7 @@ impl Sentinel { pub fn probe(&self) {} }
     hir::crate_def_map(&warm, core);
     // Warm both indexes BEFORE serialization: any recomputation after restore
     // is a persistence boundary, not merely missing generation warmup.
-    salsa::attach(&warm, || {
+    hir::attach_db(&warm, || {
         InherentImpls::for_crate(&warm, core);
         TraitImpls::for_crate(&warm, core);
     });
@@ -27,7 +27,7 @@ impl Sentinel { pub fn probe(&self) {} }
         Some(Box::new(move |event| recorded.lock().unwrap().push(event))),
     )
     .unwrap();
-    salsa::attach(&restored, || {
+    hir::attach_db(&restored, || {
         let restored_core = all_crates(&restored)[0];
         let names = || -> Vec<String> {
             events
@@ -59,12 +59,12 @@ impl Sentinel { pub fn probe(&self) {} }
             "trait index unexpectedly persisted"
         );
         assert!(
-            salsa::attach(&warm, || InherentImpls::for_crate(&warm, core)
+            hir::attach_db_allow_change(&warm, || InherentImpls::for_crate(&warm, core)
                 == restored_inherent),
             "inherent index changed"
         );
         assert!(
-            salsa::attach(&warm, || TraitImpls::for_crate(&warm, core)
+            hir::attach_db_allow_change(&warm, || TraitImpls::for_crate(&warm, core)
                 == restored_traits),
             "trait index changed"
         );

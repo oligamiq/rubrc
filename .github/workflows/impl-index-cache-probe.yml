@@ -13,6 +13,7 @@ jobs:
       CARGO_PROFILE_DEV_DEBUG: '0'
       CARGO_PROFILE_TEST_DEBUG: '0'
       CARGO_INCREMENTAL: '0'
+      RUST_BACKTRACE: '1'
     steps:
       - name: Checkout harness without legacy submodule traversal
         env:
