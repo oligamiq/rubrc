@@ -1,0 +1,55 @@
+name: Isolated analyzer impl index persistence probe
+on:
+  workflow_call: {}
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RUSTUP_TOOLCHAIN: nightly-2026-09-13
+      CARGO_BUILD_JOBS: '2'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: rubrc
+          submodules: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: oligamiq/rust-analyzer
+          ref: 07e8d30e340e504655ebace245a8df17f7f91fbf
+          path: rust-analyzer
+          persist-credentials: false
+      - name: Prepare diagnostic only and pinned compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          mkdir -p evidence
+          python3 - <<'PY'
+          from pathlib import Path
+          target=Path('rust-analyzer/crates/ide-db/src/semantic_cache_tests.rs')
+          original=target.read_text()
+          probe=Path('rubrc/scripts/ci/impl_index_cache_probe.rs').read_text()
+          assert 'restored_impl_index_cache_boundary_probe' not in original
+          target.write_text(original+'\n'+probe)
+          PY
+          git -C rust-analyzer diff > evidence/diagnostic.patch
+          { git -C rust-analyzer rev-parse HEAD; rustc -Vv; free -m; } > evidence/environment.txt
+      - name: Execute existing cache regressions and impl index probe
+        working-directory: rust-analyzer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo test --locked -p ide-db semantic_cache_tests -- --nocapture 2>&1 | tee ../evidence/cache-tests.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: impl-index-cache-probe-${{ github.run_id }}
+          path: evidence
+          retention-days: 30
