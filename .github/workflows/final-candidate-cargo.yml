@@ -64,6 +64,19 @@ jobs:
           run-id: ${{ inputs.preview_run }}
           github-token: ${{ github.token }}
           path: rubrc/producer-finish-evidence
+      - uses: actions/download-artifact@v4
+        if: env.CANDIDATE_IMPL_INDEX_CACHE == 'true'
+        with:
+          name: lock-build-batching-on-component
+          run-id: ${{ inputs.preview_run }}
+          github-token: ${{ github.token }}
+          path: rubrc/producer-component-evidence
+      - name: Require exact component to finish continuation before comparison
+        if: env.CANDIDATE_IMPL_INDEX_CACHE == 'true'
+        working-directory: rubrc
+        run: |
+          set -euo pipefail
+          node scripts/ci/audit_finish_continuation.mjs producer-finish-evidence producer-component-evidence/checkpoint-audit.json "$CANDIDATE_SOURCE_SHA" ci-logs/producer-finish-continuation.json
       - name: Require native-verified index patch on new candidate producer
         if: env.CANDIDATE_IMPL_INDEX_CACHE == 'true'
         working-directory: rubrc
