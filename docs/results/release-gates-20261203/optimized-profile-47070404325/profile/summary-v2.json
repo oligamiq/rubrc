@@ -1,0 +1,1993 @@
+{
+  "scope": "CDP sampling attribution, not CPU utilization; blocking Wasm waits may retain sampled frames",
+  "elapsedMs": 21969.994999999995,
+  "errors": [],
+  "workers": [
+    {
+      "id": 0,
+      "url": "http://127.0.0.1:34099/",
+      "samples": 2003,
+      "sampledMicroseconds": 21969642,
+      "distinctFrames": 15,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 20495390,
+          "samples": 1957,
+          "nodeIds": [
+            3
+          ],
+          "sampleWeightFraction": 0.9328959479631029
+        },
+        {
+          "functionName": "(program)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 1344241,
+          "samples": 28,
+          "nodeIds": [
+            2
+          ],
+          "sampleWeightFraction": 0.061186295161295756
+        },
+        {
+          "functionName": "(garbage collector)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 57185,
+          "samples": 5,
+          "nodeIds": [
+            6
+          ],
+          "sampleWeightFraction": 0.0026029099609360955
+        },
+        {
+          "functionName": "requestAnimationFrame",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 30194,
+          "samples": 2,
+          "nodeIds": [
+            5
+          ],
+          "sampleWeightFraction": 0.0013743510249279438
+        },
+        {
+          "functionName": "postMessage",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 11947,
+          "samples": 1,
+          "nodeIds": [
+            13
+          ],
+          "sampleWeightFraction": 0.000543795843373324
+        },
+        {
+          "functionName": "Ae",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:34099/assets/index-CvACtIBq.js",
+          "lineNumber": 87,
+          "columnNumber": 10059,
+          "microseconds": 11269,
+          "samples": 1,
+          "nodeIds": [
+            10
+          ],
+          "sampleWeightFraction": 0.0005129350765023846
+        },
+        {
+          "functionName": "e",
+          "scriptId": "16",
+          "url": "http://127.0.0.1:34099/assets/editorResolverService-BS_vrCew.js",
+          "lineNumber": 5,
+          "columnNumber": 10424,
+          "microseconds": 11074,
+          "samples": 1,
+          "nodeIds": [
+            30
+          ],
+          "sampleWeightFraction": 0.0005040591922253444
+        },
+        {
+          "functionName": "sy",
+          "scriptId": "16",
+          "url": "http://127.0.0.1:34099/assets/editorResolverService-BS_vrCew.js",
+          "lineNumber": 41,
+          "columnNumber": 94564,
+          "microseconds": 4981,
+          "samples": 1,
+          "nodeIds": [
+            39
+          ],
+          "sampleWeightFraction": 0.0002267219465842912
+        },
+        {
+          "functionName": "get disabled",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:34099/assets/index-CvACtIBq.js",
+          "lineNumber": 109,
+          "columnNumber": 25061,
+          "microseconds": 2945,
+          "samples": 1,
+          "nodeIds": [
+            53
+          ],
+          "sampleWeightFraction": 0.00013404861126093908
+        },
+        {
+          "functionName": "o",
+          "scriptId": "48",
+          "url": "pptr:internal",
+          "lineNumber": 2,
+          "columnNumber": 3784,
+          "microseconds": 245,
+          "samples": 1,
+          "nodeIds": [
+            4
+          ],
+          "sampleWeightFraction": 0.000011151752040383726
+        },
+        {
+          "functionName": "s.e",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:34099/assets/index-CvACtIBq.js",
+          "lineNumber": 109,
+          "columnNumber": 23759,
+          "microseconds": 53,
+          "samples": 1,
+          "nodeIds": [
+            54
+          ],
+          "sampleWeightFraction": 0.0000024124198291442347
+        },
+        {
+          "functionName": "#h",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:34099/assets/index-CvACtIBq.js",
+          "lineNumber": 109,
+          "columnNumber": 8218,
+          "microseconds": 53,
+          "samples": 1,
+          "nodeIds": [
+            42
+          ],
+          "sampleWeightFraction": 0.0000024124198291442347
+        }
+      ],
+      "otherMicroseconds": 65,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 1,
+      "url": "http://127.0.0.1:34099/assets/lifecycle_worker-CZPLsQru.js",
+      "samples": 2139,
+      "sampledMicroseconds": 22014849,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 22014849,
+          "samples": 2139,
+          "nodeIds": [
+            2
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 2,
+      "url": "http://127.0.0.1:34099/assets/util_cmd-F0Xopwmk.js",
+      "samples": 2059,
+      "sampledMicroseconds": 22017577,
+      "distinctFrames": 3,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 21987273,
+          "samples": 2056,
+          "nodeIds": [
+            2
+          ],
+          "sampleWeightFraction": 0.9986236450995494
+        },
+        {
+          "functionName": "(garbage collector)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 20226,
+          "samples": 2,
+          "nodeIds": [
+            3
+          ],
+          "sampleWeightFraction": 0.0009186296929948286
+        },
+        {
+          "functionName": "e.onmessage",
+          "scriptId": "3",
+          "url": "http://127.0.0.1:34099/assets/util_cmd-F0Xopwmk.js",
+          "lineNumber": 0,
+          "columnNumber": 2043,
+          "microseconds": 10078,
+          "samples": 1,
+          "nodeIds": [
+            4
+          ],
+          "sampleWeightFraction": 0.0004577252074558431
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 3,
+      "url": "http://127.0.0.1:34099/assets/editor.worker-SaMjm6gF.js",
+      "samples": 2130,
+      "sampledMicroseconds": 22039214,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 22039214,
+          "samples": 2130,
+          "nodeIds": [
+            2
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 4,
+      "url": "http://127.0.0.1:34099/assets/worker-DaAnB4HI.js",
+      "samples": 2093,
+      "sampledMicroseconds": 22046944,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 22046944,
+          "samples": 2093,
+          "nodeIds": [
+            2
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 5,
+      "url": "http://127.0.0.1:34099/assets/worker_background_worker-rC4lQbhG.js",
+      "samples": 2096,
+      "sampledMicroseconds": 22041984,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 22041984,
+          "samples": 2096,
+          "nodeIds": [
+            2
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 6,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2093,
+      "sampledMicroseconds": 22056617,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1506211,
+          "microseconds": 22056617,
+          "samples": 2093,
+          "nodeIds": [
+            20
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 7,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2100,
+      "sampledMicroseconds": 22087011,
+      "distinctFrames": 238,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1082810,
+          "microseconds": 5192548,
+          "samples": 477,
+          "nodeIds": [
+            50,
+            52,
+            58,
+            62,
+            85,
+            108,
+            111,
+            122,
+            126,
+            128,
+            138,
+            140,
+            143,
+            153,
+            162,
+            166,
+            188,
+            203,
+            211,
+            220,
+            227,
+            234,
+            235,
+            236,
+            239,
+            240,
+            243,
+            244,
+            255,
+            257,
+            287,
+            293,
+            295,
+            297,
+            311,
+            314,
+            317,
+            323,
+            335,
+            388,
+            395,
+            422,
+            447,
+            467,
+            476,
+            490,
+            513,
+            520,
+            523,
+            524,
+            525,
+            528,
+            530,
+            533,
+            539,
+            540,
+            542,
+            544,
+            547,
+            554,
+            556,
+            561,
+            566,
+            568,
+            570,
+            573,
+            578,
+            579,
+            582,
+            595,
+            613,
+            626,
+            628,
+            630,
+            638,
+            662,
+            668,
+            680,
+            685,
+            700,
+            703,
+            704,
+            723,
+            731,
+            736,
+            745,
+            748,
+            769,
+            788,
+            789,
+            796,
+            811,
+            817,
+            825,
+            832,
+            837,
+            865,
+            866,
+            875,
+            885,
+            889,
+            891,
+            946,
+            948,
+            952,
+            955,
+            970,
+            971,
+            975,
+            976,
+            1002,
+            1004,
+            1011,
+            1021,
+            1022,
+            1034,
+            1039,
+            1055,
+            1060,
+            1063,
+            1065,
+            1092,
+            1102,
+            1108,
+            1116,
+            1118,
+            1124,
+            1126,
+            1132,
+            1140,
+            1141,
+            1149,
+            1170,
+            1175,
+            1177,
+            1197,
+            1215,
+            1218,
+            1234,
+            1236,
+            1240,
+            1244,
+            1246,
+            1250,
+            1257,
+            1266,
+            1268,
+            1275,
+            1280,
+            1282,
+            1286,
+            1287,
+            1305,
+            1325,
+            1337,
+            1339,
+            1355,
+            1359,
+            1361,
+            1380,
+            1387,
+            1395,
+            1402,
+            1413,
+            1417,
+            1418,
+            1422,
+            1429,
+            1435,
+            1454,
+            1466,
+            1475,
+            1498,
+            1499,
+            1509,
+            1513,
+            1528,
+            1555,
+            1558,
+            1568,
+            1587,
+            1590,
+            1610,
+            1650,
+            1654,
+            1668,
+            1676,
+            1679,
+            1680,
+            1694,
+            1698,
+            1706,
+            1756,
+            1767,
+            1850,
+            1860,
+            1882,
+            1886,
+            1942,
+            1950,
+            1958,
+            2025,
+            2047,
+            2068,
+            2075,
+            2086,
+            2092,
+            2093,
+            2116,
+            2145,
+            2153,
+            2162,
+            2164,
+            2166,
+            2173,
+            2186,
+            2188,
+            2191,
+            2199,
+            2203,
+            2211,
+            2214,
+            2215,
+            2225,
+            2230,
+            2239,
+            2270,
+            2281,
+            2299,
+            2300,
+            2303,
+            2307,
+            2309,
+            2313,
+            2321,
+            2327,
+            2330,
+            2335,
+            2338,
+            2341,
+            2342,
+            2344,
+            2345,
+            2354,
+            2356,
+            2359,
+            2377,
+            2383,
+            2401,
+            2407,
+            2415,
+            2422,
+            2457,
+            2461,
+            2471,
+            2473,
+            2477,
+            2490,
+            2491,
+            2493,
+            2496,
+            2501,
+            2506,
+            2507,
+            2510,
+            2521,
+            2532,
+            2535,
+            2536,
+            2537,
+            2538,
+            2546,
+            2554,
+            2569,
+            2576,
+            2579,
+            2581,
+            2586,
+            2594,
+            2595,
+            2596,
+            2600,
+            2604,
+            2614,
+            2616,
+            2620,
+            2624,
+            2627,
+            2631,
+            2632,
+            2657,
+            2663,
+            2672,
+            2675,
+            2683,
+            2684,
+            2688,
+            2730,
+            2733,
+            2767,
+            2780,
+            2789,
+            2791,
+            2795,
+            2802,
+            2828,
+            2844,
+            2856,
+            2864,
+            2868,
+            2958,
+            2964,
+            2965,
+            3027,
+            3029,
+            3033,
+            3036,
+            3049,
+            3054,
+            3058,
+            3060,
+            3068,
+            3072,
+            3074,
+            3083,
+            3094,
+            3096,
+            3101,
+            3117,
+            3154,
+            3159,
+            3160,
+            3174,
+            3309,
+            3354,
+            3378,
+            3492,
+            3563,
+            3589,
+            3596,
+            3600,
+            3609,
+            3613,
+            3640
+          ],
+          "sampleWeightFraction": 0.23509509729496672
+        },
+        {
+          "functionName": "wasm-function[222327]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 400006383,
+          "microseconds": 1633660,
+          "samples": 157,
+          "nodeIds": [
+            61,
+            147,
+            210,
+            246,
+            276,
+            281,
+            286,
+            292,
+            303,
+            327,
+            331,
+            337,
+            350,
+            355,
+            362,
+            451,
+            549,
+            594,
+            622,
+            639,
+            642,
+            654,
+            661,
+            667,
+            711,
+            716,
+            722,
+            757,
+            791,
+            792,
+            819,
+            830,
+            908,
+            985,
+            992,
+            1016,
+            1075,
+            1099,
+            1145,
+            1160,
+            1273,
+            1348,
+            1428,
+            1432,
+            1457,
+            1464,
+            1474,
+            1531,
+            1595,
+            1637,
+            1643,
+            1653,
+            1684,
+            1689,
+            1910,
+            1917,
+            1970,
+            2029,
+            2102,
+            2123,
+            2157,
+            2197,
+            2210,
+            2259,
+            2282,
+            2285,
+            2347,
+            2380,
+            2387,
+            2411,
+            2445,
+            2448,
+            2466,
+            2488,
+            2489,
+            2504,
+            2514,
+            2519,
+            2534,
+            2593,
+            2630,
+            2635,
+            2645,
+            2654,
+            2679,
+            2722,
+            2736,
+            2778,
+            2826,
+            2874,
+            2882,
+            2999,
+            3002,
+            3064,
+            3106,
+            3126,
+            3155,
+            3164,
+            3166,
+            3206,
+            3395,
+            3399,
+            3598,
+            3599
+          ],
+          "sampleWeightFraction": 0.07396473882319342
+        },
+        {
+          "functionName": "wasm-function[222329]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 400024244,
+          "microseconds": 1106225,
+          "samples": 108,
+          "nodeIds": [
+            67,
+            149,
+            157,
+            160,
+            209,
+            242,
+            305,
+            307,
+            357,
+            398,
+            519,
+            586,
+            645,
+            710,
+            714,
+            718,
+            733,
+            768,
+            799,
+            802,
+            848,
+            874,
+            965,
+            987,
+            1006,
+            1144,
+            1284,
+            1358,
+            1459,
+            1578,
+            1666,
+            1675,
+            1841,
+            1863,
+            2032,
+            2083,
+            2106,
+            2152,
+            2170,
+            2233,
+            2287,
+            2305,
+            2324,
+            2331,
+            2362,
+            2395,
+            2464,
+            2469,
+            2549,
+            2565,
+            2589,
+            2115,
+            2622,
+            2674,
+            2693,
+            2725,
+            2202,
+            2884,
+            2962,
+            2980,
+            2984,
+            2993,
+            3052,
+            3076,
+            3099,
+            3119,
+            3121,
+            3122,
+            3289,
+            3341,
+            3392,
+            3617
+          ],
+          "sampleWeightFraction": 0.05008486662138213
+        },
+        {
+          "functionName": "wasm-function[204278]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 348302772,
+          "microseconds": 858349,
+          "samples": 84,
+          "nodeIds": [
+            48,
+            106,
+            389,
+            1056,
+            1231,
+            1371,
+            1887,
+            2063,
+            2019,
+            2638
+          ],
+          "sampleWeightFraction": 0.038862162019116124
+        },
+        {
+          "functionName": "wasm-function[198370]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 338037371,
+          "microseconds": 850229,
+          "samples": 79,
+          "nodeIds": [
+            137,
+            224,
+            231,
+            125,
+            296,
+            110,
+            514,
+            532,
+            538,
+            569,
+            702,
+            1062,
+            1095,
+            1120,
+            1142,
+            1162,
+            1233,
+            1907,
+            2024,
+            2028,
+            2087,
+            2158,
+            2232,
+            2294,
+            2187,
+            2312,
+            2384,
+            2340,
+            2426,
+            2441,
+            2487,
+            2500,
+            2190,
+            2642,
+            2769,
+            3031,
+            3037,
+            3376
+          ],
+          "sampleWeightFraction": 0.038494525130629946
+        },
+        {
+          "functionName": "wasm-function[204267]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 348174556,
+          "microseconds": 740459,
+          "samples": 66,
+          "nodeIds": [
+            104,
+            105,
+            253,
+            499,
+            386,
+            904,
+            1069,
+            1080,
+            1123,
+            1375,
+            2041,
+            2172,
+            1948,
+            2178,
+            2175,
+            2413,
+            2669,
+            2804,
+            2808,
+            2970
+          ],
+          "sampleWeightFraction": 0.03352463581423489
+        },
+        {
+          "functionName": "wasm-function[217024]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 386810966,
+          "microseconds": 493989,
+          "samples": 49,
+          "nodeIds": [
+            123,
+            487,
+            557,
+            816,
+            1096,
+            1187,
+            1326,
+            1377,
+            1548,
+            2146,
+            2160,
+            2598,
+            2269,
+            2615,
+            3394
+          ],
+          "sampleWeightFraction": 0.0223655885352708
+        },
+        {
+          "functionName": "wasm-function[221738]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 398976559,
+          "microseconds": 493118,
+          "samples": 49,
+          "nodeIds": [
+            237,
+            410,
+            743,
+            793,
+            1097,
+            1332,
+            1510,
+            1554,
+            2046,
+            1956
+          ],
+          "sampleWeightFraction": 0.0223261535931684
+        },
+        {
+          "functionName": "wasm-function[218033]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 389244321,
+          "microseconds": 476229,
+          "samples": 46,
+          "nodeIds": [
+            141,
+            187,
+            396,
+            435,
+            465,
+            616,
+            741,
+            809,
+            831,
+            489,
+            1036,
+            1070,
+            1267,
+            1330,
+            1633,
+            1634,
+            1678,
+            1839,
+            2478,
+            2508,
+            2308
+          ],
+          "sampleWeightFraction": 0.021561496030404477
+        },
+        {
+          "functionName": "wasm-function[204455]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 349399998,
+          "microseconds": 445797,
+          "samples": 44,
+          "nodeIds": [
+            56,
+            194,
+            414,
+            1349,
+            846,
+            1557,
+            1908,
+            3379,
+            3601
+          ],
+          "sampleWeightFraction": 0.020183672657201102
+        },
+        {
+          "functionName": "wasm-function[217247]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 387407246,
+          "microseconds": 354630,
+          "samples": 33,
+          "nodeIds": [
+            175,
+            445,
+            462,
+            615,
+            834,
+            803,
+            1157,
+            1551,
+            3384,
+            3446
+          ],
+          "sampleWeightFraction": 0.016056043074366196
+        },
+        {
+          "functionName": "wasm-function[221832]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 399160373,
+          "microseconds": 344799,
+          "samples": 33,
+          "nodeIds": [
+            124,
+            390,
+            1061,
+            1372,
+            2184,
+            2292,
+            3012
+          ],
+          "sampleWeightFraction": 0.01561093984152043
+        }
+      ],
+      "otherMicroseconds": 9096979,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 8,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2102,
+      "sampledMicroseconds": 22181623,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1506211,
+          "microseconds": 22181623,
+          "samples": 2102,
+          "nodeIds": [
+            19
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 9,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2108,
+      "sampledMicroseconds": 22204954,
+      "distinctFrames": 3,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1506211,
+          "microseconds": 22183483,
+          "samples": 2106,
+          "nodeIds": [
+            19
+          ],
+          "sampleWeightFraction": 0.9990330536149726
+        },
+        {
+          "functionName": "wasm-function[210989]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 365650024,
+          "microseconds": 11095,
+          "samples": 1,
+          "nodeIds": [
+            26
+          ],
+          "sampleWeightFraction": 0.0004996632733398141
+        },
+        {
+          "functionName": "wasm-function[222329]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 400024244,
+          "microseconds": 10376,
+          "samples": 1,
+          "nodeIds": [
+            31
+          ],
+          "sampleWeightFraction": 0.0004672831116875991
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 10,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2106,
+      "sampledMicroseconds": 22228934,
+      "distinctFrames": 6,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1506211,
+          "microseconds": 22156149,
+          "samples": 2099,
+          "nodeIds": [
+            19,
+            24,
+            46
+          ],
+          "sampleWeightFraction": 0.9967256639477179
+        },
+        {
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1082810,
+          "microseconds": 30366,
+          "samples": 3,
+          "nodeIds": [
+            31,
+            35,
+            39
+          ],
+          "sampleWeightFraction": 0.0013660574096805542
+        },
+        {
+          "functionName": "wasm-function[204046]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 347748308,
+          "microseconds": 12083,
+          "samples": 1,
+          "nodeIds": [
+            27
+          ],
+          "sampleWeightFraction": 0.0005435708253036335
+        },
+        {
+          "functionName": "wasm-function[210994]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 365657800,
+          "microseconds": 10257,
+          "samples": 1,
+          "nodeIds": [
+            42
+          ],
+          "sampleWeightFraction": 0.0004614256356152751
+        },
+        {
+          "functionName": "wasm-function[204229]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 348053691,
+          "microseconds": 10045,
+          "samples": 1,
+          "nodeIds": [
+            36
+          ],
+          "sampleWeightFraction": 0.00045188851611147887
+        },
+        {
+          "functionName": "wasm-function[211087]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 365843547,
+          "microseconds": 10034,
+          "samples": 1,
+          "nodeIds": [
+            43
+          ],
+          "sampleWeightFraction": 0.00045139366557118754
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 11,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2130,
+      "sampledMicroseconds": 22239107,
+      "distinctFrames": 2,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1506211,
+          "microseconds": 22207842,
+          "samples": 2127,
+          "nodeIds": [
+            21
+          ],
+          "sampleWeightFraction": 0.9985941431910913
+        },
+        {
+          "functionName": "waitForTerminalBlocking",
+          "scriptId": "3",
+          "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+          "lineNumber": 2,
+          "columnNumber": 61303,
+          "microseconds": 31265,
+          "samples": 3,
+          "nodeIds": [
+            37,
+            56
+          ],
+          "sampleWeightFraction": 0.001405856808908739
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 12,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2107,
+      "sampledMicroseconds": 22255939,
+      "distinctFrames": 2,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1506211,
+          "microseconds": 22245870,
+          "samples": 2106,
+          "nodeIds": [
+            21
+          ],
+          "sampleWeightFraction": 0.9995475814343309
+        },
+        {
+          "functionName": "wasm-function[216981]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 386669671,
+          "microseconds": 10069,
+          "samples": 1,
+          "nodeIds": [
+            20
+          ],
+          "sampleWeightFraction": 0.00045241856566914564
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 13,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2138,
+      "sampledMicroseconds": 22267873,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[317]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 951924,
+          "microseconds": 22267873,
+          "samples": 2138,
+          "nodeIds": [
+            20
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 14,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2123,
+      "sampledMicroseconds": 22254292,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1506211,
+          "microseconds": 22254292,
+          "samples": 2123,
+          "nodeIds": [
+            19
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 15,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2105,
+      "sampledMicroseconds": 22290098,
+      "distinctFrames": 23,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1506211,
+          "microseconds": 21894864,
+          "samples": 2067,
+          "nodeIds": [
+            29,
+            35,
+            133,
+            151,
+            154
+          ],
+          "sampleWeightFraction": 0.982268628877271
+        },
+        {
+          "functionName": "wasm-function[212173]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 370158646,
+          "microseconds": 163048,
+          "samples": 15,
+          "nodeIds": [
+            91
+          ],
+          "sampleWeightFraction": 0.007314817548132808
+        },
+        {
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1082810,
+          "microseconds": 28638,
+          "samples": 3,
+          "nodeIds": [
+            111,
+            116,
+            143
+          ],
+          "sampleWeightFraction": 0.0012847857375952317
+        },
+        {
+          "functionName": "wasm-function[191865]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 327299212,
+          "microseconds": 12384,
+          "samples": 1,
+          "nodeIds": [
+            99
+          ],
+          "sampleWeightFraction": 0.000555583021662803
+        },
+        {
+          "functionName": "wasm-function[188515]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 320758264,
+          "microseconds": 12174,
+          "samples": 1,
+          "nodeIds": [
+            88
+          ],
+          "sampleWeightFraction": 0.0005461617979427457
+        },
+        {
+          "functionName": "wasm-function[192269]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 328096274,
+          "microseconds": 11609,
+          "samples": 1,
+          "nodeIds": [
+            23
+          ],
+          "sampleWeightFraction": 0.0005208142198387822
+        },
+        {
+          "functionName": "wasm-function[212811]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 373182970,
+          "microseconds": 11005,
+          "samples": 1,
+          "nodeIds": [
+            101
+          ],
+          "sampleWeightFraction": 0.0004937169859010939
+        },
+        {
+          "functionName": "wasm-function[192661]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 329478170,
+          "microseconds": 10829,
+          "samples": 1,
+          "nodeIds": [
+            148
+          ],
+          "sampleWeightFraction": 0.00048582110316428397
+        },
+        {
+          "functionName": "(program)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 10691,
+          "samples": 1,
+          "nodeIds": [
+            144
+          ],
+          "sampleWeightFraction": 0.0004796300132911035
+        },
+        {
+          "functionName": "wasm-function[220145]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 396394427,
+          "microseconds": 10201,
+          "samples": 1,
+          "nodeIds": [
+            152
+          ],
+          "sampleWeightFraction": 0.00045764715794430335
+        },
+        {
+          "functionName": "wasm-function[209349]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 361847937,
+          "microseconds": 10166,
+          "samples": 1,
+          "nodeIds": [
+            41
+          ],
+          "sampleWeightFraction": 0.0004560769539909605
+        },
+        {
+          "functionName": "wasm-function[211306]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 366558644,
+          "microseconds": 10113,
+          "samples": 1,
+          "nodeIds": [
+            120
+          ],
+          "sampleWeightFraction": 0.0004536992165758984
+        }
+      ],
+      "otherMicroseconds": 104376,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 16,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2097,
+      "sampledMicroseconds": 22305530,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1506211,
+          "microseconds": 22305530,
+          "samples": 2097,
+          "nodeIds": [
+            19
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 17,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2131,
+      "sampledMicroseconds": 22319481,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1506211,
+          "microseconds": 22319481,
+          "samples": 2131,
+          "nodeIds": [
+            19
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 18,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2130,
+      "sampledMicroseconds": 22344569,
+      "distinctFrames": 4,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[263]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 838712,
+          "microseconds": 21895430,
+          "samples": 2085,
+          "nodeIds": [
+            13
+          ],
+          "sampleWeightFraction": 0.9798994109038308
+        },
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1506211,
+          "microseconds": 224018,
+          "samples": 23,
+          "nodeIds": [
+            22
+          ],
+          "sampleWeightFraction": 0.010025612935295374
+        },
+        {
+          "functionName": "wasm-function[654]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1128515,
+          "microseconds": 202540,
+          "samples": 20,
+          "nodeIds": [
+            20
+          ],
+          "sampleWeightFraction": 0.009064395021447942
+        },
+        {
+          "functionName": "wasm-function[222329]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 400024244,
+          "microseconds": 22581,
+          "samples": 2,
+          "nodeIds": [
+            18
+          ],
+          "sampleWeightFraction": 0.0010105811394258712
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 19,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2123,
+      "sampledMicroseconds": 22359004,
+      "distinctFrames": 5,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[263]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 838712,
+          "microseconds": 21921649,
+          "samples": 2081,
+          "nodeIds": [
+            13
+          ],
+          "sampleWeightFraction": 0.9804394238670023
+        },
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1506211,
+          "microseconds": 305068,
+          "samples": 29,
+          "nodeIds": [
+            23
+          ],
+          "sampleWeightFraction": 0.013644078242483431
+        },
+        {
+          "functionName": "wasm-function[654]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1128515,
+          "microseconds": 102037,
+          "samples": 10,
+          "nodeIds": [
+            21
+          ],
+          "sampleWeightFraction": 0.004563575372140906
+        },
+        {
+          "functionName": "wasm-function[222329]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 400024244,
+          "microseconds": 18779,
+          "samples": 2,
+          "nodeIds": [
+            18
+          ],
+          "sampleWeightFraction": 0.0008398853544639109
+        },
+        {
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1082810,
+          "microseconds": 11471,
+          "samples": 1,
+          "nodeIds": [
+            19
+          ],
+          "sampleWeightFraction": 0.0005130371639094478
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 20,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2099,
+      "sampledMicroseconds": 22360401,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[263]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 838712,
+          "microseconds": 22360401,
+          "samples": 2099,
+          "nodeIds": [
+            13
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 21,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2122,
+      "sampledMicroseconds": 22387199,
+      "distinctFrames": 8,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[654]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1128515,
+          "microseconds": 20480813,
+          "samples": 1938,
+          "nodeIds": [
+            20
+          ],
+          "sampleWeightFraction": 0.9148448182374223
+        },
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1506211,
+          "microseconds": 1450352,
+          "samples": 141,
+          "nodeIds": [
+            22
+          ],
+          "sampleWeightFraction": 0.06478487996644869
+        },
+        {
+          "functionName": "wasm-function[222329]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 400024244,
+          "microseconds": 203675,
+          "samples": 19,
+          "nodeIds": [
+            40,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            60,
+            64
+          ],
+          "sampleWeightFraction": 0.009097833096494118
+        },
+        {
+          "functionName": "wasm-function[191516]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 326658949,
+          "microseconds": 110628,
+          "samples": 11,
+          "nodeIds": [
+            36,
+            37,
+            45,
+            43,
+            41,
+            33,
+            34
+          ],
+          "sampleWeightFraction": 0.004941573977164361
+        },
+        {
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 1082810,
+          "microseconds": 109914,
+          "samples": 10,
+          "nodeIds": [
+            38,
+            39,
+            59,
+            62,
+            63,
+            65,
+            66
+          ],
+          "sampleWeightFraction": 0.004909680751039914
+        },
+        {
+          "functionName": "(garbage collector)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 11675,
+          "samples": 1,
+          "nodeIds": [
+            29
+          ],
+          "sampleWeightFraction": 0.0005215033823570336
+        },
+        {
+          "functionName": "clock_time_get",
+          "scriptId": "3",
+          "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+          "lineNumber": 8,
+          "columnNumber": 7659,
+          "microseconds": 10092,
+          "samples": 1,
+          "nodeIds": [
+            28
+          ],
+          "sampleWeightFraction": 0.00045079333059933047
+        },
+        {
+          "functionName": "u",
+          "scriptId": "3",
+          "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+          "lineNumber": 8,
+          "columnNumber": 41019,
+          "microseconds": 10050,
+          "samples": 1,
+          "nodeIds": [
+            31
+          ],
+          "sampleWeightFraction": 0.00044891725847436296
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 22,
+      "url": "http://127.0.0.1:34099/assets/thread_spawn-C_1WJ4f6.js",
+      "samples": 2133,
+      "sampledMicroseconds": 22395014,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[263]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7701971e",
+          "lineNumber": 0,
+          "columnNumber": 838712,
+          "microseconds": 22395014,
+          "samples": 2133,
+          "nodeIds": [
+            13
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    }
+  ]
+}

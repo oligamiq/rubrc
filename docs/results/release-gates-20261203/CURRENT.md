@@ -1,5 +1,7 @@
 # Current release-gates investigation
 
+LATEST ROUND64: optimizedprofile47070404325SUCCESScollected/NOactivejobs. Fixedwitnessactualcold42.81/reload41.60s,bothstdcompletion/typeerrorpresent,gateOVER-BUDGET. CPUprofilesemantic21.97sworker7func54123.5%sampleweight;exactcoredisassemblyreadlockconfirmed;NOTCPU/removabletime. optimized-lock-profile-evidence.json/optimized-hot-functions.wat/ROUND64.md. CargoalreadycompleteROUND63. Needtargetverifiedlock/batchingcostsafely,nextcandidatewillneednewCargo. Goal30sunmet.
+
 LATEST ROUND63: finalCargo47069515441SUCCESS,re-auditedABBA+candidate4runPASS;initialmedian6.70→4.01s(-40.2%),unchanged1.21→1.37s(+13.3%). FINAL-OPTIMIZED-CARGO-COMPARISON.md. Cargo partcompleteforcurrentcandidate. Goal30sunmet. Optimizedstartuprecapture+semanticCPUprofileCI47070404325headb8153854 NEWrefperf/optimized-semantic-profile-20261203 ACTIVEonlywatchbash-ed99d9aa6c3742d3. Oldjobscollected. ROUND63.md supersedesolderfailurestatuses.
 
 LATEST ROUND59: optimized46986660946finished/preview234files+producerSHA+decompressedcoreSHA verified. Actualcold42.05/reload41.05s (coldmissingdiagnosticwitnessrejected; atomiccapturefixmocktested). Cargo47057405549failedBEFOREmeasurementclipboardwenttoxterm;publicDOMfocus+activeElementcheckfixdf353a47/testsPASS. FreshCargo47066575073activeONLYwatchbash-11aef30158594ddf. Olddownload/watchescollected. ROUND59.md supersedesolderrunningoptimizerstatuses. Needactualsemanticphaseoptimization(~21s)andnewfixedharnessstartupcapture;goalNOTcomplete. Do notdispatchsame diagnosticrefwhileCargoactive.
