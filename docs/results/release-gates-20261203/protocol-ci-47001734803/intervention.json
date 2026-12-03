@@ -1,0 +1,18 @@
+{
+  "source": "/home/runner/work/rubrc/rubrc/rubrc/target/graph-poll/original",
+  "file": "assets/index-B6KbuuWM.js",
+  "beforeSha256": "885afe1a5dc7c5d5ad7dc39ba70d535622e32f44e690c242cb93f44a01f14265",
+  "afterSha256": "21c88ecfe320080f6b5fb93d6917a46fedbf9eb9882e71dcb6772fbb1aeee7df",
+  "edits": [
+    [
+      "write(e){return this.closed?Promise.reject(Error(`LSP writer is disposed`)):this.sender.write(e)}",
+      "write(e){globalThis.__rubrcProtocolTrace.record(\"send\",e);return this.closed?Promise.reject(Error(`LSP writer is disposed`)):this.sender.write(e)}"
+    ],
+    [
+      "for(let n of this.decoder.push(t))wS(n,this.observeMessage,t=>e(t),e=>this.fireError(e))",
+      "for(let n of this.decoder.push(t)){globalThis.__rubrcProtocolTrace.record(\"receive\",n);wS(n,this.observeMessage,t=>e(t),e=>this.fireError(e))}"
+    ]
+  ],
+  "limit": 2000,
+  "scope": "instrumented request metadata only; diagnostic timings NOT acceptance; no message/config/readiness changes"
+}

@@ -1,0 +1,3391 @@
+{
+  "status": "summarized",
+  "scope": "instrumented protocol diagnosis only; not startup timing acceptance",
+  "releaseAcceptance": false,
+  "visits": [
+    {
+      "visit": "cold",
+      "phases": [
+        {
+          "phase": "vfs-starting",
+          "ms": 1058.2200000000012
+        },
+        {
+          "phase": "sysroots-loading",
+          "ms": 6702.970000000001
+        },
+        {
+          "phase": "analyzer-initializing",
+          "ms": 11548.830000000002
+        },
+        {
+          "phase": "project-activating",
+          "ms": 12348.825000000004
+        },
+        {
+          "phase": "semantic-warming",
+          "ms": 20256.09500000001
+        },
+        {
+          "phase": "ready",
+          "ms": 38598.835
+        }
+      ],
+      "counts": {
+        "send:initialize": 1,
+        "receive:response": 18,
+        "send:initialized": 1,
+        "send:rust-analyzer/viewCrateGraph": 2,
+        "send:textDocument/didOpen": 2,
+        "send:textDocument/foldingRange": 2,
+        "send:textDocument/documentSymbol": 3,
+        "send:textDocument/codeLens": 2,
+        "receive:rust-analyzer/stdlibCacheStatus": 3,
+        "receive:client/registerCapability": 2,
+        "send:response": 204,
+        "receive:window/workDoneProgress/create": 4,
+        "receive:$/progress": 23,
+        "receive:workspace/semanticTokens/refresh": 67,
+        "receive:workspace/codeLens/refresh": 67,
+        "receive:workspace/inlayHint/refresh": 67,
+        "receive:textDocument/publishDiagnostics": 31,
+        "send:textDocument/didClose": 1,
+        "send:textDocument/codeAction": 3,
+        "send:textDocument/inlayHint": 4,
+        "receive:window/showMessage": 2,
+        "send:textDocument/didChange": 72,
+        "send:textDocument/completion": 1,
+        "send:$/cancelRequest": 1,
+        "send:completionItem/resolve": 1
+      },
+      "requests": [
+        {
+          "id": 0,
+          "method": "initialize",
+          "startMs": 11543.04,
+          "endMs": 12310.505000000005,
+          "elapsedMs": 767.4650000000038,
+          "cancelRequested": false
+        },
+        {
+          "id": 1,
+          "method": "rust-analyzer/viewCrateGraph",
+          "startMs": 12334.010000000002,
+          "endMs": 15044.085,
+          "elapsedMs": 2710.074999999997,
+          "cancelRequested": false
+        },
+        {
+          "id": 2,
+          "method": "textDocument/foldingRange",
+          "startMs": 12525.170000000006,
+          "endMs": 15343.635000000002,
+          "elapsedMs": 2818.4649999999965,
+          "cancelRequested": false
+        },
+        {
+          "id": 3,
+          "method": "textDocument/documentSymbol",
+          "startMs": 12619.285000000003,
+          "endMs": 15371.279999999999,
+          "elapsedMs": 2751.9949999999953,
+          "cancelRequested": false
+        },
+        {
+          "id": 4,
+          "method": "textDocument/codeLens",
+          "startMs": 12975.550000000003,
+          "endMs": 15393.120000000003,
+          "elapsedMs": 2417.5699999999997,
+          "cancelRequested": false
+        },
+        {
+          "id": 5,
+          "method": "rust-analyzer/viewCrateGraph",
+          "startMs": 20050.625000000007,
+          "endMs": 20075.780000000006,
+          "elapsedMs": 25.154999999998836,
+          "cancelRequested": false
+        },
+        {
+          "id": 6,
+          "method": "textDocument/codeAction",
+          "startMs": 20255.890000000007,
+          "endMs": 38519.615,
+          "elapsedMs": 18263.72499999999,
+          "cancelRequested": false
+        },
+        {
+          "id": 7,
+          "method": "textDocument/inlayHint",
+          "startMs": 20255.939999999995,
+          "endMs": 38527.26500000001,
+          "elapsedMs": 18271.32500000001,
+          "cancelRequested": false
+        },
+        {
+          "id": 9,
+          "method": "textDocument/foldingRange",
+          "startMs": 22957.144999999997,
+          "endMs": 38548.674999999996,
+          "elapsedMs": 15591.529999999999,
+          "cancelRequested": false
+        },
+        {
+          "id": 8,
+          "method": "textDocument/codeLens",
+          "startMs": 22548.575000000004,
+          "endMs": 38554.62,
+          "elapsedMs": 16006.044999999998,
+          "cancelRequested": false
+        },
+        {
+          "id": 10,
+          "method": "textDocument/inlayHint",
+          "startMs": 38273.795000000006,
+          "endMs": 38565.795000000006,
+          "elapsedMs": 292,
+          "cancelRequested": false
+        },
+        {
+          "id": 11,
+          "method": "textDocument/codeAction",
+          "startMs": 39198.005,
+          "endMs": 39844.38,
+          "elapsedMs": 646.375,
+          "cancelRequested": false
+        },
+        {
+          "id": 13,
+          "method": "textDocument/documentSymbol",
+          "startMs": 39501.965000000004,
+          "endMs": 39861.20500000001,
+          "elapsedMs": 359.24000000000524,
+          "cancelRequested": false
+        },
+        {
+          "id": 14,
+          "method": "textDocument/inlayHint",
+          "startMs": 39507.814999999995,
+          "endMs": 39867.090000000004,
+          "elapsedMs": 359.27500000000873,
+          "cancelRequested": true
+        },
+        {
+          "id": 15,
+          "method": "textDocument/inlayHint",
+          "startMs": 39682.575000000004,
+          "endMs": 39927.73,
+          "elapsedMs": 245.15499999999884,
+          "cancelRequested": false
+        },
+        {
+          "id": 16,
+          "method": "textDocument/codeAction",
+          "startMs": 40077.865,
+          "endMs": 40122.59500000001,
+          "elapsedMs": 44.73000000001048,
+          "cancelRequested": false
+        },
+        {
+          "id": 12,
+          "method": "textDocument/completion",
+          "startMs": 39220.84500000001,
+          "endMs": 40259.030000000006,
+          "elapsedMs": 1038.1849999999977,
+          "cancelRequested": false
+        },
+        {
+          "id": 17,
+          "method": "completionItem/resolve",
+          "startMs": 40279.99,
+          "endMs": 40350.695,
+          "elapsedMs": 70.70500000000175,
+          "cancelRequested": false
+        }
+      ],
+      "notifications": [
+        {
+          "atMs": 12336.265,
+          "direction": "send",
+          "method": "textDocument/didOpen",
+          "uri": "file:///src/main.rs",
+          "version": 1
+        },
+        {
+          "atMs": 18947.725,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 1,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 20104.644999999997,
+          "direction": "send",
+          "method": "textDocument/didClose",
+          "uri": "file:///src/main.rs"
+        },
+        {
+          "atMs": 20153.284999999996,
+          "direction": "send",
+          "method": "textDocument/didOpen",
+          "uri": "file:///src/main.rs",
+          "version": 1
+        },
+        {
+          "atMs": 20253.9,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 38265.04,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 1,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 38545.00000000001,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 1,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 39366.340000000004,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 5,
+          "diagnosticCount": 3
+        },
+        {
+          "atMs": 39369.505,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 5,
+          "diagnosticCount": 2
+        },
+        {
+          "atMs": 39475.88,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 8,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 39507.97000000001,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 10,
+          "diagnosticCount": 1
+        },
+        {
+          "atMs": 39645.99,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 19,
+          "diagnosticCount": 1
+        },
+        {
+          "atMs": 39658.195,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 20,
+          "diagnosticCount": 2
+        },
+        {
+          "atMs": 39681.87,
+          "direction": "send",
+          "method": "$/cancelRequest",
+          "cancelId": 14
+        },
+        {
+          "atMs": 39739.745,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 24,
+          "diagnosticCount": 1
+        },
+        {
+          "atMs": 39825.895,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 28,
+          "diagnosticCount": 2
+        },
+        {
+          "atMs": 40500.645,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 33,
+          "diagnosticCount": 2
+        },
+        {
+          "atMs": 40509.555,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 34,
+          "diagnosticCount": 2
+        },
+        {
+          "atMs": 40541.12500000001,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 36,
+          "diagnosticCount": 2
+        },
+        {
+          "atMs": 40541.280000000006,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 37,
+          "diagnosticCount": 1
+        },
+        {
+          "atMs": 40554.170000000006,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 40,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 40574.93,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 45,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 40580.825000000004,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 48,
+          "diagnosticCount": 1
+        },
+        {
+          "atMs": 40599.6,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 53,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 40602.39000000001,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 54,
+          "diagnosticCount": 1
+        },
+        {
+          "atMs": 40606.555,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 55,
+          "diagnosticCount": 1
+        },
+        {
+          "atMs": 40614.70500000001,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 59,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 40624.780000000006,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 61,
+          "diagnosticCount": 1
+        },
+        {
+          "atMs": 40641.155000000006,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 63,
+          "diagnosticCount": 2
+        },
+        {
+          "atMs": 40651.08000000001,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 66,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 40656.85,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 67,
+          "diagnosticCount": 1
+        },
+        {
+          "atMs": 40662.79,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 68,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 40668.189999999995,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 70,
+          "diagnosticCount": 2
+        },
+        {
+          "atMs": 40673.72000000001,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 71,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 40675.659999999996,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 72,
+          "diagnosticCount": 1
+        }
+      ],
+      "unmatchedResponses": [],
+      "serverRequests": [
+        {
+          "atMs": 14514.385000000002,
+          "direction": "receive",
+          "id": 0,
+          "method": "client/registerCapability"
+        },
+        {
+          "atMs": 15027.565000000002,
+          "direction": "receive",
+          "id": 1,
+          "method": "window/workDoneProgress/create"
+        },
+        {
+          "atMs": 16310.900000000001,
+          "direction": "receive",
+          "id": 2,
+          "method": "client/registerCapability"
+        },
+        {
+          "atMs": 17776.725,
+          "direction": "receive",
+          "id": 3,
+          "method": "window/workDoneProgress/create"
+        },
+        {
+          "atMs": 18186.005000000005,
+          "direction": "receive",
+          "id": 4,
+          "method": "window/workDoneProgress/create"
+        },
+        {
+          "atMs": 18196.565000000002,
+          "direction": "receive",
+          "id": 5,
+          "method": "window/workDoneProgress/create"
+        },
+        {
+          "atMs": 18883.685000000005,
+          "direction": "receive",
+          "id": 6,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 18886.71,
+          "direction": "receive",
+          "id": 7,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 18891.754999999997,
+          "direction": "receive",
+          "id": 8,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39206.225,
+          "direction": "receive",
+          "id": 9,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39213.27,
+          "direction": "receive",
+          "id": 10,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39227.995,
+          "direction": "receive",
+          "id": 11,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39241.005,
+          "direction": "receive",
+          "id": 12,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39329.93,
+          "direction": "receive",
+          "id": 13,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39341.975,
+          "direction": "receive",
+          "id": 14,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39345.825000000004,
+          "direction": "receive",
+          "id": 15,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39346.9,
+          "direction": "receive",
+          "id": 16,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39351.23,
+          "direction": "receive",
+          "id": 17,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39354.280000000006,
+          "direction": "receive",
+          "id": 18,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39358.885,
+          "direction": "receive",
+          "id": 19,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39362.63,
+          "direction": "receive",
+          "id": 20,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39373.784999999996,
+          "direction": "receive",
+          "id": 21,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39378.25000000001,
+          "direction": "receive",
+          "id": 22,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39396.799999999996,
+          "direction": "receive",
+          "id": 23,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39404.855,
+          "direction": "receive",
+          "id": 24,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39416.21,
+          "direction": "receive",
+          "id": 25,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39421.685000000005,
+          "direction": "receive",
+          "id": 26,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39432.4,
+          "direction": "receive",
+          "id": 27,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39450.62500000001,
+          "direction": "receive",
+          "id": 28,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39456.700000000004,
+          "direction": "receive",
+          "id": 29,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39480.74,
+          "direction": "receive",
+          "id": 30,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39492.605,
+          "direction": "receive",
+          "id": 31,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39502.560000000005,
+          "direction": "receive",
+          "id": 32,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39515.50000000001,
+          "direction": "receive",
+          "id": 33,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39526.615,
+          "direction": "receive",
+          "id": 34,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39534.02,
+          "direction": "receive",
+          "id": 35,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39552.445,
+          "direction": "receive",
+          "id": 36,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39563.855,
+          "direction": "receive",
+          "id": 37,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39569.38,
+          "direction": "receive",
+          "id": 38,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39577.005,
+          "direction": "receive",
+          "id": 39,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39585.445,
+          "direction": "receive",
+          "id": 40,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39591.810000000005,
+          "direction": "receive",
+          "id": 41,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39598.33000000001,
+          "direction": "receive",
+          "id": 42,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39598.545000000006,
+          "direction": "receive",
+          "id": 43,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39598.674999999996,
+          "direction": "receive",
+          "id": 44,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39607.39000000001,
+          "direction": "receive",
+          "id": 45,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39607.585,
+          "direction": "receive",
+          "id": 46,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39610.84500000001,
+          "direction": "receive",
+          "id": 47,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39610.98,
+          "direction": "receive",
+          "id": 48,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39615.155000000006,
+          "direction": "receive",
+          "id": 49,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39616.280000000006,
+          "direction": "receive",
+          "id": 50,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39622.939999999995,
+          "direction": "receive",
+          "id": 51,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39623.75000000001,
+          "direction": "receive",
+          "id": 52,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39628.725,
+          "direction": "receive",
+          "id": 53,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39629.9,
+          "direction": "receive",
+          "id": 54,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39633.74,
+          "direction": "receive",
+          "id": 55,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39637.24,
+          "direction": "receive",
+          "id": 56,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39639.064999999995,
+          "direction": "receive",
+          "id": 57,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39642.9,
+          "direction": "receive",
+          "id": 58,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39644.135,
+          "direction": "receive",
+          "id": 59,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39648.255,
+          "direction": "receive",
+          "id": 60,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39653.27,
+          "direction": "receive",
+          "id": 61,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39656.034999999996,
+          "direction": "receive",
+          "id": 62,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39659.635,
+          "direction": "receive",
+          "id": 63,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39661.560000000005,
+          "direction": "receive",
+          "id": 64,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39662.26,
+          "direction": "receive",
+          "id": 65,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39662.784999999996,
+          "direction": "receive",
+          "id": 66,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39674.725,
+          "direction": "receive",
+          "id": 67,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39683.195,
+          "direction": "receive",
+          "id": 68,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39689.545000000006,
+          "direction": "receive",
+          "id": 69,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39697.725,
+          "direction": "receive",
+          "id": 70,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39705.939999999995,
+          "direction": "receive",
+          "id": 71,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39714.96,
+          "direction": "receive",
+          "id": 72,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39725.885,
+          "direction": "receive",
+          "id": 73,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39731.335,
+          "direction": "receive",
+          "id": 74,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39747.76,
+          "direction": "receive",
+          "id": 75,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39755.9,
+          "direction": "receive",
+          "id": 76,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39764.13,
+          "direction": "receive",
+          "id": 77,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39772.37,
+          "direction": "receive",
+          "id": 78,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39780.51,
+          "direction": "receive",
+          "id": 79,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39788.814999999995,
+          "direction": "receive",
+          "id": 80,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39797.01500000001,
+          "direction": "receive",
+          "id": 81,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39805.21,
+          "direction": "receive",
+          "id": 82,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39814.245,
+          "direction": "receive",
+          "id": 83,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40481.49,
+          "direction": "receive",
+          "id": 84,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40482.310000000005,
+          "direction": "receive",
+          "id": 85,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40483.9,
+          "direction": "receive",
+          "id": 86,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40487.945,
+          "direction": "receive",
+          "id": 87,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40488.725,
+          "direction": "receive",
+          "id": 88,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40489.32,
+          "direction": "receive",
+          "id": 89,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40489.87500000001,
+          "direction": "receive",
+          "id": 90,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40490.34500000001,
+          "direction": "receive",
+          "id": 91,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40491.195,
+          "direction": "receive",
+          "id": 92,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40492.20500000001,
+          "direction": "receive",
+          "id": 93,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40492.83000000001,
+          "direction": "receive",
+          "id": 94,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40493.335,
+          "direction": "receive",
+          "id": 95,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40496.79,
+          "direction": "receive",
+          "id": 96,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40497.335,
+          "direction": "receive",
+          "id": 97,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40497.685000000005,
+          "direction": "receive",
+          "id": 98,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40502.105,
+          "direction": "receive",
+          "id": 99,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40502.655000000006,
+          "direction": "receive",
+          "id": 100,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40508.77,
+          "direction": "receive",
+          "id": 101,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40510.810000000005,
+          "direction": "receive",
+          "id": 102,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40511.29,
+          "direction": "receive",
+          "id": 103,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40513.530000000006,
+          "direction": "receive",
+          "id": 104,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40536.65,
+          "direction": "receive",
+          "id": 105,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40539.450000000004,
+          "direction": "receive",
+          "id": 106,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40540.37,
+          "direction": "receive",
+          "id": 107,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40541.48,
+          "direction": "receive",
+          "id": 108,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40542.560000000005,
+          "direction": "receive",
+          "id": 109,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40543.4,
+          "direction": "receive",
+          "id": 110,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40543.83000000001,
+          "direction": "receive",
+          "id": 111,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40545.805,
+          "direction": "receive",
+          "id": 112,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40546.86000000001,
+          "direction": "receive",
+          "id": 113,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40547.170000000006,
+          "direction": "receive",
+          "id": 114,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40551.405000000006,
+          "direction": "receive",
+          "id": 115,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40553.674999999996,
+          "direction": "receive",
+          "id": 116,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40554.97000000001,
+          "direction": "receive",
+          "id": 117,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40555.385,
+          "direction": "receive",
+          "id": 118,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40557.23,
+          "direction": "receive",
+          "id": 119,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40558.34500000001,
+          "direction": "receive",
+          "id": 120,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40558.780000000006,
+          "direction": "receive",
+          "id": 121,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40560.12500000001,
+          "direction": "receive",
+          "id": 122,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40560.57,
+          "direction": "receive",
+          "id": 123,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40561.064999999995,
+          "direction": "receive",
+          "id": 124,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40561.87,
+          "direction": "receive",
+          "id": 125,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40563.24,
+          "direction": "receive",
+          "id": 126,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40563.780000000006,
+          "direction": "receive",
+          "id": 127,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40567.885,
+          "direction": "receive",
+          "id": 128,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40568.795000000006,
+          "direction": "receive",
+          "id": 129,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40570.170000000006,
+          "direction": "receive",
+          "id": 130,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40574.775,
+          "direction": "receive",
+          "id": 131,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40575.02,
+          "direction": "receive",
+          "id": 132,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40575.075000000004,
+          "direction": "receive",
+          "id": 133,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40575.14000000001,
+          "direction": "receive",
+          "id": 134,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40575.34500000001,
+          "direction": "receive",
+          "id": 135,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40576.08000000001,
+          "direction": "receive",
+          "id": 136,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40577.68,
+          "direction": "receive",
+          "id": 137,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40577.82,
+          "direction": "receive",
+          "id": 138,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40580.37,
+          "direction": "receive",
+          "id": 139,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40580.57,
+          "direction": "receive",
+          "id": 140,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40582.33000000001,
+          "direction": "receive",
+          "id": 141,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40583.75000000001,
+          "direction": "receive",
+          "id": 142,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40584.22000000001,
+          "direction": "receive",
+          "id": 143,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40584.799999999996,
+          "direction": "receive",
+          "id": 144,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40586.049999999996,
+          "direction": "receive",
+          "id": 145,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40586.855,
+          "direction": "receive",
+          "id": 146,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40587.659999999996,
+          "direction": "receive",
+          "id": 147,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40588.064999999995,
+          "direction": "receive",
+          "id": 148,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40589.030000000006,
+          "direction": "receive",
+          "id": 149,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40589.780000000006,
+          "direction": "receive",
+          "id": 150,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40590.77,
+          "direction": "receive",
+          "id": 151,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40591.57,
+          "direction": "receive",
+          "id": 152,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40593.57,
+          "direction": "receive",
+          "id": 153,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40593.85,
+          "direction": "receive",
+          "id": 154,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40595.87,
+          "direction": "receive",
+          "id": 155,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40600.005,
+          "direction": "receive",
+          "id": 156,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40600.50000000001,
+          "direction": "receive",
+          "id": 157,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40600.93,
+          "direction": "receive",
+          "id": 158,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40603.340000000004,
+          "direction": "receive",
+          "id": 159,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40603.70500000001,
+          "direction": "receive",
+          "id": 160,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40604.21,
+          "direction": "receive",
+          "id": 161,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40606.995,
+          "direction": "receive",
+          "id": 162,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40607.37500000001,
+          "direction": "receive",
+          "id": 163,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40608.73,
+          "direction": "receive",
+          "id": 164,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40609.395,
+          "direction": "receive",
+          "id": 165,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40610.395,
+          "direction": "receive",
+          "id": 166,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40610.50000000001,
+          "direction": "receive",
+          "id": 167,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40611.29,
+          "direction": "receive",
+          "id": 168,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40611.87500000001,
+          "direction": "receive",
+          "id": 169,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40612.29,
+          "direction": "receive",
+          "id": 170,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40612.659999999996,
+          "direction": "receive",
+          "id": 171,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40613.18,
+          "direction": "receive",
+          "id": 172,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40614.245,
+          "direction": "receive",
+          "id": 173,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40617.895,
+          "direction": "receive",
+          "id": 174,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40618.025,
+          "direction": "receive",
+          "id": 175,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40621.200000000004,
+          "direction": "receive",
+          "id": 176,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40622.295000000006,
+          "direction": "receive",
+          "id": 177,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40624.20500000001,
+          "direction": "receive",
+          "id": 178,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40624.409999999996,
+          "direction": "receive",
+          "id": 179,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40626.049999999996,
+          "direction": "receive",
+          "id": 180,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40627.195,
+          "direction": "receive",
+          "id": 181,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40629.605,
+          "direction": "receive",
+          "id": 182,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40632.840000000004,
+          "direction": "receive",
+          "id": 183,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40633.185000000005,
+          "direction": "receive",
+          "id": 184,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40639.64000000001,
+          "direction": "receive",
+          "id": 185,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40641.96,
+          "direction": "receive",
+          "id": 186,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40642.355,
+          "direction": "receive",
+          "id": 187,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40643.33000000001,
+          "direction": "receive",
+          "id": 188,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40644.225,
+          "direction": "receive",
+          "id": 189,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40645.545000000006,
+          "direction": "receive",
+          "id": 190,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40647.090000000004,
+          "direction": "receive",
+          "id": 191,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40647.975,
+          "direction": "receive",
+          "id": 192,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40650.200000000004,
+          "direction": "receive",
+          "id": 193,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40650.439999999995,
+          "direction": "receive",
+          "id": 194,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40652.310000000005,
+          "direction": "receive",
+          "id": 195,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40653.635,
+          "direction": "receive",
+          "id": 196,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40656.26,
+          "direction": "receive",
+          "id": 197,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40657.325000000004,
+          "direction": "receive",
+          "id": 198,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40657.939999999995,
+          "direction": "receive",
+          "id": 199,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40661.685000000005,
+          "direction": "receive",
+          "id": 200,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40663.284999999996,
+          "direction": "receive",
+          "id": 201,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40664.810000000005,
+          "direction": "receive",
+          "id": 202,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40667.825000000004,
+          "direction": "receive",
+          "id": 203,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 40668.965000000004,
+          "direction": "receive",
+          "id": 204,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 40672.50000000001,
+          "direction": "receive",
+          "id": 205,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 40672.814999999995,
+          "direction": "receive",
+          "id": 206,
+          "method": "workspace/inlayHint/refresh"
+        }
+      ],
+      "outstanding": [
+        {
+          "atMs": 40826.18,
+          "direction": "send",
+          "id": 18,
+          "method": "textDocument/documentSymbol",
+          "uri": "file:///src/main.rs",
+          "cancelRequested": false
+        }
+      ],
+      "scope": "send-enqueue to receive latency includes transport and queuing; cancellation is requested, not proven completed; not CPU time"
+    },
+    {
+      "visit": "reload",
+      "phases": [
+        {
+          "phase": "vfs-starting",
+          "ms": 516.6299999999901
+        },
+        {
+          "phase": "sysroots-loading",
+          "ms": 5799.104999999996
+        },
+        {
+          "phase": "analyzer-initializing",
+          "ms": 9841.069999999992
+        },
+        {
+          "phase": "project-activating",
+          "ms": 10541.199999999997
+        },
+        {
+          "phase": "semantic-warming",
+          "ms": 18724.944999999992
+        },
+        {
+          "phase": "ready",
+          "ms": 37291.185
+        }
+      ],
+      "counts": {
+        "send:initialize": 1,
+        "receive:response": 20,
+        "send:initialized": 1,
+        "send:textDocument/didOpen": 2,
+        "send:rust-analyzer/viewCrateGraph": 2,
+        "send:textDocument/foldingRange": 2,
+        "send:textDocument/documentSymbol": 3,
+        "send:textDocument/codeLens": 2,
+        "receive:rust-analyzer/stdlibCacheStatus": 3,
+        "receive:client/registerCapability": 2,
+        "send:response": 208,
+        "receive:window/workDoneProgress/create": 4,
+        "receive:$/progress": 27,
+        "receive:workspace/semanticTokens/refresh": 68,
+        "receive:workspace/codeLens/refresh": 67,
+        "receive:workspace/inlayHint/refresh": 67,
+        "receive:textDocument/publishDiagnostics": 19,
+        "send:textDocument/didClose": 1,
+        "send:textDocument/codeAction": 2,
+        "send:textDocument/inlayHint": 6,
+        "send:textDocument/didChange": 72,
+        "receive:window/showMessage": 1,
+        "send:textDocument/completion": 1,
+        "send:completionItem/resolve": 1,
+        "send:$/cancelRequest": 1
+      },
+      "requests": [
+        {
+          "id": 0,
+          "method": "initialize",
+          "startMs": 9814.75499999999,
+          "endMs": 10534.369999999995,
+          "elapsedMs": 719.6150000000052,
+          "cancelRequested": false
+        },
+        {
+          "id": 1,
+          "method": "rust-analyzer/viewCrateGraph",
+          "startMs": 10544.604999999996,
+          "endMs": 12887.809999999998,
+          "elapsedMs": 2343.2050000000017,
+          "cancelRequested": false
+        },
+        {
+          "id": 2,
+          "method": "textDocument/foldingRange",
+          "startMs": 10738.645000000004,
+          "endMs": 13265.834999999992,
+          "elapsedMs": 2527.189999999988,
+          "cancelRequested": false
+        },
+        {
+          "id": 3,
+          "method": "textDocument/documentSymbol",
+          "startMs": 10837.035000000003,
+          "endMs": 13287.209999999992,
+          "elapsedMs": 2450.1749999999884,
+          "cancelRequested": false
+        },
+        {
+          "id": 4,
+          "method": "textDocument/codeLens",
+          "startMs": 11187.970000000001,
+          "endMs": 13300.774999999994,
+          "elapsedMs": 2112.804999999993,
+          "cancelRequested": false
+        },
+        {
+          "id": 5,
+          "method": "rust-analyzer/viewCrateGraph",
+          "startMs": 17888.955,
+          "endMs": 17900.955,
+          "elapsedMs": 12,
+          "cancelRequested": false
+        },
+        {
+          "id": 6,
+          "method": "textDocument/codeAction",
+          "startMs": 18723.440000000002,
+          "endMs": 37220.619999999995,
+          "elapsedMs": 18497.179999999993,
+          "cancelRequested": false
+        },
+        {
+          "id": 7,
+          "method": "textDocument/inlayHint",
+          "startMs": 18723.485,
+          "endMs": 37237.075,
+          "elapsedMs": 18513.589999999997,
+          "cancelRequested": false
+        },
+        {
+          "id": 9,
+          "method": "textDocument/foldingRange",
+          "startMs": 20480.175000000003,
+          "endMs": 37255.67,
+          "elapsedMs": 16775.494999999995,
+          "cancelRequested": false
+        },
+        {
+          "id": 8,
+          "method": "textDocument/codeLens",
+          "startMs": 20062.145000000004,
+          "endMs": 37262.05499999999,
+          "elapsedMs": 17199.90999999999,
+          "cancelRequested": false
+        },
+        {
+          "id": 10,
+          "method": "textDocument/inlayHint",
+          "startMs": 37009.86,
+          "endMs": 37278.759999999995,
+          "elapsedMs": 268.8999999999942,
+          "cancelRequested": false
+        },
+        {
+          "id": 12,
+          "method": "textDocument/documentSymbol",
+          "startMs": 37852.744999999995,
+          "endMs": 38074.48999999999,
+          "elapsedMs": 221.74499999999534,
+          "cancelRequested": false
+        },
+        {
+          "id": 13,
+          "method": "textDocument/inlayHint",
+          "startMs": 38120.979999999996,
+          "endMs": 38126.545,
+          "elapsedMs": 5.565000000002328,
+          "cancelRequested": false
+        },
+        {
+          "id": 14,
+          "method": "textDocument/codeAction",
+          "startMs": 38221.384999999995,
+          "endMs": 38267.509999999995,
+          "elapsedMs": 46.125,
+          "cancelRequested": false
+        },
+        {
+          "id": 15,
+          "method": "textDocument/inlayHint",
+          "startMs": 38296.045,
+          "endMs": 38316.8,
+          "elapsedMs": 20.755000000004657,
+          "cancelRequested": false
+        },
+        {
+          "id": 11,
+          "method": "textDocument/completion",
+          "startMs": 37565.270000000004,
+          "endMs": 38359.884999999995,
+          "elapsedMs": 794.6149999999907,
+          "cancelRequested": false
+        },
+        {
+          "id": 16,
+          "method": "completionItem/resolve",
+          "startMs": 38371.395000000004,
+          "endMs": 38406.965,
+          "elapsedMs": 35.56999999999243,
+          "cancelRequested": false
+        },
+        {
+          "id": 17,
+          "method": "textDocument/documentSymbol",
+          "startMs": 38919.09999999999,
+          "endMs": 39635.53999999999,
+          "elapsedMs": 716.4400000000023,
+          "cancelRequested": false
+        },
+        {
+          "id": 18,
+          "method": "textDocument/inlayHint",
+          "startMs": 39202.23999999999,
+          "endMs": 39670.009999999995,
+          "elapsedMs": 467.7700000000041,
+          "errorCode": -32800,
+          "cancelRequested": true
+        },
+        {
+          "id": 19,
+          "method": "textDocument/inlayHint",
+          "startMs": 39366.17,
+          "endMs": 39677.08499999999,
+          "elapsedMs": 310.9149999999936,
+          "cancelRequested": false
+        }
+      ],
+      "notifications": [
+        {
+          "atMs": 10541.084999999992,
+          "direction": "send",
+          "method": "textDocument/didOpen",
+          "uri": "file:///src/main.rs",
+          "version": 1
+        },
+        {
+          "atMs": 16454.92,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 1,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 17918.015,
+          "direction": "send",
+          "method": "textDocument/didClose",
+          "uri": "file:///src/main.rs"
+        },
+        {
+          "atMs": 17970.384999999995,
+          "direction": "send",
+          "method": "textDocument/didOpen",
+          "uri": "file:///src/main.rs",
+          "version": 1
+        },
+        {
+          "atMs": 18722.190000000002,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 36983.94,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 1,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 37246.675,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 1,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 37750.7,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 18,
+          "diagnosticCount": 2
+        },
+        {
+          "atMs": 37773.69499999999,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 19,
+          "diagnosticCount": 1
+        },
+        {
+          "atMs": 37826.87999999999,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 23,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 37969.87999999999,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 28,
+          "diagnosticCount": 2
+        },
+        {
+          "atMs": 38631.30499999999,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 33,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 38658.515,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 34,
+          "diagnosticCount": 2
+        },
+        {
+          "atMs": 38730.86,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 36,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 38959.899999999994,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 46,
+          "diagnosticCount": 1
+        },
+        {
+          "atMs": 39043.44,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 49,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 39176.8,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 54,
+          "diagnosticCount": 1
+        },
+        {
+          "atMs": 39223.30499999999,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 55,
+          "diagnosticCount": 1
+        },
+        {
+          "atMs": 39357.53,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 60,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 39365.815,
+          "direction": "send",
+          "method": "$/cancelRequest",
+          "cancelId": 18
+        },
+        {
+          "atMs": 39586.42999999999,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 70,
+          "diagnosticCount": 1
+        },
+        {
+          "atMs": 39619.119999999995,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 72,
+          "diagnosticCount": 0
+        },
+        {
+          "atMs": 39627.41499999999,
+          "direction": "receive",
+          "method": "textDocument/publishDiagnostics",
+          "uri": "file:///src/main.rs",
+          "version": 72,
+          "diagnosticCount": 1
+        }
+      ],
+      "unmatchedResponses": [],
+      "serverRequests": [
+        {
+          "atMs": 12288.069999999992,
+          "direction": "receive",
+          "id": 0,
+          "method": "client/registerCapability"
+        },
+        {
+          "atMs": 12754.679999999993,
+          "direction": "receive",
+          "id": 1,
+          "method": "window/workDoneProgress/create"
+        },
+        {
+          "atMs": 13900.974999999991,
+          "direction": "receive",
+          "id": 2,
+          "method": "client/registerCapability"
+        },
+        {
+          "atMs": 13911.319999999992,
+          "direction": "receive",
+          "id": 3,
+          "method": "window/workDoneProgress/create"
+        },
+        {
+          "atMs": 15318.11,
+          "direction": "receive",
+          "id": 4,
+          "method": "window/workDoneProgress/create"
+        },
+        {
+          "atMs": 15330.869999999995,
+          "direction": "receive",
+          "id": 5,
+          "method": "window/workDoneProgress/create"
+        },
+        {
+          "atMs": 16369.37999999999,
+          "direction": "receive",
+          "id": 6,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 16375.125,
+          "direction": "receive",
+          "id": 7,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 16375.194999999992,
+          "direction": "receive",
+          "id": 8,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37556.09999999999,
+          "direction": "receive",
+          "id": 9,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37562.705,
+          "direction": "receive",
+          "id": 10,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37575.33499999999,
+          "direction": "receive",
+          "id": 11,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37577.05499999999,
+          "direction": "receive",
+          "id": 12,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37578.03,
+          "direction": "receive",
+          "id": 13,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37581.729999999996,
+          "direction": "receive",
+          "id": 14,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37584.80499999999,
+          "direction": "receive",
+          "id": 15,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37586.020000000004,
+          "direction": "receive",
+          "id": 16,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37587.845,
+          "direction": "receive",
+          "id": 17,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37593.375,
+          "direction": "receive",
+          "id": 18,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37595.895000000004,
+          "direction": "receive",
+          "id": 19,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37600.875,
+          "direction": "receive",
+          "id": 20,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37603.229999999996,
+          "direction": "receive",
+          "id": 21,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37604.03999999999,
+          "direction": "receive",
+          "id": 22,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37605.97499999999,
+          "direction": "receive",
+          "id": 23,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37614.59999999999,
+          "direction": "receive",
+          "id": 24,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37618.97,
+          "direction": "receive",
+          "id": 25,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37619.545,
+          "direction": "receive",
+          "id": 26,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37637.649999999994,
+          "direction": "receive",
+          "id": 27,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37641.98999999999,
+          "direction": "receive",
+          "id": 28,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37644.05499999999,
+          "direction": "receive",
+          "id": 29,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37645.715,
+          "direction": "receive",
+          "id": 30,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37650.649999999994,
+          "direction": "receive",
+          "id": 31,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37652.73999999999,
+          "direction": "receive",
+          "id": 32,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37660.649999999994,
+          "direction": "receive",
+          "id": 33,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37662.715,
+          "direction": "receive",
+          "id": 34,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37670.645000000004,
+          "direction": "receive",
+          "id": 35,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37676.81,
+          "direction": "receive",
+          "id": 36,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37684.8,
+          "direction": "receive",
+          "id": 37,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37685.95,
+          "direction": "receive",
+          "id": 38,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37687.465,
+          "direction": "receive",
+          "id": 39,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37689.935,
+          "direction": "receive",
+          "id": 40,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37694.06999999999,
+          "direction": "receive",
+          "id": 41,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37700.03,
+          "direction": "receive",
+          "id": 42,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37700.520000000004,
+          "direction": "receive",
+          "id": 43,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37706.14,
+          "direction": "receive",
+          "id": 44,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37710.12999999999,
+          "direction": "receive",
+          "id": 45,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37710.91499999999,
+          "direction": "receive",
+          "id": 46,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37713.994999999995,
+          "direction": "receive",
+          "id": 47,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37715.869999999995,
+          "direction": "receive",
+          "id": 48,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37716.595,
+          "direction": "receive",
+          "id": 49,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37719.95,
+          "direction": "receive",
+          "id": 50,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37720.655,
+          "direction": "receive",
+          "id": 51,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37721.369999999995,
+          "direction": "receive",
+          "id": 52,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37722.649999999994,
+          "direction": "receive",
+          "id": 53,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37737.655,
+          "direction": "receive",
+          "id": 54,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37742.94,
+          "direction": "receive",
+          "id": 55,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37749.645000000004,
+          "direction": "receive",
+          "id": 56,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37763.75,
+          "direction": "receive",
+          "id": 57,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37765.8,
+          "direction": "receive",
+          "id": 58,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37771.649999999994,
+          "direction": "receive",
+          "id": 59,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37778.33,
+          "direction": "receive",
+          "id": 60,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37782.244999999995,
+          "direction": "receive",
+          "id": 61,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37792.45999999999,
+          "direction": "receive",
+          "id": 62,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37802.395000000004,
+          "direction": "receive",
+          "id": 63,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37805.869999999995,
+          "direction": "receive",
+          "id": 64,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37808.244999999995,
+          "direction": "receive",
+          "id": 65,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37810.884999999995,
+          "direction": "receive",
+          "id": 66,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37812.065,
+          "direction": "receive",
+          "id": 67,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37814.2,
+          "direction": "receive",
+          "id": 68,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37817.83499999999,
+          "direction": "receive",
+          "id": 69,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37818.95,
+          "direction": "receive",
+          "id": 70,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37823.905,
+          "direction": "receive",
+          "id": 71,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37831.86,
+          "direction": "receive",
+          "id": 72,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37835.869999999995,
+          "direction": "receive",
+          "id": 73,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37838.884999999995,
+          "direction": "receive",
+          "id": 74,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37841.845,
+          "direction": "receive",
+          "id": 75,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37848.23999999999,
+          "direction": "receive",
+          "id": 76,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37853.270000000004,
+          "direction": "receive",
+          "id": 77,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37855.84999999999,
+          "direction": "receive",
+          "id": 78,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37856.97,
+          "direction": "receive",
+          "id": 79,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37861.83499999999,
+          "direction": "receive",
+          "id": 80,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 37862.965,
+          "direction": "receive",
+          "id": 81,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 37863.95999999999,
+          "direction": "receive",
+          "id": 82,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 37869.875,
+          "direction": "receive",
+          "id": 83,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38584.66499999999,
+          "direction": "receive",
+          "id": 84,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38590.20999999999,
+          "direction": "receive",
+          "id": 85,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38596.759999999995,
+          "direction": "receive",
+          "id": 86,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38603.83499999999,
+          "direction": "receive",
+          "id": 87,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38605.425,
+          "direction": "receive",
+          "id": 88,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38609.16,
+          "direction": "receive",
+          "id": 89,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38610.87999999999,
+          "direction": "receive",
+          "id": 90,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38612.825,
+          "direction": "receive",
+          "id": 91,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38614.97499999999,
+          "direction": "receive",
+          "id": 92,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38617.94,
+          "direction": "receive",
+          "id": 93,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38620.125,
+          "direction": "receive",
+          "id": 94,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38621.84,
+          "direction": "receive",
+          "id": 95,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38623.994999999995,
+          "direction": "receive",
+          "id": 96,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38628.42999999999,
+          "direction": "receive",
+          "id": 97,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38630.28,
+          "direction": "receive",
+          "id": 98,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38633.285,
+          "direction": "receive",
+          "id": 99,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38640.685,
+          "direction": "receive",
+          "id": 100,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38649.06999999999,
+          "direction": "receive",
+          "id": 101,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38670.83,
+          "direction": "receive",
+          "id": 102,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38688.16,
+          "direction": "receive",
+          "id": 103,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38696.119999999995,
+          "direction": "receive",
+          "id": 104,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38704.53,
+          "direction": "receive",
+          "id": 105,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38713.770000000004,
+          "direction": "receive",
+          "id": 106,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38723.67,
+          "direction": "receive",
+          "id": 107,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38737.23999999999,
+          "direction": "receive",
+          "id": 108,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38749.59,
+          "direction": "receive",
+          "id": 109,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38754.16499999999,
+          "direction": "receive",
+          "id": 110,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38762.895000000004,
+          "direction": "receive",
+          "id": 111,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38770.86499999999,
+          "direction": "receive",
+          "id": 112,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38779.05,
+          "direction": "receive",
+          "id": 113,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38787.16,
+          "direction": "receive",
+          "id": 114,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38795.774999999994,
+          "direction": "receive",
+          "id": 115,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38806.774999999994,
+          "direction": "receive",
+          "id": 116,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38813.03999999999,
+          "direction": "receive",
+          "id": 117,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38820.53999999999,
+          "direction": "receive",
+          "id": 118,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38828.73999999999,
+          "direction": "receive",
+          "id": 119,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38836.994999999995,
+          "direction": "receive",
+          "id": 120,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38849.06,
+          "direction": "receive",
+          "id": 121,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38853.565,
+          "direction": "receive",
+          "id": 122,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38861.67,
+          "direction": "receive",
+          "id": 123,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38871.729999999996,
+          "direction": "receive",
+          "id": 124,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38878.08,
+          "direction": "receive",
+          "id": 125,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38886.28,
+          "direction": "receive",
+          "id": 126,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38894.45,
+          "direction": "receive",
+          "id": 127,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38902.61499999999,
+          "direction": "receive",
+          "id": 128,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38910.81,
+          "direction": "receive",
+          "id": 129,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38919.30499999999,
+          "direction": "receive",
+          "id": 130,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38927.119999999995,
+          "direction": "receive",
+          "id": 131,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38935.325,
+          "direction": "receive",
+          "id": 132,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38943.509999999995,
+          "direction": "receive",
+          "id": 133,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38951.67999999999,
+          "direction": "receive",
+          "id": 134,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38968.00499999999,
+          "direction": "receive",
+          "id": 135,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 38978.175,
+          "direction": "receive",
+          "id": 136,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 38986.024999999994,
+          "direction": "receive",
+          "id": 137,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 38994.345,
+          "direction": "receive",
+          "id": 138,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39003.05,
+          "direction": "receive",
+          "id": 139,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39010.66,
+          "direction": "receive",
+          "id": 140,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39018.70999999999,
+          "direction": "receive",
+          "id": 141,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39026.94,
+          "direction": "receive",
+          "id": 142,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39035.08499999999,
+          "direction": "receive",
+          "id": 143,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39051.485,
+          "direction": "receive",
+          "id": 144,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39060.48999999999,
+          "direction": "receive",
+          "id": 145,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39068.72499999999,
+          "direction": "receive",
+          "id": 146,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39077.020000000004,
+          "direction": "receive",
+          "id": 147,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39085.03999999999,
+          "direction": "receive",
+          "id": 148,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39093.315,
+          "direction": "receive",
+          "id": 149,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39101.395000000004,
+          "direction": "receive",
+          "id": 150,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39109.53999999999,
+          "direction": "receive",
+          "id": 151,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39117.7,
+          "direction": "receive",
+          "id": 152,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39125.92,
+          "direction": "receive",
+          "id": 153,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39134.095,
+          "direction": "receive",
+          "id": 154,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39143.08,
+          "direction": "receive",
+          "id": 155,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39151.455,
+          "direction": "receive",
+          "id": 156,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39159.634999999995,
+          "direction": "receive",
+          "id": 157,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39167.645000000004,
+          "direction": "receive",
+          "id": 158,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39184.12999999999,
+          "direction": "receive",
+          "id": 159,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39206.69499999999,
+          "direction": "receive",
+          "id": 160,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39214.884999999995,
+          "direction": "receive",
+          "id": 161,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39231.28,
+          "direction": "receive",
+          "id": 162,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39239.479999999996,
+          "direction": "receive",
+          "id": 163,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39247.729999999996,
+          "direction": "receive",
+          "id": 164,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39255.83499999999,
+          "direction": "receive",
+          "id": 165,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39264.075,
+          "direction": "receive",
+          "id": 166,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39272.28999999999,
+          "direction": "receive",
+          "id": 167,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39280.50499999999,
+          "direction": "receive",
+          "id": 168,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39288.715,
+          "direction": "receive",
+          "id": 169,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39300.655,
+          "direction": "receive",
+          "id": 170,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39308.685,
+          "direction": "receive",
+          "id": 171,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39317.59999999999,
+          "direction": "receive",
+          "id": 172,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39324.869999999995,
+          "direction": "receive",
+          "id": 173,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39333.009999999995,
+          "direction": "receive",
+          "id": 174,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39343.685,
+          "direction": "receive",
+          "id": 175,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39349.36499999999,
+          "direction": "receive",
+          "id": 176,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39366.25499999999,
+          "direction": "receive",
+          "id": 177,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39373.87999999999,
+          "direction": "receive",
+          "id": 178,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39382.05,
+          "direction": "receive",
+          "id": 179,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39390.235,
+          "direction": "receive",
+          "id": 180,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39398.45,
+          "direction": "receive",
+          "id": 181,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39406.565,
+          "direction": "receive",
+          "id": 182,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39414.75,
+          "direction": "receive",
+          "id": 183,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39422.91499999999,
+          "direction": "receive",
+          "id": 184,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39431.119999999995,
+          "direction": "receive",
+          "id": 185,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39439.259999999995,
+          "direction": "receive",
+          "id": 186,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39447.405,
+          "direction": "receive",
+          "id": 187,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39455.56999999999,
+          "direction": "receive",
+          "id": 188,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39463.774999999994,
+          "direction": "receive",
+          "id": 189,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39471.95,
+          "direction": "receive",
+          "id": 190,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39480.149999999994,
+          "direction": "receive",
+          "id": 191,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39488.28,
+          "direction": "receive",
+          "id": 192,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39497.020000000004,
+          "direction": "receive",
+          "id": 193,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39504.625,
+          "direction": "receive",
+          "id": 194,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39512.78999999999,
+          "direction": "receive",
+          "id": 195,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39521.884999999995,
+          "direction": "receive",
+          "id": 196,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39529.155,
+          "direction": "receive",
+          "id": 197,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39537.325,
+          "direction": "receive",
+          "id": 198,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39545.485,
+          "direction": "receive",
+          "id": 199,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39553.64,
+          "direction": "receive",
+          "id": 200,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39561.83,
+          "direction": "receive",
+          "id": 201,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39570.015,
+          "direction": "receive",
+          "id": 202,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39578.17999999999,
+          "direction": "receive",
+          "id": 203,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39594.72,
+          "direction": "receive",
+          "id": 204,
+          "method": "workspace/semanticTokens/refresh"
+        },
+        {
+          "atMs": 39602.705,
+          "direction": "receive",
+          "id": 205,
+          "method": "workspace/codeLens/refresh"
+        },
+        {
+          "atMs": 39612.035,
+          "direction": "receive",
+          "id": 206,
+          "method": "workspace/inlayHint/refresh"
+        },
+        {
+          "atMs": 39718.83499999999,
+          "direction": "receive",
+          "id": 207,
+          "method": "workspace/semanticTokens/refresh"
+        }
+      ],
+      "outstanding": [],
+      "scope": "send-enqueue to receive latency includes transport and queuing; cancellation is requested, not proven completed; not CPU time"
+    }
+  ]
+}
