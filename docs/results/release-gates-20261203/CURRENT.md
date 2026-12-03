@@ -1,5 +1,9 @@
 # Current release-gates investigation
 
+LATEST LATE ROUND86:47123936211FAILfirstbaselinecomparisontraitindexdiffers(no timingrecord). Rawrestore-comparison-47123936211. Needstableidentity/contentvsnewinternedIDallocationdiagnosis;DO NOT waiveequality. Production-shapedpatchUNWIRED. NOactivejobs. Goal30sunmet.
+
+LATEST ROUND86:ABBA47123936211activeonlywatchbash-bb8483f5e2624e16. Newstrictrestorecomparisonauditor2PASS. Production-shapedprepare_impl_index_candidate.pyUNWIRED/notcompiletested/sourceprep4hashesPASS(noProbeexports/diagnostics). ROUND86.md. Goal30sunmet.
+
 LATEST ROUND85:fullsysroot47122157083SUCCESSaudit20cratesbothindexEqual/recompute0,payload86.99MB/decode7.13s(nativeunoptimizednotbrowser). Sameexe/inputABBArestorecomparisonCI47123936211heade82d6d5aACTIVEonlywatchbash-bb8483f5e2624e16. ROUND85.md. Goal30sunmet/CargoComplete.
 
 LATEST ROUND84:fullsysroot47122157083stillactiveonlywatchbash-2e585912854d415b. Addedstrictaudit_impl_index_sysroot.mjs2testsPASS/wiredfutureworkflowmainb73daa77(noactive-refpush). ProducerSHAonlynotindependentbyteshash;nativehosttimingnotbrowser. ROUND84.md. Goal30sunmet.

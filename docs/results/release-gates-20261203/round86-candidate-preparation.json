@@ -1,0 +1,10 @@
+{
+  "status": "source-preparation-pass-not-compile-tested",
+  "analyzerRevision": "07e8d30e340e504655ebace245a8df17f7f91fbf",
+  "outputSha256": {
+    "crates/hir-ty/src/method_resolution.rs": "beba210683f95b6e77f023cf96cdd4363285a243d0749460b8c98e9b2218898a",
+    "crates/hir/src/lib.rs": "ffe46a5fedafc902cac610ac292df7981e22a9ec578f0e6c658b8303e6f0ceee",
+    "crates/ide-db/src/semantic_cache.rs": "bba3cb0858b19fbd5d68b5c30127dcc10fafd30afa7e09db297b09824fdec817",
+    "crates/rust-analyzer/src/semantic_cache.rs": "26226febd6ebf4d599b0a4735f53969ca75e73e8df974012fbebadc8852b1d67"
+  }
+}
