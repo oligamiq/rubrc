@@ -51,7 +51,8 @@ jobs:
           original=target.read_text()
           probe=Path('rubrc/scripts/ci/impl_index_cache_probe.rs').read_text()
           assert 'restored_impl_index_cache_boundary_probe' not in original
-          target.write_text(original+'\n'+probe)
+          control=Path('rubrc/scripts/ci/nested_impl_no_cache_control.rs').read_text()
+          target.write_text(original+'\n'+probe+'\n'+control)
           # Diagnostic-only re-export follows ide-db's hir-only dependency rule.
           facade=Path('rust-analyzer/crates/hir/src/lib.rs')
           facade.write_text(facade.read_text()+'\npub use hir_ty::method_resolution::{InherentImpls as CacheProbeInherentImpls, TraitImpls as CacheProbeTraitImpls};\n')
