@@ -2,6 +2,9 @@ name: Isolated deterministic lowering replay
 on:
   workflow_call:
     inputs:
+      block_entry:
+        type: boolean
+        default: false
       original_globals:
         type: boolean
         default: false
@@ -104,11 +107,16 @@ jobs:
           cmp ../rubrc/replay-1.wasm ../rubrc/replay-2.wasm
           printf '%s\n' 'Exact protected optimizer-input bytes equal across two full lowering replays; no optimizer run or startup acceptance.' > ../rubrc/ci-logs/replay-equality.txt
       - name: Apply original-global batching experiment after baseline replays
-        if: inputs.original_globals
+        if: inputs.original_globals || inputs.block_entry
         working-directory: wvl
+        env:
+          BLOCK_ENTRY: ${{ inputs.block_entry }}
         run: |
           set -euo pipefail
-          git apply "$GITHUB_WORKSPACE/rubrc/docs/results/release-gates-20261203/original-global-batching-experiment.patch"
+          patch=original-global-batching-experiment.patch
+          if [[ "$BLOCK_ENTRY" == 'true' ]]; then patch=block-entry-batching-experiment.patch; fi
+          printf '%s\n' "$patch" > ../rubrc/ci-logs/variant-name.txt
+          git apply "$GITHUB_WORKSPACE/rubrc/docs/results/release-gates-20261203/$patch"
           git diff > ../rubrc/ci-logs/global-variant.patch
           cargo test --offline -p wasi_virt_layer-cli --lib > ../rubrc/ci-logs/global-library-tests.log 2>&1
           export WVL_REPLAY_CONTEXT="$GITHUB_WORKSPACE/rubrc/ci-logs/replay-context.json"
