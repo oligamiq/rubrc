@@ -1,0 +1,979 @@
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/no_thread_with_thread_feature_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `no_thread_with_thread_feature_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/threads/print_args/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `print_args` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_wasm/write-single-target/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `write-single-target` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/run_on_thread/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `run_on_thread` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_unwind_target/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `test_unwind_target` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_wasm/test_threads/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `test_threads` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/threads/complex-threads-vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `complex-threads-vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/write-single-vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `write-single-vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/self-rw-vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `self-rw-vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/threads/pool-threads-vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `pool-threads-vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/ls2/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `ls2` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mtmp_test_encoder/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `tmp_test_encoder` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/thread_direct_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `thread_direct_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/ls-vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `ls-vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/rustc_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `rustc_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_wasm/self_rw_example/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `self_rw_example` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/my_target/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `my_target` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/no_std_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `no_std_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/thread_pool_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `thread_pool_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/tree/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `tree` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/args-vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `args-vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/smoke_vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `smoke_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_wasm/test_pool_thread/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `test_pool_thread` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_wasm/spawn_vfs_and_body_example/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `spawn_vfs_and_body_example` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mtest_new_bare/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `test_new_bare` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/ls/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `ls` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_wasm/test_write_single/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `test_write_single` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mdis_wasm/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `dis_wasm` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/threads_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `threads_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/anonymous_threads_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `anonymous_threads_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/threads/ls-threads/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `ls-threads` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/threads/ls-threads-vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `ls-threads-vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/rayon_self_pool_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `rayon_self_pool_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_wasm/rayon_self_pool_target/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `rayon_self_pool_target` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_wasm/test_rayon_tls_project/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `test_rayon_tls_project` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/spawn_vfs_and_body_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `spawn_vfs_and_body_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/atomic_wait_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `atomic_wait_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/smoke_target/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `smoke_target` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/threads/self-rw-vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `self-rw-threads-vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/args/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `args` (manifest) generated 1 warning
+[1m[92m    Updating[0m crates.io index
+[1m[92m Downloading[0m crates ...
+[1m[92m  Downloaded[0m anstream v1.0.0
+[1m[92m  Downloaded[0m assert_cmd v2.2.2
+[1m[92m  Downloaded[0m backtrace v0.3.76
+[1m[92m  Downloaded[0m base64 v0.22.1
+[1m[92m  Downloaded[0m addr2line v0.25.1
+[1m[92m  Downloaded[0m owo-colors v4.3.0
+[1m[92m  Downloaded[0m rayon-core v1.13.0
+[1m[92m  Downloaded[0m camino v1.2.4
+[1m[92m  Downloaded[0m regex v1.12.4
+[1m[92m  Downloaded[0m itertools v0.15.0
+[1m[92m  Downloaded[0m crossbeam-deque v0.8.6
+[1m[92m  Downloaded[0m bon-macros v3.9.3
+[1m[92m  Downloaded[0m cobs v0.3.0
+[1m[92m  Downloaded[0m cranelift-bforest v0.132.3
+[1m[92m  Downloaded[0m ctrlc v3.5.2
+[1m[92m  Downloaded[0m colorchoice v1.0.5
+[1m[92m  Downloaded[0m cargo-platform v0.3.3
+[1m[92m  Downloaded[0m scopeguard v1.2.0
+[1m[92m  Downloaded[0m strsim v0.11.1
+[1m[92m  Downloaded[0m utf8parse v0.2.2
+[1m[92m  Downloaded[0m cranelift-entity v0.132.3
+[1m[92m  Downloaded[0m predicates-core v1.0.10
+[1m[92m  Downloaded[0m serde_json v1.0.150
+[1m[92m  Downloaded[0m termtree v0.5.1
+[1m[92m  Downloaded[0m winnow v1.0.3
+[1m[92m  Downloaded[0m semver v1.0.28
+[1m[92m  Downloaded[0m target-lexicon v0.13.5
+[1m[92m  Downloaded[0m termcolor v1.4.1
+[1m[92m  Downloaded[0m toml_writer v1.1.1+spec-1.1.0
+[1m[92m  Downloaded[0m unicode-ident v1.0.24
+[1m[92m  Downloaded[0m cfg_aliases v0.2.1
+[1m[92m  Downloaded[0m filedescriptor v0.8.3
+[1m[92m  Downloaded[0m serde v1.0.228
+[1m[92m  Downloaded[0m sha2 v0.10.9
+[1m[92m  Downloaded[0m wait-timeout v0.2.1
+[1m[92m  Downloaded[0m wasmtime-internal-component-util v45.0.3
+[1m[92m  Downloaded[0m object v0.39.1
+[1m[92m  Downloaded[0m postcard v1.1.3
+[1m[92m  Downloaded[0m rustc-demangle v0.1.27
+[1m[92m  Downloaded[0m serde_core v1.0.228
+[1m[92m  Downloaded[0m toml_parser v1.1.2+spec-1.1.0
+[1m[92m  Downloaded[0m wasm-metadata v0.252.0
+[1m[92m  Downloaded[0m adler2 v2.0.1
+[1m[92m  Downloaded[0m clap_builder v4.6.0
+[1m[92m  Downloaded[0m cranelift-bitset v0.132.3
+[1m[92m  Downloaded[0m defmt-macros v1.1.1
+[1m[92m  Downloaded[0m defmt-parser v1.0.0
+[1m[92m  Downloaded[0m id-arena v2.3.0
+[1m[92m  Downloaded[0m rustversion v1.0.22
+[1m[92m  Downloaded[0m smallvec v1.15.2
+[1m[92m  Downloaded[0m static_assertions v1.1.0
+[1m[92m  Downloaded[0m tap v1.0.1
+[1m[92m  Downloaded[0m fs2 v0.4.3
+[1m[92m  Downloaded[0m gag v1.0.0
+[1m[92m  Downloaded[0m proc-macro2 v1.0.106
+[1m[92m  Downloaded[0m ryu v1.0.23
+[1m[92m  Downloaded[0m thiserror v2.0.18
+[1m[92m  Downloaded[0m wyz v0.5.1
+[1m[92m  Downloaded[0m clap_lex v1.1.0
+[1m[92m  Downloaded[0m indenter v0.3.4
+[1m[92m  Downloaded[0m itoa v1.0.18
+[1m[92m  Downloaded[0m anstyle v1.0.14
+[1m[92m  Downloaded[0m crypto-common v0.1.7
+[1m[92m  Downloaded[0m option-ext v0.2.0
+[1m[92m  Downloaded[0m prettyplease v0.2.37
+[1m[92m  Downloaded[0m toml_edit v0.25.12+spec-1.1.0
+[1m[92m  Downloaded[0m block-buffer v0.10.4
+[1m[92m  Downloaded[0m darling_macro v0.23.0
+[1m[92m  Downloaded[0m difflib v0.4.0
+[1m[92m  Downloaded[0m dirs v6.0.0
+[1m[92m  Downloaded[0m leb128fmt v0.1.0
+[1m[92m  Downloaded[0m unicode-xid v0.2.6
+[1m[92m  Downloaded[0m either v1.16.0
+[1m[92m  Downloaded[0m predicates-tree v1.0.13
+[1m[92m  Downloaded[0m radium v0.7.0
+[1m[92m  Downloaded[0m version_check v0.9.5
+[1m[92m  Downloaded[0m wat v1.252.0
+[1m[92m  Downloaded[0m quote v1.0.46
+[1m[92m  Downloaded[0m strum v0.28.0
+[1m[92m  Downloaded[0m thiserror-impl v2.0.18
+[1m[92m  Downloaded[0m predicates v3.1.4
+[1m[92m  Downloaded[0m strum_macros v0.28.0
+[1m[92m  Downloaded[0m thiserror-impl v1.0.69
+[1m[92m  Downloaded[0m toml_datetime v1.1.1+spec-1.1.0
+[1m[92m  Downloaded[0m wasm-metadata v0.251.0
+[1m[92m  Downloaded[0m wasmprinter v0.248.0
+[1m[92m  Downloaded[0m wit-parser v0.252.0
+[1m[92m  Downloaded[0m zmij v1.0.21
+[1m[92m  Downloaded[0m equivalent v1.0.2
+[1m[92m  Downloaded[0m parking_lot_core v0.9.12
+[1m[92m  Downloaded[0m paste v1.0.15
+[1m[92m  Downloaded[0m thiserror v1.0.69
+[1m[92m  Downloaded[0m once_cell v1.21.4
+[1m[92m  Downloaded[0m parking_lot v0.12.5
+[1m[92m  Downloaded[0m serde_derive v1.0.228
+[1m[92m  Downloaded[0m wasmtime-internal-core v45.0.3
+[1m[92m  Downloaded[0m wit-bindgen-core v0.58.0
+[1m[92m  Downloaded[0m fnv v1.0.7
+[1m[92m  Downloaded[0m tempfile v3.27.0
+[1m[92m  Downloaded[0m anstyle-query v1.1.5
+[1m[92m  Downloaded[0m bitflags v1.3.2
+[1m[92m  Downloaded[0m castaway v0.2.4
+[1m[92m  Downloaded[0m cfg-if v1.0.4
+[1m[92m  Downloaded[0m cpufeatures v0.2.17
+[1m[92m  Downloaded[0m dirs-sys v0.5.0
+[1m[92m  Downloaded[0m embedded-io v0.6.1
+[1m[92m  Downloaded[0m uuid v1.23.4
+[1m[92m  Downloaded[0m wasm-encoder v0.248.0
+[1m[92m  Downloaded[0m wasm-encoder v0.251.0
+[1m[92m  Downloaded[0m wasm-encoder v0.252.0
+[1m[92m  Downloaded[0m generic-array v0.14.7
+[1m[92m  Downloaded[0m ident_case v1.0.1
+[1m[92m  Downloaded[0m typenum v1.20.1
+[1m[92m  Downloaded[0m wit-parser v0.251.0
+[1m[92m  Downloaded[0m console v0.16.4
+[1m[92m  Downloaded[0m errno v0.3.14
+[1m[92m  Downloaded[0m wast v252.0.0
+[1m[92m  Downloaded[0m embedded-io v0.4.0
+[1m[92m  Downloaded[0m funty v2.0.0
+[1m[92m  Downloaded[0m heck v0.5.0
+[1m[92m  Downloaded[0m is_terminal_polyfill v1.70.2
+[1m[92m  Downloaded[0m rayon v1.12.0
+[1m[92m  Downloaded[0m regex-automata v0.4.14
+[1m[92m  Downloaded[0m cargo_metadata v0.23.1
+[1m[92m  Downloaded[0m env_filter v2.0.0
+[1m[92m  Downloaded[0m darling v0.23.0
+[1m[92m  Downloaded[0m defmt v1.1.1
+[1m[92m  Downloaded[0m foldhash v0.2.0
+[1m[92m  Downloaded[0m glob v0.3.3
+[1m[92m  Downloaded[0m fastrand v2.4.1
+[1m[92m  Downloaded[0m crossbeam-epoch v0.9.20
+[1m[92m  Downloaded[0m darling_core v0.23.0
+[1m[92m  Downloaded[0m digest v0.10.7
+[1m[92m  Downloaded[0m crossbeam-utils v0.8.21
+[1m[92m  Downloaded[0m eyre v0.6.12
+[1m[92m  Downloaded[0m lock_api v0.4.14
+[1m[92m  Downloaded[0m anstyle-parse v1.0.0
+[1m[92m  Downloaded[0m anyhow v1.0.103
+[1m[92m  Downloaded[0m autocfg v1.5.1
+[1m[92m  Downloaded[0m clap v4.6.1
+[1m[92m  Downloaded[0m clap_derive v4.6.1
+[1m[92m  Downloaded[0m regex-syntax v0.8.11
+[1m[92m  Downloaded[0m env_logger v0.11.11
+[1m[92m  Downloaded[0m wasmparser v0.248.0
+[1m[92m  Downloaded[0m wasmtime-environ v45.0.3
+[1m[92m  Downloaded[0m wit-component v0.252.0
+[1m[92m  Downloaded[0m crc32fast v1.5.0
+[1m[92m  Downloaded[0m cpp_demangle v0.4.5
+[1m[92m  Downloaded[0m unicode-width v0.2.2
+[1m[92m  Downloaded[0m wasmparser v0.251.0
+[1m[92m  Downloaded[0m wasmparser v0.252.0
+[1m[92m  Downloaded[0m num-traits v0.2.19
+[1m[92m  Downloaded[0m syn v2.0.118
+[1m[92m  Downloaded[0m wit-component v0.251.0
+[1m[92m  Downloaded[0m log v0.4.33
+[1m[92m  Downloaded[0m bon v3.9.3
+[1m[92m  Downloaded[0m rustix v1.1.4
+[1m[92m  Downloaded[0m bitflags v2.13.0
+[1m[92m  Downloaded[0m getrandom v0.4.3
+[1m[92m  Downloaded[0m memchr v2.8.2
+[1m[92m  Downloaded[0m miniz_oxide v0.8.9
+[1m[92m  Downloaded[0m bumpalo v3.20.3
+[1m[92m  Downloaded[0m compact_str v0.9.1
+[1m[92m  Downloaded[0m indexmap v2.14.0
+[1m[92m  Downloaded[0m hashbrown v0.17.1
+[1m[92m  Downloaded[0m bstr v1.12.3
+[1m[92m  Downloaded[0m hashbrown v0.16.1
+[1m[92m  Downloaded[0m libm v0.2.16
+[1m[92m  Downloaded[0m aho-corasick v1.1.4
+[1m[92m  Downloaded[0m bitvec v1.1.1
+[1m[92m  Downloaded[0m chrono v0.4.45
+[1m[92m  Downloaded[0m gimli v0.32.3
+[1m[92m  Downloaded[0m object v0.37.3
+[1m[92m  Downloaded[0m gimli v0.33.0
+[1m[92m  Downloaded[0m nix v0.31.3
+[1m[92m  Downloaded[0m js-component-bindgen v2.0.9
+[1m[92m  Downloaded[0m color-eyre v0.6.5
+[1m[92m  Downloaded[0m jiff v0.2.31
+[1m[92m  Downloaded[0m libc v0.2.186
+[1m[92m  Downloaded[0m linux-raw-sys v0.12.1
+[1m[92m   Compiling[0m proc-macro2 v1.0.106
+[1m[92m   Compiling[0m quote v1.0.46
+[1m[92m   Compiling[0m unicode-ident v1.0.24
+[1m[92m   Compiling[0m serde_core v1.0.228
+[1m[92m   Compiling[0m syn v2.0.118
+[1m[92m   Compiling[0m serde v1.0.228
+[1m[92m   Compiling[0m foldhash v0.2.0
+[1m[92m   Compiling[0m hashbrown v0.17.1
+[1m[92m   Compiling[0m memchr v2.8.2
+[1m[92m   Compiling[0m bitflags v2.13.0
+[1m[92m   Compiling[0m equivalent v1.0.2
+[1m[92m   Compiling[0m libc v0.2.186
+[1m[92m   Compiling[0m indexmap v2.14.0
+[1m[92m   Compiling[0m semver v1.0.28
+[1m[92m   Compiling[0m cfg-if v1.0.4
+[1m[92m   Compiling[0m anyhow v1.0.103
+[1m[92m   Compiling[0m leb128fmt v0.1.0
+[1m[92m   Compiling[0m zmij v1.0.21
+[1m[92m   Compiling[0m itoa v1.0.18
+[1m[92m   Compiling[0m serde_json v1.0.150
+[1m[92m   Compiling[0m log v0.4.33
+[1m[92m   Compiling[0m version_check v0.9.5
+[1m[92m   Compiling[0m generic-array v0.14.7
+[1m[92m   Compiling[0m strsim v0.11.1
+[1m[92m   Compiling[0m libm v0.2.16
+[1m[92m   Compiling[0m wasmtime-internal-core v45.0.3
+[1m[92m   Compiling[0m rustversion v1.0.22
+[1m[92m   Compiling[0m thiserror v2.0.18
+[1m[92m   Compiling[0m typenum v1.20.1
+[1m[92m   Compiling[0m wasmparser v0.251.0
+[1m[92m   Compiling[0m serde_derive v1.0.228
+[1m[92m   Compiling[0m thiserror-impl v2.0.18
+[1m[92m   Compiling[0m wasmparser v0.252.0
+[1m[92m   Compiling[0m wasm-encoder v0.252.0
+[1m[92m   Compiling[0m aho-corasick v1.1.4
+[1m[92m   Compiling[0m heck v0.5.0
+[1m[92m   Compiling[0m regex-syntax v0.8.11
+[1m[92m   Compiling[0m anstyle v1.0.14
+[1m[92m   Compiling[0m ident_case v1.0.1
+[1m[92m   Compiling[0m id-arena v2.3.0
+[1m[92m   Compiling[0m crossbeam-utils v0.8.21
+[1m[92m   Compiling[0m darling_core v0.23.0
+[1m[92m   Compiling[0m regex-automata v0.4.14
+[1m[92m   Compiling[0m getrandom v0.4.3
+[1m[92m   Compiling[0m crc32fast v1.5.0
+[1m[92m   Compiling[0m crossbeam-epoch v0.9.20
+[1m[92m   Compiling[0m unicode-width v0.2.2
+[1m[92m   Compiling[0m utf8parse v0.2.2
+[1m[92m   Compiling[0m prettyplease v0.2.37
+[1m[92m   Compiling[0m anstyle-parse v1.0.0
+[1m[92m   Compiling[0m cranelift-bitset v0.132.3
+[1m[92m   Compiling[0m darling_macro v0.23.0
+[1m[92m   Compiling[0m smallvec v1.15.2
+[1m[92m   Compiling[0m block-buffer v0.10.4
+[1m[92m   Compiling[0m crypto-common v0.1.7
+[1m[92m   Compiling[0m rustix v1.1.4
+[1m[92m   Compiling[0m thiserror v1.0.69
+[1m[92m   Compiling[0m target-lexicon v0.13.5
+[1m[92m   Compiling[0m anstyle-query v1.1.5
+[1m[92m   Compiling[0m object v0.39.1
+[1m[92m   Compiling[0m colorchoice v1.0.5
+[1m[92m   Compiling[0m autocfg v1.5.1
+[1m[92m   Compiling[0m unicode-xid v0.2.6
+[1m[92m   Compiling[0m cfg_aliases v0.2.1
+[1m[92m   Compiling[0m object v0.37.3
+[1m[92m   Compiling[0m bumpalo v3.20.3
+[1m[92m   Compiling[0m is_terminal_polyfill v1.70.2
+[1m[92m   Compiling[0m once_cell v1.21.4
+[1m[92m   Compiling[0m anstream v1.0.0
+[1m[92m   Compiling[0m num-traits v0.2.19
+[1m[92m   Compiling[0m wast v252.0.0
+[1m[92m   Compiling[0m nix v0.31.3
+[1m[92m   Compiling[0m wit-parser v0.251.0
+[1m[92m   Compiling[0m darling v0.23.0
+[1m[92m   Compiling[0m digest v0.10.7
+[1m[92m   Compiling[0m cranelift-entity v0.132.3
+[1m[92m   Compiling[0m cobs v0.3.0
+[1m[92m   Compiling[0m wasmparser v0.248.0
+[1m[92m   Compiling[0m thiserror-impl v1.0.69
+[1m[92m   Compiling[0m wasm-encoder v0.251.0
+[1m[92m   Compiling[0m linux-raw-sys v0.12.1
+[1m[92m   Compiling[0m rayon-core v1.13.0
+[1m[92m   Compiling[0m gimli v0.32.3
+[1m[92m   Compiling[0m eyre v0.6.12
+[1m[92m   Compiling[0m cpufeatures v0.2.17
+[1m[92m   Compiling[0m predicates-core v1.0.10
+[1m[92m   Compiling[0m termcolor v1.4.1
+[1m[92m   Compiling[0m fnv v1.0.7
+[1m[92m   Compiling[0m parking_lot_core v0.9.12
+[1m[92m   Compiling[0m owo-colors v4.3.0
+[1m[92m   Compiling[0m hashbrown v0.16.1
+[1m[92m   Compiling[0m radium v0.7.0
+[1m[92m   Compiling[0m adler2 v2.0.1
+[1m[92m   Compiling[0m camino v1.2.4
+[1m[92m   Compiling[0m miniz_oxide v0.8.9
+[1m[92m   Compiling[0m gimli v0.33.0
+[1m[92m   Compiling[0m wasmprinter v0.248.0
+[1m[92m   Compiling[0m sha2 v0.10.9
+[1m[92m   Compiling[0m addr2line v0.25.1
+[1m[92m   Compiling[0m wasm-metadata v0.251.0
+[1m[92m   Compiling[0m bon-macros v3.9.3
+[1m[92m   Compiling[0m postcard v1.1.3
+[1m[92m   Compiling[0m cranelift-bforest v0.132.3
+[1m[92m   Compiling[0m crossbeam-deque v0.8.6
+[1m[92m   Compiling[0m wat v1.252.0
+[1m[92m   Compiling[0m regex v1.12.4
+[1m[92m   Compiling[0m wasm-encoder v0.248.0
+[1m[92m   Compiling[0m difflib v0.4.0
+[1m[92m   Compiling[0m winnow v1.0.3
+[1m[92m   Compiling[0m rustc-demangle v0.1.27
+[1m[92m   Compiling[0m either v1.16.0
+[1m[92m   Compiling[0m termtree v0.5.1
+[1m[92m   Compiling[0m assert_cmd v2.2.2
+[1m[92m   Compiling[0m paste v1.0.15
+[1m[92m   Compiling[0m clap_lex v1.1.0
+[1m[92m   Compiling[0m scopeguard v1.2.0
+[1m[92m   Compiling[0m tap v1.0.1
+[1m[92m   Compiling[0m fastrand v2.4.1
+[1m[92m   Compiling[0m option-ext v0.2.0
+[1m[92m   Compiling[0m wasmtime-internal-component-util v45.0.3
+[1m[92m   Compiling[0m indenter v0.3.4
+[1m[92m   Compiling[0m wasmtime-environ v45.0.3
+[1m[92m   Compiling[0m bon v3.9.3
+[1m[92m   Compiling[0m dirs-sys v0.5.0
+[1m[92m   Compiling[0m tempfile v3.27.0
+[1m[92m   Compiling[0m wyz v0.5.1
+[1m[92m   Compiling[0m lock_api v0.4.14
+[1m[92m   Compiling[0m clap_builder v4.6.0
+[1m[92m   Compiling[0m predicates-tree v1.0.13
+[1m[92m   Compiling[0m backtrace v0.3.76
+[1m[92m   Compiling[0m toml_parser v1.1.2+spec-1.1.0
+[1m[92m   Compiling[0m predicates v3.1.4
+[1m[92m   Compiling[0m env_filter v2.0.0
+[1m[92m   Compiling[0m wit-component v0.251.0
+[1m[92m   Compiling[0m filedescriptor v0.8.3
+[1m[92m   Compiling[0m wit-bindgen-core v0.58.0
+[1m[92m   Compiling[0m castaway v0.2.4
+[1m[92m   Compiling[0m bstr v1.12.3
+[1m[92m   Compiling[0m wit-parser v0.252.0
+[1m[92m   Compiling[0m strum_macros v0.28.0
+[1m[92m   Compiling[0m clap_derive v4.6.1
+[1m[92m   Compiling[0m wasm-metadata v0.252.0
+[1m[92m   Compiling[0m wait-timeout v0.2.1
+[1m[92m   Compiling[0m cargo-platform v0.3.3
+[1m[92m   Compiling[0m funty v2.0.0
+[1m[92m   Compiling[0m base64 v0.22.1
+[1m[92m   Compiling[0m jiff v0.2.31
+[1m[92m   Compiling[0m toml_writer v1.1.1+spec-1.1.0
+[1m[92m   Compiling[0m toml_datetime v1.1.1+spec-1.1.0
+[1m[92m   Compiling[0m ryu v1.0.23
+[1m[92m   Compiling[0m static_assertions v1.1.0
+[1m[92m   Compiling[0m compact_str v0.9.1
+[1m[92m   Compiling[0m env_logger v0.11.11
+[1m[92m   Compiling[0m toml_edit v0.25.12+spec-1.1.0
+[1m[92m   Compiling[0m clap v4.6.1
+[1m[92m   Compiling[0m js-component-bindgen v2.0.9
+[1m[92m   Compiling[0m bitvec v1.1.1
+[1m[92m   Compiling[0m cargo_metadata v0.23.1
+[1m[92m   Compiling[0m wit-component v0.252.0
+[1m[92m   Compiling[0m strum v0.28.0
+[1m[92m   Compiling[0m color-eyre v0.6.5
+[1m[92m   Compiling[0m parking_lot v0.12.5
+[1m[92m   Compiling[0m gag v1.0.0
+[1m[92m   Compiling[0m rayon v1.12.0
+[1m[92m   Compiling[0m ctrlc v3.5.2
+[1m[92m   Compiling[0m chrono v0.4.45
+[1m[92m   Compiling[0m dirs v6.0.0
+[1m[92m   Compiling[0m itertools v0.15.0
+[1m[92m   Compiling[0m uuid v1.23.4
+[1m[92m   Compiling[0m console v0.16.4
+[1m[92m   Compiling[0m fs2 v0.4.3
+[1m[92m   Compiling[0m glob v0.3.3
+[1m[92m   Compiling[0m wasi_virt_layer-cli v0.10.0 (/home/runner/work/rubrc/rubrc/wvl/wasi_virt_layer-cli)
+[1m[33mwarning[0m[1m: trailing semicolon in macro used in expression position[0m
+   [1m[94m--> [0mwasi_virt_layer-cli/src/wasm_stream/passes/abi_connect.rs:333:9
+    [1m[94m|[0m
+[1m[94m333[0m [1m[94m|[0m         eyre::bail!("module has no import")
+    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: macro invocations at the end of a block are treated as expressions
+    [1m[94m= [0m[1mnote[0m: to ignore the value produced by the macro, add a semicolon after the invocation of `bail`
+    [1m[94m= [0m[1mwarning[0m: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+    [1m[94m= [0m[1mnote[0m: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+    [1m[94m= [0m[1mnote[0m: `#[warn(semicolon_in_expressions_from_non_local_macros)]` (part of `#[warn(future_incompatible)]`) on by default
+    [1m[94m= [0m[1mnote[0m: this warning originates in the macro `eyre::bail` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+[1m[33mwarning[0m[1m: trailing semicolon in macro used in expression position[0m
+    [1m[94m--> [0mwasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs:2089:9
+     [1m[94m|[0m
+[1m[94m2089[0m [1m[94m|[0m         eyre::bail!("exported function {export_name:?} not found")
+     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+     [1m[94m|[0m
+     [1m[94m= [0m[1mnote[0m: macro invocations at the end of a block are treated as expressions
+     [1m[94m= [0m[1mnote[0m: to ignore the value produced by the macro, add a semicolon after the invocation of `bail`
+     [1m[94m= [0m[1mwarning[0m: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+     [1m[94m= [0m[1mnote[0m: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `eyre::bail` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+[1m[33mwarning[0m[1m: trailing semicolon in macro used in expression position[0m
+    [1m[94m--> [0mwasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs:2126:9
+     [1m[94m|[0m
+[1m[94m2126[0m [1m[94m|[0m         eyre::bail!("function index {target_func_idx} not found")
+     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+     [1m[94m|[0m
+     [1m[94m= [0m[1mnote[0m: macro invocations at the end of a block are treated as expressions
+     [1m[94m= [0m[1mnote[0m: to ignore the value produced by the macro, add a semicolon after the invocation of `bail`
+     [1m[94m= [0m[1mwarning[0m: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+     [1m[94m= [0m[1mnote[0m: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `eyre::bail` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+[1m[33mwarning[0m[1m: trailing semicolon in macro used in expression position[0m
+   [1m[94m--> [0mwasi_virt_layer-cli/src/wasm_stream/passes/reactor_opt.rs:126:30
+    [1m[94m|[0m
+[1m[94m126[0m [1m[94m|[0m                         _ => eyre::bail!("unexpected export kind during reactor finalization"),
+    [1m[94m|[0m                              [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mwarning[0m: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+    [1m[94m= [0m[1mnote[0m: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+    [1m[94m= [0m[1mnote[0m: this warning originates in the macro `eyre::bail` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+[1m[33mwarning[0m: `wasi_virt_layer-cli` (lib test) generated 4 warnings
+[1m[92m    Finished[0m `test` profile [optimized] target(s) in 3m 50s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/wasi_virt_layer-cli/aeaa5b026a58f9f2/out/wasi_virt_layer_cli-aeaa5b026a58f9f2)
+
+running 89 tests
+test compile::toolchain_tests::nightly_threaded_vfs_uses_wasi_sdk_34_boundary ... ok
+test compile::toolchain_tests::parses_rustc_verbose_output ... ok
+test compile::toolchain_tests::stable_threaded_vfs_requires_1_100 ... ok
+test compile::toolchain_tests::nightly_without_commit_date_is_rejected ... ok
+test fallback_command::tests::test_fallback_command ... ignored, self-call fallback cannot execute an arbitrary test closure
+test gen_ts_helper::tests::test_detect_vfs_exports ... ok
+test gen_ts_helper::tests::test_generate_pseudo_wasm ... ok
+test gen_ts_helper::tests::test_generate_shared_memory ... ok
+test gen_ts_helper::tests::test_no_duplicate_exports ... ok
+test gen_ts_helper::tests::test_parse_pseudo_wasm_export ... ok
+test tests::implicit_vfs_features_include_deadlock_detection_when_requested ... ok
+test gen_ts_helper::tests::test_parse_shared_memory_export ... ok
+test unique_name::tests::test_unique_name_start_alternative ... ok
+test unique_name::tests::test_unique_name_threads_import_anchor_is_prefixed ... ok
+test unique_name::tests::test_unique_name_to_str ... ok
+test unique_name::unique_name_iterator_tests::test_unique_name_iterator_start_alternative ... ok
+test util::bits::tests::test_increment ... ok
+test util::bits::tests::test_add_assign ... ok
+test util::tests::test_feature_combination_iterator_complex_cycle - should panic ... ok
+test util::tests::test_bit_generator ... ok
+test util::tests::test_feature_combination_iterator_complex_diamond ... ok
+test util::tests::test_feature_combination_iterator_complex_valid ... ok
+test util::tests::test_feature_combination_iterator ... ok
+test util::tests::test_get_file_main_name ... ok
+test util::tests::test_feature_combination_iterator_mutual_ref - should panic ... ok
+test wasm_stream::merge::tests::deduplicates_identical_external_function_imports ... ok
+test wasm_stream::merge::tests::resolves_cross_module_function_import ... ok
+test wasm_stream::own_memory_abi::tests::detects_host_own_memory_mode_export ... ok
+test wasm_stream::own_memory_abi::tests::exposes_host_own_memory_size_export_names ... ok
+test wasm_stream::own_memory_abi::tests::formats_and_parses_memory_director_exports ... ok
+test wasm_stream::own_memory_abi::tests::formats_and_parses_own_memory_import_names ... ok
+test wasm_stream::own_memory_abi::tests::parses_memory_copy_exports ... ok
+test wasm_stream::own_memory_abi::tests::parses_target_own_memory_size_exports ... ok
+test wasm_stream::passes::abi_connect::tests::pre_vfs_leaves_wasi_import_without_self_export ... ok
+test wasm_stream::passes::abi_connect::tests::pre_vfs_rewrites_non_recursive_wasi_import_to_host_wasi ... ok
+test wasm_stream::passes::abi_connect::tests::pre_vfs_rewrites_wasi_import_with_self_export ... ok
+test wasm_stream::passes::atomic_patch::tests::detector_enabled_atomic_rmw_and_cmpxchg_validate ... ok
+test wasm_stream::passes::atomic_patch::tests::detector_enabled_atomic_store_imports_write_observer ... ok
+test wasm_stream::passes::atomic_patch::tests::detector_enabled_wait32_import_includes_thread_id_param ... ok
+test wasm_stream::passes::deadlock_thread_id_tests::deadlock_thread_id_pass_injects_global_and_rebinds_thread_start_export ... ok
+test wasm_stream::passes::deadlock_thread_id_tests::deadlock_thread_id_pass_wraps_special_func_renamed_exports ... ok
+test wasm_stream::passes::export_stack::tests::target_pass_generated_module_validates ... ok
+test wasm_stream::passes::export_stack::tests::generated_vfs_handoff_module_validates ... ok
+test wasm_stream::passes::export_stack::tests::target_pass_skips_without_stack_size ... ok
+test wasm_stream::passes::export_stack::tests::target_pass_handles_memory_growth_edge_cases ... ok
+test wasm_stream::passes::export_stack::tests::vfs_pass_skips_without_stack_size ... ok
+test wasm_stream::passes::export_stack_arena::tests::arena_pages_computation ... ok
+test wasm_stream::passes::export_stack::tests::vfs_pass_detects_macro_cfg_size ... ok
+test wasm_stream::passes::export_stack_arena::tests::arena_pass_memory_expanded ... ok
+test wasm_stream::passes::export_stack_arena::tests::arena_pass_no_op_without_slots ... ok
+test wasm_stream::passes::export_stack_arena::tests::arena_pass_validates ... ok
+test wasm_stream::passes::export_stack_multi_memory_target::tests::wrapper_pass_skips_without_exports ... ok
+test wasm_stream::passes::fn_in_starts::tests::test_dummy_export_names ... ok
+test wasm_stream::passes::fn_in_starts::tests::test_fn_in_starts_new ... ok
+test wasm_stream::passes::export_stack_multi_memory_target::tests::wrapper_pass_validates ... ok
+test wasm_stream::passes::fn_in_starts::tests::test_emit_start_body_order ... ok
+test wasm_stream::passes::multi_memory_lowering::tests::own_memory_physical_reserve_does_not_update_self_logical_size ... ok
+test wasm_stream::passes::multi_memory_lowering::tests::own_memory_target_director_uses_physical_offset_after_import_removal ... ok
+test wasm_stream::passes::multi_memory_lowering::tests::own_memory_target_grow_routes_through_logical_grow ... ok
+test wasm_stream::passes::post_combine::tests::detector_helper_imports_are_intentional_when_unresolved ... ok
+test wasm_stream::passes::post_combine::tests::drops_pipeline_exports_but_keeps_late_link_exports ... ok
+test wasm_stream::passes::post_combine::tests::emits_synthesized_start_section_and_export ... ok
+test wasm_stream::passes::post_combine::tests::filters_invalid_and_duplicate_custom_sections ... ok
+test wasm_stream::passes::post_combine::tests::implements_poll_wait_as_timeout_without_threads ... ok
+test wasm_stream::passes::post_combine::tests::implements_poll_wait_with_atomic_wait_for_threads ... ok
+test wasm_stream::passes::post_combine::tests::non_threaded_build_does_not_emit_start_section ... ok
+test wasm_stream::passes::post_combine::tests::replay_verified_ci_lowering ... ignored, requires verified large CI input and bounded memory
+test wasm_stream::passes::post_combine::tests::preserves_tag_section_referenced_by_exception_handlers ... ok
+test wasm_stream::passes::post_combine::tests::reset_body_calls_atomic_reset_target ... ok
+test wasm_stream::passes::post_combine::tests::reset_body_restores_target_own_memory_logical_size ... ok
+test wasm_stream::passes::post_combine::tests::reset_data_segments_are_scoped_to_the_target_memory ... ok
+test wasm_stream::passes::post_combine::tests::synthesized_start_uses_flesh_target_start_export ... ok
+test wasm_stream::passes::post_combine::tests::target_defined_bulk_memory_ops_are_scoped_to_target_memory ... ok
+test wasm_stream::passes::post_combine::tests::target_defined_generic_thread_spawn_wrapper_call_resolves_to_target_hook ... ok
+test wasm_stream::passes::post_combine::tests::target_thread_spawn_import_resolves_to_target_specific_hook ... ok
+test wasm_stream::passes::post_combine::tests::target_wasi_thread_start_import_resolves_to_target_export ... ok
+test wasm_stream::passes::post_combine::tests::vfs_thread_spawn_wrapper_uses_real_thread_spawn ... ok
+test wasm_stream::passes::pre_vfs_memory_refuge::tests::test_refuge_memory_non_shared ... ok
+test wasm_stream::passes::pre_vfs_memory_refuge::tests::test_refuge_memory_shared_and_renamed ... ok
+test wasm_stream::passes::preserve_reset_data::tests::no_drops_is_byte_identical ... ok
+test wasm_stream::passes::post_combine::tests::repeated_host_wrappers_emit_identical_bytes ... ok
+test wasm_stream::passes::preserve_reset_data::tests::removes_drops_in_every_function_and_preserves_other_bytes ... ok
+test wasm_stream::passes::preserve_reset_data::tests::target_pipeline_retains_data_before_optimization ... ok
+test wasm_stream::passes::shared_global::tests::lowering_helpers_decode_size_and_grow_ranges ... ok
+test wasm_stream::passes::shared_global::tests::lowering_helpers_reject_malformed_metadata ... ok
+test wasm_stream::passes::special_func::tests::synthesized_main_void_calls_start ... ok
+test wasm_stream::passes::post_combine::tests::unresolved_detector_notify_stub_returns_zero ... ok
+test wasm_stream::passes::preserve_reset_data::tests::optimized_reset_retains_zero_segments ... ok
+test compile::max_compatible_eh_tests::try_table_uses_o3_while_forced_o4_reproduces_binaryen_limitation ... ok
+
+test result: ok. 87 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 1.34s
+

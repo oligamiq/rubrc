@@ -1,0 +1,84 @@
+diff --git a/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs b/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs
+index 1ea18d5..ffc5707 100644
+--- a/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs
++++ b/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs
+@@ -581,6 +581,8 @@ impl StreamPass for PostCombineStreamPass {
+             &self.target_names,
+         )
+         .wrap_err("Failed to translate Wasm to Component")?;
++        // HashMap traversal must not choose emitted function indices.
++        dropped_func_original_indices.sort_unstable();
+         // Newly injected functions (memory_copy, etc) go at the end
+         for orig_idx in &dropped_func_original_indices {
+             func_map.insert(*orig_idx, current_new_idx);
+@@ -1566,6 +1568,70 @@ mod tests {
+         TagSection, TagType, TypeSection,
+     };
+ 
++    /// Manual single-pass replay of a verified merged CI module; never runs by default.
++    #[test]
++    #[ignore = "requires verified large CI input and bounded memory"]
++    fn replay_verified_ci_lowering() -> eyre::Result<()> {
++        let context: serde_json::Value = serde_json::from_slice(&std::fs::read(std::env::var("WVL_REPLAY_CONTEXT")?)?)?;
++        let names: Vec<String> = serde_json::from_value(context["targetNames"].clone())?;
++        let counts: Vec<u32> = serde_json::from_value(context["counts"].clone())?;
++        let input = std::fs::read(context["merged"]["path"].as_str().unwrap())?;
++        let mut pipeline = crate::wasm_stream::pipeline::Pipeline::new();
++        pipeline.add_pass(Box::new(PostCombineStreamPass::new("vfs".into(), names.clone(), counts, true)));
++        pipeline.add_pass(Box::new(crate::wasm_stream::passes::multi_memory_lowering::MultiMemoryLoweringStreamPass::new(true, true, names.clone(), true).with_memory_lock_batching(true)));
++        pipeline.add_pass(Box::new(crate::wasm_stream::passes::shared_global::SharedGlobalStreamPass::new(true, true, names)));
++        let output = pipeline.run(&input)?;
++        wasmparser::Validator::new_with_features(wasmparser::WasmFeatures::all()).validate_all(&output)?;
++        let (protected, _) = crate::wasm_stream::passes::reactor_opt::optimizer_input(&output)?.expect("reactor marker required");
++        std::fs::write(std::env::var("WVL_REPLAY_OUTPUT")?, protected)?;
++        Ok(())
++    }
++
++    /// Repeated host wrapper imports must get stable synthesized function indices.
++    #[test]
++    fn repeated_host_wrappers_emit_identical_bytes() -> eyre::Result<()> {
++        let mut module = Module::new();
++        let mut types = TypeSection::new();
++        types.ty().function([wasm_encoder::ValType::I32], [wasm_encoder::ValType::I32]);
++        module.section(&types);
++        let mut imports = ImportSection::new();
++        for _ in 0..6 {
++            imports.import("env", "__wasip1_vfs_wasi_thread_spawn_wrapper", wasm_encoder::EntityType::Function(0));
++        }
++        imports.import("wasip1-vfs:host/virtual-file-system-wasip1-threads-import", "[static]wasip1-threads.thread-spawn-import", wasm_encoder::EntityType::Function(0));
++        module.section(&imports);
++        let mut functions = FunctionSection::new();
++        functions.function(0);
++        module.section(&functions);
++        let mut exports = ExportSection::new();
++        exports.export("caller", ExportKind::Func, 7);
++        module.section(&exports);
++        let mut code = CodeSection::new();
++        let mut caller = Function::new([]);
++        caller.instruction(&Instruction::LocalGet(0));
++        for index in 0..6 { caller.instruction(&Instruction::Call(index)); }
++        caller.instruction(&Instruction::End);
++        code.function(&caller);
++        module.section(&code);
++        let input = module.finish();
++        wasmparser::Validator::new_with_features(wasmparser::WasmFeatures::all()).validate_all(&input)?;
++        let mut previous = None;
++        for iteration in 0..32 {
++            let mut pass = PostCombineStreamPass::new("vfs".into(), vec![], vec![1], true);
++            let output = pass.run(&input)?;
++            wasmparser::Validator::new_with_features(wasmparser::WasmFeatures::all()).validate_all(&output)?;
++            let calls: Vec<u32> = function_ops(&output, "caller")?.into_iter().filter_map(|op| {
++                if let wasmparser::Operator::Call { function_index } = op { Some(function_index) } else { None }
++            }).collect();
++            assert_eq!(calls, vec![2, 3, 4, 5, 6, 7], "caller must retain original wrapper order after index remapping");
++            if let Some(expected) = &previous {
++                assert!(expected == &output, "post-combine bytes differ at iteration {iteration}");
++            }
++            previous = Some(output);
++        }
++        Ok(())
++    }
++
+     #[test]
+     fn emits_synthesized_start_section_and_export() -> eyre::Result<()> {
+         let input = module_with_flesh_vfs_start();

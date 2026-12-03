@@ -1,0 +1,7 @@
+# Read-lock profile attribution distributed across102 callers
+
+2026-12-03 JST. OneCIcheck47075880939compilinglibrary;onlyactivewatchbash-b9b87e2a962a4074. No duplicatebrowser/build.
+
+Addedsummarize_lock_callers.mjs/test: aggregateleaf541samplesbyimmediatecaller(script/url/name/position),retainweightsandcount,notdynamiccallcount/CPU/removabletime. Syntheticduplicate-stacknodesaggregatecorrectly,distinctmoduleskeptseparate,mismatchrejectedPASSround69-callers-tests.log. Realworker7total22.087011sweights,lock5.192548s23.5095%,102distinctcallers. Largest1983700.482909s,2217380.354683s,2223290.286706s. optimized-lock-callers.jsonfullreport. Confirmsnotonecallerhotspot.
+
+Inspectedverifiedcore198370body:scalarread→unlock→nestedblocks/br_table→reacquire→load→unlock→br_if→reacquireatomicRMW. Controlflow/atomicsbarrierscontributebutcannotdeleteblindly: waits/traps/exits/memorygrowthsafetyand64pathboundneedpreservation. Globalbridge0.5%staticreductionnotadopted. Needcensusresult+mappingbeforechoosecontext-awarebranch/atomicbatchimprovement;existingcalls/barrierskeptsafe. No candidatecode/pin/defaultchange;goal30sunmet42.81/41.60s,Cargocurrentcandidatecomplete.

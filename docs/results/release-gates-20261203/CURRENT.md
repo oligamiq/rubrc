@@ -1,5 +1,9 @@
 # Current release-gates investigation
 
+LATEST ROUND69: lockleaf541weightdistributed102callers;largest1983700.483s/5.193slockweight;callerbodybranch/atomicboundariesconfirmed. optimized-lock-callers.json+newtestedaggregator. Census47075880939activeonlywatchbash-b9b87e2a962a4074. ROUND69.md;no newcandidate/goal30sunmet.
+
+LATEST ROUND68: globalbatch47074178213SUCCESSactualacquires4478605→4456172(-0.5009%),repeatSHA+validatorPASS,notruntimegain/deferproductbuild. Read-onlybarriercensus47075880939head8c6e1cfbACTIVEonlywatchbash-b9b87e2a962a4074. ROUND68.md. Goal30sunmet/CargoComplete.
+
 LATEST ROUND67: expandedglobalbatchfixtureMultiMemoryLowering→SharedGlobal→validator→Deno13testsPASS,originalglobalretained/relocationhelpermapped. ConcurrentphysicalrelocationglobalfixturePREPAREDnotexecuted;expandedpatchsaved. ROUND67.md. ActualinputCI47074178213activeonlywatchbash-65935a2ec7b94527. Pinunchanged/goal30sunmet.
 
 LATEST ROUND66: actualinputbaselinevsoriginal-globalbatchCI47074178213head32938428ACTIVEonlywatchbash-65935a2ec7b94527,newisolatedrefperf/original-global-batching-20261203. Replays2xeach/fullpipelinevalidator/hashrepeat+staticcounteraudit;notruntimegain. ROUND66.md. Pin/defaultunchanged;30sunmet/currentCargoComplete.
