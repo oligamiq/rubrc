@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {join} from 'node:path';
-import {validateCacheProof,validateCheckpointIdentity} from './optimizer_checkpoint.mjs';
+import {validateCacheProof,validateCheckpointIdentity,verifyCacheEntry} from './optimizer_checkpoint.mjs';
 export function auditFinishContinuation({previous,source,invocations,result}) {
  assert.match(source,/^[a-f0-9]{40}$/);
  assert.equal(previous.sourceSha,source);
@@ -27,7 +27,13 @@ export function auditFinishContinuation({previous,source,invocations,result}) {
  return {status:'verified-finish-continuation',sourceSha:source,restoredPrefix:10,nextKey:previous.nextKey,optimizerOutputs:rows.length,scope:'trace and prior report continuity only; output bytes require separate cache verification; NOT startup or Cargo acceptance'};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
- const [logs,prior,source,out]=process.argv.slice(2);
- const report=auditFinishContinuation({previous:JSON.parse(await readFile(prior,'utf8')),source,result:JSON.parse(await readFile(join(logs,'build-phase-result.json'),'utf8')),invocations:(await readFile(join(logs,'optimization-invocations.jsonl'),'utf8')).trim().split('\n').map(JSON.parse)});
+ const [logs,prior,source,out,cache]=process.argv.slice(2);
+ const invocations=(await readFile(join(logs,'optimization-invocations.jsonl'),'utf8')).trim().split('\n').map(JSON.parse);
+ const report=auditFinishContinuation({previous:JSON.parse(await readFile(prior,'utf8')),source,result:JSON.parse(await readFile(join(logs,'build-phase-result.json'),'utf8')),invocations});
+ if(cache){
+  for(const row of invocations.filter(r=>r.tool==='wasm-opt'))await verifyCacheEntry(cache,row.cacheProof);
+  report.outputBytesVerified=true;
+  report.scope='exact continuation and all optimizer cache output bytes verified; NOT startup or Cargo acceptance';
+ }else report.outputBytesVerified=false;
  await writeFile(out,JSON.stringify(report,null,2)+'\n');console.log(report);
 }
