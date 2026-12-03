@@ -70,6 +70,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/ci/audit_impl_index_patch.mjs producer-finish-evidence > ci-logs/producer-index-patch-audit.json
+          node scripts/ci/audit_wvl_order_patch.mjs producer-finish-evidence > ci-logs/producer-wvl-order-audit.json
           test "$(cut -d ' ' -f1 producer-finish-evidence/impl-index-candidate.sha256)" = 08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e
       - name: Verify candidate archive and exact public snapshot
         working-directory: rubrc
@@ -89,6 +90,19 @@ jobs:
           node scripts/ci/restore_published_snapshot.mjs docs/results/release-gates-20261203/public-snapshot.json public ci-logs/public-identity.json
           bun install --frozen-lockfile
           bunx puppeteer browsers install chrome
+      - uses: actions/download-artifact@v4
+        if: env.CANDIDATE_IMPL_INDEX_CACHE == 'true'
+        with:
+          name: checkpoint-startup-measurements
+          run-id: ${{ inputs.preview_run }}
+          github-token: ${{ github.token }}
+          path: rubrc/producer-startup-evidence
+      - name: Bind actual startup witnesses to the Cargo candidate archive
+        if: env.CANDIDATE_IMPL_INDEX_CACHE == 'true'
+        working-directory: rubrc
+        run: |
+          set -euo pipefail
+          node scripts/ci/audit_startup_archive_binding.mjs producer-startup-evidence/downloaded-preview-sha256.txt preview-archive/preview-sha256.txt producer-startup-evidence/startup/result.json ci-logs/candidate-startup-binding.json
       - name: Compare public and candidate serially with identical preparation
         working-directory: rubrc
         run: |
