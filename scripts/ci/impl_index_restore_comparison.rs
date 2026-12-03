@@ -18,7 +18,12 @@
                     let inherent = hir::CacheProbeInherentImpls::for_crate(&restored, krate);
                     let traits = hir::CacheProbeTraitImpls::for_crate(&restored, krate);
                     ensure!(hir::attach_db_allow_change(&db, || inherent == hir::CacheProbeInherentImpls::for_crate(&db, krate)), "comparison inherent index differs");
-                    ensure!(hir::attach_db_allow_change(&db, || traits == hir::CacheProbeTraitImpls::for_crate(&db, krate)), "comparison trait index differs");
+                    let trait_equal = hir::attach_db_allow_change(&db, || traits == hir::CacheProbeTraitImpls::for_crate(&db, krate));
+                    if !trait_equal {
+                        let difference = hir::attach_db_allow_change(&db, || traits.cache_probe_difference(hir::CacheProbeTraitImpls::for_crate(&db, krate)));
+                        eprintln!("[impl-index-difference] visit={visit} indexed={indexed} crate={} {difference}", crate_name(&db, krate));
+                    }
+                    ensure!(trait_equal, "comparison trait index differs");
                     Ok(())
                 })?;
             }

@@ -33,6 +33,7 @@ s=s.replace(old,'''impl TraitImpls {
     #[salsa::tracked(returns(ref), persist)]
     pub fn for_crate''')
 s+='\n'+Path('scripts/ci/trait_index_persistence_prototype.rs').read_text()
+s+='\n'+Path('scripts/ci/trait_index_difference_probe.rs').read_text()
 p.write_text(s)
 p=root/'crates/ide-db/src/semantic_cache_tests.rs'
 s=p.read_text()
