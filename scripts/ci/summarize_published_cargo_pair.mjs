@@ -24,7 +24,8 @@ export async function summarizePair(dir){
   const visitDir=join(dir,`${index+1}-${arm}`),capture=JSON.parse(await readFile(join(visitDir,'result.json'),'utf8'));
   assert.equal(capture.runCount,2);assert.equal(capture.runs.length,2);
   const audit=auditPublicUiCargo(capture,{scope:'initial-and-unchanged'});
-  const env={browser:capture.browser,viewport:capture.viewport,hardwareConcurrencyHint:capture.hardwareConcurrencyHint,promptPolicy:capture.promptPolicy,preparationPolicy:capture.preparationPolicy??'legacy target-and-clear barriers'};
+  const env={browser:capture.browser,viewport:capture.viewport,hardwareConcurrencyHint:capture.hardwareConcurrencyHint,promptPolicy:capture.promptPolicy,preparationPolicy:capture.preparationPolicy??'legacy target-and-clear barriers',memoryGuard:capture.memoryGuard??false,memoryGuardSha256:capture.memoryGuardSha256??null};
+  if(capture.memoryGuard){assert.ok(capture.memorySamples?.length>0);assert.equal(sha(await readFile(join(visitDir,'browser_memory_guard.mjs'))),capture.memoryGuardSha256,'memory guard harness hash mismatch');}
   if(environment)assert.deepEqual(env,environment);else environment=env;
   if(files)assert.deepEqual(capture.harnessFiles,files);else files=capture.harnessFiles;
   assert.ok(files?.length===3);

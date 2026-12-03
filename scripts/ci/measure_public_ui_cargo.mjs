@@ -6,9 +6,10 @@ import {randomBytes,createHash} from 'node:crypto';
 import {cargoWorkload} from './measure_cargo_interactions.mjs';
 import {replaceAndVerifyEditorSource} from './editor_ui_source.mjs';
 import {readPublicShellSource} from './read_public_shell_source.mjs';
+import {memoryHeadroom,requireBrowserHeadroom,monitorBrowserHeadroom} from './browser_memory_guard.mjs';
 import {startBrowserStaticServer,closeBrowserStaticServer} from '../lsp_browser_static_server.mjs';
 const [target,outArg]=process.argv.slice(2),out=resolve(outArg);await mkdir(out);
-const r={scope:'common UI Cargo measurement; source roundtrip + fresh marker + returned prompt; no structured exit code',startedAt:new Date().toISOString(),viewport:{width:1280,height:900},hardwareConcurrencyHint:4,token:randomBytes(6).toString('hex'),runs:[],errors:[],responses:[]};let browser,page,server;
+const r={scope:'common UI Cargo measurement; source roundtrip + fresh marker + returned prompt; no structured exit code',startedAt:new Date().toISOString(),viewport:{width:1280,height:900},hardwareConcurrencyHint:4,token:randomBytes(6).toString('hex'),runs:[],errors:[],responses:[]};let browser,page,server,stopMemoryMonitor;
 r.harnessFiles=[];
 for(const name of ['measure_public_ui_cargo.mjs','editor_ui_source.mjs','measure_cargo_interactions.mjs']){const bytes=await readFile(new URL(name,import.meta.url));r.harnessFiles.push({name,sha256:createHash('sha256').update(bytes).digest('hex')});await writeFile(join(out,name),bytes);}
 r.runCount=Number(process.env.RUBRC_UI_CARGO_RUNS??4);if(![2,4].includes(r.runCount))throw Error('RUBRC_UI_CARGO_RUNS must be 2 or 4');
@@ -16,8 +17,10 @@ r.readSourceAfterFailure=process.env.RUBRC_UI_READ_SOURCE_AFTER_FAILURE==='1';
 if(r.readSourceAfterFailure){const bytes=await readFile(new URL('read_public_shell_source.mjs',import.meta.url));await writeFile(join(out,'read_public_shell_source.mjs'),bytes);r.sourceDiagnosticSha256=createHash('sha256').update(bytes).digest('hex');}
 r.startedEpochMs=Date.now();
 try{
+ r.memoryGuard=process.env.RUBRC_DIAGNOSTIC_MEMORY_GUARD==='1';
+ if(r.memoryGuard){const bytes=await readFile(new URL('browser_memory_guard.mjs',import.meta.url));r.memoryGuardSha256=createHash('sha256').update(bytes).digest('hex');await writeFile(join(out,'browser_memory_guard.mjs'),bytes);r.memorySamples=[await memoryHeadroom()];requireBrowserHeadroom(r.memorySamples[0]);}
  if(/^https?:/.test(target))r.url=target;else{server=await startBrowserStaticServer({rootDirectory:resolve(target),port:0});r.url=`http://127.0.0.1:${server.address().port}/`;r.root=resolve(target);}
- browser=await puppeteer.launch({headless:true,protocolTimeout:240000,args:['--no-sandbox']});page=await browser.newPage();await page.setViewport(r.viewport);await page.evaluateOnNewDocument(()=>Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>4}));r.browser=await browser.version();page.on('pageerror',e=>r.errors.push(String(e)));page.on('response',x=>r.responses.push({url:x.url(),status:x.status()}));
+ browser=await puppeteer.launch({headless:true,protocolTimeout:240000,args:['--no-sandbox']});if(r.memoryGuard)stopMemoryMonitor=monitorBrowserHeadroom(browser,r.memorySamples,message=>r.errors.push(message));page=await browser.newPage();await page.setViewport(r.viewport);await page.evaluateOnNewDocument(()=>Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>4}));r.browser=await browser.version();page.on('pageerror',e=>r.errors.push(String(e)));page.on('response',x=>r.responses.push({url:x.url(),status:x.status()}));
  await browser.defaultBrowserContext().overridePermissions(r.url,['clipboard-read','clipboard-write','clipboard-sanitized-write']);
  await page.goto(r.url,{waitUntil:'domcontentloaded',timeout:60000});
  const promptSource='^/[^\\r\\n]* \\$(?: \\[vfs-shell-debug\\] prompt:return tid=ThreadId\\(\\d+\\))?$';r.promptPolicy=promptSource;
@@ -63,4 +66,4 @@ try{
  }
  await page.screenshot({path:join(out,'cargo.png')});if(r.failed)process.exitCode=1;
 }catch(e){r.error=String(e);if(e.actualSource!==undefined)r.actualSource=e.actualSource;process.exitCode=1;if(page)r.failureBody=await page.evaluate(()=>document.body.innerText).catch(()=>null);}
-finally{if(browser)await browser.close();if(server)await closeBrowserStaticServer(server);r.finishedAt=new Date().toISOString();await writeFile(join(out,'result.json'),JSON.stringify(r,null,2)+'\n');}
+finally{if(stopMemoryMonitor)await stopMemoryMonitor();if(browser)await browser.close();if(server)await closeBrowserStaticServer(server);r.finishedAt=new Date().toISOString();await writeFile(join(out,'result.json'),JSON.stringify(r,null,2)+'\n');}

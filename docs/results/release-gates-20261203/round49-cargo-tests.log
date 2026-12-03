@@ -1,0 +1,17 @@
+✔ prefix audit cannot turn failed edits into full acceptance (135.717523ms)
+✔ accept complete four-run UI evidence (3.690601ms)
+✔ reject invalid elapsed clocks and reordered snapshots (0.699834ms)
+✔ reject stale marker, wrong prompt, altered source, extra compilation and missing run (1.726362ms)
+✔ parse required fields and accept sufficient RAM even with full swap (1.333754ms)
+✔ reject missing or inconsistent memory counters (6.210934ms)
+✔ refuse low headroom before launching Chrome (0.382559ms)
+✔ ABBA descriptive medians never imply release acceptance (1.913851ms)
+✔ reject missing visits, altered arm order and invalid observations (7.074701ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 222.969625
