@@ -21,6 +21,9 @@ on:
       source_sha:
         type: string
         required: true
+      impl_index_cache:
+        type: boolean
+        default: false
       startup_candidate:
         type: boolean
         default: false
@@ -104,6 +107,17 @@ jobs:
           assert.equal(env.WVL_REVISION, readFileSync('.github/stdlib-cache-wvl-revision', 'utf8').trim());
           NODE
       - uses: ./rubrc/.github/actions/stdlib-cache-setup
+      - name: Apply explicit impl index cache candidate to pinned analyzer
+        if: inputs.impl_index_cache
+        run: |
+          set -euo pipefail
+          test "$(git -C ../rust-analyzer rev-parse HEAD)" = 07e8d30e340e504655ebace245a8df17f7f91fbf
+          test -z "$(git -C ../rust-analyzer status --porcelain)"
+          python3 scripts/ci/prepare_impl_index_candidate.py ../rust-analyzer
+          git -C ../rust-analyzer diff --check
+          git -C ../rust-analyzer diff > ci-logs/impl-index-candidate.patch
+          sha256sum ci-logs/impl-index-candidate.patch > ci-logs/impl-index-candidate.sha256
+          git -C ../rust-analyzer rev-parse HEAD > ci-logs/impl-index-analyzer-base.txt
       - uses: actions/checkout@v4
         with:
           repository: oligamiq/wasi_virt_layer
