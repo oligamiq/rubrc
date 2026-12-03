@@ -1,7 +1,7 @@
 // Diagnostic appended to ide-db semantic_cache_tests; no production changes.
 #[test]
 fn restored_impl_index_cache_boundary_probe() {
-    use hir_ty::method_resolution::{InherentImpls, TraitImpls};
+    use hir::{CacheProbeInherentImpls as InherentImpls, CacheProbeTraitImpls as TraitImpls};
     let fixture = r#"
 //- /core/lib.rs crate:core library new_source_root:library
 #![no_core]
@@ -28,18 +28,22 @@ impl Sentinel { pub fn probe(&self) {} }
         events.lock().unwrap().iter().filter_map(|event| match event.kind {
             salsa::EventKind::WillExecute { database_key } => Some(
                 (&restored as &dyn salsa::Database)
-                    .ingredient_debug_name(database_key.ingredient_index()).to_owned()),
+                    .ingredient_debug_name(database_key.ingredient_index()).into_owned()),
             _ => None,
         }).collect()
     };
     // Preserve results to compare after both queries; no held event mutex while querying.
     let restored_inherent = InherentImpls::for_crate(&restored, restored_core);
+    let inherent_events = names();
+    assert!(!inherent_events.is_empty(), "inherent index unexpectedly persisted");
+    events.lock().unwrap().clear();
     let restored_traits = TraitImpls::for_crate(&restored, restored_core);
+    let trait_events = names();
+    assert!(!trait_events.is_empty(), "trait index unexpectedly persisted");
     assert_eq!(InherentImpls::for_crate(&warm, core), restored_inherent);
     assert_eq!(TraitImpls::for_crate(&warm, core), restored_traits);
-    let first = names();
-    assert!(!first.is_empty(), "expected current nonpersistent index queries to execute");
-    println!("[impl-index-cache-probe] restored_first={first:?}");
+    println!("[impl-index-cache-probe] restored_inherent={inherent_events:?}");
+    println!("[impl-index-cache-probe] restored_traits={trait_events:?}");
     events.lock().unwrap().clear();
     InherentImpls::for_crate(&restored, restored_core);
     TraitImpls::for_crate(&restored, restored_core);
