@@ -1,5 +1,7 @@
 # Current release-gates investigation
 
+LATEST ROUND92-CONTROL-RESULT:47130620699SUCCESS6testsNOcachetraitonlyraw_revert_equal=TRUE. NotgenericnormalIDchurn;needmatchedbothimpl+MEDIUMcontrolvsrestoredfixturebeforecachebugclaim. NOactivejobs. Goal30sunmet.
+
 LATEST ROUND92:NOcache/noindexpersistcontrol47130620699head6256e7c5ACTIVEonlywatchbash-1a206093f1f64e8b. Deletes/recreatesnestedtraitimplrecordsrawidentitybooleanwithoutprejudging. OriginalpersistedrevertFAILunchanged. ROUND92.md;goal30sunmet.
 
 LATEST ROUND91-NESTED-RESULT:47129083050FAILrevertbothrawindexesunequal;priorrestoreMEDIUMstrictEqual/recompute0/removalPASS. NeedNOserializationdelete/revertcontrol+semanticoracle;maylegitnewmoduleIDsnotcachebug. NOactivejobs. ROUND91-NESTED-RESULT.md;goal30sunmet.
