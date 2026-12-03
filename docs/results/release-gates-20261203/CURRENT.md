@@ -1,5 +1,7 @@
 # Current release-gates investigation
 
+LATEST ROUND79:47089074964compileerrorfixed;47089684290runtimeFAILMEDIUMrevisionmissingcrate_local_def_mapviewcaster. Prototypeinitialize_cache_queriesnowdefmapallrestoredcrates(strictno-recomputeoldtestsretained). CI47115670285heada8359152ACTIVEonlywatchbash-22112426eaf94ed8. ROUND79.md/auditor2PASS. Invalidationnotpassed/goal30sunmet.
+
 LATEST ROUND78:47088428291PASS5+5/re-auditPASS:inherentrestore0/trait17/indexequal/second0/snapshot1318. Notbrowsergain. Revision/add-impl/revertinvalidationCI47089074964head515ebf17ACTIVEonlywatchbash-04659987d50b4234. ROUND78.md. ADT-only/notprod/goal30sunmet.
 
 LATEST ROUND77: ADT-onlyInherentImpls::for_cratepersistfeasibility(unsupportedkeysFAIL/notprod)CI47088428291head6ef4df69ACTIVEonlywatchbash-4143479754ab49ac. Baselinefirstthenvariant5tests;requireinherentrestore0/traitrecompute/resultsEqual/second0. LocalpreparePASS. ROUND77.md. Goal30sunmet.

@@ -1,0 +1,147 @@
+warning: unused workspace dependency `proc-macro-srv-cli`
+  --> Cargo.toml:75:1
+   |
+75 | proc-macro-srv-cli = { path = "./crates/proc-macro-srv-cli", version = "0.0.0" }
+   | ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `proc-macro-srv-cli`
+warning: workspace (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> lib/ungrammar/ungrammar2json/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+12 ~ ungrammar = { path = "../", version = "1.1.0" }
+13 + [lints]
+14 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+12 ~ ungrammar = { path = "../", version = "1.1.0" }
+13 + [lints]
+   |
+warning: `ungrammar2json` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/proc-macro-srv/proc-macro-test/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ cargo_metadata = "0.23.0"
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ cargo_metadata = "0.23.0"
+14 + [lints]
+   |
+warning: `proc-macro-test` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/query-group-macro/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+24 ~ salsa-macros.workspace = true
+25 + [lints]
+26 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+24 ~ salsa-macros.workspace = true
+25 + [lints]
+   |
+warning: `query-group-macro` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/macros/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+19 ~ synstructure = "0.13.0"
+20 + [lints]
+21 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+19 ~ synstructure = "0.13.0"
+20 + [lints]
+   |
+warning: `macros` (manifest) generated 1 warning
+   Compiling hir-ty v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir-ty)
+warning: lifetime parameter `'db` never used
+   --> crates/hir-ty/src/method_resolution.rs:564:12
+    |
+561 | #[salsa::tracked]
+    | ----------------- help: elide the unused lifetime
+...
+564 |     pub fn for_crate(db: &dyn HirDatabase, krate: Crate) -> Self {
+    |            ^^^^^^^^^
+    |
+    = note: requested on the command line with `-W unused-lifetimes`
+
+warning: unused import: `Ty`
+ --> crates/hir-ty/src/mir/lower/as_place.rs:4:44
+  |
+4 | use rustc_type_ir::inherent::{Region as _, Ty as _};
+  |                                            ^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling hir v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir)
+warning: `hir-ty` (lib) generated 2 warnings (run `cargo fix --lib -p hir-ty` to apply 1 suggestion)
+   Compiling ide-db v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-db)
+    Finished `test` profile [unoptimized] target(s) in 22.19s
+     Running unittests src/lib.rs (target/debug/build/ide-db/cc15d00858a29481/out/ide_db-cc15d00858a29481)
+
+running 6 tests
+
+thread 'semantic_cache_tests::persisted_inherent_index_invalidates_after_source_change' (4168) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/salsa-0.26.2/src/function.rs:303:14:
+tracked function ingredients cannot be accessed before calling `init`
+stack backtrace:
+[inherent-persistence-prototype] restored_inherent=[]
+[inherent-persistence-prototype] restored_traits=["TraitImpls::for_crate_", "lang_items", "crate_lang_items", "impl_trait_with_diagnostics", "ImplSignature::of_", "ImplSignature::with_source_map_", "ast_id_map", "parse", "real_span_map", "impl_self_ty_with_diagnostics", "StructSignature::of_", "StructSignature::with_source_map_", "AttrFlags::query_", "TraitSignature::of_", "TraitSignature::with_source_map_", "AttrFlags::query_", "AttrFlags::query_"]
+[inherent-persistence-prototype] indexes_equal=true second_executions=0 snapshot_bytes=1318
+test semantic_cache_tests::restored_module_can_validate_its_creator_after_a_revision_change ... ok
+test semantic_cache_tests::restored_impl_index_cache_boundary_probe ... ok
+test semantic_cache_tests::restored_core_survives_workspace_loading_and_user_edits ... ok
+test semantic_cache_tests::warmed_core_has_persisted_semantic_work ... ok
+test semantic_cache_tests::restored_std_ignores_builder_dependency_order ... ok
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::option::expect_failed
+   3: <salsa::function::IngredientImpl<hir_def::nameres::_::crate_local_def_map_Configuration_>>::view_caster
+   4: <salsa::function::IngredientImpl<hir_def::nameres::_::crate_local_def_map_Configuration_> as salsa::ingredient::Ingredient>::maybe_changed_after
+   5: salsa::function::maybe_changed_after::deep_verify_edges
+   6: <salsa::function::IngredientImpl<<hir_ty::method_resolution::InherentImpls>::for_crate::_::for_crate__Configuration_>>::deep_verify_memo
+   7: <salsa::function::IngredientImpl<<hir_ty::method_resolution::InherentImpls>::for_crate::_::for_crate__Configuration_>>::fetch_cold
+   8: <salsa::function::IngredientImpl<<hir_ty::method_resolution::InherentImpls>::for_crate::_::for_crate__Configuration_>>::refresh_memo::{closure#0}
+   9: <core::option::Option<&salsa::function::memo::Memo<<hir_ty::method_resolution::InherentImpls>::for_crate::_::for_crate__Configuration_>>>::or_else::<<salsa::function::IngredientImpl<<hir_ty::method_resolution::InherentImpls>::for_crate::_::for_crate__Configuration_>>::refresh_memo::{closure#0}>
+  10: <salsa::function::IngredientImpl<<hir_ty::method_resolution::InherentImpls>::for_crate::_::for_crate__Configuration_>>::fetch
+  11: <hir_ty::method_resolution::InherentImpls>::for_crate::for_crate_::{closure#0}
+  12: <salsa::attach::Attached>::attach::<dyn hir_ty::db::HirDatabase, &hir_ty::method_resolution::InherentImpls, <hir_ty::method_resolution::InherentImpls>::for_crate::for_crate_::{closure#0}>
+  13: salsa::attach::attach::<&hir_ty::method_resolution::InherentImpls, dyn hir_ty::db::HirDatabase, <hir_ty::method_resolution::InherentImpls>::for_crate::for_crate_::{closure#0}>::{closure#0}
+  14: <std::thread::local::LocalKey<salsa::attach::Attached>>::try_with::<salsa::attach::attach<&hir_ty::method_resolution::InherentImpls, dyn hir_ty::db::HirDatabase, <hir_ty::method_resolution::InherentImpls>::for_crate::for_crate_::{closure#0}>::{closure#0}, &hir_ty::method_resolution::InherentImpls>
+  15: <std::thread::local::LocalKey<salsa::attach::Attached>>::with::<salsa::attach::attach<&hir_ty::method_resolution::InherentImpls, dyn hir_ty::db::HirDatabase, <hir_ty::method_resolution::InherentImpls>::for_crate::for_crate_::{closure#0}>::{closure#0}, &hir_ty::method_resolution::InherentImpls>
+  16: salsa::attach::attach::<&hir_ty::method_resolution::InherentImpls, dyn hir_ty::db::HirDatabase, <hir_ty::method_resolution::InherentImpls>::for_crate::for_crate_::{closure#0}>
+  17: <hir_ty::method_resolution::InherentImpls>::for_crate::for_crate_
+  18: <hir_ty::method_resolution::InherentImpls>::for_crate
+  19: ide_db::semantic_cache_tests::persisted_inherent_index_invalidates_after_source_change::{closure#2}
+  20: <hir_ty::next_solver::interner::tls_db::Attached>::attach::<(), ide_db::semantic_cache_tests::persisted_inherent_index_invalidates_after_source_change::{closure#2}>
+  21: hir_ty::next_solver::interner::tls_db::attach_db::<(), ide_db::semantic_cache_tests::persisted_inherent_index_invalidates_after_source_change::{closure#2}>::{closure#0}
+  22: <std::thread::local::LocalKey<hir_ty::next_solver::interner::tls_db::Attached>>::try_with::<hir_ty::next_solver::interner::tls_db::attach_db<(), ide_db::semantic_cache_tests::persisted_inherent_index_invalidates_after_source_change::{closure#2}>::{closure#0}, ()>
+  23: <std::thread::local::LocalKey<hir_ty::next_solver::interner::tls_db::Attached>>::with::<hir_ty::next_solver::interner::tls_db::attach_db<(), ide_db::semantic_cache_tests::persisted_inherent_index_invalidates_after_source_change::{closure#2}>::{closure#0}, ()>
+  24: hir_ty::next_solver::interner::tls_db::attach_db::<(), ide_db::semantic_cache_tests::persisted_inherent_index_invalidates_after_source_change::{closure#2}>
+  25: ide_db::semantic_cache_tests::persisted_inherent_index_invalidates_after_source_change
+  26: ide_db::semantic_cache_tests::persisted_inherent_index_invalidates_after_source_change::{closure#0}
+  27: <ide_db::semantic_cache_tests::persisted_inherent_index_invalidates_after_source_change::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+test semantic_cache_tests::persisted_inherent_index_invalidates_after_source_change ... FAILED
+
+failures:
+
+failures:
+    semantic_cache_tests::persisted_inherent_index_invalidates_after_source_change
+
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 197 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p ide-db --lib`
