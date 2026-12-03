@@ -1,13 +1,13 @@
 // Isolated wire keys: definition IDs use existing Salsa-aware serde, never
 // raw addresses/IDs. Closure/coroutine interners remain unsupported (fail closed).
-mod index_key_codec {
+pub mod index_key_codec {
     use super::*;
     use hir_def::{AdtId, TypeAliasId};
     use rustc_ast_ir::Mutability;
     use rustc_type_ir::{FloatTy, IntTy, UintTy};
     use serde::{Deserialize, Serialize};
     #[derive(Serialize, Deserialize)]
-    pub(super) enum Key {
+    pub enum Key {
         Bool,
         Char,
         Int(Int),
@@ -33,7 +33,7 @@ mod index_key_codec {
     macro_rules! scalar {
         ($wire:ident, $native:ident, $($variant:ident),+ $(,)?) => {
             #[derive(Serialize, Deserialize)]
-            pub(super) enum $wire { $($variant),+ }
+            pub enum $wire { $($variant),+ }
             impl From<$native> for $wire {
                 fn from(v:$native)->Self { match v { $($native::$variant=>Self::$variant),+ } }
             }
@@ -47,7 +47,7 @@ mod index_key_codec {
     scalar!(Float, FloatTy, F16, F32, F64, F128);
     impl TryFrom<&SimplifiedType> for Key {
         type Error = &'static str;
-        fn try_from(v: &SimplifiedType) -> Result<Self, Self::Error> {
+        fn try_from(v: &SimplifiedType) -> Result<Self, &'static str> {
             use SimplifiedType as S;
             Ok(match *v {
                 S::Bool => Self::Bool,
@@ -78,6 +78,54 @@ mod index_key_codec {
                 }
             })
         }
+    }
+    /// Samples for wire-roundtrip tests; no interned IDs are fabricated.
+    pub fn scalar_samples() -> Vec<SimplifiedType> {
+        use SimplifiedType as S;
+        let mut cases = vec![
+            S::Bool,
+            S::Char,
+            S::Str,
+            S::Array,
+            S::Slice,
+            S::Never,
+            S::MarkerTraitObject,
+            S::UnsafeBinder,
+            S::Placeholder,
+            S::Error,
+            S::Ref(Mutability::Mut),
+            S::Ref(Mutability::Not),
+            S::Ptr(Mutability::Mut),
+            S::Ptr(Mutability::Not),
+            S::Tuple(0),
+            S::Tuple(4),
+            S::Function(0),
+            S::Function(3),
+        ];
+        cases.extend(
+            [
+                IntTy::Isize,
+                IntTy::I8,
+                IntTy::I16,
+                IntTy::I32,
+                IntTy::I64,
+                IntTy::I128,
+            ]
+            .map(S::Int),
+        );
+        cases.extend(
+            [
+                UintTy::Usize,
+                UintTy::U8,
+                UintTy::U16,
+                UintTy::U32,
+                UintTy::U64,
+                UintTy::U128,
+            ]
+            .map(S::Uint),
+        );
+        cases.extend([FloatTy::F16, FloatTy::F32, FloatTy::F64, FloatTy::F128].map(S::Float));
+        cases
     }
     impl From<Key> for SimplifiedType {
         fn from(v: Key) -> Self {
