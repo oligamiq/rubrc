@@ -1,5 +1,7 @@
 # Current release-gates investigation
 
+LATEST ROUND97:native47135945627activeonlywatchbash-6bfcb30186b54480. Addedoptinimpl-index-startup-candidate4phasepatchroutecommit471615f0(defaultFALSE)staticPASSNOTDISPATCHEDawaitnativecleanpatchpass. ROUND97.md. Goal30sunmet.
+
 LATEST ROUND96:47134370652SUCCESS20cratesMEDIUMrevisionindexEqual/recompute0audit/envelope88.28MB. Production-shapedblockawarepatchupdatedUNWIRED;cleanworktreenativegate47135945627head864f6d35ACTIVEonlywatchbash-6bfcb30186b54480. ROUND96.md;goal30sunmet.
 
 LATEST ROUND95:blockcreator47133083146SUCCESS12+auditUNCHANGEDnestedrevertPASS. Fullsysrootcorrectness+MEDIUM(noABBA)47134370652head9d186553ACTIVEonlywatchbash-7ccbc0ace06e46c8. ROUND95.md. Candidateunwired/30sunmet.
