@@ -1,0 +1,47 @@
+[impl-index-sysroot] warm crate=core ms=2808
+[impl-index-sysroot] warm crate=compiler_builtins ms=21
+[impl-index-sysroot] warm crate=alloc ms=236
+[impl-index-sysroot] warm crate=panic_abort ms=0
+[impl-index-sysroot] warm crate=libc ms=4
+[impl-index-sysroot] warm crate=unwind ms=0
+[impl-index-sysroot] warm crate=panic_unwind ms=0
+[impl-index-sysroot] warm crate=std_detect ms=123
+[impl-index-sysroot] warm crate=cfg_if ms=0
+[impl-index-sysroot] warm crate=foldhash ms=1
+[impl-index-sysroot] warm crate=hashbrown ms=42
+[impl-index-sysroot] warm crate=rand_core ms=2
+[impl-index-sysroot] warm crate=rand ms=36
+[impl-index-sysroot] warm crate=rand_xorshift ms=0
+[impl-index-sysroot] warm crate=rustc_demangle ms=1
+[impl-index-sysroot] warm crate=std ms=202
+[impl-index-sysroot] warm crate=rustc_literal_escaper ms=1
+[impl-index-sysroot] warm crate=proc_macro ms=31
+[impl-index-sysroot] warm crate=getopts ms=0
+[impl-index-sysroot] warm crate=test ms=4
+[impl-index-sysroot] encoded bytes=87637113 ms=2079
+[impl-index-sysroot] decoded ms=3430
+[impl-index-sysroot] medium_revision_before_reuse=true
+[impl-index-sysroot] verified crates=20 indexes_equal=true index_executions=0 reuse_ms=13
+	Command being timed: "timeout --kill-after=30s 900s target/debug/rust-analyzer generate-std-cache ../evidence/rust-project.json ../native-sysroot-cache.bin"
+	User time (seconds): 23.68
+	System time (seconds): 0.48
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:24.02
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 872700
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 56
+	Minor (reclaiming a frame) page faults: 248623
+	Voluntary context switches: 11532
+	Involuntary context switches: 172
+	Swaps: 0
+	File system inputs: 80
+	File system outputs: 172448
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
