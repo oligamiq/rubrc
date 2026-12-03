@@ -1,0 +1,97 @@
+{
+  "status": "verified-native-full-sysroot-index-roundtrip",
+  "scope": "host-target unoptimized native diagnostic; NOT Wasm/browser timing or release acceptance",
+  "warmed": [
+    {
+      "crate": "core",
+      "ms": 5029
+    },
+    {
+      "crate": "compiler_builtins",
+      "ms": 48
+    },
+    {
+      "crate": "alloc",
+      "ms": 485
+    },
+    {
+      "crate": "panic_abort",
+      "ms": 0
+    },
+    {
+      "crate": "libc",
+      "ms": 7
+    },
+    {
+      "crate": "unwind",
+      "ms": 0
+    },
+    {
+      "crate": "panic_unwind",
+      "ms": 0
+    },
+    {
+      "crate": "std_detect",
+      "ms": 225
+    },
+    {
+      "crate": "cfg_if",
+      "ms": 0
+    },
+    {
+      "crate": "foldhash",
+      "ms": 3
+    },
+    {
+      "crate": "hashbrown",
+      "ms": 92
+    },
+    {
+      "crate": "rand_core",
+      "ms": 6
+    },
+    {
+      "crate": "rand",
+      "ms": 68
+    },
+    {
+      "crate": "rand_xorshift",
+      "ms": 0
+    },
+    {
+      "crate": "rustc_demangle",
+      "ms": 4
+    },
+    {
+      "crate": "std",
+      "ms": 439
+    },
+    {
+      "crate": "rustc_literal_escaper",
+      "ms": 3
+    },
+    {
+      "crate": "proc_macro",
+      "ms": 69
+    },
+    {
+      "crate": "getopts",
+      "ms": 2
+    },
+    {
+      "crate": "test",
+      "ms": 10
+    }
+  ],
+  "crates": 20,
+  "payloadBytes": 86992972,
+  "outputBytes": 87633765,
+  "outputSha256": "79408cb5e671df8ea1a43582a59be2daa04e8804bc3338d1956d1a603fb43239",
+  "hashVerification": "producer-recorded SHA syntax checked; cache bytes not downloaded by this auditor",
+  "encodeMs": 4284,
+  "decodeMs": 7131,
+  "reuseMs": 3,
+  "indexesEqual": true,
+  "indexExecutions": 0,
+  "releaseAcceptance": false
+}

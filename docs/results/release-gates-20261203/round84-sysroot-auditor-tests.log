@@ -1,0 +1,10 @@
+✔ complete native evidence accepted without browser claim (1.677781ms)
+✔ incomplete, inconsistent, failed and duplicate evidence rejected (2.678599ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.492542
