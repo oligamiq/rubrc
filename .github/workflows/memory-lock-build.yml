@@ -120,6 +120,25 @@ jobs:
           path: ${{ env.RUBRC_OPTIMIZER_CACHE_DIR }}
           run-id: ${{ inputs.restore_run || github.run_id }}
           github-token: ${{ github.token }}
+      - name: Restore prior startup checkpoint audit
+        if: inputs.startup_candidate && inputs.restore_phase != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: lock-build-${{ inputs.mode }}-${{ inputs.restore_phase }}
+          path: rubrc/prior-checkpoint-evidence
+          run-id: ${{ inputs.restore_run || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Require verified prior startup phase before expensive rebuild
+        if: inputs.startup_candidate && inputs.restore_phase != ''
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const prior=JSON.parse(readFileSync('prior-checkpoint-evidence/checkpoint-audit.json','utf8'));
+          assert.equal(prior.status,'verified-checkpoint');
+          assert.equal(prior.sourceSha,process.env.RUBRC_BUILD_SOURCE_SHA);
+          assert.equal(prior.phase,'${{ inputs.restore_phase }}');
+          NODE
       - name: Configure isolated dependency and verify resolved features
         run: node scripts/ci/wvl_experiment.mjs configure ../wasi_virt_layer "$RUBRC_MEMORY_LOCK_MODE"
       - name: Install pinned WASM tools
@@ -237,6 +256,14 @@ jobs:
           writeFileSync('ci-logs/build-phase-result.json', JSON.stringify(result, null, 2));
           console.log(JSON.stringify(result));
           NODE
+      - name: Audit exact startup checkpoint continuation before next job
+        if: inputs.startup_candidate && inputs.phase != 'finish'
+        run: |
+          previous=()
+          if [[ '${{ inputs.restore_phase }}' != '' ]]; then
+            previous=(prior-checkpoint-evidence/checkpoint-audit.json)
+          fi
+          node scripts/ci/audit_optimizer_checkpoint.mjs ci-logs "$RUBRC_OPTIMIZER_CACHE_DIR" "$RUBRC_BUILD_SOURCE_SHA" "$RUBRC_BUILD_PHASE" "$RUBRC_OPTIMIZER_MISS_BUDGET" ci-logs/checkpoint-audit.json "${previous[@]}"
       - name: Verify optimization and package variant
         if: inputs.phase == 'finish'
         run: |
