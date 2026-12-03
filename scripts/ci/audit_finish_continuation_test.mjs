@@ -1,0 +1,9 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{createHash}from'node:crypto';import{auditFinishContinuation}from'./audit_finish_continuation.mjs';
+const hash=x=>createHash('sha256').update(x).digest('hex');
+function fixture(){
+ const source='c'.repeat(40);
+ const invocations=Array.from({length:11},(_,i)=>{const identity={schemaVersion:1,inputSha256:hash(String(i)),programSha256:'b'.repeat(64),args:['-O3','$INPUT','--output','$OUTPUT'],sourceSha:source,mode:'batching-on',profile:'strong-compatible-v1',binaryenCores:'1',stage:'wvl'};return{tool:'wasm-opt',stage:'wvl',status:0,signal:null,args:['-O3','in','--output','out'],cacheProof:{hit:i<10,identity,key:hash(JSON.stringify(identity)),outputSha256:hash('out'+i),producer:{status:0,signal:null,elapsedMs:1,runId:'1',runAttempt:'1',phase:i<10?'component':'finish',stage:'wvl'}}};});
+ const previous={status:'verified-checkpoint',sourceSha:source,phase:'component',nextIdentityVerified:true,nextIdentity:invocations[10].cacheProof.identity,nextKey:invocations[10].cacheProof.key,entries:invocations.slice(0,10).map(r=>({key:r.cacheProof.key,stage:r.stage,outputSha256:r.cacheProof.outputSha256}))};return{source,previous,invocations,result:{phase:'finish',status:0}};
+}
+test('accept exact ten-output prefix and component continuation',()=>assert.equal(auditFinishContinuation(fixture()).restoredPrefix,10));
+test('reject prefix replacement, missing continuation, changed source and failed finish',()=>{for(const change of [r=>r.invocations[0].cacheProof.hit=false,r=>r.previous.entries[0].outputSha256='0'.repeat(64),r=>r.invocations.pop(),r=>r.source='d'.repeat(40),r=>r.result.status=1,r=>r.previous.nextKey='0'.repeat(64),r=>r.invocations[10].cacheProof.hit=true,r=>r.previous.nextIdentityVerified=false]){const r=fixture();change(r);assert.throws(()=>auditFinishContinuation(r));}});
