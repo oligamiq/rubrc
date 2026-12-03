@@ -43,15 +43,13 @@ jobs:
           gh api "repos/oligamiq/rubrc/actions/runs/$PREVIEW_RUN" > ci-logs/producer-run.json
           gh api "repos/oligamiq/rubrc/actions/runs/$PREVIEW_RUN/jobs?per_page=100" > ci-logs/producer-jobs.json
           node --input-type=module <<'JS'
-          import assert from 'node:assert/strict';
-          import {readFileSync,appendFileSync} from 'node:fs';
+          import {readFileSync,appendFileSync,writeFileSync} from 'node:fs';
+          import {auditCargoProducer} from './scripts/ci/audit_cargo_producer.mjs';
           const run=JSON.parse(readFileSync('ci-logs/producer-run.json'));
-          assert.match(run.head_sha,/^[a-f0-9]{40}$/);
-          assert.equal(run.head_repository.full_name,'oligamiq/rubrc');
           const jobs=JSON.parse(readFileSync('ci-logs/producer-jobs.json')).jobs;
-          const finish=jobs.filter(j=>j.name==='startup-checkpoint-build / finish / build');
-          assert.equal(finish.length,1);assert.equal(finish[0].conclusion,'success');
-          appendFileSync(process.env.GITHUB_ENV,`CANDIDATE_SOURCE_SHA=${run.head_sha}\n`);
+          const result=auditCargoProducer(run,jobs,process.env.PREVIEW_RUN);
+          writeFileSync('ci-logs/producer-audit.json',JSON.stringify(result,null,2)+'\n');
+          appendFileSync(process.env.GITHUB_ENV,`CANDIDATE_SOURCE_SHA=${result.sourceSha}\nCANDIDATE_IMPL_INDEX_CACHE=${result.implIndexCache}\n`);
           JS
       - uses: actions/download-artifact@v4
         with:
@@ -59,6 +57,20 @@ jobs:
           run-id: ${{ inputs.preview_run }}
           github-token: ${{ github.token }}
           path: rubrc/preview-archive
+      - uses: actions/download-artifact@v4
+        if: env.CANDIDATE_IMPL_INDEX_CACHE == 'true'
+        with:
+          name: lock-build-batching-on-finish
+          run-id: ${{ inputs.preview_run }}
+          github-token: ${{ github.token }}
+          path: rubrc/producer-finish-evidence
+      - name: Require native-verified index patch on new candidate producer
+        if: env.CANDIDATE_IMPL_INDEX_CACHE == 'true'
+        working-directory: rubrc
+        run: |
+          set -euo pipefail
+          node scripts/ci/audit_impl_index_patch.mjs producer-finish-evidence > ci-logs/producer-index-patch-audit.json
+          test "$(cut -d ' ' -f1 producer-finish-evidence/impl-index-candidate.sha256)" = 08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e
       - name: Verify candidate archive and exact public snapshot
         working-directory: rubrc
         run: |
