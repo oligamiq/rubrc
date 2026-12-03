@@ -1,0 +1,8 @@
+{
+  "status": "verified-minimal-wvl-order-regressions",
+  "tests": 19,
+  "repeatIterations": 32,
+  "patchSha256": "fccd199baedc4995c6b45b105c998835dd3e551577f10ff8335d390d389fccb9",
+  "scope": "synthetic native tests, not actual candidate phase continuity",
+  "releaseAcceptance": false
+}
