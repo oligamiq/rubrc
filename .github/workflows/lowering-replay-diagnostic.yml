@@ -56,6 +56,15 @@ jobs:
           git -C ../wvl diff > ci-logs/applied.patch
           rustc -Vv > ci-logs/rustc-version.txt
           free -m > ci-logs/memory-before.txt
+      - name: Install checksum-pinned Binaryen required by library regressions
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/replay-binaryen"
+          curl --fail --location --retry 3 'https://github.com/WebAssembly/binaryen/releases/download/version_131/binaryen-version_131-x86_64-linux.tar.gz' -o "$RUNNER_TEMP/replay-binaryen.tar.gz"
+          printf '%s  %s\n' b5bf1f0eaf17c63ee588ff7a5954dc8f6ce2c26989051c66f24dfe9ece3e46db "$RUNNER_TEMP/replay-binaryen.tar.gz" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/replay-binaryen.tar.gz" -C "$RUNNER_TEMP/replay-binaryen" --strip-components=1
+          printf '%s\n' "$RUNNER_TEMP/replay-binaryen/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/replay-binaryen/bin/wasm-opt" --version > rubrc/ci-logs/binaryen-version.txt
       - name: Compile and test isolated library
         working-directory: wvl
         run: |
