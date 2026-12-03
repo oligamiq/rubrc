@@ -1,5 +1,7 @@
 # Current release-gates investigation
 
+LATEST ROUND101:minimalWVL74998ca2sort+32repeat/remaptestONLYexported(no dirtybatching). Isolatedgate47176783154head3dc2d964ACTIVEonlywatchbash-7373793531614e6b. Productpin77f45543unchanged/noWasmrelaunchyet. ROUND101.md;goal30sunmet.
+
 LATEST ROUND100:Wasm47138281780FAILlowercontinuity9thinputSHAchanged(prefix8match/toolsargsidentical). Reproducedstrictassert;round100-continuity-failure.json. SuspectknownunfixedWVLPostCombineorderon77f45543;inspectminimal74998ca2sortwithoutbatchingexperiments. NOactivejobs/nopreview/30sunmet. ROUND100.md.
 
 LATEST ROUND99:Wasm47138281780seedCLIbuildingonlywatchbash-9785a1809c0e4180. Cargo producername+runID+nativepatchbindingpreparedmain d4c0a6d9/4testsPASS;NOTdispatcheduntilfinish/artifact. ROUND99.md;goal30sunmet.
