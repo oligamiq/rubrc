@@ -1,7 +1,12 @@
 // Public keyboard/clipboard only; no Monaco globals, private model or test API.
 // Use in an isolated measurement browser with clipboard permissions granted.
 export async function replaceAndVerifyEditorSource(page, source) {
-  const selector = '.monaco-editor textarea';
+  const selector = await page.evaluate(() => {
+    // New Monaco uses EditContext on a div and keeps a readonly IME textarea.
+    // Prefer the element that owns public paste/copy events, not that fallback.
+    if (document.querySelector('.monaco-editor .native-edit-context')) return '.monaco-editor .native-edit-context';
+    return '.monaco-editor textarea:not([readonly]):not([aria-hidden="true"])';
+  });
   const focusEditor = async () => {
     // Monaco's textarea can be covered by rendered text; pointer clicks may
     // leave xterm focused. Use the public DOM input and verify actual focus.
