@@ -1,0 +1,7 @@
+# Correct diagnostic compile defects; independently audit future probe evidence
+
+2026-12-03 JST. CI47083735141FAILEDtestcompile: E0433ide-dbdoesnotdirectlydependonhir_ty;E0277ingredient_debug_namereturnsCowstrto_ownedstaysCow. Rawimpl-index-probe-47083735141/cache-tests.logpreserved. Notproductfailure/no runtimeinferenceevidenceyet.
+
+Fixedprobeusehirfacadetest-onlyaliasesappendedinCI(no productionbranchchange/dependency/lockfilechange),andinto_ownedfornames. Separateinherentandtraitfirsteventlists/assertnonemptyindependently;queryindexescomparestructuralequality,secondquerieszeroevents. NextCI47084363481heada7fe2015sameisolatedrefperf/impl-index-cache-probe-20261203,45min/2jobs/debug0. Onlyactivewatchbash-298f095d54864512;allotherjobscollected.
+
+Addsummarize_impl_index_probe.mjsstrictpass/executed/name-array/nonempty/indexequal/second0/snapshotpositive/exactlyonceevidenceaudit. Test2PASSrejectfailed/skipped/duplicate/missing/empty. Nativefixturediagnosticonly,notWasmruntimecost. No newperformanceclaimed. Goal30sunmet42.81/41.60,Cargocurrentcandidatecomplete. WVLblock+global2.68%staticandfullthreadedgatePASSalready;no pinchange.
