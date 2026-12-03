@@ -3,6 +3,15 @@ from pathlib import Path
 import sys
 p=Path(sys.argv[1])/'crates/rust-analyzer/src/semantic_cache.rs'
 s=p.read_text()
+old='''    for krate in crates {
+        ensure!('''
+assert s.count(old)==1
+s=s.replace(old,'''    let baseline_payload = if std::env::var_os("RA_IMPL_INDEX_RESTORE_COMPARISON").is_some() {
+        for &krate in &crates { hir::crate_def_map(&db, krate); }
+        Some(db.serialize_cache()?)
+    } else { None };
+    for krate in crates {
+        ensure!(''')
 old='''        hir::crate_def_map(&db, krate);
     }
     let mut files = Vec::new();'''
@@ -48,4 +57,7 @@ s=s.replace(old,'''    let executed = std::sync::Arc::new(std::sync::Mutex::new(
     }).count();
     ensure!(index_executions == 0, "restored index recomputed {index_executions} times");
     eprintln!("[impl-index-sysroot] verified crates={} indexes_equal=true index_executions=0 reuse_ms={}", all_crates(&db).len(), reuse_start.elapsed().as_millis());''')
+old='    let executed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));'
+assert s.count(old)==1
+s=s.replace(old,Path('scripts/ci/impl_index_restore_comparison.rs').read_text()+'\n'+old)
 p.write_text(s)

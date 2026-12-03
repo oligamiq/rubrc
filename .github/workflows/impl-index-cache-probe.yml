@@ -102,6 +102,7 @@ jobs:
         run: |
           set -euo pipefail
           cargo build --locked -p rust-analyzer --bin rust-analyzer 2>&1 | tee ../evidence/native-build.log
+          export RA_IMPL_INDEX_RESTORE_COMPARISON=1
           (ulimit -v 12582912; /usr/bin/time -v timeout --kill-after=30s 900s target/debug/rust-analyzer generate-std-cache ../evidence/rust-project.json ../native-sysroot-cache.bin) 2>&1 | tee ../evidence/full-sysroot.log
           sha256sum ../native-sysroot-cache.bin > ../evidence/native-cache.sha256
           stat -c '%s' ../native-sysroot-cache.bin > ../evidence/native-cache-bytes.txt
