@@ -1,5 +1,7 @@
 # Current release-gates investigation
 
+LATEST ROUND133:preservedRound130handoff/Round131actualfailedcontinuationreplayPASS;no new performance. Candidate47177831619head571125a3last04:48seedactive/noartifacts;onlywatchbash-0519e71a75314f02. ROUND133.md;goal30sunmet.
+
 LATEST ROUND129:OldCargo47069515441reauditPASS(40.19%initialfaster/13.27%unchangedslower;4runPASS). NOTnewcandidateperformance. Onlywatchbash-0519e71a75314f02for47177831619;no repeatedwaitcall. ROUND129.md. Goal30sunmet.
 
 LATEST ROUND122:STOPrepeatedidenticalwaitcalls(userflagged). Managedwatchbash-0519e71a75314f02stillactive47177831619;waitnotification. Priorseedoptimizers39.69min/lower91.50minexcludingcompile =>50minnotalonehangproof. ROUND122.md. Goal30sunmet.

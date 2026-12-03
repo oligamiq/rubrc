@@ -1,0 +1,9 @@
+{
+  "status": "pass-negative-regression",
+  "sourceRun": "47138281780",
+  "validSeedAccepted": true,
+  "changedLowerRejected": true,
+  "expectedNext": "6236e9f685f7f7ff5363ac3ec6ef60bfdc51e4d5b2ea5ea930bd07b03161568c",
+  "actualNext": "ed1cd301bb4483bcbb38d7c65d8e566ea4ae9c13cc7009207dbe61e949bb50ee",
+  "scope": "unchanged validator replay; NOT validation of new run 47177831619"
+}

@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "scope": "static workflow handoff only; not build completion, startup acceptance or Cargo performance",
+  "checks": [
+    "same artifact name",
+    "same producer run ID",
+    "downloaded archive hash path",
+    "actual startup result path",
+    "explicit candidate flag through four phases"
+  ],
+  "candidateSourceUnchanged": "571125a3b4e32d815b134424a4ac7435ac9b6386"
+}
