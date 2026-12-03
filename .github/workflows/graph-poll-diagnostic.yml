@@ -1,6 +1,10 @@
 name: Isolated graph polling diagnostic
 on:
   workflow_call:
+    inputs:
+      protocol_trace:
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -44,9 +48,24 @@ jobs:
           python3 scripts/ci/verify_preview_archive.py target/graph-poll/artifact/startup-preview.tar.gz target/graph-poll/original ci-logs/preview-identity.json
           bun install --frozen-lockfile
           bunx puppeteer browsers install chrome
-          node scripts/ci/prepare_graph_poll_diagnostic.mjs target/graph-poll/original target/graph-poll/fast
-          cp target/graph-poll/fast/__graph_poll_diagnostic.json ci-logs/intervention.json
+          if [[ '${{ inputs.protocol_trace }}' == 'true' ]]; then
+            node --test scripts/ci/startup_protocol_trace_test.mjs
+            node scripts/ci/prepare_protocol_trace_diagnostic.mjs target/graph-poll/original target/graph-poll/trace
+            node --check target/graph-poll/trace/assets/index-B6KbuuWM.js
+            cp target/graph-poll/trace/__protocol_trace_diagnostic.json ci-logs/intervention.json
+          else
+            node scripts/ci/prepare_graph_poll_diagnostic.mjs target/graph-poll/original target/graph-poll/fast
+            cp target/graph-poll/fast/__graph_poll_diagnostic.json ci-logs/intervention.json
+          fi
+      - name: Capture bounded protocol metadata with real interactions
+        if: inputs.protocol_trace
+        working-directory: rubrc
+        env:
+          RUBRC_DIAGNOSTIC_MEMORY_GUARD: '1'
+          RUBRC_PROTOCOL_TRACE_CAPTURE: '1'
+        run: node scripts/ci/measure_startup_diagnostic.mjs target/graph-poll/trace ci-logs/protocol-trace
       - name: Measure original and interval-only variant serially ABBA
+        if: ${{ !inputs.protocol_trace }}
         working-directory: rubrc
         env:
           RUBRC_DIAGNOSTIC_MEMORY_GUARD: '1'

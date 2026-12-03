@@ -4,6 +4,7 @@ import {pathToFileURL} from 'node:url';
 // Audit the existing diagnostic capture conservatively: endToEndMs also includes
 // screenshots/restoration. Passing this bound implies interactions finished by it.
 export function auditStartupGate(result, limitMs=30000){
+ assert.ok(!result.instrumentedProtocolTrace&&!result.visits?.some(v=>v.protocolTrace),'instrumented protocol captures cannot satisfy startup timing acceptance');
  assert.equal(result.status,'complete');assert.ok(!result.error);assert.deepEqual(result.errors,[]);
  assert.deepEqual(result.visits.map(v=>v.visit),['cold','reload']);
  const visits=result.visits.map(v=>{
