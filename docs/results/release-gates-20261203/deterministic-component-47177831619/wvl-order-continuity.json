@@ -1,0 +1,6 @@
+{
+  "status": "verified-minimal-wvl-order-patch",
+  "base": "77f45543eb976e4e7843e78fcd67bd837acac6bd",
+  "patchSha256": "fccd199baedc4995c6b45b105c998835dd3e551577f10ff8335d390d389fccb9",
+  "scope": "exact ordering fix and regression test; no additional batching changes"
+}

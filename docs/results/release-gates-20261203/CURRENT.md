@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — Round165
+## Current handoff — Round250
+
+2026-12-04 08:45JST: run47177831619 lower and component SUCCESS; independently rehashed all9/10optimizeroutputs, exactcontinuity and bothpatches PASS. Finish running (08:24 remote snapshot). [Round250](<ROUND250.md>), [lower independent audit](<deterministic-lower-47177831619/independent-checkpoint-audit.json>), [component independent audit](<deterministic-component-47177831619/independent-checkpoint-audit.json>). Finish fresh11thkey must equal `0ec8f53276f65a9670ed30f2920936940af1d3d9fabd7c71e4a7a694da71410c`. Onlywatch `bash-0519e71a75314f02`; all downloads/audits collected. Startup/Cargo pending, goal unmet.
+
+## Earlier handoff — Round165
 
 - Candidate run `47177831619`, source `571125a3b4e32d815b134424a4ac7435ac9b6386`; latest remote observation 2026-12-04 05:16 JST: lower/build running, no failure, only seed artifacts published. This is a timestamped observation, not a claim about subsequent progress.
 - Seed output bytes and both patches independently verified in [seed audit](<deterministic-seed-47177831619/independent-checkpoint-audit.json>). Fresh lower continuation must match `6517e9354241e544018bd0a6dfa9b855f42c142efff2ab5bac3eee595bab124f`.

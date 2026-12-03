@@ -1,0 +1,9 @@
+# Lower and component succeed; independent bytes and continuity verified
+
+2026-12-04 08:24JST remote status: seed/lower/componentSUCCESS, finish/build running. At08:45downloadcompleted. CI47177831619candidate571125a3unchanged. Downloaded lock-build and checkpoint artifacts for lower/component to deterministic-{phase}-47177831619 docs and deterministic-{phase}-cache-47177831619 target directories.
+
+Independent commands audit_optimizer_checkpoint.mjs LOG CACHE SOURCE lower|component 1 OUTPUT PREVIOUS_INDEPENDENT_REPORT both exit0, actualoutputbytesrehashPASS. Bothanalyzer/WVLpatchauditswithpriorphasealsoPASS. Lower exact8restored+fresh9thkey6517e9354241e544018bd0a6dfa9b855f42c142efff2ab5bac3eee595bab124f matchesseednextkey;previousfailurepointresolvedinTHISrun. Lowerfresh5505474ms(91.76min). Componentexact9restored+fresh10th9df4ba989084740c4b2e4f1e361488d071acdbfd64723bdfbc99df68cd3e034c matcheslowernextkey;fresh2958511ms(49.31min).
+
+Finishmustrestore10outputsandfresh11thkey0ec8f53276f65a9670ed30f2920936940af1d3d9fabd7c71e4a7a694da71410c (inputSHAa4df7f94c58ef938d556f84bbf8c5b197540ca96d956a79cd7190383016ad556). Use audit_finish_continuation.mjs withcacheargument,requireoutputBytesVerifiedtrue. Full build/sysroot coherent generation, archive transport, actual startup, and publicCargoABBA+4run stillpending. DoNOTinfer30sfrombuildsuccess.
+
+Onlylongwatchbash-0519e71a75314f02running; downloadbash-a81133bf12854034/auditbash-9b6fabfb1e034147collectedexit0. Goalactive/unmet. Currentcomparisonharnessaff5e3f8plusdocs. Use separatecomparisonbranch to avoid cancelling build.

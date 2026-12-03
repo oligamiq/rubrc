@@ -1,0 +1,1849 @@
+2026-12-03T19:57:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1051        9224          51        6104       14932
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   35G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+2026-12-03T19:57:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1451        8511          51        6419       14532
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 52896 18404668 0.2      00:29
+  11109 191708 501116 100       00:00
+  11110 219004 531784 100       00:00
+2026-12-03T19:58:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1934        7935          51        6512       14049
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 52160 18402488 0.1      00:59
+  11886 833632 1304244 99.8     00:07
+  12204 266808 564536 98.8      00:00
+2026-12-03T19:58:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        4427        5385          51        6569       11556
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 52160 18402488 0.1      01:29
+  12224 2201864 3484664 99.9    00:29
+  12426 1534412 2208312 99.9    00:16
+2026-12-03T19:59:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        5669        4141          51        6570       10314
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 52160 18402488 0.0      01:59
+  12224 2455488 3697656 100     00:59
+  12426 2654828 3867376 100     00:46
+2026-12-03T19:59:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        4418        5295          51        6668       11565
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 52160 18402488 0.0      02:30
+  12426 2970432 4217584 99.9    01:16
+  12719 876860 1376096 99.9     00:11
+2026-12-03T20:00:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1301        8116          51        6963       14681
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 52160 18402488 0.0      03:00
+  13652 205428 513300 100       00:00
+  13679 150184 495460 100       00:00
+2026-12-03T20:00:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        2493        6884          51        7004       13490
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 52160 18402488 0.0      03:30
+  13896 1172484 1786368 99.9    00:16
+  13929 670780 1124396 100      00:04
+2026-12-03T20:01:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        3071        6241          52        7069       12912
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 52160 18402488 0.0      04:00
+  14090 910860 1539764 99.9     00:15
+  14232 1596280 2247232 99.9    00:10
+2026-12-03T20:01:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1927        7373          52        7081       14056
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 52160 18402488 0.0      04:30
+  14232 911416 2161204 100      00:40
+2026-12-03T20:02:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        2959        6309          52        7113       13024
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 52160 18402488 0.0      05:00
+  14273 1967416 2875768 100     00:13
+2026-12-03T20:02:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        3848        5420          52        7113       12134
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 52160 18402488 0.0      05:30
+  14273 2700272 4868472 100     00:43
+2026-12-03T20:03:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        4695        4573          52        7113       11287
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 52160 18402488 0.0      06:00
+  14273 3663188 5392760 100     01:13
+2026-12-03T20:03:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        4838        4431          52        7113       11145
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 52160 18402488 0.0      06:30
+  14273 3877228 6048120 100     01:43
+2026-12-03T20:04:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        4814        4454          52        7113       11169
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 52160 18402488 0.0      07:00
+  14273 3849940 6048120 100     02:13
+2026-12-03T20:04:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        4846        4422          52        7113       11137
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 52160 18402488 0.0      07:30
+  14273 3897084 6074744 99.9    02:43
+2026-12-03T20:05:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        7968        1300          52        7113        8015
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 52160 18402488 0.0      08:00
+  14273 7063548 8927608 100     03:13
+2026-12-03T20:05:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       10663         177          52        5542        5320
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  111G   34G  77% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8964 51840 18402488 0.0      08:30
+  14273 9898924 11856248 99.9   03:43
+2026-12-03T20:06:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1320        8998          52        6063       14663
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  112G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 13528 226260  0.1       00:21
+2026-12-03T20:06:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1374        8850          53        6158       14608
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  112G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 14460 226260  0.1       00:51
+  17465 307140 661044 99.4      00:01
+2026-12-03T20:07:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1807        7967          53        6607       14176
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  112G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 397356 618180 29.7      01:21
+2026-12-03T20:07:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983        6721        2537          53        7124        9262
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 51.6    01:51
+  17589 4491100 4642528 100     00:09
+2026-12-03T20:08:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11316         625          53        4441        4667
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 40.6    02:21
+  17589 9141912 10536672 100    00:39
+2026-12-03T20:08:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11540         401          53        4441        4443
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 33.5    02:51
+  17589 9267412 10536672 99.9   01:09
+2026-12-03T20:09:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11577         357          53        4448        4406
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 28.5    03:21
+  17589 9375968 10536672 99.9   01:39
+2026-12-03T20:09:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11589         345          53        4448        4394
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 24.8    03:51
+  17589 9387804 10536672 99.9   02:09
+2026-12-03T20:10:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11564         369          53        4449        4419
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 21.9    04:21
+  17589 9388324 10536672 99.9   02:39
+2026-12-03T20:10:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11570         363          53        4449        4413
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 19.7    04:51
+  17589 9388416 10536672 99.9   03:09
+2026-12-03T20:11:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11558         375          53        4449        4425
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 17.8    05:21
+  17589 9367304 10536672 99.9   03:39
+2026-12-03T20:11:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11582         351          53        4449        4400
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 16.3    05:51
+  17589 9402860 10536672 99.9   04:09
+2026-12-03T20:12:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11587         346          53        4449        4396
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 15.0    06:21
+  17589 9404052 10536672 99.9   04:39
+2026-12-03T20:12:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11587         346          53        4449        4396
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 13.9    06:51
+  17589 9404052 10536672 99.9   05:09
+2026-12-03T20:13:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11567         366          53        4449        4416
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 13.0    07:21
+  17589 9359104 10536672 99.9   05:39
+2026-12-03T20:13:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11593         340          53        4449        4390
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 12.1    07:51
+  17589 9392500 10536672 99.9   06:09
+2026-12-03T20:14:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11589         344          53        4449        4394
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 11.4    08:21
+  17589 9392500 10536672 99.9   06:39
+2026-12-03T20:14:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11584         349          53        4449        4399
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 10.8    08:51
+  17589 9392500 10536672 99.9   07:09
+2026-12-03T20:15:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11557         376          53        4449        4426
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 10.2    09:21
+  17589 9353040 10536672 99.9   07:39
+2026-12-03T20:15:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11554         379          53        4449        4429
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 9.7     09:51
+  17589 9353104 10536672 99.9   08:09
+2026-12-03T20:16:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11550         382          53        4449        4433
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 9.2     10:21
+  17589 9358472 10536672 99.9   08:39
+2026-12-03T20:16:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11553         380          53        4449        4430
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 8.8     10:51
+  17589 9359112 10536672 99.9   09:09
+2026-12-03T20:17:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11532         400          53        4450        4451
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 8.4     11:21
+  17589 9308616 10536672 99.9   09:39
+2026-12-03T20:17:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12017         223          53        4141        3966
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 8.0     11:51
+  17589 9831160 10536672 99.9   10:09
+2026-12-03T20:18:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12023         218          53        4141        3960
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 7.7     12:21
+  17589 9833264 10536672 99.9   10:39
+2026-12-03T20:18:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11969         276          53        4137        4014
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 7.4     12:51
+  17589 9791232 10536672 99.9   11:09
+2026-12-03T20:19:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11966         278          53        4138        4016
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 7.1     13:21
+  17589 9756268 10536672 99.9   11:39
+2026-12-03T20:19:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11934         310          53        4138        4049
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 6.9     13:51
+  17589 9722104 10536672 99.9   12:09
+2026-12-03T20:20:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11955         289          53        4138        4028
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 6.6     14:21
+  17589 9703876 10536672 99.9   12:39
+2026-12-03T20:20:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12007         237          53        4138        3976
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 6.4     14:51
+  17589 9753644 10536672 99.9   13:09
+2026-12-03T20:21:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11961         283          53        4138        4022
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 6.2     15:21
+  17589 9712484 10536672 99.9   13:39
+2026-12-03T20:21:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11972         272          53        4138        4011
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 6.0     15:51
+  17589 9731692 10536672 99.9   14:09
+2026-12-03T20:22:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11957         288          53        4138        4026
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 5.8     16:21
+  17589 9699548 10536672 99.9   14:39
+2026-12-03T20:22:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11976         268          53        4138        4007
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 5.6     16:51
+  17589 9699636 10536672 99.9   15:09
+2026-12-03T20:23:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11974         270          53        4138        4009
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 5.5     17:21
+  17589 9662264 10536672 99.9   15:39
+2026-12-03T20:23:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12045         207          53        4130        3938
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 5.3     17:51
+  17589 9776160 10536672 99.9   16:09
+2026-12-03T20:24:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12021         251          53        4111        3962
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 5.2     18:21
+  17589 9769192 10536672 99.9   16:39
+2026-12-03T20:24:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12037         242          53        4104        3946
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 5.0     18:51
+  17589 9788672 10536672 99.9   17:09
+2026-12-03T20:25:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12041         238          53        4104        3942
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 4.9     19:21
+  17589 9790400 10536672 99.9   17:39
+2026-12-03T20:25:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12061         222          53        4100        3922
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 4.8     19:51
+  17589 9796832 10536672 99.9   18:09
+2026-12-03T20:26:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12122         313          53        3948        3861
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 4.6     20:21
+  17589 9827036 10536672 99.9   18:39
+2026-12-03T20:26:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12126         309          53        3948        3857
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 4.5     20:51
+  17589 9826524 10536672 99.9   19:09
+2026-12-03T20:27:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11986         449          53        3948        3997
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 4.4     21:21
+  17589 9658408 10536672 99.9   19:39
+2026-12-03T20:27:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12000         435          54        3948        3983
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 4.3     21:51
+  17589 9652748 10536672 99.9   20:09
+2026-12-03T20:28:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12141         294          54        3948        3842
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 4.2     22:21
+  17589 9772856 10536672 99.9   20:39
+2026-12-03T20:28:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12508         237          53        3637        3475
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 4.1     22:51
+  17589 10175720 10536672 99.9  21:09
+2026-12-03T20:29:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12317         429          53        3637        3666
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 4.0     23:21
+  17589 9965052 10536672 99.9   21:39
+2026-12-03T20:29:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12376         369          53        3637        3607
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 4.0     23:51
+  17589 9992536 10536672 99.9   22:09
+2026-12-03T20:30:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12374         371          53        3638        3609
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 3.9     24:21
+  17589 9979996 10536672 99.9   22:39
+2026-12-03T20:30:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12337         408          53        3638        3646
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 3.8     24:51
+  17589 9954660 10536672 99.9   23:09
+2026-12-03T20:31:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12300         445          53        3638        3683
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 3.7     25:21
+  17589 9942896 10536672 99.9   23:39
+2026-12-03T20:31:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12323         422          53        3638        3660
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 3.6     25:51
+  17589 9940388 10536672 99.9   24:09
+2026-12-03T20:32:11Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12431         314          53        3638        3551
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 3.6     26:21
+  17589 10051124 10536672 99.9  24:39
+2026-12-03T20:32:41Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12434         311          53        3638        3549
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 3.5     26:51
+  17589 10059804 10536672 99.9  25:09
+2026-12-03T20:33:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12458         287          53        3638        3525
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 3.4     27:21
+  17589 10072316 10536672 99.9  25:39
+2026-12-03T20:33:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12344         401          53        3638        3639
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 3.4     27:51
+  17589 9940316 10536672 99.9   26:09
+2026-12-03T20:34:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12320         425          53        3638        3662
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 3.3     28:21
+  17589 9923628 10536672 99.9   26:39
+2026-12-03T20:34:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12338         407          53        3638        3645
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 3.3     28:51
+  17589 9920424 10536672 99.9   27:09
+2026-12-03T20:35:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12366         379          53        3638        3617
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 3.2     29:21
+  17589 9964652 10536672 99.9   27:39
+2026-12-03T20:35:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12360         385          53        3638        3623
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 3.2     29:51
+  17589 9963160 10536672 99.9   28:09
+2026-12-03T20:36:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12361         384          53        3638        3622
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 3.1     30:21
+  17589 9967192 10536672 99.9   28:39
+2026-12-03T20:36:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12389         356          53        3638        3594
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 3.0     30:51
+  17589 9965528 10536672 99.9   29:09
+2026-12-03T20:37:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12383         361          53        3638        3599
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 3.0     31:21
+  17589 9975232 10536672 99.9   29:39
+2026-12-03T20:37:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12350         395          53        3638        3633
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 3.0     31:51
+  17589 9952912 10536672 99.9   30:09
+2026-12-03T20:38:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12311         434          53        3638        3672
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.9     32:21
+  17589 9906768 10536672 99.9   30:39
+2026-12-03T20:38:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12333         412          53        3638        3650
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.9     32:51
+  17589 9905556 10536672 99.9   31:09
+2026-12-03T20:39:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12327         411          53        3645        3656
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.8     33:21
+  17589 9885072 10536672 99.9   31:39
+2026-12-03T20:39:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12374         363          53        3645        3609
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.8     33:51
+  17589 9918496 10536672 99.9   32:09
+2026-12-03T20:40:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12353         384          54        3646        3630
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.7     34:21
+  17589 9858412 10536672 99.9   32:39
+2026-12-03T20:40:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12525         373          54        3485        3458
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.7     34:51
+  17589 10086516 10536672 99.9  33:09
+2026-12-03T20:41:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12529         369          54        3485        3454
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.7     35:21
+  17589 10084976 10536672 99.9  33:39
+2026-12-03T20:41:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12421         477          54        3485        3562
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.6     35:51
+  17589 9907664 10536672 99.9   34:09
+2026-12-03T20:42:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12418         479          54        3485        3565
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.6     36:21
+  17589 9908388 10536672 99.9   34:39
+2026-12-03T20:42:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12430         468          54        3485        3553
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.5     36:51
+  17589 9916556 10536672 99.9   35:09
+2026-12-03T20:43:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12436         461          54        3485        3547
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.5     37:21
+  17589 9926424 10536672 99.9   35:39
+2026-12-03T20:43:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12412         485          54        3485        3571
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.5     37:51
+  17589 9887852 10536672 99.9   36:09
+2026-12-03T20:44:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12610         293          54        3480        3373
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.4     38:21
+  17589 10134556 10536672 99.9  36:39
+2026-12-03T20:44:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12623         280          54        3480        3360
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.4     38:51
+  17589 10136156 10536672 99.9  37:10
+2026-12-03T20:45:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12632         271          54        3480        3351
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.4     39:22
+  17589 10142988 10536672 99.9  37:40
+2026-12-03T20:45:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12633         270          54        3480        3350
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.3     39:52
+  17589 10144076 10536672 99.9  38:10
+2026-12-03T20:46:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12653         250          54        3480        3330
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.3     40:22
+  17589 10166268 10536672 99.9  38:40
+2026-12-03T20:46:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12634         269          54        3480        3348
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.3     40:52
+  17589 10125016 10536672 99.9  39:10
+2026-12-03T20:47:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12649         254          54        3480        3334
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.3     41:22
+  17589 10144652 10536672 99.9  39:40
+2026-12-03T20:47:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12650         252          54        3480        3332
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.2     41:52
+  17589 10145164 10536672 99.9  40:10
+2026-12-03T20:48:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12650         252          54        3480        3333
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.2     42:22
+  17589 10145932 10536672 99.9  40:40
+2026-12-03T20:48:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12647         256          54        3480        3336
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.2     42:52
+  17589 10154956 10536672 99.9  41:10
+2026-12-03T20:49:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12532         371          54        3480        3451
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.2     43:22
+  17589 10041820 10536672 99.9  41:40
+2026-12-03T20:49:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12601         302          54        3480        3382
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.1     43:52
+  17589 10043744 10536672 99.9  42:10
+2026-12-03T20:50:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12449         454          54        3480        3534
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.1     44:22
+  17589 9887724 10536672 99.9   42:40
+2026-12-03T20:50:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12700         203          54        3480        3283
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.1     44:52
+  17589 10157684 10536672 99.9  43:10
+2026-12-03T20:51:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12457         450          54        3476        3526
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.1     45:22
+  17589 9906944 10536672 99.9   43:40
+2026-12-03T20:51:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12470         437          54        3476        3513
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.0     45:52
+  17589 9914216 10536672 99.9   44:10
+2026-12-03T20:52:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12477         430          54        3476        3506
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.0     46:22
+  17589 9924512 10536672 99.9   44:40
+2026-12-03T20:52:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12488         419          54        3476        3495
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.0     46:52
+  17589 9932556 10536672 99.9   45:10
+2026-12-03T20:53:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12487         420          54        3476        3496
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 2.0     47:22
+  17589 9926004 10536672 99.9   45:40
+2026-12-03T20:53:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12503         404          54        3476        3480
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.9     47:52
+  17589 9930828 10536672 99.9   46:10
+2026-12-03T20:54:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12447         460          54        3476        3536
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.9     48:22
+  17589 9869156 10536672 99.9   46:40
+2026-12-03T20:54:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12456         450          54        3476        3527
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.9     48:52
+  17589 9894480 10536672 99.9   47:10
+2026-12-03T20:55:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12557         352          54        3474        3426
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.9     49:22
+  17589 9995896 10536672 99.9   47:40
+2026-12-03T20:55:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12533         376          54        3474        3449
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.9     49:52
+  17589 9944304 10536672 99.9   48:10
+2026-12-03T20:56:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12565         345          54        3474        3418
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.8     50:22
+  17589 9951416 10536672 99.9   48:40
+2026-12-03T20:56:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12646         263          54        3474        3337
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.8     50:52
+  17589 10068648 10536672 99.9  49:10
+2026-12-03T20:57:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12518         391          54        3474        3465
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.8     51:22
+  17589 9910564 10536672 99.9   49:40
+2026-12-03T20:57:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12544         366          54        3474        3439
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.8     51:52
+  17589 9940720 10536672 99.9   50:10
+2026-12-03T20:58:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12659         256          54        3469        3324
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.8     52:22
+  17589 10040576 12633824 99.9  50:40
+2026-12-03T20:58:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12654         260          54        3469        3329
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.8     52:52
+  17589 10030180 12633824 99.9  51:10
+2026-12-03T20:59:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12618         429          54        3336        3365
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.7     53:22
+  17589 10057040 12633824 99.9  51:40
+2026-12-03T20:59:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12599         449          54        3336        3384
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.7     53:52
+  17589 10018148 12633824 99.9  52:10
+2026-12-03T21:00:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12611         436          54        3336        3372
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.7     54:22
+  17589 10021272 12633824 99.9  52:40
+2026-12-03T21:00:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       12673         374          54        3336        3310
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.7     54:52
+  17589 10084780 12633824 99.9  53:10
+2026-12-03T21:01:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       13222         261          54        2899        2761
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.7     55:22
+  17589 10665136 12633824 99.9  53:40
+2026-12-03T21:01:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       13387         402          54        2594        2596
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.7     55:52
+  17589 10813072 12633824 99.9  54:10
+2026-12-03T21:02:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       13537         374          54        2472        2446
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.6     56:22
+  17589 10957424 12633824 99.9  54:40
+2026-12-03T21:02:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       13694         328          54        2362        2289
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.6     56:52
+  17589 11113384 12633824 99.9  55:10
+2026-12-03T21:03:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       13729         357          54        2296        2253
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.6     57:22
+  17589 11134500 12633824 99.9  55:40
+2026-12-03T21:03:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       13937         340          54        2106        2046
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.6     57:52
+  17589 11311588 12633824 99.9  56:10
+2026-12-03T21:04:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       14082         327          54        1974        1901
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.6     58:22
+  17589 11470944 12633824 99.9  56:40
+2026-12-03T21:04:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       14275         374          54        1734        1708
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.6     58:52
+  17589 11656248 12633824 99.9  57:10
+2026-12-03T21:05:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       14408         241          54        1734        1575
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.6     59:22
+  17589 11786680 12633824 99.9  57:40
+2026-12-03T21:05:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       14440         217          54        1726        1543
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.5     59:52
+  17589 11831308 12633824 99.9  58:10
+2026-12-03T21:06:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       14617         344          54        1423        1366
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.5  01:00:22
+  17589 12014288 12633824 99.9  58:40
+2026-12-03T21:06:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       14711         533          54        1138        1272
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.5  01:00:52
+  17589 12102468 12633824 99.9  59:10
+2026-12-03T21:07:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       14931         477          54         976        1052
+Swap:          68607           0       68607
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1336736 1793184 1.5  01:01:22
+  17589 12321388 12633824 99.9  59:40
+2026-12-03T21:07:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15154         494          53         733         829
+Swap:          68607          20       68587
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1334724 1793184 1.5  01:01:52
+  17589 12550824 14730976 99.9 01:00:10
+2026-12-03T21:08:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15127         525          52         729         856
+Swap:          68607         209       68398
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1141832 1793184 1.5  01:02:22
+  17589 12697808 14730976 99.9 01:00:40
+2026-12-03T21:08:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15137         516          52         729         846
+Swap:          68607         304       68303
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 1044612 1793184 1.5  01:02:52
+  17589 12823744 14730976 99.9 01:01:10
+2026-12-03T21:09:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15143         500          52         738         840
+Swap:          68607         428       68179
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 917392 1793184 1.5   01:03:22
+  17589 12957924 14730976 99.9 01:01:40
+2026-12-03T21:09:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15172         475          52         735         811
+Swap:          68607         550       68057
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 792592 1793184 1.4   01:03:52
+  17589 13110624 14730976 99.9 01:02:10
+2026-12-03T21:10:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15129         521          52         732         854
+Swap:          68607         686       67921
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 652488 1793184 1.4   01:04:22
+  17589 13208056 14730976 99.9 01:02:40
+2026-12-03T21:10:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15123         529          52         729         860
+Swap:          68607         780       67827
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 556284 1793184 1.4   01:04:52
+  17589 13295488 14730976 99.9 01:03:10
+2026-12-03T21:11:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15150         505          52         727         833
+Swap:          68607         884       67723
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 450148 1793184 1.4   01:05:22
+  17589 13418720 14730976 99.9 01:03:40
+2026-12-03T21:11:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15092         565          52         725         891
+Swap:          68607         949       67658
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 383332 1793184 1.4   01:05:52
+  17589 13433516 14730976 99.9 01:04:10
+2026-12-03T21:12:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15076         583          52         723         907
+Swap:          68607        1045       67562
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 298488 1793184 1.4   01:06:22
+  17589 13497500 14730976 99.9 01:04:40
+2026-12-03T21:12:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15138         526          52         718         845
+Swap:          68607        1110       67497
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 298488 1793184 1.4   01:06:52
+  17589 13559168 14730976 99.9 01:05:10
+2026-12-03T21:13:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15142         523          52         717         841
+Swap:          68607        1130       67477
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 298488 1793184 1.4   01:07:22
+  17589 13552156 14730976 99.9 01:05:40
+2026-12-03T21:13:42Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15106         563          47         708         877
+Swap:          68607        1228       67379
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 257364 1793184 1.4   01:07:52
+  17589 13561648 14730976 99.9 01:06:10
+2026-12-03T21:14:12Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15107         564          37         696         876
+Swap:          68607        1319       67288
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 197680 1793184 1.3   01:08:22
+  17589 13636544 14730976 99.9 01:06:40
+2026-12-03T21:14:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15096         575          37         696         887
+Swap:          68607        1319       67288
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 197680 1793184 1.3   01:08:52
+  17589 13584220 14730976 99.9 01:07:10
+2026-12-03T21:15:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15112         559          37         696         871
+Swap:          68607        1319       67288
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 197680 1793184 1.3   01:09:22
+  17589 13598052 14730976 99.9 01:07:40
+2026-12-03T21:15:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15136         535          32         690         847
+Swap:          68607        1350       67257
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 189668 1793184 1.3   01:09:52
+  17589 13657252 14730976 99.9 01:08:10
+2026-12-03T21:16:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15122         551          31         687         861
+Swap:          68607        1408       67199
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 135600 1793184 1.3   01:10:22
+  17589 13707532 14730976 99.9 01:08:40
+2026-12-03T21:16:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15171         508          30         680         812
+Swap:          68607        1529       67078
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 28724 1793184 1.3    01:10:52
+  17589 13843824 14730976 99.8 01:09:10
+2026-12-03T21:17:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15190         494          30         674         793
+Swap:          68607        1541       67066
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 24736 1793184 1.3    01:11:22
+  17589 13878080 14730976 99.8 01:09:40
+2026-12-03T21:17:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15319         374          29         665         664
+Swap:          68607        1769       66838
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 21920 1793184 1.3    01:11:52
+  17589 13926228 14730976 99.8 01:10:10
+2026-12-03T21:18:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15395         302          29         662         588
+Swap:          68607        1921       66686
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 21920 1793184 1.3    01:12:22
+  17589 13957536 14730976 99.8 01:10:40
+2026-12-03T21:18:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15450         264          29         660         533
+Swap:          68607        2006       66601
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 21920 1793184 1.3    01:12:52
+  17589 13957560 14730976 99.8 01:11:10
+2026-12-03T21:19:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15453         246          29         658         530
+Swap:          68607        2079       66528
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 21920 1793184 1.3    01:13:22
+  17589 13959556 14730976 99.8 01:11:40
+2026-12-03T21:19:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15422         281          29         655         561
+Swap:          68607        2167       66440
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 21768 1793184 1.2    01:13:52
+  17589 13928808 16828128 99.8 01:12:10
+2026-12-03T21:20:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15436         268          29         653         547
+Swap:          68607        2183       66424
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 21768 1793184 1.2    01:14:22
+  17589 13921004 16828128 99.8 01:12:40
+2026-12-03T21:20:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15544         191          29         623         439
+Swap:          68607        2215       66392
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 18936 1793184 1.2    01:14:52
+  17589 14039364 16828128 99.8 01:13:10
+2026-12-03T21:21:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15619         366          29         356         364
+Swap:          68607        2217       66390
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 11228 1793184 1.2    01:15:22
+  17589 14139724 16828128 99.8 01:13:40
+2026-12-03T21:21:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15625         355          29         366         358
+Swap:          68607        2234       66373
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397 11228 1793184 1.2    01:15:52
+  17589 14145800 16828128 99.8 01:14:10
+2026-12-03T21:22:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15688         288          28         374         294
+Swap:          68607        2346       66261
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  9212 1793184 1.2    01:16:22
+  17589 14208672 16828128 99.7 01:14:41
+2026-12-03T21:22:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15693         282          28         375         290
+Swap:          68607        2429       66178
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  7840 1793184 1.2    01:16:53
+  17589 14209968 16828128 99.7 01:15:11
+2026-12-03T21:23:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15652         321          28         380         331
+Swap:          68607        2596       66011
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  6800 1793184 1.2    01:17:23
+  17589 14167564 16828128 99.6 01:15:41
+2026-12-03T21:23:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15667         305          28         382         316
+Swap:          68607        2668       65939
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  6456 1793184 1.2    01:17:53
+  17589 14174460 16828128 99.6 01:16:11
+2026-12-03T21:24:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15728         244          28         382         255
+Swap:          68607        2778       65829
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  4576 1793184 1.2    01:18:23
+  17589 14245012 16828128 99.5 01:16:41
+2026-12-03T21:24:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15752         220          28         382         231
+Swap:          68607        2880       65727
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  3852 1793184 1.2    01:18:53
+  17589 14280876 16828128 99.5 01:17:11
+2026-12-03T21:25:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15782         188          26         383         200
+Swap:          68607        2963       65644
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2820 1793184 1.2    01:19:23
+  17589 14324864 16828128 99.4 01:17:41
+2026-12-03T21:25:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15762         210          23         379         221
+Swap:          68607        3055       65552
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2812 1793184 1.1    01:19:53
+  17589 14330464 16828128 99.3 01:18:11
+2026-12-03T21:26:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15777         195          23         379         206
+Swap:          68607        3124       65483
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2812 1793184 1.1    01:20:23
+  17589 14327948 16828128 99.3 01:18:41
+2026-12-03T21:26:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15703         270          21         376         280
+Swap:          68607        3261       65346
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2812 1793184 1.1    01:20:53
+  17589 14279188 16828128 99.3 01:19:11
+2026-12-03T21:27:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15704         269          18         372         279
+Swap:          68607        3378       65229
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2188 1793184 1.1    01:21:23
+  17589 14286000 16828128 99.3 01:19:41
+2026-12-03T21:27:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15718         254          18         372         265
+Swap:          68607        3378       65229
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2184 1793184 1.1    01:21:53
+  17589 14293972 16828128 99.3 01:20:11
+2026-12-03T21:28:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15758         215          18         372         225
+Swap:          68607        3390       65217
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2080 1793184 1.1    01:22:23
+  17589 14342796 16828128 99.2 01:20:41
+2026-12-03T21:28:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15736         237          18         371         247
+Swap:          68607        3489       65118
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2064 1793184 1.1    01:22:53
+  17589 14353684 16828128 99.2 01:21:11
+2026-12-03T21:29:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15741         233          18         370         242
+Swap:          68607        3635       64972
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2064 1793184 1.1    01:23:23
+  17589 14377840 16828128 99.1 01:21:41
+2026-12-03T21:29:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15695         279          17         370         288
+Swap:          68607        3843       64764
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2064 1793184 1.1    01:23:53
+  17589 14325684 16828128 99.1 01:22:11
+2026-12-03T21:30:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15711         254          23         387         272
+Swap:          68607        3845       64762
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2064 1793184 1.1    01:24:23
+  17589 14355608 16828128 99.0 01:22:41
+2026-12-03T21:30:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15709         257          20         384         274
+Swap:          68607        3927       64680
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2064 1793184 1.1    01:24:53
+  17589 14364720 16828128 99.0 01:23:11
+2026-12-03T21:31:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15756         209          20         384         227
+Swap:          68607        3974       64633
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2064 1793184 1.1    01:25:23
+  17589 14404328 16828128 99.0 01:23:41
+2026-12-03T21:31:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15784         183          20         383         199
+Swap:          68607        3842       64765
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2064 1793184 1.1    01:25:53
+  17589 14451972 16828128 98.6 01:24:11
+2026-12-03T21:32:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15785         211          17         342         198
+Swap:          68607        3935       64671
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2064 1793184 1.1    01:26:23
+  17589 15002860 16828128 98.4 01:24:41
+2026-12-03T21:32:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15803         193          17         343         180
+Swap:          68607        3942       64665
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2064 1793184 1.1    01:26:53
+  17589 14986888 16828128 98.4 01:25:11
+2026-12-03T21:33:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15786         209          17         344         196
+Swap:          68607        3940       64667
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2064 1793184 1.0    01:27:23
+  17589 14991716 16828128 98.4 01:25:41
+2026-12-03T21:33:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15802         211          16         310         181
+Swap:          68607        4602       64005
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2040 1793184 1.0    01:27:53
+  17589 15038360 18925280 98.4 01:26:11
+2026-12-03T21:34:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15825         199           7         278         157
+Swap:          68607        6404       62203
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2040 1793184 1.0    01:28:23
+  17589 15092908 21022432 98.2 01:26:41
+2026-12-03T21:34:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15775         245           7         288         208
+Swap:          68607        8185       60422
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2040 1793184 1.0    01:28:53
+  17589 14931284 21022432 97.8 01:27:11
+2026-12-03T21:35:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15834         188           8         284         149
+Swap:          68607       10013       58594
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2040 1793184 1.0    01:29:23
+  17589 15002584 23119584 97.4 01:27:41
+2026-12-03T21:35:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15782         242           8         280         201
+Swap:          68607       11839       56768
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2040 1793184 1.0    01:29:53
+  17589 14950304 23119584 97.1 01:28:11
+2026-12-03T21:36:13Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15753         268           8         286         230
+Swap:          68607       13560       55047
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2040 1793184 1.0    01:30:23
+  17589 15019056 23119584 96.6 01:28:41
+2026-12-03T21:36:43Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15833         195           7         271         150
+Swap:          68607       14911       53696
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2040 1793184 1.0    01:30:53
+  17589 15097584 23119584 96.1 01:29:11
+2026-12-03T21:37:14Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15806         226           7         265         177
+Swap:          68607       15782       52825
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2040 1793184 1.0    01:31:23
+  17589 15045840 23119584 95.7 01:29:41
+2026-12-03T21:37:44Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15835         194           7         269         147
+Swap:          68607       16281       52326
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2040 1793184 1.0    01:31:53
+  17589 15087808 25216736 95.2 01:30:11
+2026-12-03T21:38:14Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15851         176           7         272         132
+Swap:          68607       16670       51937
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2040 1793184 1.0    01:32:23
+  17589 15123300 25216736 94.7 01:30:41
+2026-12-03T21:38:44Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15862         166           7         272         121
+Swap:          68607       17694       50913
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   33G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2040 1793184 1.0    01:32:53
+  17589 15119212 25216736 94.3 01:31:11
+2026-12-03T21:39:14Z
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15496         244           7         596         487
+Swap:          68607       17084       51523
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G  113G   32G  78% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14397  2044 1793184 1.0    01:33:23
+  17589 14779288 25216736 93.8 01:31:41
