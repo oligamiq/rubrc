@@ -35,12 +35,14 @@ assert s.count(old)==1
 s=s.replace(old,'''    let executed = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
     let record = executed.clone();
     let decode_start = Instant::now();
-    let restored = RootDatabase::deserialize_cache_with_events(&payload, Some(Box::new(move |event| {
+    let mut restored = RootDatabase::deserialize_cache_with_events(&payload, Some(Box::new(move |event| {
         if let salsa::EventKind::WillExecute { database_key } = event.kind {
             record.lock().unwrap().push(database_key.ingredient_index());
         }
     })))?;
     eprintln!("[impl-index-sysroot] decoded ms={}", decode_start.elapsed().as_millis());
+    salsa::Database::synthetic_write(&mut restored, salsa::Durability::MEDIUM);
+    eprintln!("[impl-index-sysroot] medium_revision_before_reuse=true");
     let reuse_start = Instant::now();
     for &krate in all_crates(&db).iter() {
         hir::attach_db(&restored, || -> anyhow::Result<()> {
