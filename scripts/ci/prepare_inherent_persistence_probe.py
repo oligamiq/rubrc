@@ -2,6 +2,18 @@
 from pathlib import Path
 import sys
 root=Path(sys.argv[1])
+p=root/'crates/ide-db/src/semantic_cache.rs'
+s=p.read_text()
+old='    fn initialize_cache_queries(&self) {\n'
+assert s.count(old)==1
+s=s.replace(old,old+'''        // Isolated prototype: initialize the persisted DefMap view caster before
+        // a new revision follows the inherent-index dependency edge into it.
+        // Existing warm DefMap memos should be reused, not regenerated.
+        for &krate in base_db::all_crates(self).iter() {
+            hir::crate_def_map(self, krate);
+        }
+''')
+p.write_text(s)
 p=root/'crates/hir-ty/src/method_resolution.rs'
 s=p.read_text()
 old='''impl InherentImpls {
