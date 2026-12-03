@@ -118,6 +118,9 @@ jobs:
           git -C ../rust-analyzer diff > ci-logs/impl-index-candidate.patch
           sha256sum ci-logs/impl-index-candidate.patch > ci-logs/impl-index-candidate.sha256
           git -C ../rust-analyzer rev-parse HEAD > ci-logs/impl-index-analyzer-base.txt
+          node scripts/ci/audit_impl_index_patch.mjs ci-logs > ci-logs/impl-index-patch-audit.json
+          # Exact production-shaped patch verified by native CI 47135945627.
+          test "$(cut -d ' ' -f1 ci-logs/impl-index-candidate.sha256)" = 08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e
       - uses: actions/checkout@v4
         with:
           repository: oligamiq/wasi_virt_layer
@@ -153,6 +156,9 @@ jobs:
           assert.equal(prior.sourceSha,process.env.RUBRC_BUILD_SOURCE_SHA);
           assert.equal(prior.phase,'${{ inputs.restore_phase }}');
           NODE
+      - name: Require identical analyzer patch across candidate phases
+        if: inputs.impl_index_cache && inputs.restore_phase != ''
+        run: node scripts/ci/audit_impl_index_patch.mjs ci-logs prior-checkpoint-evidence > ci-logs/impl-index-patch-continuity.json
       - name: Configure isolated dependency and verify resolved features
         run: node scripts/ci/wvl_experiment.mjs configure ../wasi_virt_layer "$RUBRC_MEMORY_LOCK_MODE"
       - name: Install pinned WASM tools

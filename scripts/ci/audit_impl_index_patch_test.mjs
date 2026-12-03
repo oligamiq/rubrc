@@ -1,0 +1,4 @@
+import {test}from'node:test';import assert from'node:assert/strict';import{createHash}from'node:crypto';import{validatePatchIdentity}from'./audit_impl_index_patch.mjs';
+const make=patch=>({patch,sha:createHash('sha256').update(patch).digest('hex')+'  ci-logs/impl-index-candidate.patch\n',base:'07e8d30e340e504655ebace245a8df17f7f91fbf\n'});
+test('same exact patch across phases accepted',()=>assert.equal(validatePatchIdentity(make('+persist\n'),make('+persist\n')).status,'verified-impl-index-patch-identity'));
+test('reject changed, tampered, diagnostic or wrong-base patch',()=>{assert.throws(()=>validatePatchIdentity(make('+one'),make('+two')));assert.throws(()=>validatePatchIdentity({...make('+one'),patch:'+tampered'}));assert.throws(()=>validatePatchIdentity({...make('+one'),base:'bad'}));assert.throws(()=>validatePatchIdentity(make('+pub fn cache_probe() {}')));assert.throws(()=>validatePatchIdentity(make('')));});
