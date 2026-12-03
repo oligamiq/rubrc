@@ -1,0 +1,11 @@
+07e8d30e340e504655ebace245a8df17f7f91fbf
+rustc 1.100.0-nightly (809936eac 2026-09-12)
+binary: rustc
+commit-hash: 809936eac66c547a5127ce1da805f0d3a6789b98
+commit-date: 2026-09-12
+host: x86_64-unknown-linux-gnu
+release: 1.100.0-nightly
+LLVM version: 23.1.1
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1370       12891          44        2070       14613
+Swap:           3071           0        3071

@@ -1,5 +1,7 @@
 # Current release-gates investigation
 
+LATEST ROUND98:nativeclean47135945627SUCCESS5tests/generation/audit exactpatch08d36d83...067e. LAUNCHEDWasm47138281780headfeda53d9branchperf/impl-index-startup-candidate-20261204ACTIVEonlywatchbash-9785a1809c0e4180. Fourphases+startup;patchidentitycontinuitygated/defaultoff. ROUND98.md. Goal30sunmet/newCargorequiredafterpayloadchange.
+
 LATEST ROUND97:native47135945627activeonlywatchbash-6bfcb30186b54480. Addedoptinimpl-index-startup-candidate4phasepatchroutecommit471615f0(defaultFALSE)staticPASSNOTDISPATCHEDawaitnativecleanpatchpass. ROUND97.md. Goal30sunmet.
 
 LATEST ROUND96:47134370652SUCCESS20cratesMEDIUMrevisionindexEqual/recompute0audit/envelope88.28MB. Production-shapedblockawarepatchupdatedUNWIRED;cleanworktreenativegate47135945627head864f6d35ACTIVEonlywatchbash-6bfcb30186b54480. ROUND96.md;goal30sunmet.

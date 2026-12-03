@@ -1,0 +1,12 @@
+{
+  "status": "verified-production-shaped-native-candidate",
+  "identity": {
+    "status": "verified-impl-index-patch-identity",
+    "base": "07e8d30e340e504655ebace245a8df17f7f91fbf",
+    "patchSha256": "08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e"
+  },
+  "cacheTests": 5,
+  "nestedStrictRevert": true,
+  "generationExit": 0,
+  "releaseAcceptance": false
+}

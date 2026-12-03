@@ -1,0 +1,156 @@
+warning: unused workspace dependency `proc-macro-srv-cli`
+  --> Cargo.toml:75:1
+   |
+75 | proc-macro-srv-cli = { path = "./crates/proc-macro-srv-cli", version = "0.0.0" }
+   | ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `proc-macro-srv-cli`
+warning: workspace (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> lib/ungrammar/ungrammar2json/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+12 ~ ungrammar = { path = "../", version = "1.1.0" }
+13 + [lints]
+14 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+12 ~ ungrammar = { path = "../", version = "1.1.0" }
+13 + [lints]
+   |
+warning: `ungrammar2json` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/proc-macro-srv/proc-macro-test/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ cargo_metadata = "0.23.0"
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ cargo_metadata = "0.23.0"
+14 + [lints]
+   |
+warning: `proc-macro-test` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/query-group-macro/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+24 ~ salsa-macros.workspace = true
+25 + [lints]
+26 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+24 ~ salsa-macros.workspace = true
+25 + [lints]
+   |
+warning: `query-group-macro` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/macros/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+19 ~ synstructure = "0.13.0"
+20 + [lints]
+21 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+19 ~ synstructure = "0.13.0"
+20 + [lints]
+   |
+warning: `macros` (manifest) generated 1 warning
+   Compiling parking_lot_core v0.9.11 (/home/runner/work/rubrc/rubrc/candidate-analyzer/dummy_parking_lot_core)
+   Compiling stdx v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/stdx)
+   Compiling paths v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/paths)
+   Compiling edition v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/edition)
+   Compiling parser v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/parser)
+   Compiling vfs v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/vfs)
+   Compiling parking_lot v0.12.4
+   Compiling salsa v0.26.2
+   Compiling syntax v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/syntax)
+   Compiling dashmap v6.1.0
+   Compiling span v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/span)
+   Compiling intern v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/intern)
+   Compiling tt v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/tt)
+   Compiling cfg v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/cfg)
+   Compiling query-group-macro v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/query-group-macro)
+   Compiling syntax-bridge v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/syntax-bridge)
+   Compiling mbe v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/mbe)
+   Compiling base-db v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/base-db)
+   Compiling profile v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/profile)
+   Compiling macros v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/macros)
+   Compiling test-utils v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/test-utils)
+   Compiling toolchain v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/toolchain)
+   Compiling temp-dir v0.1.16 (/home/runner/work/rubrc/rubrc/candidate-analyzer/dummy_temp_dir)
+   Compiling proc-macro-api v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/proc-macro-api)
+   Compiling hir-expand v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/hir-expand)
+   Compiling project-model v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/project-model)
+   Compiling hir-def v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/hir-def)
+   Compiling test-fixture v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/test-fixture)
+   Compiling rust-analyzer v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/rust-analyzer)
+   Compiling vfs-notify v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/vfs-notify)
+warning: rust-analyzer@0.0.0: Could not find `.git/HEAD` from manifest dir!
+   Compiling hir-ty v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/hir-ty)
+warning: lifetime parameter `'db` never used
+   --> crates/hir-ty/src/method_resolution.rs:564:12
+    |
+561 | #[salsa::tracked]
+    | ----------------- help: elide the unused lifetime
+...
+564 |     pub fn for_crate(db: &dyn HirDatabase, krate: Crate) -> Self {
+    |            ^^^^^^^^^
+    |
+    = note: requested on the command line with `-W unused-lifetimes`
+
+warning: lifetime parameter `'db` never used
+   --> crates/hir-ty/src/method_resolution.rs:673:12
+    |
+670 | #[salsa::tracked]
+    | ----------------- help: elide the unused lifetime
+...
+673 |     pub fn for_crate(db: &dyn HirDatabase, krate: Crate) -> Arc<Self> {
+    |            ^^^^^^^^^
+
+warning: unused import: `Ty`
+ --> crates/hir-ty/src/mir/lower/as_place.rs:4:44
+  |
+4 | use rustc_type_ir::inherent::{Region as _, Ty as _};
+  |                                            ^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling hir v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/hir)
+   Compiling ide-db v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/ide-db)
+   Compiling ide-completion v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/ide-completion)
+   Compiling ide-diagnostics v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/ide-diagnostics)
+warning: `hir-ty` (lib) generated 3 warnings (run `cargo fix --lib -p hir-ty` to apply 2 suggestions)
+   Compiling ide-assists v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/ide-assists)
+   Compiling ide-ssr v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/ide-ssr)
+   Compiling load-cargo v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/load-cargo)
+   Compiling ide v0.0.0 (/home/runner/work/rubrc/rubrc/candidate-analyzer/crates/ide)
+warning: unused imports: `ChildStderr` and `ChildStdout`
+  --> crates/rust-analyzer/src/command.rs:10:15
+   |
+10 |     process::{ChildStderr, ChildStdout, Command, Stdio},
+   |               ^^^^^^^^^^^  ^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `stdx::process::streaming_output`
+  --> crates/rust-analyzer/src/command.rs:17:5
+   |
+17 | use stdx::process::streaming_output;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `rust-analyzer` (lib) generated 2 warnings (run `cargo fix --lib -p rust-analyzer` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized] target(s) in 1m 20s
+warning: the following packages contain code that will be rejected by a future version of Rust: nix v0.30.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
