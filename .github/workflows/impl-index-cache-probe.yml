@@ -1,6 +1,10 @@
 name: Isolated analyzer impl index persistence probe
 on:
-  workflow_call: {}
+  workflow_call:
+    inputs:
+      persist_inherent:
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -57,6 +61,21 @@ jobs:
         run: |
           set -euo pipefail
           cargo test --locked -p ide-db semantic_cache_tests -- --nocapture 2>&1 | tee ../evidence/cache-tests.log
+      - name: Prepare ADT-only inherent index persistence feasibility prototype
+        if: inputs.persist_inherent
+        working-directory: rubrc
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/prepare_inherent_persistence_probe.py ../rust-analyzer
+          git -C ../rust-analyzer diff > ../evidence/persistence-prototype.patch
+      - name: Require restored inherent index reuse with existing regressions
+        if: inputs.persist_inherent
+        working-directory: rust-analyzer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo test --locked -p ide-db semantic_cache_tests -- --nocapture 2>&1 | tee ../evidence/persistence-tests.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
