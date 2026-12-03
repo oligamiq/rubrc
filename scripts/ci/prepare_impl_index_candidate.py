@@ -19,10 +19,17 @@ codec=codec.replace('pub mod index_key_codec {','mod index_key_codec {').replace
 s+='\n'+codec
 for name in ['inherent_index_persistence_prototype.rs','trait_index_persistence_prototype.rs']:
  s+='\n'+Path('scripts/ci/'+name).read_text()
+s+='\n'+Path('scripts/ci/impl_index_block_init_probe.rs').read_text().replace('cache_probe_initialize_index_blocks','initialize_std_impl_index_blocks')
 p.write_text(s)
+replace('crates/hir-def/src/nameres.rs','#[salsa_macros::tracked(returns(ref))]\npub fn block_def_map','#[salsa_macros::tracked(returns(ref), persist)]\npub fn block_def_map')
 p=root/'crates/hir/src/lib.rs'
 s=p.read_text();assert 'pub fn warm_std_impl_indexes' not in s
 s+='''
+/// Initialize creator queries for block modules reachable from cached impls.
+pub fn initialize_std_impl_index_blocks(db: &dyn db::HirDatabase, krate: base_db::Crate) {
+    attach_db(db, || hir_ty::method_resolution::initialize_std_impl_index_blocks(db, krate));
+}
+
 /// Prepare both crate-wide impl indexes for a coherent stdlib snapshot.
 pub fn warm_std_impl_indexes(db: &dyn db::HirDatabase, krate: base_db::Crate) {
     attach_db(db, || {
@@ -49,6 +56,7 @@ replace('crates/ide-db/src/semantic_cache.rs','    fn initialize_cache_queries(&
         // follows a restored impl-index dependency into name resolution.
         for &krate in base_db::all_crates(self).iter() {
             hir::crate_def_map(self, krate);
+            hir::initialize_std_impl_index_blocks(self, krate);
         }
 ''')
 replace('crates/rust-analyzer/src/semantic_cache.rs','''        hir::crate_def_map(&db, krate);

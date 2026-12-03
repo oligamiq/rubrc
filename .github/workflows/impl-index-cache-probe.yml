@@ -109,6 +109,30 @@ jobs:
           sha256sum ../native-sysroot-cache.bin > ../evidence/native-cache.sha256
           stat -c '%s' ../native-sysroot-cache.bin > ../evidence/native-cache-bytes.txt
           node ../rubrc/scripts/ci/audit_impl_index_sysroot.mjs ../evidence
+      - name: Validate diagnostic-free candidate patch independently
+        if: inputs.full_sysroot
+        working-directory: rubrc
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C ../rust-analyzer worktree add --detach ../candidate-analyzer 07e8d30e340e504655ebace245a8df17f7f91fbf
+          python3 scripts/ci/prepare_impl_index_candidate.py ../candidate-analyzer
+          git -C ../candidate-analyzer diff > ../evidence/production-shaped.patch
+          export CARGO_TARGET_DIR="$GITHUB_WORKSPACE/rust-analyzer/target"
+          cargo build --locked --manifest-path ../candidate-analyzer/Cargo.toml -p rust-analyzer --bin rust-analyzer 2>&1 | tee ../evidence/candidate-native-build.log
+          (ulimit -v 12582912; /usr/bin/time -v timeout --kill-after=30s 900s "$CARGO_TARGET_DIR/debug/rust-analyzer" generate-std-cache ../evidence/rust-project.json ../candidate-native-cache.bin) 2>&1 | tee ../evidence/candidate-native-generation.log
+          sha256sum ../candidate-native-cache.bin > ../evidence/candidate-native-cache.sha256
+          stat -c '%s' ../candidate-native-cache.bin > ../evidence/candidate-native-cache-bytes.txt
+          # Test-only aliases added AFTER the production-shaped binary/cache build.
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path('../candidate-analyzer')
+          p=root/'crates/hir/src/lib.rs'
+          p.write_text(p.read_text()+'\npub use hir_ty::method_resolution::{InherentImpls as CacheProbeInherentImpls, TraitImpls as CacheProbeTraitImpls};\n')
+          p=root/'crates/ide-db/src/semantic_cache_tests.rs'
+          p.write_text(p.read_text()+'\n'+Path('scripts/ci/nested_impl_persistence_probe.rs').read_text())
+          PY
+          cargo test --locked --manifest-path ../candidate-analyzer/Cargo.toml -p ide-db semantic_cache_tests -- --nocapture 2>&1 | tee ../evidence/candidate-cache-tests.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
