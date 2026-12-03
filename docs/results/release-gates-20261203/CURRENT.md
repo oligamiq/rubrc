@@ -1,5 +1,11 @@
 # Current release-gates investigation
 
+LATEST ROUND111:startupoverlayfalseexplicitgateadded9testsPASS/existingwitnessvalidstilloverbudget. Build47177831619unchangedonlywatchbash-0519e71a75314f02(lastseedactive). ROUND111.md;goal30sunmet.
+
+LATEST ROUND107:47177831619seedactualbuildinprogress/artifactsAPIempty. Onlywatchbash-0519e71a75314f02;nextcollectseedartifactwhenavailable. No newtimings/duplicatebuild. ROUND107.md;goal30sunmet.
+
+LATEST ROUND106:47177831619seedfinishedCLI/currentSDKcleanupbeforeoptimizerbudget;onlywatchbash-0519e71a75314f02. No code changes/duplicatebuild/newtimings. ROUND106.md. Goal30sunmet.
+
 LATEST ROUND105:Wasm47177831619seedCLIactiveonlywatchbash-0519e71a75314f02. Consolidated8auditsuites20PASS0fail(noauditlogicchange/newtiming). ROUND105.mdacceptancechecklist. Goal30sunmet.
 
 LATEST ROUND104:Wasm47177831619seedsetupactiveonlywatchbash-0519e71a75314f02. Newphaseintervaldeltaauditor2testsPASS(existingevidenceonly;no newtiming). ROUND104.md;goal30sunmet.

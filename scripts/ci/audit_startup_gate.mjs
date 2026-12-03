@@ -9,6 +9,7 @@ export function auditStartupGate(result, limitMs=30000){
  assert.deepEqual(result.visits.map(v=>v.visit),['cold','reload']);
  const visits=result.visits.map(v=>{
   assert.equal(v.state.phase,'ready');assert.equal(v.state.crateGraphReady,true);
+   assert.equal(v.state.overlayVisible,false,'startup overlay must be absent');
   assert.ok(v.state.diagnosticsVersion!==undefined&&v.state.diagnosticsVersion===v.state.inlayHintVersion);
   for(const key of ['readyMs','endToEndMs'])assert.ok(Number.isFinite(v[key])&&v[key]>0);
   assert.ok(v.endToEndMs>=v.readyMs);

@@ -1,0 +1,17 @@
+✔ bind same archive while keeping startup outcome separate (2.148341ms)
+✔ reject mixed artifacts and invalid witnesses (2.188392ms)
+✔ only actual interactions below bound pass, release stays false (1.884038ms)
+✔ instrumented traces never qualify as uninstrumented acceptance (2.165573ms)
+✔ reject visible or unrecorded startup overlay (0.977705ms)
+✔ ready flag under30s does not excuse late diagnostic interaction (0.241731ms)
+✔ reject incomplete, fake or inconsistent functional evidence (7.552775ms)
+✔ real recorded phase timestamps become intervals, not summed durations (2.203791ms)
+✔ reject duplicate, out of order or invalid phase clocks (2.2199ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 598.003582
