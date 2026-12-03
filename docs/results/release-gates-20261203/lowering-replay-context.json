@@ -1,0 +1,66 @@
+{
+  "sourceSha": "ddd0be33af6d92edc8b8a4b4d3d68912138788a5",
+  "modules": [
+    {
+      "output": "/home/runner/work/rubrc/rubrc/rubrc/target/wasm32-wasip1-threads/release/vfs.adjusted.opt.wasm",
+      "path": "/home/oligami/projects/rubrc/target/release-gates-20261203/checkpoint-seed-46986660946/4b678c9d742fd5bdc8479e85533470058746e7072801098938f2208d452a9f9b/output.wasm",
+      "definedFunctions": 1257,
+      "sha256": "53fee50adf97adef7d8f55d86a061a03f39bba9cf80a651b04b5b8b3e81e197b"
+    },
+    {
+      "output": "crates/vfs/llvm_opt.adjusted.opt.wasm",
+      "path": "/home/oligami/projects/rubrc/target/release-gates-20261203/checkpoint-seed-46986660946/a8ec2ef0f974736da36e3cf98aa63890fdc6b7b67d3ea0d534f1f6e3a0344c79/output.wasm",
+      "definedFunctions": 76612,
+      "sha256": "4e81718b7008a9906bb1d2ef05af0709c7ab59776944612eb31c4a8109d2acad"
+    },
+    {
+      "output": "crates/vfs/rustc_opt.adjusted.opt.wasm",
+      "path": "/home/oligami/projects/rubrc/target/release-gates-20261203/checkpoint-seed-46986660946/22b6875c09ce34553b81fd38dd880939495cc0ba44beae31fa55364a96d095e2/output.wasm",
+      "definedFunctions": 110976,
+      "sha256": "7c7d112efec1a41ef71340ad070d233d72669ae3dbe04fb2fd6ba06f141bc61f"
+    },
+    {
+      "output": "crates/vfs/lsp_opt.adjusted.opt.wasm",
+      "path": "/home/oligami/projects/rubrc/target/release-gates-20261203/checkpoint-seed-46986660946/7eab00d46300edb06260acf840b0ab697495d95ece9b3184cc37347842682a7a/output.wasm",
+      "definedFunctions": 33956,
+      "sha256": "6b75dd7ce9235b0cf35af963f0b0ec5b60cc074e0d8aa07ce1af0edd2345a304"
+    },
+    {
+      "output": "crates/vfs/cargo_opt.adjusted.opt.wasm",
+      "path": "/home/oligami/projects/rubrc/target/release-gates-20261203/checkpoint-seed-46986660946/155d5b97a24a8f829462bb422ad20197d827ef51662a203cd69dc6add9f62d20/output.wasm",
+      "definedFunctions": 18321,
+      "sha256": "86a50b8f2e25073678b353fad00e41b34322f7b882636b02af7eb1ce70d58fe4"
+    },
+    {
+      "output": "/home/runner/work/rubrc/rubrc/rubrc/target/wasm32-wasip1-threads/release/vfs-shell.adjusted.opt.wasm",
+      "path": "/home/oligami/projects/rubrc/target/release-gates-20261203/checkpoint-seed-46986660946/44f274da9892cbab09e38faf7b637d13a488bacd2b8c411f9531183ee52f7496/output.wasm",
+      "definedFunctions": 1672,
+      "sha256": "d76216fc26a0a38da77ee105b5d4583b180bad7d719f134563aeabdb375e90db"
+    }
+  ],
+  "merged": {
+    "output": "./dist/merged.opt.wasm",
+    "path": "/home/oligami/projects/rubrc/target/release-gates-20261203/checkpoint-seed-46986660946/ecd515f327bdeb6e0cd2e0631672a6b8e2bc6533159f0ce19b0ff95e1d34a2df/output.wasm",
+    "definedFunctions": 242301,
+    "sha256": "0c9510e02cdd62b7899d6df86d720eb5e661c1ace8191745795a6e13ebd06874"
+  },
+  "counts": [
+    1257,
+    76612,
+    110976,
+    33956,
+    18321,
+    1672
+  ],
+  "targetNames": [
+    "llvm_opt",
+    "rustc_opt",
+    "lsp_opt",
+    "cargo_opt",
+    "vfs_shell"
+  ],
+  "threads": true,
+  "ownMemory": true,
+  "batching": true,
+  "scope": "recovered pre-merge counts; no optimizer rerun or new acceptance"
+}
