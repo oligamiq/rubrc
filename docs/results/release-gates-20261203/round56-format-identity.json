@@ -1,0 +1,5 @@
+{
+  "status": "format-only-equivalent",
+  "fixedSourceSha256": "a0c8a12873fac7c2cfc4961e2bceb93e8fffa2b0cdfd919174b17318be08028b",
+  "scope": "normalized comparison excluding manual replay helper; full library tests run separately"
+}
