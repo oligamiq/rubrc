@@ -1,0 +1,559 @@
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/no_thread_with_thread_feature_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `no_thread_with_thread_feature_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/threads/print_args/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `print_args` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_wasm/write-single-target/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `write-single-target` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/run_on_thread/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `run_on_thread` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_unwind_target/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `test_unwind_target` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_wasm/test_threads/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `test_threads` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/threads/complex-threads-vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `complex-threads-vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/write-single-vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `write-single-vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/self-rw-vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `self-rw-vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/threads/pool-threads-vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `pool-threads-vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/ls2/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `ls2` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mtmp_test_encoder/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `tmp_test_encoder` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/thread_direct_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `thread_direct_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/ls-vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `ls-vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/rustc_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `rustc_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_wasm/self_rw_example/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `self_rw_example` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/my_target/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `my_target` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/no_std_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `no_std_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/thread_pool_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `thread_pool_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/tree/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `tree` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/args-vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `args-vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/smoke_vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `smoke_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_wasm/test_pool_thread/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `test_pool_thread` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_wasm/spawn_vfs_and_body_example/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `spawn_vfs_and_body_example` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mtest_new_bare/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `test_new_bare` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/ls/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `ls` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_wasm/test_write_single/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `test_write_single` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mdis_wasm/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `dis_wasm` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/threads_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `threads_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/anonymous_threads_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `anonymous_threads_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/threads/ls-threads/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `ls-threads` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/threads/ls-threads-vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `ls-threads-vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/rayon_self_pool_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `rayon_self_pool_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_wasm/rayon_self_pool_target/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `rayon_self_pool_target` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/test_wasm/test_rayon_tls_project/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `test_rayon_tls_project` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/spawn_vfs_and_body_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `spawn_vfs_and_body_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/vfs/atomic_wait_vfs/Cargo.toml:12:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m11[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m12[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `atomic_wait_vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/smoke_target/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `smoke_target` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/threads/self-rw-vfs/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `self-rw-threads-vfs` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[94m--> [0mexamples/bare/args/Cargo.toml:11:1
+   [1m[94m|[0m
+[1m[94m 9[0m [1m[94m|[0m repository.workspace = true
+   [1m[94m|[0m [1m[94m----------[0m
+[1m[94m10[0m [1m[94m|[0m documentation.workspace = true
+[1m[94m11[0m [1m[94m|[0m homepage.workspace = true
+   [1m[94m|[0m [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[33mwarning[0m: `args` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: trailing semicolon in macro used in expression position[0m
+   [1m[94m--> [0mwasi_virt_layer-cli/src/wasm_stream/passes/abi_connect.rs:333:9
+    [1m[94m|[0m
+[1m[94m333[0m [1m[94m|[0m         eyre::bail!("module has no import")
+    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: macro invocations at the end of a block are treated as expressions
+    [1m[94m= [0m[1mnote[0m: to ignore the value produced by the macro, add a semicolon after the invocation of `bail`
+    [1m[94m= [0m[1mwarning[0m: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+    [1m[94m= [0m[1mnote[0m: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+    [1m[94m= [0m[1mnote[0m: `#[warn(semicolon_in_expressions_from_non_local_macros)]` (part of `#[warn(future_incompatible)]`) on by default
+    [1m[94m= [0m[1mnote[0m: this warning originates in the macro `eyre::bail` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+[1m[33mwarning[0m[1m: trailing semicolon in macro used in expression position[0m
+    [1m[94m--> [0mwasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs:2089:9
+     [1m[94m|[0m
+[1m[94m2089[0m [1m[94m|[0m         eyre::bail!("exported function {export_name:?} not found")
+     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+     [1m[94m|[0m
+     [1m[94m= [0m[1mnote[0m: macro invocations at the end of a block are treated as expressions
+     [1m[94m= [0m[1mnote[0m: to ignore the value produced by the macro, add a semicolon after the invocation of `bail`
+     [1m[94m= [0m[1mwarning[0m: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+     [1m[94m= [0m[1mnote[0m: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `eyre::bail` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+[1m[33mwarning[0m[1m: trailing semicolon in macro used in expression position[0m
+    [1m[94m--> [0mwasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs:2126:9
+     [1m[94m|[0m
+[1m[94m2126[0m [1m[94m|[0m         eyre::bail!("function index {target_func_idx} not found")
+     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+     [1m[94m|[0m
+     [1m[94m= [0m[1mnote[0m: macro invocations at the end of a block are treated as expressions
+     [1m[94m= [0m[1mnote[0m: to ignore the value produced by the macro, add a semicolon after the invocation of `bail`
+     [1m[94m= [0m[1mwarning[0m: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+     [1m[94m= [0m[1mnote[0m: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `eyre::bail` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+[1m[33mwarning[0m[1m: trailing semicolon in macro used in expression position[0m
+   [1m[94m--> [0mwasi_virt_layer-cli/src/wasm_stream/passes/reactor_opt.rs:126:30
+    [1m[94m|[0m
+[1m[94m126[0m [1m[94m|[0m                         _ => eyre::bail!("unexpected export kind during reactor finalization"),
+    [1m[94m|[0m                              [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mwarning[0m: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+    [1m[94m= [0m[1mnote[0m: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+    [1m[94m= [0m[1mnote[0m: this warning originates in the macro `eyre::bail` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+[1m[33mwarning[0m: `wasi_virt_layer-cli` (lib test) generated 4 warnings
+[1m[92m    Finished[0m `test` profile [optimized] target(s) in 0.10s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/wasi_virt_layer-cli/aeaa5b026a58f9f2/out/wasi_virt_layer_cli-aeaa5b026a58f9f2)
+
+running 1 test
+test wasm_stream::passes::post_combine::tests::replay_verified_ci_lowering ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 88 filtered out; finished in 25.97s
+
+	Command being timed: "timeout --kill-after=30s 900s cargo test --offline -p wasi_virt_layer-cli --lib replay_verified_ci_lowering -- --ignored"
+	User time (seconds): 39.63
+	System time (seconds): 2.62
+	Percent of CPU this job got: 161%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:26.13
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1897936
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 909366
+	Voluntary context switches: 43870
+	Involuntary context switches: 1209
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 778376
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

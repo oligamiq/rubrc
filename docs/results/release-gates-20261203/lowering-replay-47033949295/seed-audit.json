@@ -1,0 +1,68 @@
+{
+  "status": "verified-checkpoint",
+  "sourceSha": "ddd0be33af6d92edc8b8a4b4d3d68912138788a5",
+  "phase": "seed",
+  "budget": 8,
+  "nextKey": "3fae654d313ccecfabe436777991596bfdb5efe807d2a7640486b424c726370a",
+  "nextIdentity": null,
+  "nextIdentityVerified": false,
+  "entries": [
+    {
+      "key": "528ad693e389d625524320ffc8ab6fde06d0dba353144c2242861ffe1d756b36",
+      "hit": false,
+      "stage": "analyzer",
+      "elapsedMs": 376027,
+      "outputSha256": "32e175b2b5ded343a87c6300345a7c04148637c4f950cf2f92f3e55d765a5e0e"
+    },
+    {
+      "key": "4b678c9d742fd5bdc8479e85533470058746e7072801098938f2208d452a9f9b",
+      "hit": false,
+      "stage": "wvl",
+      "elapsedMs": 6126,
+      "outputSha256": "53fee50adf97adef7d8f55d86a061a03f39bba9cf80a651b04b5b8b3e81e197b"
+    },
+    {
+      "key": "a8ec2ef0f974736da36e3cf98aa63890fdc6b7b67d3ea0d534f1f6e3a0344c79",
+      "hit": false,
+      "stage": "wvl",
+      "elapsedMs": 713771,
+      "outputSha256": "4e81718b7008a9906bb1d2ef05af0709c7ab59776944612eb31c4a8109d2acad"
+    },
+    {
+      "key": "22b6875c09ce34553b81fd38dd880939495cc0ba44beae31fa55364a96d095e2",
+      "hit": false,
+      "stage": "wvl",
+      "elapsedMs": 600414,
+      "outputSha256": "7c7d112efec1a41ef71340ad070d233d72669ae3dbe04fb2fd6ba06f141bc61f"
+    },
+    {
+      "key": "7eab00d46300edb06260acf840b0ab697495d95ece9b3184cc37347842682a7a",
+      "hit": false,
+      "stage": "wvl",
+      "elapsedMs": 179311,
+      "outputSha256": "6b75dd7ce9235b0cf35af963f0b0ec5b60cc074e0d8aa07ce1af0edd2345a304"
+    },
+    {
+      "key": "155d5b97a24a8f829462bb422ad20197d827ef51662a203cd69dc6add9f62d20",
+      "hit": false,
+      "stage": "wvl",
+      "elapsedMs": 146815,
+      "outputSha256": "86a50b8f2e25073678b353fad00e41b34322f7b882636b02af7eb1ce70d58fe4"
+    },
+    {
+      "key": "44f274da9892cbab09e38faf7b637d13a488bacd2b8c411f9531183ee52f7496",
+      "hit": false,
+      "stage": "wvl",
+      "elapsedMs": 10964,
+      "outputSha256": "d76216fc26a0a38da77ee105b5d4583b180bad7d719f134563aeabdb375e90db"
+    },
+    {
+      "key": "ecd515f327bdeb6e0cd2e0631672a6b8e2bc6533159f0ce19b0ff95e1d34a2df",
+      "hit": false,
+      "stage": "wvl",
+      "elapsedMs": 730401,
+      "outputSha256": "0c9510e02cdd62b7899d6df86d720eb5e661c1ace8191745795a6e13ebd06874"
+    }
+  ],
+  "scope": "successful optimizer output identities and intentional budget stop; NOT final preview or startup acceptance"
+}

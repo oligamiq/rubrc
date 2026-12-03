@@ -1,0 +1,18 @@
+{
+  "status": "equal-real-input-replays",
+  "rows": [
+    {
+      "attempt": 1,
+      "sha256": "d75e05b1253f8c677aa12bc0af2e49ed1d52baa332fcdc7a95c6390a88c8c613",
+      "testSeconds": "25.91",
+      "maxRssKiB": "1899188"
+    },
+    {
+      "attempt": 2,
+      "sha256": "d75e05b1253f8c677aa12bc0af2e49ed1d52baa332fcdc7a95c6390a88c8c613",
+      "testSeconds": "25.97",
+      "maxRssKiB": "1897936"
+    }
+  ],
+  "scope": "two CI protected optimizer-input transformations with sorting fix; full bytes compared on producer, hashes re-audited here; no startup timing or retroactive phase acceptance"
+}
