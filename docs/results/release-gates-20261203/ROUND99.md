@@ -1,0 +1,7 @@
+# Prepare Cargo producer binding for explicit index candidate
+
+2026-12-04 JST. CI47138281780snapshotinprogressseed/BuildpinnedCLI. Onlyactivewatchbash-9785a1809c0e4180. No buildrestart/refpush/defaultchange.
+
+Existingfinal-candidate-cargo.ymlhardcodedstartup-checkpoint-build/finish/build,rejectednewimpl-index-startup-candidateprefix. Addedaudit_cargo_producer.mjsstrictallowlistbothnames,exactrunID/repo/SHA/onefinalsuccessfuljob;rejectunknown/ambiguous/failed. Newindexcandidatebranchdownloadsproducerfinishlogsandrequiresnativeverified08d36d83...067epatchcontentSHA/base/diagnosticfree;oldcandidatecomparisonunchanged. ExistingarchiveSHA/allfilesaudit/metadata/publicsnapshot/ABBAprep/fourrununchanged. Test4PASScombinedproducer+patchround99-producer-tests.log,YAML/bash/diffPASS. Maincommitd4c0a6d9only;comparisonNOTdispatcheduntilnewartifactexistsandproducerfinishPASS.
+
+No speedupclaim;pendingexactnewpreviewactualstartupandnewCargo. Goal30sunmet42.81/41.60/currentoldCargoComplete. Nextinspectbuildcompletion/failureorartifactidentitywhenavailable.
