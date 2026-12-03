@@ -53,6 +53,7 @@ s=s.replace('[impl-index-cache-probe]', '[dual-index-persistence-prototype]')
 s+='\n'+Path('scripts/ci/inherent_persistence_invalidation_probe.rs').read_text()
 s+='\n'+Path('scripts/ci/trait_persistence_invalidation_probe.rs').read_text()
 s+='\n'+Path('scripts/ci/impl_index_codec_probe.rs').read_text()
+s+='\n'+Path('scripts/ci/nested_impl_persistence_probe.rs').read_text()
 p.write_text(s)
 p=root/'crates/hir/src/lib.rs'
 p.write_text(p.read_text()+'\npub use hir_ty::method_resolution::index_key_codec::{Key as CacheProbeIndexKey, scalar_samples as cache_probe_scalar_samples};\n')
