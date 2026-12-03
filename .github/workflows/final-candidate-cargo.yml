@@ -32,6 +32,27 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.4.2'
+      - name: Bind requested preview to successful producer build
+        working-directory: rubrc
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_RUN: ${{ inputs.preview_run }}
+        run: |
+          set -euo pipefail
+          [[ "$PREVIEW_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/oligamiq/rubrc/actions/runs/$PREVIEW_RUN" > ci-logs/producer-run.json
+          gh api "repos/oligamiq/rubrc/actions/runs/$PREVIEW_RUN/jobs?per_page=100" > ci-logs/producer-jobs.json
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync,appendFileSync} from 'node:fs';
+          const run=JSON.parse(readFileSync('ci-logs/producer-run.json'));
+          assert.match(run.head_sha,/^[a-f0-9]{40}$/);
+          assert.equal(run.head_repository.full_name,'oligamiq/rubrc');
+          const jobs=JSON.parse(readFileSync('ci-logs/producer-jobs.json')).jobs;
+          const finish=jobs.filter(j=>j.name==='startup-checkpoint-build / finish / build');
+          assert.equal(finish.length,1);assert.equal(finish[0].conclusion,'success');
+          appendFileSync(process.env.GITHUB_ENV,`CANDIDATE_SOURCE_SHA=${run.head_sha}\n`);
+          JS
       - uses: actions/download-artifact@v4
         with:
           name: lock-preview-batching-on
@@ -52,6 +73,7 @@ jobs:
           with tarfile.open(archive) as f: f.extractall('candidate',filter='data')
           PY
           python3 scripts/ci/verify_preview_archive.py preview-archive/preview.tar.gz candidate ci-logs/candidate-identity.json
+          node scripts/ci/audit_candidate_metadata.mjs candidate "$CANDIDATE_SOURCE_SHA" ci-logs/candidate-metadata-audit.json
           node scripts/ci/restore_published_snapshot.mjs docs/results/release-gates-20261203/public-snapshot.json public ci-logs/public-identity.json
           bun install --frozen-lockfile
           bunx puppeteer browsers install chrome
