@@ -1,5 +1,11 @@
 # Current release-gates investigation
 
+LATEST ROUND71: executedblockbranchpathswithtestlockcounter32Wasmrunsbalanced,15integrationPASS;singlethreadnotphysicalrelocationproof. block-entry-path-tested.patch/ROUND71.md. Actualinput47078047881activeonlywatchbash-0a69d6efcaca4a37. No productionchange,goal30sunmet.
+
+LATEST ROUND70: limitedBlockentrybridgeprototype(+originalglobals)87lib/14integrationPASSinclfullpipelineDeno5values;allEnd/branch/loop/if/callbarriers+64boundretained. ActualinputCI47078047881head7c6177d2ACTIVEonlywatchbash-0a69d6efcaca4a37. ROUND70.md. No pin/defaultchange/goal30sunmet.
+
+LATEST census47075880939SUCCESS/download+independentauditPASS;outputSHAunchangedd75e05...,barrierscontrol64.90%/calls30.59%/globals2.09%/budget64only0.71%. BATCHING-BARRIER-RESULT.md. NOactivejobs(allcollected). Nextscopedcontrolflow-awarebatchingnotblindallowlist;30sunmet/CargoComplete.
+
 LATEST ROUND69: lockleaf541weightdistributed102callers;largest1983700.483s/5.193slockweight;callerbodybranch/atomicboundariesconfirmed. optimized-lock-callers.json+newtestedaggregator. Census47075880939activeonlywatchbash-b9b87e2a962a4074. ROUND69.md;no newcandidate/goal30sunmet.
 
 LATEST ROUND68: globalbatch47074178213SUCCESSactualacquires4478605→4456172(-0.5009%),repeatSHA+validatorPASS,notruntimegain/deferproductbuild. Read-onlybarriercensus47075880939head8c6e1cfbACTIVEonlywatchbash-b9b87e2a962a4074. ROUND68.md. Goal30sunmet/CargoComplete.
