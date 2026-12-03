@@ -25,7 +25,10 @@ try{
  await page.goto(r.url,{waitUntil:'domcontentloaded',timeout:60000});
  const promptSource='^/[^\\r\\n]* \\$(?: \\[vfs-shell-debug\\] prompt:return tid=ThreadId\\(\\d+\\))?$';r.promptPolicy=promptSource;
  const terminal=()=>page.evaluate(()=>[...document.querySelectorAll('.xterm-rows>div')].map(x=>x.textContent.replace(/\u00a0/g,' ').trimEnd()).join('\n'));
- await page.waitForFunction(pattern=>[...document.querySelectorAll('.xterm-rows>div')].some(x=>new RegExp(pattern).test(x.textContent.replace(/\u00a0/g,' ').trimEnd())),{timeout:300000},promptSource);
+ await page.waitForFunction(()=>[...document.querySelectorAll('.xterm-rows>div')].some(x=>/^\/[^\r\n]* \$(?: |$)/.test(x.textContent.replace(/\u00a0/g,' ').trimEnd())),{timeout:300000});
+ // Startup messages may append to the initial prompt without a newline.
+ // This only locates the shell; the nonce barrier below still requires a
+ // fresh exact standalone prompt before any measurement can begin.
  const click=async label=>{await page.waitForFunction(label=>[...document.querySelectorAll('button')].some(x=>x.textContent.trim()===label&&!x.disabled),{timeout:300000},label);const h=await page.evaluateHandle(label=>[...document.querySelectorAll('button')].find(x=>x.textContent.trim()===label),label);try{await h.asElement().click();}finally{await h.dispose();}};
  const loadBefore=await terminal();r.targetBefore=loadBefore;
  const count=loadBefore.split('\n').filter(x=>x.includes("Sysroot 'wasm32-wasip1' loaded successfully")).length;

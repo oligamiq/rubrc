@@ -43,14 +43,17 @@ export async function measureEditorInteractions(page, screenshotPrefix) {
     const diagnosticStart = await paste(errorSource);
     await page.waitForFunction(() => {
       const api = window.__rubrcLspTest;
-      return api.monaco.editor.getModelMarkers({ resource: api.model.uri })
-        .some(marker => /mismatch|expected.*u32|expected.*str/i.test(marker.message));
+      const diagnostics = api.monaco.editor.getModelMarkers({ resource: api.model.uri }).map(marker => marker.message);
+      if (!diagnostics.some(message => /mismatch|expected.*u32|expected.*str/i.test(message))) return false;
+      // Capture the successful witness in this same browser task. Markers can
+      // be replaced by an intervening publication before a second evaluate.
+      window.__rubrcDiagnosticWitness = { diagnostics, version: api.model.getVersionId(), source: api.model.getValue() };
+      return true;
     }, { timeout: 60000 });
     const diagnosticMs = performance.now() - diagnosticStart;
-    const diagnostics = await page.evaluate(() => {
-      const api = window.__rubrcLspTest;
-      return api.monaco.editor.getModelMarkers({ resource: api.model.uri }).map(marker => marker.message);
-    });
+    const diagnosticWitness = await page.evaluate(() => window.__rubrcDiagnosticWitness);
+    if (diagnosticWitness?.source !== errorSource) throw new Error("diagnostic witness source changed");
+    const diagnostics = diagnosticWitness.diagnostics;
     await page.screenshot({ path: `${screenshotPrefix}-diagnostic.png` });
     return { completionMs, completionCount: labels.length, completionSample: labels.slice(0, 10),
       diagnosticMs, diagnostics };
