@@ -1,5 +1,9 @@
 # Current release-gates investigation
 
+LATEST ROUND73: exactanalyzersiblingHEAD07e8d30confirmedreadonly;cachegeneratorwarmscrate_def_map/prefillfalse,hir-defpersistvsHirDatabasewithoutpersist. CachepresenceNOTinferencewarmproof;potentialtypequerycachepathneedsID/roundtripaudit. ROUND73.md. Gate47079631367SUCCESSrawcollected:off/onrelocation32moves/sentinel+pool+atomicresetPASS,native/boundary/resetdata/EHPASS. NOactivejobs. Pinunchanged/Goal30sunmet.
+
+LATEST ROUND72: blockactual47078047881SUCCESS4358625acquires(-2.68%)repeatSHA/validatorPASS,notruntimegain. Physicalrelocation/resetCI47079631367head61541240NEWrefperf/block-relocation-gate-20261203ACTIVEonlywatchbash-103730af2a0a4839. ROUND72.md. No pin/default/fullproductbuild;goal30sunmet/CargoComplete.
+
 LATEST ROUND71: executedblockbranchpathswithtestlockcounter32Wasmrunsbalanced,15integrationPASS;singlethreadnotphysicalrelocationproof. block-entry-path-tested.patch/ROUND71.md. Actualinput47078047881activeonlywatchbash-0a69d6efcaca4a37. No productionchange,goal30sunmet.
 
 LATEST ROUND70: limitedBlockentrybridgeprototype(+originalglobals)87lib/14integrationPASSinclfullpipelineDeno5values;allEnd/branch/loop/if/callbarriers+64boundretained. ActualinputCI47078047881head7c6177d2ACTIVEonlywatchbash-0a69d6efcaca4a37. ROUND70.md. No pin/defaultchange/goal30sunmet.

@@ -1,0 +1,8 @@
+
+running 3 tests
+test compatible_ceiling_is_explicit_for_try_table_only ... ok
+test default_size_policy_and_explicit_passes_remain_unchanged ... ok
+test speed_profile_keeps_larger_outputs_and_uses_o4 ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

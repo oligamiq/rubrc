@@ -1,0 +1,57 @@
+{
+  "status": "verified-static-lowering-comparison",
+  "groups": {
+    "replay": [
+      {
+        "attempt": 1,
+        "evidence": {
+          "acquires": 4478605,
+          "elidedAcquires": 6793993,
+          "enabled": true,
+          "maxBatchOperators": 64,
+          "scalarAccesses": 11272598
+        },
+        "sha256": "d75e05b1253f8c677aa12bc0af2e49ed1d52baa332fcdc7a95c6390a88c8c613"
+      },
+      {
+        "attempt": 2,
+        "evidence": {
+          "acquires": 4478605,
+          "elidedAcquires": 6793993,
+          "enabled": true,
+          "maxBatchOperators": 64,
+          "scalarAccesses": 11272598
+        },
+        "sha256": "d75e05b1253f8c677aa12bc0af2e49ed1d52baa332fcdc7a95c6390a88c8c613"
+      }
+    ],
+    "global": [
+      {
+        "attempt": 1,
+        "evidence": {
+          "acquires": 4358625,
+          "elidedAcquires": 6913973,
+          "enabled": true,
+          "maxBatchOperators": 64,
+          "scalarAccesses": 11272598
+        },
+        "sha256": "a187b227fc3648172850aa8ccbaeb75f6c02cec2453c8d2019f0d24d7be262be"
+      },
+      {
+        "attempt": 2,
+        "evidence": {
+          "acquires": 4358625,
+          "elidedAcquires": 6913973,
+          "enabled": true,
+          "maxBatchOperators": 64,
+          "scalarAccesses": 11272598
+        },
+        "sha256": "a187b227fc3648172850aa8ccbaeb75f6c02cec2453c8d2019f0d24d7be262be"
+      }
+    ]
+  },
+  "acquiresRemoved": 119980,
+  "acquireReductionFraction": 0.02678959184835461,
+  "scope": "same verified input; each output validated and independently repeated, static lock counts NOT dynamic speedup or concurrency proof",
+  "releaseAcceptance": false
+}

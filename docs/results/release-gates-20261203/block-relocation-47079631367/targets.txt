@@ -1,0 +1,3 @@
+wasm32-wasip1
+wasm32-wasip1-threads
+x86_64-unknown-linux-gnu
