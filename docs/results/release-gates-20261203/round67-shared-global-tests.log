@@ -1,0 +1,21 @@
+   Compiling wasi_virt_layer-cli v0.10.0 (/home/oligami/projects/rubrc/target/release-gates-20261203/wvl-order-fix-commit/wasi_virt_layer-cli)
+    Finished `test` profile [optimized] target(s) in 2.98s
+     Running tests/test_memory_lock_batching.rs (/home/oligami/projects/rubrc/target/release-gates-20261203/wvl-order-regression/target/debug/deps/test_memory_lock_batching-1e5b52147e9f6528)
+
+running 13 tests
+test missing_read_lock_export_disables_batching ... ok
+test mode_parser_requires_explicit_exact_opt_in ... ok
+test memzero_size_and_grow_do_not_extend_a_batch ... ok
+test atomic_waits_rmw_and_bulk_keep_standalone_lock_pairs ... ok
+test nontrapping_scalar_work_can_bridge_accesses ... ok
+test original_globals_bridge_but_relocation_globals_remain_boundaries ... ok
+test opt_in_is_inert_outside_threaded_own_memory_lowering ... ok
+test preserves_live_operands_and_multivalue_function_results ... ok
+test original_opcode_budget_caps_straight_line_regions ... ok
+test preserves_scalar_store_operands_and_cross_guest_offsets ... ok
+test straight_line_scalar_accesses_share_one_pair ... ok
+test non_memory_boundaries_flush_before_the_original_opcode ... ok
+test deno_preserves_nonzero_data_and_live_multivalue_results ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.52s
+
