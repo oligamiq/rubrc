@@ -1,5 +1,31 @@
 // Appended only to isolated ide-db tests after persistence prototype preparation.
 #[test]
+fn persisted_inherent_index_rejects_unsupported_primitive_key() {
+    use hir::CacheProbeInherentImpls as InherentImpls;
+    let mut db = RootDatabase::with_files(
+        r#"
+//- /core/lib.rs crate:core library new_source_root:library
+#![no_core]
+impl u32 { pub fn probe(&self) {} }
+"#,
+    );
+    let core = all_crates(&db)[0];
+    hir::attach_db(&db, || {
+        InherentImpls::for_crate(&db, core);
+    });
+    let error = db
+        .serialize_cache()
+        .expect_err("unsupported key must not silently disappear");
+    assert!(
+        error
+            .to_string()
+            .contains("inherent index prototype supports only ADT keys"),
+        "{error}"
+    );
+    println!("[inherent-persistence-invalidation] unsupported_primitive_rejected=true");
+}
+
+#[test]
 fn persisted_inherent_index_invalidates_after_source_change() {
     use hir::CacheProbeInherentImpls as InherentImpls;
     use salsa::Database as _;

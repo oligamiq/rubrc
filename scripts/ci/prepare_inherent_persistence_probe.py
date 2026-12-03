@@ -24,6 +24,14 @@ s=s.replace(old,'''impl InherentImpls {
     #[salsa::tracked(returns(ref), persist)]
     pub fn for_crate''')
 s+='\n'+Path('scripts/ci/inherent_index_persistence_prototype.rs').read_text()
+old='''impl TraitImpls {
+    #[salsa::tracked(returns(ref))]
+    pub fn for_crate'''
+assert s.count(old)==1
+s=s.replace(old,'''impl TraitImpls {
+    #[salsa::tracked(returns(ref), persist)]
+    pub fn for_crate''')
+s+='\n'+Path('scripts/ci/trait_index_persistence_prototype.rs').read_text()
 p.write_text(s)
 p=root/'crates/ide-db/src/semantic_cache_tests.rs'
 s=p.read_text()
@@ -32,6 +40,12 @@ old='''            !inherent_events.is_empty(),
 assert s.count(old)==1
 s=s.replace(old,'''            inherent_events.is_empty(),
             "persisted inherent index recomputed"''')
-s=s.replace('[impl-index-cache-probe]', '[inherent-persistence-prototype]')
+old='''            !trait_events.is_empty(),
+            "trait index unexpectedly persisted"'''
+assert s.count(old)==1
+s=s.replace(old,'''            trait_events.is_empty(),
+            "persisted trait index recomputed"''')
+s=s.replace('[impl-index-cache-probe]', '[dual-index-persistence-prototype]')
 s+='\n'+Path('scripts/ci/inherent_persistence_invalidation_probe.rs').read_text()
+s+='\n'+Path('scripts/ci/trait_persistence_invalidation_probe.rs').read_text()
 p.write_text(s)
