@@ -1,5 +1,16 @@
 # Current release-gates investigation
 
+## Current handoff — Round165
+
+- Candidate run `47177831619`, source `571125a3b4e32d815b134424a4ac7435ac9b6386`; latest remote observation 2026-12-04 05:16 JST: lower/build running, no failure, only seed artifacts published. This is a timestamped observation, not a claim about subsequent progress.
+- Seed output bytes and both patches independently verified in [seed audit](<deterministic-seed-47177831619/independent-checkpoint-audit.json>). Fresh lower continuation must match `6517e9354241e544018bd0a6dfa9b855f42c142efff2ab5bac3eee595bab124f`.
+- Managed watcher `bash-0519e71a75314f02` remains relevant. Do not repeat identical wait calls or dispatch a duplicate build. No new browser timings.
+- Latest harness commit `ebb721dd`: final continuity CLI can optionally rehash every downloaded optimizer cache output; integration tests cover valid, trace-only, and corrupt cases. See [Round160](<ROUND160.md>) and [Round161](<ROUND161.md>).
+- Follow [completion procedure](<DETERMINISTIC-CANDIDATE-NEXT-STEPS.md>). For final independent audit, supply FINISH_CACHE as fifth argument to `audit_finish_continuation.mjs` and require `outputBytesVerified: true`. Cargo comparison must use a different branch from the active build to avoid concurrency cancellation.
+- Goal remains unfinished: old startup 42.81/41.60s exceeds 30s; old Cargo initial 40.2% improvement and unchanged 13.3% regression do not transfer to new candidate. Need new actual cold/reload readiness and same-archive public ABBA plus candidate four-run.
+
+## Earlier checkpoints
+
 LATEST ROUND138:component->finish exacttracecontinuitygateaddedtofutureCargo harness/4testsPASS;activecandidateunchanged. 47177831619lastseedPASS/loweractive;onlywatchbash-0519e71a75314f02. ROUND137/138.md;goal30sunmet.
 
 LATEST ROUND136:47177831619seedSUCCESS/independent8outputbytes+bothpatchauditsPASS;lowerACTIVE. Nextkey6517e935...124f mustmatchfresh9th;notyetcontinuityproof. deterministic-seed-47177831619;onlywatchbash-0519e71a75314f02. ROUND136.md;goal30sunmet.
