@@ -105,6 +105,7 @@ jobs:
           (ulimit -v 12582912; /usr/bin/time -v timeout --kill-after=30s 900s target/debug/rust-analyzer generate-std-cache ../evidence/rust-project.json ../native-sysroot-cache.bin) 2>&1 | tee ../evidence/full-sysroot.log
           sha256sum ../native-sysroot-cache.bin > ../evidence/native-cache.sha256
           stat -c '%s' ../native-sysroot-cache.bin > ../evidence/native-cache-bytes.txt
+          node ../rubrc/scripts/ci/audit_impl_index_sysroot.mjs ../evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:
