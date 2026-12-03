@@ -3,6 +3,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 export function summarizeImplIndexProbe(text) {
   assert.match(text,/test result: ok\. [1-9]\d* passed; 0 failed;/,'missing passing suite');
+  assert.doesNotMatch(text,/test result: FAILED|error: test failed|error\[E\d+\]|panicked at/,'failure evidence present');
   assert.match(text,/test .*restored_impl_index_cache_boundary_probe \.\.\. ok/,'probe not executed');
   const single = pattern => {const matches=[...text.matchAll(pattern)];assert.equal(matches.length,1,'missing or duplicated probe evidence');return matches[0];};
   const inherent=JSON.parse(single(/^\[impl-index-cache-probe\] restored_inherent=(.+)$/gm)[1]);
