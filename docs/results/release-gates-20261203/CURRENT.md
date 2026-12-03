@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — Round250
+## Current handoff — Round256
+
+2026-12-04 08:47JST: finish/build still in progress, no final preview/startup results. Configured automatic-round cap reached; objective NOT complete/blocked. Existing watcher `bash-0519e71a75314f02` remains running. [Round256](<ROUND256.md>) preserves status and next actions; [completion procedure](<DETERMINISTIC-CANDIDATE-NEXT-STEPS.md>). Do not repeat prior work or dispatch a duplicate build.
+
+## Verified checkpoints — Round250
 
 2026-12-04 08:45JST: run47177831619 lower and component SUCCESS; independently rehashed all9/10optimizeroutputs, exactcontinuity and bothpatches PASS. Finish running (08:24 remote snapshot). [Round250](<ROUND250.md>), [lower independent audit](<deterministic-lower-47177831619/independent-checkpoint-audit.json>), [component independent audit](<deterministic-component-47177831619/independent-checkpoint-audit.json>). Finish fresh11thkey must equal `0ec8f53276f65a9670ed30f2920936940af1d3d9fabd7c71e4a7a694da71410c`. Onlywatch `bash-0519e71a75314f02`; all downloads/audits collected. Startup/Cargo pending, goal unmet.
 
