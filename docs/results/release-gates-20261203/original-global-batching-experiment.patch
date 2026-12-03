@@ -1,0 +1,98 @@
+diff --git a/wasi_virt_layer-cli/src/wasm_stream/passes/memory_lock_batching.rs b/wasi_virt_layer-cli/src/wasm_stream/passes/memory_lock_batching.rs
+index 948fdc2..9b0974c 100644
+--- a/wasi_virt_layer-cli/src/wasm_stream/passes/memory_lock_batching.rs
++++ b/wasi_virt_layer-cli/src/wasm_stream/passes/memory_lock_batching.rs
+@@ -2,8 +2,9 @@
+ //!
+ //! Only scalar guest loads/stores and explicitly nontrapping, local computation
+ //! may share a lock. Everything unknown is a boundary, including host-memory
+-//! accesses, atomics, bulk operations, globals (which a later pass can turn into
+-//! calls), calls, control flow, and trapping numeric conversions/division.
++//! accesses, atomics, bulk operations, relocation globals (which a later pass
++//! can turn into calls), calls, control flow, and trapping numeric conversions.
++//! Original native globals are allowed only with a verified original count.
+ //!
+ //! A guest access can still trap, just as with the per-access lowering. This
+ //! optimization does not introduce trap recovery: Wasm runtime traps cannot be
+@@ -47,6 +48,15 @@ pub fn is_batchable_access(op: &Operator<'_>) -> bool {
+     }
+ }
+ 
++/// Original module globals remain native globals in SharedGlobalStreamPass.
++/// Only newly appended relocation globals can become helper calls. Keep those
++/// as barriers, while allowing nontrapping original get/set within the bound.
++pub fn is_safe_original_global(op: &Operator<'_>, original_global_count: u32) -> bool {
++    matches!(op,
++        Operator::GlobalGet { global_index } | Operator::GlobalSet { global_index }
++            if *global_index < original_global_count)
++}
++
+ /// Operations safe to bridge between accesses without a new wait/trap/escape.
+ /// Deliberately an allowlist: newly supported Wasm proposals remain barriers.
+ pub fn is_safe_bridge(op: &Operator<'_>) -> bool {
+diff --git a/wasi_virt_layer-cli/src/wasm_stream/passes/multi_memory_lowering.rs b/wasi_virt_layer-cli/src/wasm_stream/passes/multi_memory_lowering.rs
+index 088c339..f375ab0 100644
+--- a/wasi_virt_layer-cli/src/wasm_stream/passes/multi_memory_lowering.rs
++++ b/wasi_virt_layer-cli/src/wasm_stream/passes/multi_memory_lowering.rs
+@@ -1,4 +1,4 @@
+-use super::memory_lock_batching::{MAX_BATCH_OPERATORS, is_batchable_access, is_safe_bridge};
++use super::memory_lock_batching::{MAX_BATCH_OPERATORS, is_batchable_access, is_safe_bridge, is_safe_original_global};
+ use crate::wasm_stream::own_memory_abi;
+ use std::sync::atomic::{AtomicU64, Ordering};
+ use crate::wasm_stream::pipeline::{StreamPass, par_process_code_section};
+@@ -880,7 +880,8 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
+                             // dispatch: several lowering arms continue the loop.
+                             if batch_active
+                                 && (batch_operators >= MAX_BATCH_OPERATORS
+-                                    || !(batch_access || is_safe_bridge(&op)))
++                                    || !(batch_access || is_safe_bridge(&op)
++                                        || is_safe_original_global(&op, orig_global_count)))
+                             {
+                                 // () -> () preserves even a live multi-value stack.
+                                 func.instruction(&Instruction::Call(lock_release_fn.unwrap()));
+diff --git a/wasi_virt_layer-cli/tests/test_memory_lock_batching.rs b/wasi_virt_layer-cli/tests/test_memory_lock_batching.rs
+index 618533c..761cd21 100644
+--- a/wasi_virt_layer-cli/tests/test_memory_lock_batching.rs
++++ b/wasi_virt_layer-cli/tests/test_memory_lock_batching.rs
+@@ -209,7 +209,8 @@ fn deno_preserves_nonzero_data_and_live_multivalue_results() -> eyre::Result<()>
+     let input = fixture(
+         "(result i64 i32 f32 f64 i64)",
+         "i32.const 0 i32.const 305419896 i32.store 1
+-         i32.const 0 i32.const 7 i32.store 2
++         i32.const 0 global.set $g
++         global.get $g i32.const 7 i32.store 2
+          i32.const 8 i64.const -9 i64.store 2
+          i32.const 16 f32.const 1.5 f32.store 1
+          i32.const 24 f64.const 2.5 f64.store 2
+@@ -346,8 +347,6 @@ fn non_memory_boundaries_flush_before_the_original_opcode() -> eyre::Result<()>
+         "i32.const 1 i32.const 0 i32.div_s drop",
+         "i32.const 1 i32.const 0 i32.rem_u drop",
+         "f64.const nan i32.trunc_f64_s drop",
+-        "global.get $g drop",
+-        "i32.const 1 global.set $g",
+         "i32.const 1 throw $exception",
+     ] {
+         let input = fixture("", &format!("{LOAD} {boundary} {LOAD}"))?;
+@@ -357,6 +356,22 @@ fn non_memory_boundaries_flush_before_the_original_opcode() -> eyre::Result<()>
+     Ok(())
+ }
+ 
++#[test]
++fn original_globals_bridge_but_relocation_globals_remain_boundaries() -> eyre::Result<()> {
++    use wasi_virt_layer_cli::wasm_stream::passes::memory_lock_batching::is_safe_original_global;
++    for bridge in ["global.get $g drop", "i32.const 1 global.set $g"] {
++        let input = fixture("", &format!("{LOAD} {bridge} {LOAD}"))?;
++        assert_eq!(pairs(&lower(&input, false)?)?, 2);
++        assert_eq!(pairs(&lower(&input, true)?)?, 1);
++    }
++    for index in [0, 1, 2, u32::MAX] {
++        assert_eq!(is_safe_original_global(&Operator::GlobalGet { global_index: index }, 1), index == 0);
++        assert_eq!(is_safe_original_global(&Operator::GlobalSet { global_index: index }, 1), index == 0);
++    }
++    assert!(!is_safe_original_global(&Operator::Call { function_index: 0 }, 1));
++    Ok(())
++}
++
+ #[test]
+ fn memzero_size_and_grow_do_not_extend_a_batch() -> eyre::Result<()> {
+     for boundary in [

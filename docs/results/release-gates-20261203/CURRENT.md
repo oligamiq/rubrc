@@ -1,5 +1,7 @@
 # Current release-gates investigation
 
+LATEST ROUND65: isolatedoriginal-globalbatchingexperimentallowsnativeget/setindex<origcount,keepsrelocationglobals/calls/grow/otherbarriers+64bound. 87lib+13integrationPASSincludingrealDenoglobalbridgingexecution. Patchoriginal-global-batching-experiment.patchbase74998ca2inLOCALisolatedcopyonly,pin/protectedworktreeunchanged. Needactualinputbaseline/variantelisioncounts/fullsharedglobal+concurrencygatebeforepromotion. ROUND65.md. NOactivejobs. Goal30sunmet/Cargocurrentcandidatecomplete.
+
 LATEST ROUND64: optimizedprofile47070404325SUCCESScollected/NOactivejobs. Fixedwitnessactualcold42.81/reload41.60s,bothstdcompletion/typeerrorpresent,gateOVER-BUDGET. CPUprofilesemantic21.97sworker7func54123.5%sampleweight;exactcoredisassemblyreadlockconfirmed;NOTCPU/removabletime. optimized-lock-profile-evidence.json/optimized-hot-functions.wat/ROUND64.md. CargoalreadycompleteROUND63. Needtargetverifiedlock/batchingcostsafely,nextcandidatewillneednewCargo. Goal30sunmet.
 
 LATEST ROUND63: finalCargo47069515441SUCCESS,re-auditedABBA+candidate4runPASS;initialmedian6.70→4.01s(-40.2%),unchanged1.21→1.37s(+13.3%). FINAL-OPTIMIZED-CARGO-COMPARISON.md. Cargo partcompleteforcurrentcandidate. Goal30sunmet. Optimizedstartuprecapture+semanticCPUprofileCI47070404325headb8153854 NEWrefperf/optimized-semantic-profile-20261203 ACTIVEonlywatchbash-ed99d9aa6c3742d3. Oldjobscollected. ROUND63.md supersedesolderfailurestatuses.
