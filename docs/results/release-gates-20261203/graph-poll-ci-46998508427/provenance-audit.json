@@ -1,0 +1,310 @@
+{
+  "status": "provenance-checked",
+  "archiveSha256": "3fe09abe8c58bf06cae9c84fb4cf3ad021c7be4f40830b37b98212540cb8cdf4",
+  "fileCount": 231,
+  "intervention": {
+    "source": "/home/runner/work/rubrc/rubrc/rubrc/target/graph-poll/original",
+    "file": "assets/index-B6KbuuWM.js",
+    "beforeSha256": "885afe1a5dc7c5d5ad7dc39ba70d535622e32f44e690c242cb93f44a01f14265",
+    "afterSha256": "3c8d194ed0978fa93f4b567e73e734bc2cbae034f30bacbc3e6c74167f37dc14",
+    "needle": "this.graphSleep=n.sleep??(()=>new Promise(e=>setTimeout(e,xY)))",
+    "replacement": "this.graphSleep=n.sleep??(()=>new Promise(e=>setTimeout(e,500)))",
+    "intervalBeforeMs": 5000,
+    "intervalAfterMs": 500,
+    "scope": "frontend interval-only probe; graph labels, timeouts, document reopen, diagnostics and semantic proof unchanged; not release identity"
+  },
+  "visits": [
+    {
+      "arm": "original",
+      "browser": "Chrome/150.0.7871.24",
+      "errors": [],
+      "memorySamples": 50,
+      "minAvailableKiB": 10534456,
+      "phaseAttempts": [
+        {
+          "visit": "cold",
+          "state": {
+            "phase": "ready",
+            "history": [
+              "editor-visible",
+              "vfs-starting",
+              "sysroots-loading",
+              "analyzer-initializing",
+              "project-activating",
+              "semantic-warming",
+              "ready"
+            ],
+            "overlayVisible": false,
+            "crateGraphReady": true,
+            "diagnosticsVersion": 1,
+            "inlayHintVersion": 1,
+            "cargoCallsBeforeProjectActivation": 0,
+            "projectProgress": {
+              "attempt": 3,
+              "elapsedMs": 13008.86499999999,
+              "remainingMs": 286991.135,
+              "labels": [
+                "rubrc_main",
+                "core",
+                "alloc",
+                "std"
+              ],
+              "ready": true
+            }
+          }
+        },
+        {
+          "visit": "reload",
+          "state": {
+            "phase": "ready",
+            "history": [
+              "editor-visible",
+              "vfs-starting",
+              "sysroots-loading",
+              "analyzer-initializing",
+              "project-activating",
+              "semantic-warming",
+              "ready"
+            ],
+            "overlayVisible": false,
+            "crateGraphReady": true,
+            "diagnosticsVersion": 1,
+            "inlayHintVersion": 1,
+            "cargoCallsBeforeProjectActivation": 0,
+            "projectProgress": {
+              "attempt": 2,
+              "elapsedMs": 7990.595000000001,
+              "remainingMs": 292009.40499999997,
+              "labels": [
+                "rubrc_main",
+                "core",
+                "alloc",
+                "std"
+              ],
+              "ready": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arm": "fast",
+      "browser": "Chrome/150.0.7871.24",
+      "errors": [],
+      "memorySamples": 49,
+      "minAvailableKiB": 11012216,
+      "phaseAttempts": [
+        {
+          "visit": "cold",
+          "state": {
+            "phase": "ready",
+            "history": [
+              "editor-visible",
+              "vfs-starting",
+              "sysroots-loading",
+              "analyzer-initializing",
+              "project-activating",
+              "semantic-warming",
+              "ready"
+            ],
+            "overlayVisible": false,
+            "crateGraphReady": true,
+            "diagnosticsVersion": 1,
+            "inlayHintVersion": 1,
+            "cargoCallsBeforeProjectActivation": 0,
+            "projectProgress": {
+              "attempt": 5,
+              "elapsedMs": 6871.559999999998,
+              "remainingMs": 293128.44,
+              "labels": [
+                "rubrc_main",
+                "core",
+                "alloc",
+                "std"
+              ],
+              "ready": true
+            }
+          }
+        },
+        {
+          "visit": "reload",
+          "state": {
+            "phase": "ready",
+            "history": [
+              "editor-visible",
+              "vfs-starting",
+              "sysroots-loading",
+              "analyzer-initializing",
+              "project-activating",
+              "semantic-warming",
+              "ready"
+            ],
+            "overlayVisible": false,
+            "crateGraphReady": true,
+            "diagnosticsVersion": 1,
+            "inlayHintVersion": 1,
+            "cargoCallsBeforeProjectActivation": 0,
+            "projectProgress": {
+              "attempt": 9,
+              "elapsedMs": 8653.290000000008,
+              "remainingMs": 291346.70999999996,
+              "labels": [
+                "rubrc_main",
+                "core",
+                "alloc",
+                "std"
+              ],
+              "ready": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arm": "fast",
+      "browser": "Chrome/150.0.7871.24",
+      "errors": [],
+      "memorySamples": 48,
+      "minAvailableKiB": 10916056,
+      "phaseAttempts": [
+        {
+          "visit": "cold",
+          "state": {
+            "phase": "ready",
+            "history": [
+              "editor-visible",
+              "vfs-starting",
+              "sysroots-loading",
+              "analyzer-initializing",
+              "project-activating",
+              "semantic-warming",
+              "ready"
+            ],
+            "overlayVisible": false,
+            "crateGraphReady": true,
+            "diagnosticsVersion": 1,
+            "inlayHintVersion": 1,
+            "cargoCallsBeforeProjectActivation": 0,
+            "projectProgress": {
+              "attempt": 7,
+              "elapsedMs": 8092.609999999986,
+              "remainingMs": 291907.39,
+              "labels": [
+                "rubrc_main",
+                "core",
+                "alloc",
+                "std"
+              ],
+              "ready": true
+            }
+          }
+        },
+        {
+          "visit": "reload",
+          "state": {
+            "phase": "ready",
+            "history": [
+              "editor-visible",
+              "vfs-starting",
+              "sysroots-loading",
+              "analyzer-initializing",
+              "project-activating",
+              "semantic-warming",
+              "ready"
+            ],
+            "overlayVisible": false,
+            "crateGraphReady": true,
+            "diagnosticsVersion": 1,
+            "inlayHintVersion": 1,
+            "cargoCallsBeforeProjectActivation": 0,
+            "projectProgress": {
+              "attempt": 6,
+              "elapsedMs": 7649.625,
+              "remainingMs": 292350.375,
+              "labels": [
+                "rubrc_main",
+                "core",
+                "alloc",
+                "std"
+              ],
+              "ready": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arm": "original",
+      "browser": "Chrome/150.0.7871.24",
+      "errors": [],
+      "memorySamples": 48,
+      "minAvailableKiB": 10975468,
+      "phaseAttempts": [
+        {
+          "visit": "cold",
+          "state": {
+            "phase": "ready",
+            "history": [
+              "editor-visible",
+              "vfs-starting",
+              "sysroots-loading",
+              "analyzer-initializing",
+              "project-activating",
+              "semantic-warming",
+              "ready"
+            ],
+            "overlayVisible": false,
+            "crateGraphReady": true,
+            "diagnosticsVersion": 1,
+            "inlayHintVersion": 1,
+            "cargoCallsBeforeProjectActivation": 0,
+            "projectProgress": {
+              "attempt": 2,
+              "elapsedMs": 8022.299999999988,
+              "remainingMs": 291977.7,
+              "labels": [
+                "rubrc_main",
+                "core",
+                "alloc",
+                "std"
+              ],
+              "ready": true
+            }
+          }
+        },
+        {
+          "visit": "reload",
+          "state": {
+            "phase": "ready",
+            "history": [
+              "editor-visible",
+              "vfs-starting",
+              "sysroots-loading",
+              "analyzer-initializing",
+              "project-activating",
+              "semantic-warming",
+              "ready"
+            ],
+            "overlayVisible": false,
+            "crateGraphReady": true,
+            "diagnosticsVersion": 1,
+            "inlayHintVersion": 1,
+            "cargoCallsBeforeProjectActivation": 0,
+            "projectProgress": {
+              "attempt": 2,
+              "elapsedMs": 7813.505000000005,
+              "remainingMs": 292186.495,
+              "labels": [
+                "rubrc_main",
+                "core",
+                "alloc",
+                "std"
+              ],
+              "ready": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
