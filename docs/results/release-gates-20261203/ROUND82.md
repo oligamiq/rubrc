@@ -1,0 +1,7 @@
+# Fix expanded wire codec name ambiguity; real serialization matrix added
+
+2026-12-03 JST. CI47119980739FAILEDvariantcompile:Key::ErrorvariantambiguouswithTryFrom::ErrorassociatedtypeatResult<Self,Self::Error>. Fixexplicit&'staticstrreturntype(no semanticchange). Rawexpanded-codec-47119980739preserved. PreviousdualADT8testPASSstillvalid;expandedcodecnotyetPASS.
+
+Add34non-IDkeycasesinclallsigned/unsignedwidths,Float16/32/64/128,ref/ptrbothmutabilities,tuple/function0+nonzero,scalar/specialvariants. Testactualrmp-serdeencode/decodeconvertedkeyidentity,distinctbyteencodings,invalid0xffdiscriminantrejected. TestonlyhirfacadereexportsforKey/samples(no new deps). ADTdefinitionIDscoveredbypriorfixtures;foreign/trait/functiondefinitionIDroundtripsnotyetfixturecovered;actualclosure/coroutineunsupportedstillfailclosed. No rawID/pointerpersist.
+
+CI47121005230head806c5446ACTIVEonlywatchbash-f154ccf7e30c4a29,expectedbaseline5thenvariant9. Rustfmt/Pythoncompile/diffPASS;compile/runtimepending. Allotherjobscollected. Needfullsysrootrealgeneration/activationperformancebeforebrowser;goal30sunmet42.81/41.60,currentCargoComplete.
