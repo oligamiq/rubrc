@@ -1,0 +1,70 @@
+[impl-index-sysroot] warm crate=core ms=2725
+[impl-index-sysroot] warm crate=compiler_builtins ms=22
+[impl-index-sysroot] warm crate=alloc ms=230
+[impl-index-sysroot] warm crate=panic_abort ms=0
+[impl-index-sysroot] warm crate=libc ms=3
+[impl-index-sysroot] warm crate=unwind ms=0
+[impl-index-sysroot] warm crate=panic_unwind ms=0
+[impl-index-sysroot] warm crate=std_detect ms=126
+[impl-index-sysroot] warm crate=cfg_if ms=0
+[impl-index-sysroot] warm crate=foldhash ms=1
+[impl-index-sysroot] warm crate=hashbrown ms=42
+[impl-index-sysroot] warm crate=rand_core ms=2
+[impl-index-sysroot] warm crate=rand ms=35
+[impl-index-sysroot] warm crate=rand_xorshift ms=0
+[impl-index-sysroot] warm crate=rustc_demangle ms=1
+[impl-index-sysroot] warm crate=std ms=205
+[impl-index-sysroot] warm crate=rustc_literal_escaper ms=1
+[impl-index-sysroot] warm crate=proc_macro ms=32
+[impl-index-sysroot] warm crate=getopts ms=1
+[impl-index-sysroot] warm crate=test ms=10
+[impl-index-sysroot] encoded bytes=86949280 ms=2145
+[impl-index-difference] visit=0 indexed=false crate=core left_traits=245 right_traits=245 missing_traits=0 extra_traits=0 missing_types=0 extra_types=0 blanket_order=0 blanket_content=0 impl_order=0 impl_content=28 derive_order=0 derive_content=0
+Error: comparison trait index differs
+
+Stack backtrace:
+   0: <anyhow::Error>::msg::<&str>
+   1: anyhow::__private::format_err
+   2: rust_analyzer::semantic_cache::generate::{closure#4}
+   3: <hir_ty::next_solver::interner::tls_db::Attached>::attach::<core::result::Result<(), anyhow::Error>, rust_analyzer::semantic_cache::generate::{closure#4}>
+   4: hir_ty::next_solver::interner::tls_db::attach_db::<core::result::Result<(), anyhow::Error>, rust_analyzer::semantic_cache::generate::{closure#4}>::{closure#0}
+   5: <std::thread::local::LocalKey<hir_ty::next_solver::interner::tls_db::Attached>>::try_with::<hir_ty::next_solver::interner::tls_db::attach_db<core::result::Result<(), anyhow::Error>, rust_analyzer::semantic_cache::generate::{closure#4}>::{closure#0}, core::result::Result<(), anyhow::Error>>
+   6: <std::thread::local::LocalKey<hir_ty::next_solver::interner::tls_db::Attached>>::with::<hir_ty::next_solver::interner::tls_db::attach_db<core::result::Result<(), anyhow::Error>, rust_analyzer::semantic_cache::generate::{closure#4}>::{closure#0}, core::result::Result<(), anyhow::Error>>
+   7: hir_ty::next_solver::interner::tls_db::attach_db::<core::result::Result<(), anyhow::Error>, rust_analyzer::semantic_cache::generate::{closure#4}>
+   8: rust_analyzer::semantic_cache::generate
+   9: <rust_analyzer::cli::flags::GenerateStdCache>::run
+  10: rust_analyzer::actual_main
+  11: rust_analyzer::main
+  12: <fn() -> core::result::Result<std::process::ExitCode, anyhow::Error> as core::ops::function::FnOnce<()>>::call_once
+  13: std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<std::process::ExitCode, anyhow::Error>, core::result::Result<std::process::ExitCode, anyhow::Error>>
+  14: std::rt::lang_start::<core::result::Result<std::process::ExitCode, anyhow::Error>>::{closure#0}
+  15: std::rt::lang_start_internal
+  16: std::rt::lang_start::<core::result::Result<std::process::ExitCode, anyhow::Error>>
+  17: main
+  18: <unknown>
+  19: __libc_start_main
+  20: _start
+Command exited with non-zero status 1
+	Command being timed: "timeout --kill-after=30s 900s target/debug/rust-analyzer generate-std-cache ../evidence/rust-project.json ../native-sysroot-cache.bin"
+	User time (seconds): 37.44
+	System time (seconds): 0.72
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:37.81
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1168088
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 80
+	Minor (reclaiming a frame) page faults: 343301
+	Voluntary context switches: 31725
+	Involuntary context switches: 219
+	Swaps: 0
+	File system inputs: 80
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
