@@ -1,0 +1,57 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+ 28 6437k   28 1836k    0     0  5009k      0  0:00:01 --:--:--  0:00:01 5009k100 6437k  100 6437k    0     0  13.4M      0 --:--:-- --:--:-- --:--:-- 44.0M
+/home/runner/work/_temp/stdlib-cache-tools/wvl.tar.xz: OK
+wasi_virt_layer-cli 0.10.0
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 5860k  100 5860k    0     0  23.0M      0 --:--:-- --:--:-- --:--:-- 23.0M
+/home/runner/work/_temp/stdlib-cache-tools/wasm-tools.tar.gz: OK
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+ 19  103M   19 20.0M    0     0  75.9M      0  0:00:01 --:--:--  0:00:01 75.9M100  103M  100  103M    0     0   116M      0 --:--:-- --:--:-- --:--:--  134M
+/home/runner/work/_temp/stdlib-cache-tools/binaryen.tar.gz: OK
+wasm-tools 1.252.0 (d66d4364c 2026-06-12)
+wasm-opt version 131 (version_131)
+  --initial-heap=<value>  Initial size of the heap
+Reading package lists...
+Building dependency tree...
+Reading state information...
+squashfs-tools is already the newest version (1:4.6.1-1build1).
+squashfs-tools set to manually installed.
+The following NEW packages will be installed:
+  libsquashfs1 squashfs-tools-ng
+0 upgraded, 2 newly installed, 0 to remove and 50 not upgraded.
+Need to get 131 kB of archives.
+After this operation, 399 kB of additional disk space will be used.
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libsquashfs1 amd64 1.2.0-1 [40.9 kB]
+Get:3 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 squashfs-tools-ng amd64 1.2.0-1 [90.0 kB]
+Fetched 131 kB in 0s (3067 kB/s)
+Selecting previously unselected package libsquashfs1:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 217194 files and directories currently installed.)
+Preparing to unpack .../libsquashfs1_1.2.0-1_amd64.deb ...
+Unpacking libsquashfs1:amd64 (1.2.0-1) ...
+Selecting previously unselected package squashfs-tools-ng.
+Preparing to unpack .../squashfs-tools-ng_1.2.0-1_amd64.deb ...
+Unpacking squashfs-tools-ng (1.2.0-1) ...
+Setting up libsquashfs1:amd64 (1.2.0-1) ...
+Setting up squashfs-tools-ng (1.2.0-1) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Not building database; man-db/auto-update is not 'true'.
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+$ deno run --no-lock --allow-read --allow-write --allow-net --allow-run=mksquashfs,unsquashfs,gensquashfs,rdsquashfs scripts/prepare_rust_src_asset.ts /home/runner/work/_temp/stdlib-cache-rust-src-check.sqfs
+wrote validated rust-src asset to /home/runner/work/_temp/stdlib-cache-rust-src-check.sqfs

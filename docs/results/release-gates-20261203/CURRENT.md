@@ -1,5 +1,7 @@
 # Current release-gates investigation
 
+LATEST ROUND100:Wasm47138281780FAILlowercontinuity9thinputSHAchanged(prefix8match/toolsargsidentical). Reproducedstrictassert;round100-continuity-failure.json. SuspectknownunfixedWVLPostCombineorderon77f45543;inspectminimal74998ca2sortwithoutbatchingexperiments. NOactivejobs/nopreview/30sunmet. ROUND100.md.
+
 LATEST ROUND99:Wasm47138281780seedCLIbuildingonlywatchbash-9785a1809c0e4180. Cargo producername+runID+nativepatchbindingpreparedmain d4c0a6d9/4testsPASS;NOTdispatcheduntilfinish/artifact. ROUND99.md;goal30sunmet.
 
 LATEST ROUND98:nativeclean47135945627SUCCESS5tests/generation/audit exactpatch08d36d83...067e. LAUNCHEDWasm47138281780headfeda53d9branchperf/impl-index-startup-candidate-20261204ACTIVEonlywatchbash-9785a1809c0e4180. Fourphases+startup;patchidentitycontinuitygated/defaultoff. ROUND98.md. Goal30sunmet/newCargorequiredafterpayloadchange.

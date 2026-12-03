@@ -1,0 +1,67 @@
+{
+  "status": "failed-checkpoint-continuity",
+  "expectedKey": "6236e9f685f7f7ff5363ac3ec6ef60bfdc51e4d5b2ea5ea930bd07b03161568c",
+  "actualKey": "ed1cd301bb4483bcbb38d7c65d8e566ea4ae9c13cc7009207dbe61e949bb50ee",
+  "expectedIdentity": {
+    "schemaVersion": 1,
+    "inputSha256": "d3a4de4d3b8287bb00b86560554462df85592137348ed101934c452943df8460",
+    "programSha256": "bad4b6524b2c8e4b27b9aa69bde1a4b9a05ec8887c77ef0d34300f5825acd97c",
+    "args": [
+      "--no-inline=__wvl_reactor_initialize",
+      "-O3",
+      "--enable-threads",
+      "--enable-bulk-memory",
+      "--enable-reference-types",
+      "--enable-simd",
+      "--enable-exception-handling",
+      "--enable-multivalue",
+      "--enable-multimemory",
+      "$INPUT",
+      "--output",
+      "$OUTPUT"
+    ],
+    "sourceSha": "feda53d977bcd9d946af4880e769c74e131f094a",
+    "mode": "batching-on",
+    "profile": "strong-compatible-v1",
+    "binaryenCores": "1",
+    "stage": "wvl"
+  },
+  "actualProof": {
+    "hit": false,
+    "key": "ed1cd301bb4483bcbb38d7c65d8e566ea4ae9c13cc7009207dbe61e949bb50ee",
+    "identity": {
+      "schemaVersion": 1,
+      "inputSha256": "48b6b9e1079075ffe37da12b97de17500af7d391ec57adde69b73c2aa8149216",
+      "programSha256": "bad4b6524b2c8e4b27b9aa69bde1a4b9a05ec8887c77ef0d34300f5825acd97c",
+      "args": [
+        "--no-inline=__wvl_reactor_initialize",
+        "-O3",
+        "--enable-threads",
+        "--enable-bulk-memory",
+        "--enable-reference-types",
+        "--enable-simd",
+        "--enable-exception-handling",
+        "--enable-multivalue",
+        "--enable-multimemory",
+        "$INPUT",
+        "--output",
+        "$OUTPUT"
+      ],
+      "sourceSha": "feda53d977bcd9d946af4880e769c74e131f094a",
+      "mode": "batching-on",
+      "profile": "strong-compatible-v1",
+      "binaryenCores": "1",
+      "stage": "wvl"
+    },
+    "outputSha256": "c9b7663ef1059f433282f460c86d39e1216d6c61329b6e53995f671ebf0f3210",
+    "producer": {
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 5489953,
+      "runId": "47138281780",
+      "runAttempt": "1",
+      "phase": "lower",
+      "stage": "wvl"
+    }
+  }
+}
