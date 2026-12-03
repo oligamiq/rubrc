@@ -1,0 +1,11 @@
+{
+  "status": "verified-native-inherent-persistence",
+  "scope": "ADT-only synthetic fixture; no real-sysroot coverage or browser timing",
+  "passed": 6,
+  "inherentExecutions": 0,
+  "traitExecutions": 17,
+  "indexesEqual": true,
+  "snapshotBytes": 1318,
+  "invalidationVerified": true,
+  "releaseAcceptance": false
+}
