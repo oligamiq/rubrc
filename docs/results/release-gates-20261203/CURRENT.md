@@ -1,5 +1,7 @@
 # Current release-gates investigation
 
+LATEST ROUND87:diagnosticdifferenceclassifier2nativeunitPASS;stricttraitindexequalityunchanged. CI47125703345head067781d6ACTIVEonlywatchbash-4a52c5c14bb14771. Logsfirstmismatchcrate/key/content/ordercounts. ROUND87.md;goal30sunmet.
+
 LATEST LATE ROUND86:47123936211FAILfirstbaselinecomparisontraitindexdiffers(no timingrecord). Rawrestore-comparison-47123936211. Needstableidentity/contentvsnewinternedIDallocationdiagnosis;DO NOT waiveequality. Production-shapedpatchUNWIRED. NOactivejobs. Goal30sunmet.
 
 LATEST ROUND86:ABBA47123936211activeonlywatchbash-bb8483f5e2624e16. Newstrictrestorecomparisonauditor2PASS. Production-shapedprepare_impl_index_candidate.pyUNWIRED/notcompiletested/sourceprep4hashesPASS(noProbeexports/diagnostics). ROUND86.md. Goal30sunmet.
