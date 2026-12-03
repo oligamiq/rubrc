@@ -1,5 +1,11 @@
 # Current release-gates investigation
 
+LATEST ROUND78:47088428291PASS5+5/re-auditPASS:inherentrestore0/trait17/indexequal/second0/snapshot1318. Notbrowsergain. Revision/add-impl/revertinvalidationCI47089074964head515ebf17ACTIVEonlywatchbash-04659987d50b4234. ROUND78.md. ADT-only/notprod/goal30sunmet.
+
+LATEST ROUND77: ADT-onlyInherentImpls::for_cratepersistfeasibility(unsupportedkeysFAIL/notprod)CI47088428291head6ef4df69ACTIVEonlywatchbash-4143479754ab49ac. Baselinefirstthenvariant5tests;requireinherentrestore0/traitrecompute/resultsEqual/second0. LocalpreparePASS. ROUND77.md. Goal30sunmet.
+
+LATEST LATE ROUND76: V547086467698SUCCESS5testsPASS/download+independentauditPASS;warmedindexesrestorefirstInherent12/Trait9executions,resultsEqual/second0,snapshot1250bytes. ConfirmsminifixturepersistenceboundaryNOTbrowsercost. Rawimpl-index-probe-47086467698/audited-summary.json. NOactivejobs. Goal30sunmet.
+
 LATEST ROUND76: v447085045317FAILsameTLS/4existingPASS;Salsaattachisnotnextsolverattach. Correcthir::attach_db+allow_changeverifiedsource+backtrace. V5CI47086467698head4cc5ceafACTIVEonlywatchbash-bd837e61ad3843ab. Auditor2PASSrejectmixedfailure. ROUND76.md. No cacheboundaryresult/30sunmet.
 
 LATEST probev3 47084363481compiled/existing4PASS butnewprobePANICnextsolverdbnotattached;rawdownloaded. Fixedsalsa::attachwarm/restoredscope,assertbooleanavoidscrossDBDebug;rustfmtPASS. V4CI47085045317headeef69221ACTIVEonlywatchbash-d38453362dd74433. No cacheboundaryresultyet. Goal30sunmet.

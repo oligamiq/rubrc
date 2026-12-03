@@ -1,0 +1,38 @@
+{
+  "status": "verified-native-cache-boundary-probe",
+  "scope": "tiny synthetic sysroot fixture, warmed before serialization; NOT browser attribution or speedup",
+  "inherent": {
+    "executions": 12,
+    "queries": {
+      "AttrFlags::query_": 1,
+      "ImplSignature::of_": 1,
+      "ImplSignature::with_source_map_": 1,
+      "InherentImpls::for_crate_": 1,
+      "StructSignature::of_": 1,
+      "StructSignature::with_source_map_": 1,
+      "ast_id_map": 1,
+      "crate_lang_items": 1,
+      "impl_self_ty_with_diagnostics": 1,
+      "lang_items": 1,
+      "parse": 1,
+      "real_span_map": 1
+    }
+  },
+  "traits": {
+    "executions": 9,
+    "queries": {
+      "AttrFlags::query_": 2,
+      "ImplSignature::of_": 1,
+      "ImplSignature::with_source_map_": 1,
+      "TraitImpls::for_crate_": 1,
+      "TraitSignature::of_": 1,
+      "TraitSignature::with_source_map_": 1,
+      "impl_self_ty_with_diagnostics": 1,
+      "impl_trait_with_diagnostics": 1
+    }
+  },
+  "indexesEqual": true,
+  "secondExecutions": 0,
+  "snapshotBytes": 1250,
+  "releaseAcceptance": false
+}
