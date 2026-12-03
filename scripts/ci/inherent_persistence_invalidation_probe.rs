@@ -1,6 +1,6 @@
 // Appended only to isolated ide-db tests after persistence prototype preparation.
 #[test]
-fn persisted_inherent_index_rejects_unsupported_primitive_key() {
+fn persisted_inherent_index_roundtrips_primitive_key() {
     use hir::CacheProbeInherentImpls as InherentImpls;
     let mut db = RootDatabase::with_files(
         r#"
@@ -13,16 +13,14 @@ impl u32 { pub fn probe(&self) {} }
     hir::attach_db(&db, || {
         InherentImpls::for_crate(&db, core);
     });
-    let error = db
-        .serialize_cache()
-        .expect_err("unsupported key must not silently disappear");
-    assert!(
-        error
-            .to_string()
-            .contains("inherent index prototype supports only ADT keys"),
-        "{error}"
-    );
-    println!("[inherent-persistence-invalidation] unsupported_primitive_rejected=true");
+    let bytes = db.serialize_cache().unwrap();
+    let restored = RootDatabase::deserialize_cache(&bytes).unwrap();
+    let restored_core = all_crates(&restored)[0];
+    hir::attach_db(&restored, || {
+        let actual = InherentImpls::for_crate(&restored, restored_core);
+        assert!(hir::attach_db_allow_change(&db, || actual == InherentImpls::for_crate(&db, core)));
+    });
+    println!("[inherent-persistence-invalidation] primitive_roundtrip_equal=true");
 }
 
 #[test]

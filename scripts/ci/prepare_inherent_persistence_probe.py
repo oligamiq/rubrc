@@ -23,6 +23,7 @@ assert s.count(old)==1
 s=s.replace(old,'''impl InherentImpls {
     #[salsa::tracked(returns(ref), persist)]
     pub fn for_crate''')
+s+='\n'+Path('scripts/ci/impl_index_key_codec.rs').read_text()
 s+='\n'+Path('scripts/ci/inherent_index_persistence_prototype.rs').read_text()
 old='''impl TraitImpls {
     #[salsa::tracked(returns(ref))]

@@ -1,10 +1,10 @@
-// ADT-only companion feasibility codec. Unsupported keys fail closed.
+// Companion index persistence codec. Unsupported keys fail closed.
 mod trait_persistence_probe {
+    use super::index_key_codec::Key;
     use super::*;
-    use hir_def::AdtId;
     use serde::{Deserialize, Deserializer, Serialize, Serializer};
     type Bucket = (
-        Vec<(AdtId, Box<[ImplId]>, Box<[BuiltinDeriveImplId]>)>,
+        Vec<(Key, Box<[ImplId]>, Box<[BuiltinDeriveImplId]>)>,
         Box<[ImplId]>,
     );
     impl Serialize for TraitImpls {
@@ -13,16 +13,8 @@ mod trait_persistence_probe {
             for (trait_id, data) in &self.map {
                 let mut entries = Vec::new();
                 for (key, (impls, derives)) in &data.non_blanket_impls {
-                    match key {
-                        SimplifiedType::Adt(SolverDefId::AdtId(id)) => {
-                            entries.push((*id, impls.clone(), derives.clone()))
-                        }
-                        _ => {
-                            return Err(serde::ser::Error::custom(
-                                "trait index prototype supports only ADT keys",
-                            ));
-                        }
-                    }
+                    let key = Key::try_from(key).map_err(serde::ser::Error::custom)?;
+                    entries.push((key, impls.clone(), derives.clone()));
                 }
                 traits.push((*trait_id, (entries, data.blanket_impls.clone())));
             }
@@ -37,10 +29,7 @@ mod trait_persistence_probe {
                 let mut non_blanket_impls = FxHashMap::default();
                 for (id, impls, derives) in entries {
                     if non_blanket_impls
-                        .insert(
-                            SimplifiedType::Adt(SolverDefId::AdtId(id)),
-                            (impls, derives),
-                        )
+                        .insert(SimplifiedType::from(id), (impls, derives))
                         .is_some()
                     {
                         return Err(serde::de::Error::custom("duplicate trait index type key"));
