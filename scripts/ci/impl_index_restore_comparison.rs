@@ -22,6 +22,8 @@
                     if !trait_equal {
                         let difference = hir::attach_db_allow_change(&db, || traits.cache_probe_difference(hir::CacheProbeTraitImpls::for_crate(&db, krate)));
                         eprintln!("[impl-index-difference] visit={visit} indexed={indexed} crate={} {difference}", crate_name(&db, krate));
+                        let locations = hir::attach_db_allow_change(&db, || traits.cache_probe_location_difference(&restored, hir::CacheProbeTraitImpls::for_crate(&db, krate), &db));
+                        eprintln!("[impl-index-locations] visit={visit} indexed={indexed} crate={} {locations}", crate_name(&db, krate));
                     }
                     ensure!(trait_equal, "comparison trait index differs");
                     Ok(())
