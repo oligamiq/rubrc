@@ -29,10 +29,10 @@ fn persisted_inherent_index_invalidates_after_source_change() {
     });
     println!("[inherent-persistence-invalidation] revision_validation=true");
     events.lock().unwrap().clear();
-    let file = restored_core.root_file_id(&restored);
+    let file = restored_core.data(&restored).root_file_id;
     restored.set_file_text(
         file,
-        format!("{source}pub struct Added;\nimpl Added {{ pub fn added(&self) {{}} }}\n"),
+        &format!("{source}pub struct Added;\nimpl Added {{ pub fn added(&self) {{}} }}\n"),
     );
     hir::attach_db(&restored, || {
         let changed = InherentImpls::for_crate(&restored, restored_core);
