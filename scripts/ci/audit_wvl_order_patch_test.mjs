@@ -1,0 +1,4 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{readFile}from'node:fs/promises';import{auditOrderPatch,ORDER_PATCH_SHA}from'./audit_wvl_order_patch.mjs';
+const record={patch:await readFile(new URL('./wvl_deterministic_post_combine.patch',import.meta.url)),base:'77f45543eb976e4e7843e78fcd67bd837acac6bd\n',sha:ORDER_PATCH_SHA+'  wvl-order.patch\n'};
+test('exact committed fix and identical previous phase accepted',()=>assert.equal(auditOrderPatch(record,record).patchSha256,ORDER_PATCH_SHA));
+test('modified patch, different base or false digest rejected',()=>{for(const r of [{...record,patch:Buffer.concat([record.patch,Buffer.from('extra')])},{...record,base:'bad'},{...record,sha:'0'.repeat(64)}])assert.throws(()=>auditOrderPatch(r));assert.throws(()=>auditOrderPatch(record,{...record,base:'bad'}));});

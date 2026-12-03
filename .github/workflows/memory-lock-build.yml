@@ -127,6 +127,18 @@ jobs:
           ref: ${{ inputs.wvl_revision }}
           path: wasi_virt_layer
           persist-credentials: false
+      - name: Apply only deterministic WVL ordering to explicit index candidate
+        if: inputs.impl_index_cache
+        run: |
+          set -euo pipefail
+          test "$(git -C ../wasi_virt_layer rev-parse HEAD)" = 77f45543eb976e4e7843e78fcd67bd837acac6bd
+          test -z "$(git -C ../wasi_virt_layer status --porcelain)"
+          git -C ../wasi_virt_layer apply "$GITHUB_WORKSPACE/rubrc/scripts/ci/wvl_deterministic_post_combine.patch"
+          git -C ../wasi_virt_layer diff --check
+          git -C ../wasi_virt_layer diff > ci-logs/wvl-order.patch
+          sha256sum ci-logs/wvl-order.patch > ci-logs/wvl-order.sha256
+          git -C ../wasi_virt_layer rev-parse HEAD > ci-logs/wvl-order-base.txt
+          node scripts/ci/audit_wvl_order_patch.mjs ci-logs > ci-logs/wvl-order-audit.json
       # Restore only optimizer outputs/proofs, never old build logs or compiler outputs.
       # Each phase recompiles at the same paths; verified content-addressed hits must
       # supply fresh invocation evidence for the unchanged final verifier.
@@ -158,7 +170,10 @@ jobs:
           NODE
       - name: Require identical analyzer patch across candidate phases
         if: inputs.impl_index_cache && inputs.restore_phase != ''
-        run: node scripts/ci/audit_impl_index_patch.mjs ci-logs prior-checkpoint-evidence > ci-logs/impl-index-patch-continuity.json
+        run: |
+          set -euo pipefail
+          node scripts/ci/audit_impl_index_patch.mjs ci-logs prior-checkpoint-evidence > ci-logs/impl-index-patch-continuity.json
+          node scripts/ci/audit_wvl_order_patch.mjs ci-logs prior-checkpoint-evidence > ci-logs/wvl-order-continuity.json
       - name: Configure isolated dependency and verify resolved features
         run: node scripts/ci/wvl_experiment.mjs configure ../wasi_virt_layer "$RUBRC_MEMORY_LOCK_MODE"
       - name: Install pinned WASM tools
