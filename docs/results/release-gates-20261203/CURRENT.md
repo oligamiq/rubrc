@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — Cargo complete, startup still over30s
+## Current handoff — exact candidate profiling active
+
+Recoveryround26: CI47273720686head082c4203 profiles exactarchive47177831619 (no payloadchange). Separate uninstrumentedstartuprepeat + instrumentedsemanticCPUprofile. Onlywatch`bash-b2f8242dc3354040`. [Plan](<INDEX-SEMANTIC-PROFILE-PLAN.md>). Cargo complete for samecandidate;startup30s stillunmet45.07/42.40s.
+
+## Earlier handoff — Cargo complete, startup still over30s
 
 2026-12-04 14:22JST: CI47271816806SUCCESS and independentABBA/fourrunauditPASS. InitialCargo47.02%faster;unchanged18.08%slower (two visits/descriptive). [Comparison result](<INDEX-CARGO-COMPARISON-RESULT.md>). Samecandidate startup45.07/42.40s FAIL30s. Noactivejobs;allwatch/downloadscollected. Nextprofileactualremainingsemanticwarming/activation;anychangedcandidate needsfreshCargo. Goalunfinished.
 
