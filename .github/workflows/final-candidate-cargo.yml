@@ -41,7 +41,8 @@ jobs:
           set -euo pipefail
           [[ "$PREVIEW_RUN" =~ ^[0-9]+$ ]]
           gh api "repos/oligamiq/rubrc/actions/runs/$PREVIEW_RUN" > ci-logs/producer-run.json
-          gh api "repos/oligamiq/rubrc/actions/runs/$PREVIEW_RUN/jobs?per_page=100" > ci-logs/producer-jobs.json
+          attempt=$(node -e 'const r=require("./ci-logs/producer-run.json");if(!Number.isSafeInteger(r.run_attempt)||r.run_attempt<1)process.exit(1);process.stdout.write(String(r.run_attempt))')
+          gh api "repos/oligamiq/rubrc/actions/runs/$PREVIEW_RUN/attempts/$attempt/jobs?per_page=100" > ci-logs/producer-jobs.json
           node --input-type=module <<'JS'
           import {readFileSync,appendFileSync,writeFileSync} from 'node:fs';
           import {auditCargoProducer} from './scripts/ci/audit_cargo_producer.mjs';

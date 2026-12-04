@@ -7,5 +7,9 @@ export function auditCargoProducer(run,jobs,expectedRun){
  const finish=jobs.filter(j=>names.includes(j.name));
  assert.equal(finish.length,1,'exactly one recognized final producer required');
  assert.equal(finish[0].conclusion,'success','producer final build failed');
- return{status:'verified-cargo-producer',sourceSha:run.head_sha,implIndexCache:finish[0].name===names[1],runId:String(run.id)};
+ assert.ok(Number.isSafeInteger(run.run_attempt)&&run.run_attempt>0,'missing producer attempt');
+ assert.equal(finish[0].run_attempt,run.run_attempt,'producer attempt mismatch');
+ assert.equal(String(finish[0].run_id),String(run.id),'finish job belongs to another run');
+ assert.equal(finish[0].head_sha,run.head_sha,'finish job source mismatch');
+ return{status:'verified-cargo-producer',sourceSha:run.head_sha,implIndexCache:finish[0].name===names[1],runId:String(run.id),runAttempt:run.run_attempt};
 }

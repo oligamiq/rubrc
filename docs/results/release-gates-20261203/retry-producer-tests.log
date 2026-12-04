@@ -1,0 +1,14 @@
+✔ accept exact successful old and explicit index candidates (1.146816ms)
+✔ reject stale successful attempt or cross-run job (1.700509ms)
+✔ reject wrong run repo ambiguous unknown or failed producer (1.239212ms)
+✔ CLI verifies bytes, marks trace-only mode and rejects corrupted cache without report (203.699521ms)
+✔ accept exact ten-output prefix and component continuation (2.983079ms)
+✔ reject prefix replacement, missing continuation, changed source and failed finish (5.862756ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 304.877163
