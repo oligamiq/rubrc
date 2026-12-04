@@ -1,0 +1,10 @@
+{
+  "scope": "historical successful candidate resource evidence only; not failed/current run measurements",
+  "samples": 445,
+  "totalMemoryMiB": 15983,
+  "minAvailableMemoryMiB": 108,
+  "maxSwapUsedMiB": 18585,
+  "finalCoreMaxRssKiB": 15561664,
+  "finalCoreElapsed": "40:39.72",
+  "limitation": "RSS peak and host samples are not simultaneous; no arithmetic combining peaks; does not establish runner loss cause or safe cap"
+}
