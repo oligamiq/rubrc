@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — final bytes verified; Cargo comparison running
+## Current handoff — Cargo complete, startup still over30s
+
+2026-12-04 14:22JST: CI47271816806SUCCESS and independentABBA/fourrunauditPASS. InitialCargo47.02%faster;unchanged18.08%slower (two visits/descriptive). [Comparison result](<INDEX-CARGO-COMPARISON-RESULT.md>). Samecandidate startup45.07/42.40s FAIL30s. Noactivejobs;allwatch/downloadscollected. Nextprofileactualremainingsemanticwarming/activation;anychangedcandidate needsfreshCargo. Goalunfinished.
+
+## Earlier handoff — final bytes verified; Cargo comparison running
 
 2026-12-04 14:11JST:12optimizeroutputbytes/234previewfiles/coretransport/metadata/startuphashbindingPASS. Candidate47177831619attempt2 startup45.07/42.40sOVERBUDGET. NewpublicCargoCI47271816806head a7013c37 active;onlywatch`bash-3a37da5586994d05`. [Verification and dispatch](<INDEX-CARGO-DISPATCH-VERIFIED.md>). All downloadscollected;goalunfinished.
 

@@ -1,0 +1,173 @@
+{
+  "scope": "same-host same-harness ABBA initial/unchanged whole-product comparison; edit correctness tested separately; product toolchain versions may differ",
+  "startedAt": "2026-12-04T05:10:50.286Z",
+  "environment": {
+    "platform": "linux",
+    "release": "7.0.0-1018-aws",
+    "cpus": [
+      "Intel(R) Xeon(R) 6975P-C",
+      "Intel(R) Xeon(R) 6975P-C",
+      "Intel(R) Xeon(R) 6975P-C",
+      "Intel(R) Xeon(R) 6975P-C"
+    ],
+    "totalmem": 16464277504,
+    "node": "v24.22.2"
+  },
+  "arms": {
+    "published": "/home/runner/work/rubrc/rubrc/rubrc/public",
+    "candidate": "/home/runner/work/rubrc/rubrc/rubrc/candidate"
+  },
+  "order": [
+    "published",
+    "candidate",
+    "candidate",
+    "published"
+  ],
+  "visits": [
+    {
+      "index": 0,
+      "arm": "published",
+      "dir": "/home/runner/work/rubrc/rubrc/rubrc/ci-logs/cargo-abba/1-published",
+      "code": 0,
+      "signal": null,
+      "audit": {
+        "status": "prefix-pass",
+        "auditedScope": "initial-and-unchanged",
+        "fullSequenceAccepted": false,
+        "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+        "excludedRuns": [],
+        "rows": [
+          {
+            "kind": "initial",
+            "elapsedMs": 5931.3347950000025,
+            "witnessMs": 5913.85500000004,
+            "compiling": true,
+            "sourceSha256": "0d0a6b2ed1d692634058cd0dace8f5986058f2514b9e18ab7d88decd0b7be943"
+          },
+          {
+            "kind": "unchanged",
+            "elapsedMs": 1036.5579350000007,
+            "witnessMs": 1018.4199999999837,
+            "compiling": false,
+            "sourceSha256": "0d0a6b2ed1d692634058cd0dace8f5986058f2514b9e18ab7d88decd0b7be943"
+          }
+        ]
+      },
+      "browser": "Chrome/150.0.7871.24",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "hardwareConcurrencyHint": 4
+    },
+    {
+      "index": 1,
+      "arm": "candidate",
+      "dir": "/home/runner/work/rubrc/rubrc/rubrc/ci-logs/cargo-abba/2-candidate",
+      "code": 0,
+      "signal": null,
+      "audit": {
+        "status": "prefix-pass",
+        "auditedScope": "initial-and-unchanged",
+        "fullSequenceAccepted": false,
+        "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+        "excludedRuns": [],
+        "rows": [
+          {
+            "kind": "initial",
+            "elapsedMs": 2598.602947999996,
+            "witnessMs": 2582.484999999986,
+            "compiling": true,
+            "sourceSha256": "dd8f709778b5d41ea4de6c148835d75160949cada3b83ab70c40e620f0809c8d"
+          },
+          {
+            "kind": "unchanged",
+            "elapsedMs": 1425.5593630000003,
+            "witnessMs": 1407.7249999999767,
+            "compiling": false,
+            "sourceSha256": "dd8f709778b5d41ea4de6c148835d75160949cada3b83ab70c40e620f0809c8d"
+          }
+        ]
+      },
+      "browser": "Chrome/150.0.7871.24",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "hardwareConcurrencyHint": 4
+    },
+    {
+      "index": 2,
+      "arm": "candidate",
+      "dir": "/home/runner/work/rubrc/rubrc/rubrc/ci-logs/cargo-abba/3-candidate",
+      "code": 0,
+      "signal": null,
+      "audit": {
+        "status": "prefix-pass",
+        "auditedScope": "initial-and-unchanged",
+        "fullSequenceAccepted": false,
+        "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+        "excludedRuns": [],
+        "rows": [
+          {
+            "kind": "initial",
+            "elapsedMs": 3616.161325000001,
+            "witnessMs": 3598.4550000000745,
+            "compiling": true,
+            "sourceSha256": "055222edde0c3adc40aca809da9384bcf9b27ea5c7aa6885f89fa29f6e8e28c9"
+          },
+          {
+            "kind": "unchanged",
+            "elapsedMs": 977.831422999996,
+            "witnessMs": 960.6549999999115,
+            "compiling": false,
+            "sourceSha256": "055222edde0c3adc40aca809da9384bcf9b27ea5c7aa6885f89fa29f6e8e28c9"
+          }
+        ]
+      },
+      "browser": "Chrome/150.0.7871.24",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "hardwareConcurrencyHint": 4
+    },
+    {
+      "index": 3,
+      "arm": "published",
+      "dir": "/home/runner/work/rubrc/rubrc/rubrc/ci-logs/cargo-abba/4-published",
+      "code": 0,
+      "signal": null,
+      "audit": {
+        "status": "prefix-pass",
+        "auditedScope": "initial-and-unchanged",
+        "fullSequenceAccepted": false,
+        "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+        "excludedRuns": [],
+        "rows": [
+          {
+            "kind": "initial",
+            "elapsedMs": 5798.125818999999,
+            "witnessMs": 5781.005000000005,
+            "compiling": true,
+            "sourceSha256": "9fc9b20fac39b1d99243e6a171c80ba6f5c863f4036717be46882987557e1ad6"
+          },
+          {
+            "kind": "unchanged",
+            "elapsedMs": 998.7830140000005,
+            "witnessMs": 977.7399999999907,
+            "compiling": false,
+            "sourceSha256": "9fc9b20fac39b1d99243e6a171c80ba6f5c863f4036717be46882987557e1ad6"
+          }
+        ]
+      },
+      "browser": "Chrome/150.0.7871.24",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "hardwareConcurrencyHint": 4
+    }
+  ],
+  "harnessSha256": "3eade802032a5a3a12771999cf8c73e55a9232df1014441934b5a61731ce857f"
+}

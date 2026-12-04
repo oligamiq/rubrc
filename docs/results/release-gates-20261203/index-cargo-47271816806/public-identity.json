@@ -1,0 +1,506 @@
+{
+  "startedAt": "2026-12-04T05:10:39.486Z",
+  "resources": [
+    {
+      "url": "https://rubrc.pages.dev/",
+      "path": "index.html",
+      "sha256": "60567272e916a8ed893bcccf4f0b23e9bbe015d79ce50a9540dd4d35cbaa950c",
+      "bytes": 3867
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/editorResolverService-CCPTekUU.css",
+      "path": "assets/editorResolverService-CCPTekUU.css",
+      "sha256": "7d861bcfc987f7dd2d9b1f049f1bca6bc535db8fef9dee8e4a55f88064494582",
+      "bytes": 10781
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/files-D-i9Sw5U.css",
+      "path": "assets/files-D-i9Sw5U.css",
+      "sha256": "a40fc72624ad574217eb3c92a2cc388635d46223f615198ee629157a02de7a3c",
+      "bytes": 11187
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/index-C6l6F3eg.css",
+      "path": "assets/index-C6l6F3eg.css",
+      "sha256": "a65620878950971bfb64414cbea254ea103a1ea694cf56f2b14a9eb9404283ec",
+      "bytes": 24129
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/standaloneServices-Bm0gmUL-.css",
+      "path": "assets/standaloneServices-Bm0gmUL-.css",
+      "sha256": "5126d3bfeb0eff1b538aa53a380939bb634683969de45580f8a3a58e13563043",
+      "bytes": 48109
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/configuration-Dn3QhQI5.css",
+      "path": "assets/configuration-Dn3QhQI5.css",
+      "sha256": "3d5a140fd55b393996f097bbbdcc9fb7976806b27782aaa8479f66d6f4973699",
+      "bytes": 31908
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/monaco-vscode-extensions-service-override-BXk-Pgkw.css",
+      "path": "assets/monaco-vscode-extensions-service-override-BXk-Pgkw.css",
+      "sha256": "9c8f8284ea4465ad18cee7e97c8de31cac1849efb2af795115bbe1f4512cc5ad",
+      "bytes": 80947
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/rolldown-runtime-CNC7AqOf.js",
+      "path": "assets/rolldown-runtime-CNC7AqOf.js",
+      "sha256": "d4a36920c7bab6ec97d0bdc5d1233622f28fe010198ca32bcdd80c8cb6b64aae",
+      "bytes": 879
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/web-CzrtGP3P.js",
+      "path": "assets/web-CzrtGP3P.js",
+      "sha256": "2cf4f55a02f506c7b99a7c5ddc6f6c250ef3d7700dc921f51363d2dfdd78aff0",
+      "bytes": 17853
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/languageConfiguration-Coi94h8u.js",
+      "path": "assets/languageConfiguration-Coi94h8u.js",
+      "sha256": "d12d06f1937ae0e3fabaab234aaef614d2cbb0ba544b6cd027149d1a9f08869f",
+      "bytes": 2116
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/platformObservableUtils-CfXSq0LN.js",
+      "path": "assets/platformObservableUtils-CfXSq0LN.js",
+      "sha256": "4e9035caae303817eab1986e55c3246763254f50cef31deeb0f401bc2220bf3a",
+      "bytes": 682
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/editorBrowser-De_Hm6W3.js",
+      "path": "assets/editorBrowser-De_Hm6W3.js",
+      "sha256": "693a16c6c051f7d127edf446e8279aee33bd5f41ca96a74ad0defa1c60d3685b",
+      "bytes": 1566
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/tools-DaiceNBk.js",
+      "path": "assets/tools-DaiceNBk.js",
+      "sha256": "4f47889a7ae1c299619540c85a5490e43e701f23c1b296cbd39e33443d6a6910",
+      "bytes": 639
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/filesConfigurationService-D-Oy3wdf.js",
+      "path": "assets/filesConfigurationService-D-Oy3wdf.js",
+      "sha256": "908a9593b03f3d27e098d44df95a37b05b0586544c03448f113f8986f7cb5946",
+      "bytes": 50471
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/index-CngPy3NA.js",
+      "path": "assets/index-CngPy3NA.js",
+      "sha256": "8f5abd14585292f82605c918f518d2cd06897827b6d23b1cd9b186452744bbde",
+      "bytes": 205558
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/languageStatusService.service-wypuo7W8.js",
+      "path": "assets/languageStatusService.service-wypuo7W8.js",
+      "sha256": "0edc406a20975e6fbd49a61ecb7ae350bf66f805074afa6ffcc1e9e06ff854cf",
+      "bytes": 3276
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/extensionManagement.service-zWtwP8Z4.js",
+      "path": "assets/extensionManagement.service-zWtwP8Z4.js",
+      "sha256": "ff562990929312692c2abbb9410e5d5d09cf7682e3b44d397fc537d73ad673e7",
+      "bytes": 357
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/preload-helper-kj0qgpxa.js",
+      "path": "assets/preload-helper-kj0qgpxa.js",
+      "sha256": "bcfc372aa247dbcd8fb62056b71014f44fa2f99389f1ce3e7404ed97ceca57af",
+      "bytes": 1354
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/monaco-vscode-files-service-override-Ck8bihTm.js",
+      "path": "assets/monaco-vscode-files-service-override-Ck8bihTm.js",
+      "sha256": "417f3de3e7256a9d28e4c0e1489f16e34bd45a610b61dd2bccd3331a20f8fd41",
+      "bytes": 174368
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/jsonErrorMessages-D08s27Z0.js",
+      "path": "assets/jsonErrorMessages-D08s27Z0.js",
+      "sha256": "ad3c5c57c0502d4617c2011c4d2493da0a67121fab62a97e6ea0cb2f212d209d",
+      "bytes": 754
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/extensions-CAvb1ZLb.js",
+      "path": "assets/extensions-CAvb1ZLb.js",
+      "sha256": "4d7f60245a3da3aa9282638aaa2eb48654c71fe971113403c5043e33606469d9",
+      "bytes": 62883
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/environmentService.service-Dt6NjhBg.js",
+      "path": "assets/environmentService.service-Dt6NjhBg.js",
+      "sha256": "c74637469d8d78efb8f5c7f27ec8c321fae19b88c471f2e3be4dbbd2865a1da6",
+      "bytes": 1907
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/extensionFeatures-Bh9KRqwr.js",
+      "path": "assets/extensionFeatures-Bh9KRqwr.js",
+      "sha256": "e411f559954625eb6f647ae578d9096ca27017965ce7ce6769a8066fb3bd327e",
+      "bytes": 18188
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/webWorkerDescriptor-IpM6EHym.js",
+      "path": "assets/webWorkerDescriptor-IpM6EHym.js",
+      "sha256": "374a622a0609af66f13cbf9e81bb7421f77865b61196ffdb8ff3d8a8a56f2bd3",
+      "bytes": 226
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/languageService-DdkAh4j9.js",
+      "path": "assets/languageService-DdkAh4j9.js",
+      "sha256": "ce77fa3d75184497a87aa828b3d7feb8ccd88f47849d56daf8cc3247bd752e48",
+      "bytes": 6580
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/editorResolverService-DwK1216g.js",
+      "path": "assets/editorResolverService-DwK1216g.js",
+      "sha256": "c182140dbf1ef8346bddb30e88dba439eb914c3b0531e9e67f9629ab1c0c5f59",
+      "bytes": 892409
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/textEditorService.service-CZ7huEb9.js",
+      "path": "assets/textEditorService.service-CZ7huEb9.js",
+      "sha256": "8aaa682241a9605ce2f288402255ba858cc21666b995c836fbc14dc9e48e6fe9",
+      "bytes": 2741
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/hostColorSchemeService.service-CHpcN9jU.js",
+      "path": "assets/hostColorSchemeService.service-CHpcN9jU.js",
+      "sha256": "a62b12e73e0c9c4a25a33b10750f20de713ed544a273b183f076fc8d351667ba",
+      "bytes": 237
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/textMateTokenizationFeature.service-DffIEu_Y.js",
+      "path": "assets/textMateTokenizationFeature.service-DffIEu_Y.js",
+      "sha256": "95d481b6d7d8445e4867029fd5629545f428742a470716282e383a69e0a1250d",
+      "bytes": 193
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/webview-C2C_D4mV.js",
+      "path": "assets/webview-C2C_D4mV.js",
+      "sha256": "fad055b839bb21dbd17c4e66f967d6e8437661ae7b333be258ea4423618dc940",
+      "bytes": 236735
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/files-Dx2V3grl.js",
+      "path": "assets/files-Dx2V3grl.js",
+      "sha256": "8befb6be6116fb0db152c27f2d193c2ef11083a9589dadcc077010675f5d4c07",
+      "bytes": 75946
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/semanticTokensConfig-a9c3J34T.js",
+      "path": "assets/semanticTokensConfig-a9c3J34T.js",
+      "sha256": "f9eeef2dabdde3e615c15863446e9552fa3fa4c1cb2ce9db231e7b25599a0d20",
+      "bytes": 227
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/workbenchThemeService.service-n2n8cerQ.js",
+      "path": "assets/workbenchThemeService.service-n2n8cerQ.js",
+      "sha256": "bdbd15dc284f60a10a6fe49f92eca41ee918048f028212c4f91a0b90f2e50e58",
+      "bytes": 112
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/monaco-CfR50jnB.js",
+      "path": "assets/monaco-CfR50jnB.js",
+      "sha256": "17681f29f450ce876a59f2a4af01bf93083dc131201a8fd641e98049889829f6",
+      "bytes": 6362
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/configuration.service-BtDWlyWF.js",
+      "path": "assets/configuration.service-BtDWlyWF.js",
+      "sha256": "6f85b2825c597e02b1938e05f69e46455291eecb338d0f0f4b88e01d7bb8805f",
+      "bytes": 731743
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/monaco-vscode-theme-defaults-default-extension-e22RwyWe.js",
+      "path": "assets/monaco-vscode-theme-defaults-default-extension-e22RwyWe.js",
+      "sha256": "8981f4ec99cc7efec233cf96dc489a0c08f8161c2d7da34020d2f0376b3c06ce",
+      "bytes": 26359
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/standaloneServices-CRFbKdNm.js",
+      "path": "assets/standaloneServices-CRFbKdNm.js",
+      "sha256": "f4276f0a312b5760412f0056bde1ccf84d03c88d363238e19ae9029944f80e15",
+      "bytes": 1927585
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/extension.api-CtQybf-F.js",
+      "path": "assets/extension.api-CtQybf-F.js",
+      "sha256": "6fb6378b1c61a3aed374912fedc62d3626b75ce3ac41bebba5cd0303d0890faa",
+      "bytes": 671245
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/monaco-vscode-extensions-service-override-evE8n2ko.js",
+      "path": "assets/monaco-vscode-extensions-service-override-evE8n2ko.js",
+      "sha256": "10c65b43ba5a2ff084f113ec7424093af7b0eca509a19150161df41299705c4d",
+      "bytes": 2248938
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/monaco-vscode-textmate-service-override-2aWsC1O6.css",
+      "path": "assets/monaco-vscode-textmate-service-override-2aWsC1O6.css",
+      "sha256": "df19c10d61614c679779ba74190f2165002d5022e1a06941b2985409a4f595d6",
+      "bytes": 1093
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/monaco-vscode-textmate-service-override-BYxKoQBy.js",
+      "path": "assets/monaco-vscode-textmate-service-override-BYxKoQBy.js",
+      "sha256": "9420776ad28495127aacbb1d50beb25b6dd648b11c554adf60512c40d1876af1",
+      "bytes": 45597
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/tokenClassificationRegistry-CO4CTcDJ.js",
+      "path": "assets/tokenClassificationRegistry-CO4CTcDJ.js",
+      "sha256": "657eb3fdc300e35831e1da3c28974270a38780795095037cf779cc08978b10b0",
+      "bytes": 11149
+    },
+    {
+      "url": "https://rubrc.pages.dev/favicon.png",
+      "path": "favicon.png",
+      "sha256": "6073e05b5dbfe98c9ed8e4a39d4aa4490e900923c11280baea79e06c145f9a9e",
+      "bytes": 169981
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/monaco-vscode-theme-service-override-LImk_yEy.js",
+      "path": "assets/monaco-vscode-theme-service-override-LImk_yEy.js",
+      "sha256": "4470a7913992d6e0716f35177c1f6f6eb1c648bad8a010e0641415455c74998e",
+      "bytes": 111478
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/monaco-vscode-languages-service-override-ksi-rATV.js",
+      "path": "assets/monaco-vscode-languages-service-override-ksi-rATV.js",
+      "sha256": "4aad4cea7d9fcc511d34bbed894ee823967e502185a0ba93f36407e8152988e3",
+      "bytes": 19912
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/monaco-vscode-editor-service-override-CMw84LzT.js",
+      "path": "assets/monaco-vscode-editor-service-override-CMw84LzT.js",
+      "sha256": "136eb1a17a53ff2926b1efd9f4f807592978fbd1e63deada7bfa5041e160db42",
+      "bytes": 3530
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/fileCommands-BWjklncq.css",
+      "path": "assets/fileCommands-BWjklncq.css",
+      "sha256": "8ec847a2dec72a292729e4e74229735855f210965c04fd2d5a4efed0bafee821",
+      "bytes": 55
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/editor-81vXoBPU.js",
+      "path": "assets/editor-81vXoBPU.js",
+      "sha256": "c8e832e69922cc62dfb6d6f6ea1d312e261811d4a84561e5da93dae67f270497",
+      "bytes": 13274
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/fileCommands._save-Cr-Xhyay.js",
+      "path": "assets/fileCommands._save-Cr-Xhyay.js",
+      "sha256": "72bb9c3cc851b884c9bb1f24693991fb5589108fb2512f14d4c4dfa8d49715be",
+      "bytes": 70293
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/monaco-vscode-extensions-service-override-DkFbQWGf.js",
+      "path": "assets/monaco-vscode-extensions-service-override-DkFbQWGf.js",
+      "sha256": "c5b8b68d8b701edc6628987a6e3710f2b41cd1c9ed242948df82c6735aee03e1",
+      "bytes": 141
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/light_modern-2Q9DJYhB.json",
+      "path": "assets/light_modern-2Q9DJYhB.json",
+      "sha256": "177f7067a89011797e770945b6ced0db7e744ed6cfba4fc448a1906a0130f2bf",
+      "bytes": 5476
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/monaco-vscode-theme-defaults-default-extension-Cc7Q0Yj9.js",
+      "path": "assets/monaco-vscode-theme-defaults-default-extension-Cc7Q0Yj9.js",
+      "sha256": "e0f38d799a01ab9a0e5abc4fa983d5a021fa4863e06e8bc28209dd01a3be1691",
+      "bytes": 104
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/light_vs-DwwM7VRG.json",
+      "path": "assets/light_vs-DwwM7VRG.json",
+      "sha256": "6970360c40edfd5effa360efe914d91b16b452dce6f28b1128c718dea5165f6d",
+      "bytes": 7014
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/App-B5GW2Kcv.css",
+      "path": "assets/App-B5GW2Kcv.css",
+      "sha256": "e1443c8ea117ff0c2c13724cfb152bdd14aa897bed9131e5e947a8df68ac1387",
+      "bytes": 2695
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/dist-DNN2O_ON.js",
+      "path": "assets/dist-DNN2O_ON.js",
+      "sha256": "2fb691f24d149d14d5ea1354bb94527e8475e09142bbb1137881795b9b7740ef",
+      "bytes": 4144
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/compile_and_run-D343a3IQ.js",
+      "path": "assets/compile_and_run-D343a3IQ.js",
+      "sha256": "baeb56206f888a56cb46390b5b4b1ea720224fd47fb04ae44034ba090e1d65b5",
+      "bytes": 629
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/App-fTdpCUsO.js",
+      "path": "assets/App-fTdpCUsO.js",
+      "sha256": "8b0bdf0c23da3643b7e1bd884b5168a3faea8557fc85687a10dc5b6032478566",
+      "bytes": 686782
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/ctx-CEh2WCKM.js",
+      "path": "assets/ctx-CEh2WCKM.js",
+      "sha256": "538826eaa78539e260aa2e251fa71a76a0dc803ab5159620863042ea4db5c852",
+      "bytes": 1333
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/worker-YirIfv8g.js",
+      "path": "assets/worker-YirIfv8g.js",
+      "sha256": "5baee9cb11b80a5cbd4443851af34d2ecf06760e92d2aa64ccc7427b81d2cf3d",
+      "bytes": 81
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/cmd_parser-CWPYsLxR.js",
+      "path": "assets/cmd_parser-CWPYsLxR.js",
+      "sha256": "16b0adb72d3a7a767c7084d6328cdd9ffdfe83d497bf597534317be152790c1f",
+      "bytes": 267
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/monaco_worker-Dlkt8hF9.js",
+      "path": "assets/monaco_worker-Dlkt8hF9.js",
+      "sha256": "dad81ba2961aa94f596748bf62354f71aab80409f1787b5ced58ba732b5341c5",
+      "bytes": 423
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/compile_and_run-8wCf9J0K.js",
+      "path": "assets/compile_and_run-8wCf9J0K.js",
+      "sha256": "24373d9d97ff87e56927fa7ce1c265a2fd4c598635552dc3f64b74fd52b41849",
+      "bytes": 85
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/dist-vkL2kBfE.css",
+      "path": "assets/dist-vkL2kBfE.css",
+      "sha256": "9e6f1e8b942ab9f2fe72faad5ab16e5f90f0cfff0530c0c88021714526f3f2fc",
+      "bytes": 60054
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/editor-C_MIXMFK.css",
+      "path": "assets/editor-C_MIXMFK.css",
+      "sha256": "aecc14b33b6faadc1de153e28f502f560c8c6a1cc5df5b27f76165d0ce74f8f8",
+      "bytes": 65174
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/monaco.contribution-Cbkh83MR.js",
+      "path": "assets/monaco.contribution-Cbkh83MR.js",
+      "sha256": "bd238c172cb5e12f20475e081f8c3203f8cbaf8f5adb1aeadf9045d4e7a19aa1",
+      "bytes": 5028
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/dist-C0-g2n8h.js",
+      "path": "assets/dist-C0-g2n8h.js",
+      "sha256": "35dd12d66c8d0bdc4f258143baa0eb1bf3d72c134dc14fd671149757c2a909fa",
+      "bytes": 934195
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/worker-DeMJtd9P.js",
+      "path": "assets/worker-DeMJtd9P.js",
+      "sha256": "6b33ff0e6006248608d6ebb09b9c0f7947c8633659db7178da2fec5774c6df91",
+      "bytes": 11580
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/editor.api-D26iW1m9.js",
+      "path": "assets/editor.api-D26iW1m9.js",
+      "sha256": "ce563ac1fe567b10cfa401e1f1d020b66b470867ff56b2308f8b2289b87fbbff",
+      "bytes": 2258069
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/util_cmd-Bxy799I_.js",
+      "path": "assets/util_cmd-Bxy799I_.js",
+      "sha256": "23aed11e89b84d3c02eae295f0974450281bf33e97cb29ba93b010989f90e144",
+      "bytes": 247991
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/rolldown-runtime-Bh1tDfsg.js",
+      "path": "assets/rolldown-runtime-Bh1tDfsg.js",
+      "sha256": "1b13387cb23dc39bf70e31677c21f6db5cad3377b96f286b6ee444496e5bfea7",
+      "bytes": 567
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/vfs.core-G3YEEGQv.wasm.br.json",
+      "path": "assets/vfs.core-G3YEEGQv.wasm.br.json",
+      "sha256": "79601df16b33acce2524de4c5f977c5683ee58e8f68d407d1f1df0d3b680b9db",
+      "bytes": 421
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/brotli_dec_wasm_bg-Dn-Szc7i.wasm?wasm",
+      "path": "assets/brotli_dec_wasm_bg-Dn-Szc7i.wasm",
+      "sha256": "7cb4663fd0b11185b88177d0b3b3048136572faf49e81c4c78dccafe37bb68d7",
+      "bytes": 206243
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/rust-DdL9SqIa.js",
+      "path": "assets/rust-DdL9SqIa.js",
+      "sha256": "306a2b66455042750a665f7329a1c5feb4a33b408dec0e54802755dae2963b87",
+      "bytes": 3661
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/editor.worker-SaMjm6gF.js",
+      "path": "assets/editor.worker-SaMjm6gF.js",
+      "sha256": "5ef00a4603f9ecefb5c1251d4cf2cb7257d24a8a3372d2ce5518da95c0d235eb",
+      "bytes": 366895
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/codicon-DWH9l-dS.ttf",
+      "path": "assets/codicon-DWH9l-dS.ttf",
+      "sha256": "e632fa86236488334a77a5f5ec172448e23a0b1a39f4924b688cca07877da837",
+      "bytes": 79844
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/vfs.core-G3YEEGQv.wasm.br.part-000",
+      "path": "assets/vfs.core-G3YEEGQv.wasm.br.part-000",
+      "sha256": "412199fe0fc9bc1b52662f5b0e0a97ff1a1e0098a45d5e6091adfb77887860af",
+      "bytes": 25165824
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/vfs.core-G3YEEGQv.wasm.br.part-001",
+      "path": "assets/vfs.core-G3YEEGQv.wasm.br.part-001",
+      "sha256": "95800c02db86a8a153905f89f526467a728dd3bbb50ce458e6f99676bbd009e8",
+      "bytes": 25165824
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/vfs.core-G3YEEGQv.wasm.br.part-002",
+      "path": "assets/vfs.core-G3YEEGQv.wasm.br.part-002",
+      "sha256": "432f9734ea08d310acd8b839ab395b4ea21ecfa8f9426e9328565fcf70e8471c",
+      "bytes": 5583525
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/worker_background_worker-tkArdhGo.js",
+      "path": "assets/worker_background_worker-tkArdhGo.js",
+      "sha256": "c9e5133b1fb083d7e926cff97b923aaadd24c0d94b45c0cb06f281aff84a76b7",
+      "bytes": 14894
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/thread_spawn-BnDZP8uk.js",
+      "path": "assets/thread_spawn-BnDZP8uk.js",
+      "sha256": "3ce94fa79393eb9a4092ea9e05de8f58b31eb650b7f7085980e0c28d3c65bef3",
+      "bytes": 229312
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/brotli_stream-B-D-GM6e.js",
+      "path": "assets/brotli_stream-B-D-GM6e.js",
+      "sha256": "35a4c977bd51a92983ba7c3cb553d7b94ba70af9db754d32709831002c25b49e",
+      "bytes": 8373
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/parse_tar-C0P0ZEBY.js",
+      "path": "assets/parse_tar-C0P0ZEBY.js",
+      "sha256": "aa16ff0ac1448f5bf5d0fc9879db50b0aa94eb9681b0b5cd0d28a67c98d3dfcc",
+      "bytes": 1355
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/child_process_worker-C-J0gSOq.js",
+      "path": "assets/child_process_worker-C-J0gSOq.js",
+      "sha256": "9e38514a1e0fa4615f109e943f43c62d72d823fdd1ad8f876abcc8652664730f",
+      "bytes": 73811
+    }
+  ],
+  "scope": "exact recorded published resources, no rewriting; external sysroots remain external",
+  "status": "restored",
+  "finishedAt": "2026-12-04T05:10:43.343Z"
+}
