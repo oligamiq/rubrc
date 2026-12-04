@@ -1,0 +1,9 @@
+# Exact hot-path disassembly: recursive body with substantial lock instrumentation
+
+Recoveryround30. Extracted functions192118/198819/198941/198987 from SHA68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0 using extract_wasm_functions.py then wasm-tools print. Original body offsets recorded active-function-identity.json. Fullcore has onlyproducers/target_features customsections, NOname section. Consequently Rust/Salsa functionname NOT identified; no crosscore symbolicguess accepted.
+
+active-functions.wat diagnosticNONEXECUTABLE excerpt155270lines. active-static-sites.json records staticcounts. Recursive198941:134488WATlines,3414directhelper541calls,3359counterdecrement sites,22directselfcalls. Otherselectedbodiesalsohelper-heavy. Helper541 read directly in wait-functions.wat: atomicload at1121956, negative-statewait32, low30bit saturation guard, CAS increment. Counterdecrements/conditionalnotify correspond shared-memory reader protocol. High staticdensity is evidence of instrumentation, NOT dynamiccost, contention, or justification to disable locks. Current scalarbatch64 leaves numeroussegments.
+
+No productchanges/no timingclaims. Next inspect safe WVL lock-region batching experiments and existing correctness gates, or symbol-preserving samepipeline map; actual functionnames unavailable in releasecore. Avoid anotherfull8hourbuilduntil bounded safety/cost evidence. Goal30s unmet (samecandidate35.31/34.80repeat,45.07/42.40prior), Cargo already compared47%initialgain/18%unchangedregression. Noactivejobs.
+
+Commands: python3 scripts/ci/extract_wasm_functions.py target/release-gates-20261203/index-profile-core.wasm target/release-gates-20261203/index-profile-active.wasm 198941 198987 198819 192118; wasm-tools print ... -o target/release-gates-20261203/index-profile-active.wat. Generated selectedbodyexcerpt plusstaticregexcounts. All commands succeeded. No executable preview mutated.

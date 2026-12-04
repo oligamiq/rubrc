@@ -1,0 +1,39 @@
+{
+  "scope": "static disassembly counts; NOT dynamic call counts, CPU time, or contention proof",
+  "sourceSha256": "68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0",
+  "nameSectionPresent": false,
+  "rows": [
+    {
+      "functionIndex": 192118,
+      "watLines": 3070,
+      "lockHelper541StaticCalls": 89,
+      "releaseCounterStaticSites": 89,
+      "recursiveSelfStaticCalls": 0,
+      "allDirectStaticCalls": 122
+    },
+    {
+      "functionIndex": 198819,
+      "watLines": 12442,
+      "lockHelper541StaticCalls": 213,
+      "releaseCounterStaticSites": 212,
+      "recursiveSelfStaticCalls": 0,
+      "allDirectStaticCalls": 278
+    },
+    {
+      "functionIndex": 198941,
+      "watLines": 134488,
+      "lockHelper541StaticCalls": 3414,
+      "releaseCounterStaticSites": 3359,
+      "recursiveSelfStaticCalls": 22,
+      "allDirectStaticCalls": 5885
+    },
+    {
+      "functionIndex": 198987,
+      "watLines": 5269,
+      "lockHelper541StaticCalls": 137,
+      "releaseCounterStaticSites": 134,
+      "recursiveSelfStaticCalls": 0,
+      "allDirectStaticCalls": 246
+    }
+  ]
+}
