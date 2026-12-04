@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — final runner lost, 2026-12-04 09:27 JST
+## Current handoff — final retry attempt2, 2026-12-04 10:48 JST
+
+Failed-only retry dispatched once, same run47177831619/source571125a3. Finish job144751482113 active; no seed/lower/component rebuild active. Resource settings inspected, root cause still unproven. Only watcher `bash-c3e3afb601634ae5`. [Retry evidence](<FINISH-RETRY-ATTEMPT2.md>) and [dispatch audit](<finish-retry-attempt2-audit.json>). First failure retained. No performance results; goal unfinished.
+
+## Earlier handoff — final runner lost, 2026-12-04 09:27 JST
 
 Run47177831619 FAILED finish: GitHub annotation reports hosted runner communication loss, root cause unproven. No final artifacts; job logs HTTP404. Watcher collected exit1; no known active jobs. Verified seed/lower/component retained. [Failure evidence and recovery](<FINISH-RUNNER-LOSS-47177831619.md>). Goal unmet, no retry dispatched; inspect resources then consider failed-job-only retry at same source/checkpoint. Automatic rounds reached cap.
 

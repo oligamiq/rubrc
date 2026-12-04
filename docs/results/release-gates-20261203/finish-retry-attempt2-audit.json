@@ -1,0 +1,16 @@
+{
+  "status": "verified-retry-dispatch",
+  "runId": 47177831619,
+  "attempt": 2,
+  "source": "571125a3b4e32d815b134424a4ac7435ac9b6386",
+  "active": [
+    {
+      "conclusion": null,
+      "id": 144751482113,
+      "name": "impl-index-startup-candidate / finish / build",
+      "run_attempt": 2,
+      "status": "in_progress"
+    }
+  ],
+  "scope": "dispatch only; not recovered build or performance"
+}
