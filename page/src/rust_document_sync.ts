@@ -36,10 +36,15 @@ export class RustDocumentSync {
   private readonly didOpenInFlight = new Map<string, Promise<void>>();
   private readonly strictDidOpen = new Set<string>();
   private disposed = false;
+  private readonly openAbort = new AbortController();
+  private readonly beforeDidOpen?: (signal: AbortSignal) => Promise<void>;
+  private readonly deferredOpenVersions = new Map<string, number>();
 
   constructor(
     private readonly write: VfsWriter,
     options: {
+      // Explicit opt-in; normal document synchronization remains unchanged.
+      beforeDidOpen?: (signal: AbortSignal) => Promise<void>;
       debounceMs?: number;
       scheduler?: TimerScheduler;
       logger?: (message: string, error: unknown) => void;
@@ -47,6 +52,7 @@ export class RustDocumentSync {
       onDocumentChanged?: (version: number) => void;
     } = {},
   ) {
+    this.beforeDidOpen = options.beforeDidOpen;
     this.debounceMs = options.debounceMs ?? 300;
     this.scheduler = options.scheduler ?? defaultScheduler;
     this.logger = options.logger ??
@@ -56,12 +62,26 @@ export class RustDocumentSync {
     this.middleware = {
       didOpen: (document, next) => {
         const uri = document.uri.toString();
-        const snapshot = this.snapshot(document);
+        const snapshot = this.beforeDidOpen ? undefined : this.snapshot(document);
         const strictVfs = this.strictDidOpen.delete(uri);
         let didOpen: Promise<void>;
         didOpen = (async () => {
           try {
-            if (snapshot) await this.queueWrite(snapshot, strictVfs);
+            if (this.beforeDidOpen) {
+              await this.beforeDidOpen(this.openAbort.signal);
+              // TextDocument is live: retry the strict mirror if edits arrive
+              // while writing, then synchronously enqueue the matching version.
+              for (;;) {
+                this.openAbort.signal.throwIfAborted();
+                const version = document.version;
+                const latest = this.snapshot(document);
+                if (latest) await this.queueWrite(latest, true);
+                this.openAbort.signal.throwIfAborted();
+                if (version !== document.version) continue;
+                this.deferredOpenVersions.set(uri, version);
+                break;
+              }
+            } else if (snapshot) await this.queueWrite(snapshot, strictVfs);
             await next(document);
             this.onDidOpenComplete?.(uri);
           } catch (error) {
@@ -79,6 +99,13 @@ export class RustDocumentSync {
       },
       didChange: async (event, next) => {
         const snapshot = this.snapshot(event.document);
+        const version = event.document.version;
+        if (this.beforeDidOpen && snapshot && this.didOpenInFlight.has(snapshot.uri)) {
+          this.onDocumentChanged?.(version);
+          await this.didOpenInFlight.get(snapshot.uri);
+          this.openAbort.signal.throwIfAborted();
+          if (version <= (this.deferredOpenVersions.get(snapshot.uri) ?? -1)) return;
+        }
         if (snapshot) {
           this.onDocumentChanged?.(event.document.version);
           this.schedule(snapshot);
@@ -168,6 +195,8 @@ export class RustDocumentSync {
     if (this.disposed) return;
     this.disposed = true;
     const disposalError = new Error("Rust document sync is disposed");
+    this.openAbort.abort(disposalError);
+    this.deferredOpenVersions.clear();
     this.rejectWaiters(disposalError);
     this.strictDidOpen.clear();
     await this.flush().catch(() => {});
@@ -182,6 +211,8 @@ export class RustDocumentSync {
   ): void {
     if (this.disposed) return;
     this.disposed = true;
+    this.openAbort.abort(reason);
+    this.deferredOpenVersions.clear();
     for (const snapshot of this.pending.values()) {
       this.scheduler.clear(snapshot.handle);
     }
