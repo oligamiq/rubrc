@@ -120,8 +120,14 @@ jobs:
     uses: ./.github/workflows/graph-poll-diagnostic.yml
     with:
       provider_gate: true
+  index-protocol-trace-diagnostic:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'protocol-trace-diagnostic' && inputs.preview_run == '47177831619'
+    uses: ./.github/workflows/optimized-semantic-profile.yml
+    with:
+      protocol_trace: true
+      preview_run: ${{ inputs.preview_run }}
   protocol-trace-diagnostic:
-    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'protocol-trace-diagnostic'
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'protocol-trace-diagnostic' && inputs.preview_run != '47177831619'
     uses: ./.github/workflows/graph-poll-diagnostic.yml
     with:
       protocol_trace: true

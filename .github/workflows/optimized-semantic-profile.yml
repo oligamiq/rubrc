@@ -2,6 +2,9 @@ name: Exact optimized candidate semantic CPU diagnostic
 on:
   workflow_call:
     inputs:
+      protocol_trace:
+        type: boolean
+        default: false
       preview_run:
         type: string
         default: '46986660946'
@@ -65,8 +68,22 @@ jobs:
         working-directory: rubrc
         run: node scripts/ci/measure_startup_diagnostic.mjs candidate ci-logs/startup
       - name: Profile semantic phase in separate browser without timing acceptance
+        if: ${{ !inputs.protocol_trace }}
         working-directory: rubrc
         run: node scripts/ci/profile_semantic_startup.mjs candidate ci-logs/profile
+      - name: Capture exact candidate bounded protocol metadata
+        if: inputs.protocol_trace
+        working-directory: rubrc
+        env:
+          RUBRC_PROTOCOL_TRACE_CAPTURE: '1'
+        run: |
+          set -euo pipefail
+          [[ '${{ inputs.preview_run }}' == '47177831619' ]]
+          node --test scripts/ci/startup_protocol_trace_test.mjs
+          node scripts/ci/prepare_protocol_trace_diagnostic.mjs candidate traced index-candidate
+          node --check traced/assets/index-BL5Yd9ff.js
+          cp traced/__protocol_trace_diagnostic.json ci-logs/intervention.json
+          node scripts/ci/measure_startup_diagnostic.mjs traced ci-logs/protocol-trace
       - uses: actions/upload-artifact@v4
         if: always()
         with:
