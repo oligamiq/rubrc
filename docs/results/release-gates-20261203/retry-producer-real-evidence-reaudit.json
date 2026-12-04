@@ -1,0 +1,10 @@
+{
+  "scope": "historical real producer API compatibility only; not new candidate success",
+  "audit": {
+    "status": "verified-cargo-producer",
+    "sourceSha": "ddd0be33af6d92edc8b8a4b4d3d68912138788a5",
+    "implIndexCache": false,
+    "runId": "46986660946",
+    "runAttempt": 1
+  }
+}
