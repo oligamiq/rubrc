@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — exact candidate profiling active
+## Current handoff — exact profile complete; repeated startup still over30s
+
+Round28: CI47273720686SUCCESS. Uninstrumentedcold35.31s/reload34.80s vs prior45.07/42.40 on SAMEpayload, variationnotcodegain. Profileerrors[]; dominant sampled waits263/317/541/654/1224 containatomicwait; not CPUhotspinproof. Analyzeactiveworker8next. [Result](<INDEX-PROFILE-RESULT.md>). Noactivejobs/allcollected;goalunfinished.
+
+## Earlier handoff — exact candidate profiling active
 
 Recoveryround26: CI47273720686head082c4203 profiles exactarchive47177831619 (no payloadchange). Separate uninstrumentedstartuprepeat + instrumentedsemanticCPUprofile. Onlywatch`bash-b2f8242dc3354040`. [Plan](<INDEX-SEMANTIC-PROFILE-PLAN.md>). Cargo complete for samecandidate;startup30s stillunmet45.07/42.40s.
 

@@ -1,0 +1,9 @@
+# Exact candidate profile complete: timing variation and sampled blocked waits
+
+2026-12-04 14:48JST recoveryround28. CI47273720686SUCCESS head082c4203. Downloaded index-profile-47273720686, alljobscollected (watchbash-b2f8242dc3354040/downloadbash-d5509a9f04a7464f). Strict actual startup audit on separate uninstrumented visit: cold35311.628287ms/reload34798.348411ms, stillOVER30. Samearchive/payload as preceding45.07/42.40 run. Thus substantial runner/run variation; do not claim code improvement or discard slower measurements.
+
+Profile statuscomplete/errors[], semantic-warming20984.095ms→ready31843.770ms (10.86s instrumented, NOT acceptance). 23targets sampled; worker8 diverseanalysisframes, worker15 some activity; many other workers sit onwasm263/317/541/654/1224. DoNOTsumworkerframeweights as CPUtime.
+
+Decoded exactcandidate coreSHA68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0 via NodebuiltinBrotli (Pythonbrotli unavailableexit1; no dependencyinstall). Extracted nonexecutable diagnostic5functionslice using scripts/ci/extract_wasm_functions.py, wasm-tools print success. Eachselectedfunction contains memory.atomic.wait32;1224 is exported__vfs_atomic_wait32. Fullblockedframe may retain sampled PC while sleeping, not provenCPUhotspin. Saved wait-function-identity.json and exact selected wait-functions.wat. Sourcefullcore target/release-gates-20261203/index-profile-core.wasm; slicewasm/wat adjacent index-profile-waits.* neverexecute.
+
+Repro: summarize_semantic_profile.mjs PROFILE_DIR produced summary-v2.json/frame-summary.log; independent-summary.json has lateststartupgate+topframes. Next analyze worker8 callpaths/activeframes and startup protocol to identify remainingexpensivequeries; wait-frameweights alone not prooflockbottleneck. Prior Cargo initial47%gain/unchanged18%regression remainsvalidsamecandidate, startup30s stillunmet. Noactivejobs.

@@ -1,0 +1,10 @@
+{
+  "status": "verified-packaged-metadata",
+  "sourceSha": "571125a3b4e32d815b134424a4ac7435ac9b6386",
+  "wvlRevision": "77f45543eb976e4e7843e78fcd67bd837acac6bd",
+  "analyzerSha": "07e8d30e340e504655ebace245a8df17f7f91fbf",
+  "optimizationEvidenceSha256": "c075115f81f34f0820c33c950ccbe8748757e7f143220273558ced472d9febde",
+  "batchingEvidenceSha256": "eacee4c20b1d41ea503bd448aaa41629fb3266ca7fbba088114d2389afa4602b",
+  "scope": "packaged metadata bound to producer source and bundled evidence; NOT raw compiler proof, coherent cache validation, startup, Cargo or release acceptance",
+  "releaseAcceptance": false
+}

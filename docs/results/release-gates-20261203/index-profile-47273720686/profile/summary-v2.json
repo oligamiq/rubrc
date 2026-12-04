@@ -1,0 +1,1549 @@
+{
+  "scope": "CDP sampling attribution, not CPU utilization; blocking Wasm waits may retain sampled frames",
+  "elapsedMs": 10859.675000000017,
+  "errors": [],
+  "workers": [
+    {
+      "id": 0,
+      "url": "http://127.0.0.1:42023/",
+      "samples": 872,
+      "sampledMicroseconds": 11389031,
+      "distinctFrames": 13,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 7583986,
+          "samples": 717,
+          "nodeIds": [
+            3
+          ],
+          "sampleWeightFraction": 0.6659026566878253
+        },
+        {
+          "functionName": "(program)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 3325073,
+          "samples": 106,
+          "nodeIds": [
+            2
+          ],
+          "sampleWeightFraction": 0.2919539862522106
+        },
+        {
+          "functionName": "(garbage collector)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 438030,
+          "samples": 39,
+          "nodeIds": [
+            4
+          ],
+          "sampleWeightFraction": 0.03846069081733117
+        },
+        {
+          "functionName": "postMessage",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 11510,
+          "samples": 1,
+          "nodeIds": [
+            13
+          ],
+          "sampleWeightFraction": 0.0010106215357566417
+        },
+        {
+          "functionName": "LT",
+          "scriptId": "10",
+          "url": "http://127.0.0.1:42023/assets/standaloneServices-Cjm5ivqq.js",
+          "lineNumber": 46,
+          "columnNumber": 63616,
+          "microseconds": 9901,
+          "samples": 1,
+          "nodeIds": [
+            10
+          ],
+          "sampleWeightFraction": 0.0008693452498285412
+        },
+        {
+          "functionName": "getViewLineCount",
+          "scriptId": "16",
+          "url": "http://127.0.0.1:42023/assets/editorResolverService-BS_vrCew.js",
+          "lineNumber": 194,
+          "columnNumber": 37885,
+          "microseconds": 8632,
+          "samples": 1,
+          "nodeIds": [
+            35
+          ],
+          "sampleWeightFraction": 0.0007579222499262668
+        },
+        {
+          "functionName": "",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 7508,
+          "samples": 1,
+          "nodeIds": [
+            54
+          ],
+          "sampleWeightFraction": 0.0006592307984761829
+        },
+        {
+          "functionName": "get disabled",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:42023/assets/index-BL5Yd9ff.js",
+          "lineNumber": 109,
+          "columnNumber": 25061,
+          "microseconds": 4111,
+          "samples": 1,
+          "nodeIds": [
+            49
+          ],
+          "sampleWeightFraction": 0.00036096134956520884
+        },
+        {
+          "functionName": "get disabled",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:42023/assets/index-BL5Yd9ff.js",
+          "lineNumber": 109,
+          "columnNumber": 25319,
+          "microseconds": 118,
+          "samples": 1,
+          "nodeIds": [
+            53
+          ],
+          "sampleWeightFraction": 0.000010360846326610228
+        },
+        {
+          "functionName": "s.e",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:42023/assets/index-BL5Yd9ff.js",
+          "lineNumber": 109,
+          "columnNumber": 23759,
+          "microseconds": 70,
+          "samples": 1,
+          "nodeIds": [
+            50
+          ],
+          "sampleWeightFraction": 0.000006146264770023016
+        },
+        {
+          "functionName": "#h",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:42023/assets/index-BL5Yd9ff.js",
+          "lineNumber": 109,
+          "columnNumber": 8218,
+          "microseconds": 60,
+          "samples": 1,
+          "nodeIds": [
+            38
+          ],
+          "sampleWeightFraction": 0.000005268226945734014
+        },
+        {
+          "functionName": "me",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:42023/assets/index-BL5Yd9ff.js",
+          "lineNumber": 109,
+          "columnNumber": 22396,
+          "microseconds": 18,
+          "samples": 1,
+          "nodeIds": [
+            51
+          ],
+          "sampleWeightFraction": 0.000001580468083720204
+        }
+      ],
+      "otherMicroseconds": 14,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 1,
+      "url": "http://127.0.0.1:42023/assets/lifecycle_worker-CZPLsQru.js",
+      "samples": 1094,
+      "sampledMicroseconds": 11469361,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 11469361,
+          "samples": 1094,
+          "nodeIds": [
+            2
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 2,
+      "url": "http://127.0.0.1:42023/assets/util_cmd-DBSTXRTV.js",
+      "samples": 1061,
+      "sampledMicroseconds": 11479248,
+      "distinctFrames": 2,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 11289266,
+          "samples": 1051,
+          "nodeIds": [
+            2
+          ],
+          "sampleWeightFraction": 0.9834499611821262
+        },
+        {
+          "functionName": "(garbage collector)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 189982,
+          "samples": 10,
+          "nodeIds": [
+            3
+          ],
+          "sampleWeightFraction": 0.016550038817873786
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 3,
+      "url": "http://127.0.0.1:42023/assets/editor.worker-SaMjm6gF.js",
+      "samples": 1088,
+      "sampledMicroseconds": 11475969,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 11475969,
+          "samples": 1088,
+          "nodeIds": [
+            2
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 4,
+      "url": "http://127.0.0.1:42023/assets/worker-DaAnB4HI.js",
+      "samples": 1080,
+      "sampledMicroseconds": 11504057,
+      "distinctFrames": 2,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 11481618,
+          "samples": 1078,
+          "nodeIds": [
+            2
+          ],
+          "sampleWeightFraction": 0.9980494707215029
+        },
+        {
+          "functionName": "(garbage collector)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 22439,
+          "samples": 2,
+          "nodeIds": [
+            3
+          ],
+          "sampleWeightFraction": 0.0019505292784971423
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 5,
+      "url": "http://127.0.0.1:42023/assets/worker_background_worker-rC4lQbhG.js",
+      "samples": 1084,
+      "sampledMicroseconds": 11502840,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "microseconds": 11502840,
+          "samples": 1084,
+          "nodeIds": [
+            2
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 6,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1064,
+      "sampledMicroseconds": 11508140,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156,
+          "microseconds": 11508140,
+          "samples": 1064,
+          "nodeIds": [
+            20
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 7,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1068,
+      "sampledMicroseconds": 11512863,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156,
+          "microseconds": 11512863,
+          "samples": 1068,
+          "nodeIds": [
+            19
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 8,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1090,
+      "sampledMicroseconds": 11551945,
+      "distinctFrames": 163,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1083755,
+          "microseconds": 1889447,
+          "samples": 159,
+          "nodeIds": [
+            58,
+            60,
+            88,
+            97,
+            126,
+            146,
+            147,
+            150,
+            152,
+            158,
+            160,
+            162,
+            172,
+            174,
+            175,
+            195,
+            200,
+            202,
+            216,
+            226,
+            227,
+            228,
+            234,
+            243,
+            257,
+            261,
+            264,
+            291,
+            292,
+            299,
+            300,
+            306,
+            347,
+            363,
+            377,
+            517,
+            550,
+            573,
+            579,
+            581,
+            584,
+            585,
+            595,
+            605,
+            614,
+            633,
+            635,
+            661,
+            663,
+            681,
+            683,
+            684,
+            692,
+            701,
+            703,
+            712,
+            713,
+            714,
+            717,
+            727,
+            742,
+            764,
+            775,
+            789,
+            803,
+            804,
+            809,
+            811,
+            814,
+            841,
+            872,
+            939,
+            940,
+            949,
+            955,
+            956,
+            957,
+            996,
+            997,
+            1001,
+            1002,
+            1007,
+            1011,
+            1012,
+            1027,
+            1039,
+            1040,
+            1044,
+            1069,
+            1088,
+            1089,
+            1091,
+            1095,
+            1096,
+            1163,
+            1172,
+            1188,
+            1189,
+            1198,
+            1199,
+            1203,
+            1204,
+            1233,
+            1290,
+            1292,
+            1295,
+            1305,
+            1318,
+            1328,
+            1330,
+            1340,
+            1344,
+            1345,
+            1347,
+            1348,
+            1383,
+            1393,
+            1405,
+            1406,
+            1408,
+            1416,
+            1422,
+            1423,
+            1434,
+            1446,
+            1465,
+            1470,
+            1471,
+            1473,
+            1478
+          ],
+          "sampleWeightFraction": 0.16356094146916386
+        },
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156,
+          "microseconds": 1602943,
+          "samples": 156,
+          "nodeIds": [
+            1503,
+            1641
+          ],
+          "sampleWeightFraction": 0.13875957685047843
+        },
+        {
+          "functionName": "wasm-function[222569]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400281746,
+          "microseconds": 534038,
+          "samples": 53,
+          "nodeIds": [
+            107,
+            112,
+            119,
+            122,
+            143,
+            206,
+            222,
+            263,
+            563,
+            567,
+            645,
+            659,
+            694,
+            718,
+            731,
+            802,
+            808,
+            864,
+            878,
+            995,
+            1005,
+            1013,
+            1148,
+            1250,
+            1256,
+            1298,
+            1317,
+            1334,
+            1388,
+            1401,
+            1433,
+            1461,
+            1464,
+            1624,
+            1631
+          ],
+          "sampleWeightFraction": 0.04622927134781199
+        },
+        {
+          "functionName": "wasm-function[204247]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 348185336,
+          "microseconds": 354347,
+          "samples": 35,
+          "nodeIds": [
+            80,
+            83,
+            129,
+            355,
+            598,
+            587,
+            1038,
+            1062,
+            1067
+          ],
+          "sampleWeightFraction": 0.030674228452438095
+        },
+        {
+          "functionName": "wasm-function[222571]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400299607,
+          "microseconds": 343429,
+          "samples": 33,
+          "nodeIds": [
+            72,
+            145,
+            283,
+            309,
+            332,
+            480,
+            489,
+            549,
+            667,
+            697,
+            723,
+            747,
+            716,
+            838,
+            850,
+            1019,
+            1076,
+            1078,
+            578,
+            1252,
+            1287,
+            1419,
+            1469,
+            1484
+          ],
+          "sampleWeightFraction": 0.029729106224103387
+        },
+        {
+          "functionName": "wasm-function[221980]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 399251922,
+          "microseconds": 343241,
+          "samples": 33,
+          "nodeIds": [
+            136,
+            381,
+            515,
+            532,
+            612,
+            744,
+            806,
+            1386
+          ],
+          "sampleWeightFraction": 0.029712831908392915
+        },
+        {
+          "functionName": "wasm-function[214129]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 378580950,
+          "microseconds": 304152,
+          "samples": 30,
+          "nodeIds": [
+            455,
+            451,
+            1231,
+            950,
+            1384
+          ],
+          "sampleWeightFraction": 0.026329072723251367
+        },
+        {
+          "functionName": "wasm-function[212416]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 370434263,
+          "microseconds": 273655,
+          "samples": 27,
+          "nodeIds": [
+            1611
+          ],
+          "sampleWeightFraction": 0.02368908439228199
+        },
+        {
+          "functionName": "wasm-function[198372]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 338064245,
+          "microseconds": 252590,
+          "samples": 25,
+          "nodeIds": [
+            168,
+            169,
+            215,
+            361,
+            582,
+            606,
+            607,
+            628,
+            646,
+            655,
+            1016,
+            1028,
+            1273
+          ],
+          "sampleWeightFraction": 0.021865581943127325
+        },
+        {
+          "functionName": "wasm-function[191868]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 327342648,
+          "microseconds": 241183,
+          "samples": 24,
+          "nodeIds": [
+            115,
+            155,
+            229,
+            237,
+            454,
+            534,
+            596,
+            624,
+            630,
+            702,
+            721,
+            836,
+            977,
+            984,
+            1009,
+            1015,
+            1041,
+            643,
+            1248,
+            220
+          ],
+          "sampleWeightFraction": 0.02087812918084357
+        },
+        {
+          "functionName": "wasm-function[217268]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 387086545,
+          "microseconds": 228075,
+          "samples": 23,
+          "nodeIds": [
+            214,
+            493,
+            504,
+            816,
+            879,
+            1031,
+            1404
+          ],
+          "sampleWeightFraction": 0.019743428487583693
+        },
+        {
+          "functionName": "wasm-function[218277]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 389519900,
+          "microseconds": 226280,
+          "samples": 22,
+          "nodeIds": [
+            100,
+            453,
+            478,
+            654,
+            813,
+            1190,
+            1236,
+            1240,
+            1389
+          ],
+          "sampleWeightFraction": 0.019588043398752333
+        }
+      ],
+      "otherMicroseconds": 4958565,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 9,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1079,
+      "sampledMicroseconds": 11578792,
+      "distinctFrames": 7,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156,
+          "microseconds": 11515010,
+          "samples": 1073,
+          "nodeIds": [
+            19
+          ],
+          "sampleWeightFraction": 0.9944914806311401
+        },
+        {
+          "functionName": "wasm-function[211232]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 365925641,
+          "microseconds": 18001,
+          "samples": 1,
+          "nodeIds": [
+            26
+          ],
+          "sampleWeightFraction": 0.0015546526787941263
+        },
+        {
+          "functionName": "wasm-function[211364]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 366192731,
+          "microseconds": 10853,
+          "samples": 1,
+          "nodeIds": [
+            28
+          ],
+          "sampleWeightFraction": 0.000937317122546117
+        },
+        {
+          "functionName": "wasm-function[211340]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 366144738,
+          "microseconds": 10309,
+          "samples": 1,
+          "nodeIds": [
+            34
+          ],
+          "sampleWeightFraction": 0.0008903346739452613
+        },
+        {
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1083755,
+          "microseconds": 9636,
+          "samples": 1,
+          "nodeIds": [
+            33
+          ],
+          "sampleWeightFraction": 0.0008322111667607467
+        },
+        {
+          "functionName": "wasm-function[211238]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 365940556,
+          "microseconds": 8042,
+          "samples": 1,
+          "nodeIds": [
+            35
+          ],
+          "sampleWeightFraction": 0.0006945456831766216
+        },
+        {
+          "functionName": "wasm-function[211404]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 366283052,
+          "microseconds": 6941,
+          "samples": 1,
+          "nodeIds": [
+            27
+          ],
+          "sampleWeightFraction": 0.0005994580436370219
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 10,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1074,
+      "sampledMicroseconds": 11605311,
+      "distinctFrames": 6,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156,
+          "microseconds": 10983122,
+          "samples": 1018,
+          "nodeIds": [
+            20,
+            25,
+            32
+          ],
+          "sampleWeightFraction": 0.9463875634181625
+        },
+        {
+          "functionName": "wait_fd_func",
+          "scriptId": "3",
+          "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+          "lineNumber": 2,
+          "columnNumber": 67673,
+          "microseconds": 581323,
+          "samples": 52,
+          "nodeIds": [
+            50,
+            69
+          ],
+          "sampleWeightFraction": 0.05009111776496123
+        },
+        {
+          "functionName": "wasm-function[211355]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 366175135,
+          "microseconds": 10808,
+          "samples": 1,
+          "nodeIds": [
+            29
+          ],
+          "sampleWeightFraction": 0.000931297748074136
+        },
+        {
+          "functionName": "wasm-function[211230]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 365919704,
+          "microseconds": 10090,
+          "samples": 1,
+          "nodeIds": [
+            27
+          ],
+          "sampleWeightFraction": 0.0008694295223971162
+        },
+        {
+          "functionName": "wasm-function[220050]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 395725017,
+          "microseconds": 10025,
+          "samples": 1,
+          "nodeIds": [
+            24
+          ],
+          "sampleWeightFraction": 0.0008638286384569961
+        },
+        {
+          "functionName": "wasm-function[211411]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 366296816,
+          "microseconds": 9943,
+          "samples": 1,
+          "nodeIds": [
+            28
+          ],
+          "sampleWeightFraction": 0.0008567629079479214
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 11,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1086,
+      "sampledMicroseconds": 11609840,
+      "distinctFrames": 3,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156,
+          "microseconds": 11477959,
+          "samples": 1074,
+          "nodeIds": [
+            21
+          ],
+          "sampleWeightFraction": 0.9886405841940974
+        },
+        {
+          "functionName": "waitForTerminalBlocking",
+          "scriptId": "3",
+          "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+          "lineNumber": 2,
+          "columnNumber": 61303,
+          "microseconds": 119267,
+          "samples": 11,
+          "nodeIds": [
+            40,
+            58,
+            74
+          ],
+          "sampleWeightFraction": 0.010272923657862641
+        },
+        {
+          "functionName": "wasm-function[1217]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1502221,
+          "microseconds": 12614,
+          "samples": 1,
+          "nodeIds": [
+            77
+          ],
+          "sampleWeightFraction": 0.0010864921480399385
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 12,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1076,
+      "sampledMicroseconds": 11613795,
+      "distinctFrames": 3,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156,
+          "microseconds": 11593545,
+          "samples": 1074,
+          "nodeIds": [
+            21
+          ],
+          "sampleWeightFraction": 0.9982563838951867
+        },
+        {
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1083755,
+          "microseconds": 10150,
+          "samples": 1,
+          "nodeIds": [
+            22
+          ],
+          "sampleWeightFraction": 0.0008739606648817204
+        },
+        {
+          "functionName": "wasm-function[217225]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 386945250,
+          "microseconds": 10100,
+          "samples": 1,
+          "nodeIds": [
+            20
+          ],
+          "sampleWeightFraction": 0.0008696554399315642
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 13,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1076,
+      "sampledMicroseconds": 11648981,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[317]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 952869,
+          "microseconds": 11648981,
+          "samples": 1076,
+          "nodeIds": [
+            20
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 14,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1093,
+      "sampledMicroseconds": 11663688,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156,
+          "microseconds": 11663688,
+          "samples": 1093,
+          "nodeIds": [
+            19
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 15,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1087,
+      "sampledMicroseconds": 11662411,
+      "distinctFrames": 82,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156,
+          "microseconds": 10401037,
+          "samples": 967,
+          "nodeIds": [
+            29,
+            33,
+            507,
+            608
+          ],
+          "sampleWeightFraction": 0.8918427759062856
+        },
+        {
+          "functionName": "wasm-function[205926]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 352687308,
+          "microseconds": 132219,
+          "samples": 13,
+          "nodeIds": [
+            108,
+            206,
+            210,
+            261,
+            449
+          ],
+          "sampleWeightFraction": 0.011337192626807612
+        },
+        {
+          "functionName": "wasm-function[211531]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 366752448,
+          "microseconds": 105342,
+          "samples": 8,
+          "nodeIds": [
+            510
+          ],
+          "sampleWeightFraction": 0.009032609123447973
+        },
+        {
+          "functionName": "wasm-function[192273]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 328142491,
+          "microseconds": 40511,
+          "samples": 4,
+          "nodeIds": [
+            23
+          ],
+          "sampleWeightFraction": 0.00347363851265403
+        },
+        {
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1083755,
+          "microseconds": 38157,
+          "samples": 4,
+          "nodeIds": [
+            43,
+            115,
+            562,
+            570
+          ],
+          "sampleWeightFraction": 0.0032717934567732176
+        },
+        {
+          "functionName": "wasm-function[222569]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400281746,
+          "microseconds": 31456,
+          "samples": 3,
+          "nodeIds": [
+            366,
+            566,
+            578
+          ],
+          "sampleWeightFraction": 0.0026972124374625454
+        },
+        {
+          "functionName": "wasm-function[206746]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 356004915,
+          "microseconds": 30303,
+          "samples": 3,
+          "nodeIds": [
+            473
+          ],
+          "sampleWeightFraction": 0.0025983478030400403
+        },
+        {
+          "functionName": "wasm-function[206819]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 356427135,
+          "microseconds": 30285,
+          "samples": 3,
+          "nodeIds": [
+            57,
+            266
+          ],
+          "sampleWeightFraction": 0.0025968043829016144
+        },
+        {
+          "functionName": "wasm-function[206686]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 355583930,
+          "microseconds": 30242,
+          "samples": 2,
+          "nodeIds": [
+            95
+          ],
+          "sampleWeightFraction": 0.0025931173236820415
+        },
+        {
+          "functionName": "wasm-function[207735]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 358837912,
+          "microseconds": 30212,
+          "samples": 3,
+          "nodeIds": [
+            46
+          ],
+          "sampleWeightFraction": 0.0025905449567846647
+        },
+        {
+          "functionName": "wasm-function[206744]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 355797492,
+          "microseconds": 20306,
+          "samples": 2,
+          "nodeIds": [
+            61,
+            100
+          ],
+          "sampleWeightFraction": 0.0017411494072709323
+        },
+        {
+          "functionName": "wasm-function[207622]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 358598417,
+          "microseconds": 20254,
+          "samples": 2,
+          "nodeIds": [
+            80
+          ],
+          "sampleWeightFraction": 0.0017366906379821462
+        }
+      ],
+      "otherMicroseconds": 752087,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 16,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1095,
+      "sampledMicroseconds": 11687594,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156,
+          "microseconds": 11687594,
+          "samples": 1095,
+          "nodeIds": [
+            19
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 17,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1086,
+      "sampledMicroseconds": 11698886,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156,
+          "microseconds": 11698886,
+          "samples": 1086,
+          "nodeIds": [
+            19
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 18,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1095,
+      "sampledMicroseconds": 11710930,
+      "distinctFrames": 5,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[654]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1129460,
+          "microseconds": 10498111,
+          "samples": 978,
+          "nodeIds": [
+            20
+          ],
+          "sampleWeightFraction": 0.8964370037221638
+        },
+        {
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156,
+          "microseconds": 947440,
+          "samples": 92,
+          "nodeIds": [
+            22
+          ],
+          "sampleWeightFraction": 0.08090219991068173
+        },
+        {
+          "functionName": "wasm-function[222571]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400299607,
+          "microseconds": 151203,
+          "samples": 15,
+          "nodeIds": [
+            31,
+            35,
+            44,
+            48,
+            50,
+            51,
+            52,
+            54,
+            55,
+            46,
+            58,
+            61
+          ],
+          "sampleWeightFraction": 0.012911271777732426
+        },
+        {
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1083755,
+          "microseconds": 63004,
+          "samples": 6,
+          "nodeIds": [
+            29,
+            30,
+            41,
+            42,
+            47,
+            53
+          ],
+          "sampleWeightFraction": 0.0053799313974210415
+        },
+        {
+          "functionName": "wasm-function[191518]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 326701552,
+          "microseconds": 51172,
+          "samples": 4,
+          "nodeIds": [
+            34,
+            27,
+            24
+          ],
+          "sampleWeightFraction": 0.0043695931920009765
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 19,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1097,
+      "sampledMicroseconds": 11729966,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[263]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 839657,
+          "microseconds": 11729966,
+          "samples": 1097,
+          "nodeIds": [
+            13
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 20,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1099,
+      "sampledMicroseconds": 11741507,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[263]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 839657,
+          "microseconds": 11741507,
+          "samples": 1099,
+          "nodeIds": [
+            13
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 21,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1091,
+      "sampledMicroseconds": 11764794,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[263]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 839657,
+          "microseconds": 11764794,
+          "samples": 1091,
+          "nodeIds": [
+            13
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    },
+    {
+      "id": 22,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "samples": 1098,
+      "sampledMicroseconds": 11779164,
+      "distinctFrames": 1,
+      "topFrames": [
+        {
+          "functionName": "wasm-function[263]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 839657,
+          "microseconds": 11779164,
+          "samples": 1098,
+          "nodeIds": [
+            13
+          ],
+          "sampleWeightFraction": 1
+        }
+      ],
+      "otherMicroseconds": 0,
+      "interpretation": "self sample weights across equivalent frames, not CPU utilization, call counts, inclusive duration, or removable cost"
+    }
+  ]
+}
