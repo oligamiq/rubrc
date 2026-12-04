@@ -1,6 +1,10 @@
 name: Exact optimized candidate semantic CPU diagnostic
 on:
   workflow_call:
+    inputs:
+      preview_run:
+        type: string
+        default: '46986660946'
 permissions:
   contents: read
   actions: read
@@ -31,21 +35,30 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: lock-preview-batching-on
-          run-id: 46986660946
+          run-id: ${{ inputs.preview_run }}
           github-token: ${{ github.token }}
           path: rubrc/archive
       - name: Verify exact completed optimized archive
         working-directory: rubrc
         run: |
           set -euo pipefail
-          printf '%s  %s\n' 8d4e2ed65f8ba9a072fdbe1741fa618c38bae7d5c4badca0e5f8a4b998947725 archive/preview.tar.gz | sha256sum --check -
+          case '${{ inputs.preview_run }}' in
+            46986660946)
+              archive_sha=8d4e2ed65f8ba9a072fdbe1741fa618c38bae7d5c4badca0e5f8a4b998947725
+              source_sha=ddd0be33af6d92edc8b8a4b4d3d68912138788a5 ;;
+            47177831619)
+              archive_sha=ed71c26c93fb71342bf2417ab51b12d37ed72b92da93f5bab2ff6e8426da1b0a
+              source_sha=571125a3b4e32d815b134424a4ac7435ac9b6386 ;;
+            *) echo 'Unknown diagnostic producer' >&2; exit 1 ;;
+          esac
+          printf '%s  %s\n' "$archive_sha" archive/preview.tar.gz | sha256sum --check -
           python3 - <<'PY'
           import tarfile,pathlib
           pathlib.Path('candidate').mkdir()
           with tarfile.open('archive/preview.tar.gz') as f: f.extractall('candidate',filter='data')
           PY
           python3 scripts/ci/verify_preview_archive.py archive/preview.tar.gz candidate ci-logs/identity.json
-          node scripts/ci/audit_candidate_metadata.mjs candidate ddd0be33af6d92edc8b8a4b4d3d68912138788a5 ci-logs/metadata.json
+          node scripts/ci/audit_candidate_metadata.mjs candidate "$source_sha" ci-logs/metadata.json
           bun install --frozen-lockfile
           bunx puppeteer browsers install chrome
       - name: Capture uninstrumented actual cold and reload interactions

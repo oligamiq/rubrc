@@ -105,6 +105,8 @@ jobs:
   optimized-semantic-profile:
     if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'optimized-semantic-profile'
     uses: ./.github/workflows/optimized-semantic-profile.yml
+    with:
+      preview_run: ${{ inputs.preview_run || '46986660946' }}
   final-candidate-cargo:
     if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'final-candidate-cargo'
     uses: ./.github/workflows/final-candidate-cargo.yml
