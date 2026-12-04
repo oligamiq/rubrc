@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — Round256
+## Current handoff — final runner lost, 2026-12-04 09:27 JST
+
+Run47177831619 FAILED finish: GitHub annotation reports hosted runner communication loss, root cause unproven. No final artifacts; job logs HTTP404. Watcher collected exit1; no known active jobs. Verified seed/lower/component retained. [Failure evidence and recovery](<FINISH-RUNNER-LOSS-47177831619.md>). Goal unmet, no retry dispatched; inspect resources then consider failed-job-only retry at same source/checkpoint. Automatic rounds reached cap.
+
+## Earlier handoff — Round256
 
 2026-12-04 08:47JST: finish/build still in progress, no final preview/startup results. Configured automatic-round cap reached; objective NOT complete/blocked. Existing watcher `bash-0519e71a75314f02` remains running. [Round256](<ROUND256.md>) preserves status and next actions; [completion procedure](<DETERMINISTIC-CANDIDATE-NEXT-STEPS.md>). Do not repeat prior work or dispatch a duplicate build.
 
