@@ -12,6 +12,8 @@ export type RustProjectActivation<TModel> = {
   model: TModel & { getValue(): string; getVersionId(): number };
   signal: AbortSignal;
   uri: string;
+  // Opt-in first-open path; caller owns abort/disposal and strict VFS mirroring.
+  releaseInitialDocument?: () => void;
   writeMain(content: string): Promise<void>;
   // null means the exact full configuration was already supplied at initialize.
   projectSettings?: ReturnType<typeof createRustAnalyzerProjectSettings> | null;
@@ -108,6 +110,20 @@ export async function activateRustProject<TModel>(
     signal,
   );
   signal.throwIfAborted();
+  if (activation.releaseInitialDocument) {
+    // Reset after graph proof, before any first-open diagnostics can arrive.
+    readiness.noteDocumentChanged(model.getVersionId());
+    const opened = sync.waitForStrictDidOpen(uri);
+    void opened.catch(() => undefined);
+    signal.throwIfAborted();
+    activation.releaseInitialDocument();
+    await awaitWithAbort(opened, signal);
+    signal.throwIfAborted();
+    semanticWarming();
+    await awaitWithAbort(readiness.waitForSemanticReadiness(model, signal), signal);
+    signal.throwIfAborted();
+    return;
+  }
   await awaitMutationWithAbort(writeMain(content), signal);
   signal.throwIfAborted();
   readiness.noteDocumentChanged(model.getVersionId());
