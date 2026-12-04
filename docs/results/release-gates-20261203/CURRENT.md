@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — attempt2 build success, startup OVER BUDGET
+## Current handoff — final bytes verified; Cargo comparison running
+
+2026-12-04 14:11JST:12optimizeroutputbytes/234previewfiles/coretransport/metadata/startuphashbindingPASS. Candidate47177831619attempt2 startup45.07/42.40sOVERBUDGET. NewpublicCargoCI47271816806head a7013c37 active;onlywatch`bash-3a37da5586994d05`. [Verification and dispatch](<INDEX-CARGO-DISPATCH-VERIFIED.md>). All downloadscollected;goalunfinished.
+
+## Earlier handoff — attempt2 build success, startup OVER BUDGET
 
 2026-12-04 14:00JST: run47177831619 attempt2 SUCCESS; actual cold45.07s/reload42.40s, strict witnesses valid, 30sFAIL. Finishtrace/patch/producer auditsPASS; final output-byte verification pending download `bash-1c934f390777434a` (finishcache then preview). Watcher collectedexit0. [Result and next actions](<ATTEMPT2-STARTUP-RESULT.md>). No newCargo dispatched yet; do not duplicate downloads. Goal unfinished.
 

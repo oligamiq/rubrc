@@ -1,0 +1,29 @@
+{
+  "status": "verified-startup-archive-binding",
+  "archiveSha256": "ed71c26c93fb71342bf2417ab51b12d37ed72b92da93f5bab2ff6e8426da1b0a",
+  "startup": {
+    "status": "over-budget",
+    "limitMs": 30000,
+    "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+    "releaseAcceptance": false,
+    "visits": [
+      {
+        "visit": "cold",
+        "readyMs": 42663.05113,
+        "completionMs": 1412.606120999997,
+        "diagnosticMs": 330.862083,
+        "endToEndMs": 45070.093201,
+        "withinLimit": false
+      },
+      {
+        "visit": "reload",
+        "readyMs": 39661.843747,
+        "completionMs": 976.0220450000052,
+        "diagnosticMs": 989.9298599999893,
+        "endToEndMs": 42395.169281999995,
+        "withinLimit": false
+      }
+    ]
+  },
+  "releaseAcceptance": false
+}
