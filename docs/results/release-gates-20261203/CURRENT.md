@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — exact profile complete; repeated startup still over30s
+## Current handoff — exact protocol trace running
+
+Round32: CI47280115101headbd785d3e queued;onlywatch`bash-63301523ab554ef7`. [Exact candidate protocol plan](<INDEX-PROTOCOL-TRACE-PLAN.md>). Samepayloadoriginalstartuprepeat+isolatedmetadata-onlytrace, no product/readinesschanges. Earlieractivepaths/disassembly/triage recordedINDEX-ACTIVE-PATHS/INDEX-ACTIVE-DISASSEMBLY/INDEX-OPTIMIZATION-TRIAGE. Startup30sunmet;Cargo complete forcurrentcandidate.
+
+## Earlier handoff — exact profile complete; repeated startup still over30s
 
 Round28: CI47273720686SUCCESS. Uninstrumentedcold35.31s/reload34.80s vs prior45.07/42.40 on SAMEpayload, variationnotcodegain. Profileerrors[]; dominant sampled waits263/317/541/654/1224 containatomicwait; not CPUhotspinproof. Analyzeactiveworker8next. [Result](<INDEX-PROFILE-RESULT.md>). Noactivejobs/allcollected;goalunfinished.
 
