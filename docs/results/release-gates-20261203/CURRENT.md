@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — exact protocol trace running
+## Current handoff — protocol done, inspect post-reopen invalidation
+
+Round33: CI47280115101SUCCESS/alljobscollected/noactivejobs. Freshdiagnosticsaftersecondopen~8.45/8.30s;overlappingproviderrequestsnotadditive. Uninstrumentedstartup33.90/34.11s stillOVER30. [Protocol result](<INDEX-PROTOCOL-RESULT.md>). NextinspectdidClose/didOpen necessity/invalidation beforecontrolledalternative;preservefreshreadinessproof. Goalunfinished.
+
+## Earlier handoff — exact protocol trace running
 
 Round32: CI47280115101headbd785d3e queued;onlywatch`bash-63301523ab554ef7`. [Exact candidate protocol plan](<INDEX-PROTOCOL-TRACE-PLAN.md>). Samepayloadoriginalstartuprepeat+isolatedmetadata-onlytrace, no product/readinesschanges. Earlieractivepaths/disassembly/triage recordedINDEX-ACTIVE-PATHS/INDEX-ACTIVE-DISASSEMBLY/INDEX-OPTIMIZATION-TRIAGE. Startup30sunmet;Cargo complete forcurrentcandidate.
 
