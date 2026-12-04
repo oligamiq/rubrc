@@ -1,0 +1,22 @@
+bun test v1.4.2 (744846f84)
+
+page/src/rust_lsp_client_runtime_test.ts:
+(pass) runtime activation configuration matches initialization mode (false) [1921.41ms]
+(pass) startRustLspClient registers runtime channels (single-init=false) [5.16ms]
+(pass) startRustLspClient cancellation aborts owner transport (single-init=false) [0.66ms]
+(pass) runtime activation configuration matches initialization mode (true) [0.25ms]
+(pass) startRustLspClient registers runtime channels (single-init=true) [0.19ms]
+(pass) startRustLspClient cancellation aborts owner transport (single-init=true) [0.17ms]
+
+target/startup-js-boundary-20261126/clean-source/page/src/rust_lsp_client_runtime_test.ts:
+(pass) runtime activation configuration matches initialization mode (false) [1767.71ms]
+(pass) startRustLspClient registers runtime channels (single-init=false) [8.68ms]
+(pass) startRustLspClient cancellation aborts owner transport (single-init=false) [0.35ms]
+(pass) runtime activation configuration matches initialization mode (true) [0.18ms]
+(pass) startRustLspClient registers runtime channels (single-init=true) [0.94ms]
+(pass) startRustLspClient cancellation aborts owner transport (single-init=true) [0.15ms]
+
+ 12 pass
+ 0 fail
+ 60 expect() calls
+Ran 12 tests across 2 files. [7.78s]

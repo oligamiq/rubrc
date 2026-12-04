@@ -11,6 +11,7 @@ import type { RuntimeLspDependencies } from "./app_runtime.ts";
 import { createLspConnection } from "./lsp_bridge";
 import { RustAnalyzerReadiness } from "./rust_analyzer_readiness";
 import { RustDocumentSync } from "./rust_document_sync";
+import { DocumentActivationGate } from "./document_activation_gate";
 import { SemanticProviderGate } from "./semantic_provider_gate";
 import { mergeVersionedPublishDiagnostics } from "./rust_lsp_client_capabilities";
 import { RustLspResourceOwner } from "./rust_lsp_client_dispose";
@@ -57,7 +58,10 @@ export function startRustLspClient(
   monaco: typeof Monaco,
   model: Monaco.editor.ITextModel,
   platform?: RustLspClientPlatform,
-  startup?: { singleProjectInitialization?: boolean },
+  startup?: {
+    singleProjectInitialization?: boolean;
+    deferInitialDocument?: boolean;
+  },
 ): Promise<StagedAnalyzerSession>;
 
 export async function startRustLspClient(
@@ -65,11 +69,17 @@ export async function startRustLspClient(
   monaco: typeof Monaco,
   model: Monaco.editor.ITextModel,
   platform?: RustLspClientPlatform,
-  startup: { singleProjectInitialization?: boolean } = {},
+  startup: {
+    singleProjectInitialization?: boolean;
+    deferInitialDocument?: boolean;
+  } = {},
 ): Promise<StagedAnalyzerSession> {
   const { ctx, signal } = runtime;
   const owner = new RustLspResourceOwner(runtime.adopter);
   const semanticProviderGate = new SemanticProviderGate();
+  const documentGate = startup.deferInitialDocument
+    ? new DocumentActivationGate()
+    : undefined;
   const mainUri = "file:///src/main.rs";
   const testGeneration = captureCurrentLspTestGeneration();
 
@@ -89,6 +99,10 @@ export async function startRustLspClient(
       recordVfsWrite(path, content, testGeneration);
     };
     const sync = new RustDocumentSync(writeAndRecordWorkspace, {
+      beforeDidOpen: documentGate
+        ? (syncSignal) =>
+          documentGate.wait(AbortSignal.any([syncSignal, signal]))
+        : undefined,
       onDidOpenComplete: (uri) => recordDidOpenComplete(uri, testGeneration),
     });
     owner.setSync(sync);
@@ -206,28 +220,42 @@ export async function startRustLspClient(
         reportProjectProgress,
       ) => {
         const projectSettings = analyzerConfiguration.activateProject();
-        await activateRustProject({
-          projectSettings,
-          initializedModel: model,
-          model: activationModel as Monaco.editor.ITextModel,
-          signal: activationSignal,
-          uri: mainUri,
-          writeMain: (content) =>
-            writeAndRecordWorkspace("/src/main.rs", content),
-          client,
-          readiness,
-          sync,
-          setModelLanguage: (currentModel, language) =>
-            monaco.editor.setModelLanguage(
-              currentModel as Monaco.editor.ITextModel,
-              language,
-            ),
-          semanticWarming: () => {
-            semanticProviderGate.open();
-            semanticWarming();
-          },
-          reportProjectProgress,
+        const abortDeferred = () => {
+          if (documentGate) sync.abort(activationSignal.reason);
+        };
+        activationSignal.addEventListener("abort", abortDeferred, {
+          once: true,
         });
+        if (activationSignal.aborted) abortDeferred();
+        try {
+          await activateRustProject({
+            releaseInitialDocument: documentGate
+              ? () => documentGate.open()
+              : undefined,
+            projectSettings,
+            initializedModel: model,
+            model: activationModel as Monaco.editor.ITextModel,
+            signal: activationSignal,
+            uri: mainUri,
+            writeMain: (content) =>
+              writeAndRecordWorkspace("/src/main.rs", content),
+            client,
+            readiness,
+            sync,
+            setModelLanguage: (currentModel, language) =>
+              monaco.editor.setModelLanguage(
+                currentModel as Monaco.editor.ITextModel,
+                language,
+              ),
+            semanticWarming: () => {
+              semanticProviderGate.open();
+              semanticWarming();
+            },
+            reportProjectProgress,
+          });
+        } finally {
+          activationSignal.removeEventListener("abort", abortDeferred);
+        }
         signal.throwIfAborted();
         activationSignal.throwIfAborted();
         recordAnalyzerTestReadiness(
@@ -238,11 +266,13 @@ export async function startRustLspClient(
       flush: () => sync.flush(),
       dispose: () => {
         semanticProviderGate.dispose();
+        documentGate?.dispose();
         return owner.dispose();
       },
     };
   } catch (error) {
     semanticProviderGate.dispose();
+    documentGate?.dispose();
     try {
       await owner.dispose();
     } catch (cleanupError) {

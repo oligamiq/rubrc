@@ -1,0 +1,1168 @@
+lib/src/brotli_stream.ts(5,39): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+lib/src/fetch_binary_stream.ts(5,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+lib/src/fetch_compressed_stream.ts(5,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+node_modules/@codingame/monaco-vscode-api/monaco.d.ts(1,63): error TS2307: Cannot find module 'monaco-editor/vscode/vs/editor/standalone/browser/standaloneEditor' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/services.d.ts(114,45): error TS2307: Cannot find module '@codingame/monaco-vscode-secret-storage-service-override/vscode/vs/platform/secrets/common/secrets' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/browser/domSanitize.d.ts(69,87): error TS2304: Cannot find name 'TrustedHTML'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/collections.d.ts(41,5): error TS2416: Property 'entries' in type 'SetWithKey<T>' is not assignable to the same property in base type 'Set<T>'.
+  Type '() => IterableIterator<[T, T]>' is not assignable to type '() => SetIterator<[T, T]>'.
+    Type 'IterableIterator<[T, T]>' is missing the following properties from type 'SetIterator<[T, T]>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/collections.d.ts(45,5): error TS2416: Property 'keys' in type 'SetWithKey<T>' is not assignable to the same property in base type 'Set<T>'.
+  Type '() => IterableIterator<T>' is not assignable to type '() => SetIterator<T>'.
+    Type 'IterableIterator<T>' is missing the following properties from type 'SetIterator<T>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/collections.d.ts(46,5): error TS2416: Property 'values' in type 'SetWithKey<T>' is not assignable to the same property in base type 'Set<T>'.
+  Type '() => IterableIterator<T>' is not assignable to type '() => SetIterator<T>'.
+    Type 'IterableIterator<T>' is missing the following properties from type 'SetIterator<T>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/collections.d.ts(49,5): error TS2416: Property '[Symbol.iterator]' in type 'SetWithKey<T>' is not assignable to the same property in base type 'Set<T>'.
+  Type '() => IterableIterator<T>' is not assignable to type '() => SetIterator<T>'.
+    Type 'IterableIterator<T>' is missing the following properties from type 'SetIterator<T>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/map.d.ts(40,5): error TS2416: Property 'values' in type 'ResourceMap<T>' is not assignable to the same property in base type 'Map<URI, T>'.
+  Type '() => IterableIterator<T>' is not assignable to type '() => MapIterator<T>'.
+    Type 'IterableIterator<T>' is missing the following properties from type 'MapIterator<T>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/map.d.ts(41,5): error TS2416: Property 'keys' in type 'ResourceMap<T>' is not assignable to the same property in base type 'Map<URI, T>'.
+  Type '() => IterableIterator<URI>' is not assignable to type '() => MapIterator<URI>'.
+    Type 'IterableIterator<URI>' is missing the following properties from type 'MapIterator<URI>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/map.d.ts(42,5): error TS2416: Property 'entries' in type 'ResourceMap<T>' is not assignable to the same property in base type 'Map<URI, T>'.
+  Type '() => IterableIterator<[URI, T]>' is not assignable to type '() => MapIterator<[URI, T]>'.
+    Type 'IterableIterator<[URI, T]>' is missing the following properties from type 'MapIterator<[URI, T]>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/map.d.ts(46,5): error TS2416: Property '[Symbol.iterator]' in type 'ResourceMap<T>' is not assignable to the same property in base type 'Map<URI, T>'.
+  Type '() => IterableIterator<[URI, T]>' is not assignable to type '() => MapIterator<[URI, T]>'.
+    Type 'IterableIterator<[URI, T]>' is missing the following properties from type 'MapIterator<[URI, T]>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/map.d.ts(62,5): error TS2416: Property 'entries' in type 'ResourceSet' is not assignable to the same property in base type 'Set<URI>'.
+  Type '() => IterableIterator<[URI, URI]>' is not assignable to type '() => SetIterator<[URI, URI]>'.
+    Type 'IterableIterator<[URI, URI]>' is missing the following properties from type 'SetIterator<[URI, URI]>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/map.d.ts(66,5): error TS2416: Property 'keys' in type 'ResourceSet' is not assignable to the same property in base type 'Set<URI>'.
+  Type '() => IterableIterator<URI>' is not assignable to type '() => SetIterator<URI>'.
+    Type 'IterableIterator<URI>' is missing the following properties from type 'SetIterator<URI>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/map.d.ts(67,5): error TS2416: Property 'values' in type 'ResourceSet' is not assignable to the same property in base type 'Set<URI>'.
+  Type '() => IterableIterator<URI>' is not assignable to type '() => SetIterator<URI>'.
+    Type 'IterableIterator<URI>' is missing the following properties from type 'SetIterator<URI>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/map.d.ts(68,5): error TS2416: Property '[Symbol.iterator]' in type 'ResourceSet' is not assignable to the same property in base type 'Set<URI>'.
+  Type '() => IterableIterator<URI>' is not assignable to type '() => SetIterator<URI>'.
+    Type 'IterableIterator<URI>' is missing the following properties from type 'SetIterator<URI>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/map.d.ts(94,5): error TS2416: Property 'forEach' in type 'LinkedMap<K, V>' is not assignable to the same property in base type 'Map<K, V>'.
+  Type '(callbackfn: (value: V, key: K, map: LinkedMap<K, V>) => void, thisArg?: unknown) => void' is not assignable to type '(callbackfn: (value: V, key: K, map: Map<K, V>) => void, thisArg?: any) => void'.
+    Types of parameters 'callbackfn' and 'callbackfn' are incompatible.
+      Types of parameters 'map' and 'map' are incompatible.
+        Type 'LinkedMap<K, V>' is missing the following properties from type 'Map<K, V>': getOrInsert, getOrInsertComputed
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/map.d.ts(95,5): error TS2416: Property 'keys' in type 'LinkedMap<K, V>' is not assignable to the same property in base type 'Map<K, V>'.
+  Type '() => IterableIterator<K>' is not assignable to type '() => MapIterator<K>'.
+    Type 'IterableIterator<K>' is missing the following properties from type 'MapIterator<K>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/map.d.ts(96,5): error TS2416: Property 'values' in type 'LinkedMap<K, V>' is not assignable to the same property in base type 'Map<K, V>'.
+  Type '() => IterableIterator<V>' is not assignable to type '() => MapIterator<V>'.
+    Type 'IterableIterator<V>' is missing the following properties from type 'MapIterator<V>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/map.d.ts(97,5): error TS2416: Property 'entries' in type 'LinkedMap<K, V>' is not assignable to the same property in base type 'Map<K, V>'.
+  Type '() => IterableIterator<[K, V]>' is not assignable to type '() => MapIterator<[K, V]>'.
+    Type 'IterableIterator<[K, V]>' is missing the following properties from type 'MapIterator<[K, V]>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/map.d.ts(101,5): error TS2416: Property '[Symbol.iterator]' in type 'LinkedMap<K, V>' is not assignable to the same property in base type 'Map<K, V>'.
+  Type '() => IterableIterator<[K, V]>' is not assignable to type '() => MapIterator<[K, V]>'.
+    Type 'IterableIterator<[K, V]>' is missing the following properties from type 'MapIterator<[K, V]>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/observableInternal/map.d.ts(13,5): error TS2416: Property 'entries' in type 'ObservableMap<K, V>' is not assignable to the same property in base type 'Map<K, V>'.
+  Type '() => IterableIterator<[K, V]>' is not assignable to type '() => MapIterator<[K, V]>'.
+    Type 'IterableIterator<[K, V]>' is missing the following properties from type 'MapIterator<[K, V]>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/observableInternal/map.d.ts(17,5): error TS2416: Property 'keys' in type 'ObservableMap<K, V>' is not assignable to the same property in base type 'Map<K, V>'.
+  Type '() => IterableIterator<K>' is not assignable to type '() => MapIterator<K>'.
+    Type 'IterableIterator<K>' is missing the following properties from type 'MapIterator<K>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/observableInternal/map.d.ts(18,5): error TS2416: Property 'values' in type 'ObservableMap<K, V>' is not assignable to the same property in base type 'Map<K, V>'.
+  Type '() => IterableIterator<V>' is not assignable to type '() => MapIterator<V>'.
+    Type 'IterableIterator<V>' is missing the following properties from type 'MapIterator<V>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/observableInternal/map.d.ts(19,5): error TS2416: Property '[Symbol.iterator]' in type 'ObservableMap<K, V>' is not assignable to the same property in base type 'Map<K, V>'.
+  Type '() => IterableIterator<[K, V]>' is not assignable to type '() => MapIterator<[K, V]>'.
+    Type 'IterableIterator<[K, V]>' is missing the following properties from type 'MapIterator<[K, V]>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/observableInternal/set.d.ts(12,5): error TS2416: Property 'entries' in type 'ObservableSet<T>' is not assignable to the same property in base type 'Set<T>'.
+  Type '() => IterableIterator<[T, T]>' is not assignable to type '() => SetIterator<[T, T]>'.
+    Type 'IterableIterator<[T, T]>' is missing the following properties from type 'SetIterator<[T, T]>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/observableInternal/set.d.ts(16,5): error TS2416: Property 'keys' in type 'ObservableSet<T>' is not assignable to the same property in base type 'Set<T>'.
+  Type '() => IterableIterator<T>' is not assignable to type '() => SetIterator<T>'.
+    Type 'IterableIterator<T>' is missing the following properties from type 'SetIterator<T>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/observableInternal/set.d.ts(17,5): error TS2416: Property 'values' in type 'ObservableSet<T>' is not assignable to the same property in base type 'Set<T>'.
+  Type '() => IterableIterator<T>' is not assignable to type '() => SetIterator<T>'.
+    Type 'IterableIterator<T>' is missing the following properties from type 'SetIterator<T>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/base/common/observableInternal/set.d.ts(18,5): error TS2416: Property '[Symbol.iterator]' in type 'ObservableSet<T>' is not assignable to the same property in base type 'Set<T>'.
+  Type '() => IterableIterator<T>' is not assignable to type '() => SetIterator<T>'.
+    Type 'IterableIterator<T>' is missing the following properties from type 'SetIterator<T>': map, filter, take, drop, and 9 more.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/editor/browser/widget/codeEditor/codeEditorWidget.d.ts(172,5): error TS2416: Property 'getOptions' in type 'CodeEditorWidget' is not assignable to the same property in base type 'ICodeEditor'.
+  Type '() => import("/home/oligami/projects/rubrc/node_modules/@codingame/monaco-vscode-api/vscode/src/vs/editor/common/config/editorOptions").IComputedEditorOptions' is not assignable to type '() => import("/home/oligami/projects/rubrc/node_modules/monaco-editor/vscode/src/vs/editor/editor.api").editor.IComputedEditorOptions'.
+    Call signature return types 'IComputedEditorOptions' and 'IComputedEditorOptions' are incompatible.
+      The types returned by 'get(...)' are incompatible between these types.
+        Type 'import("/home/oligami/projects/rubrc/node_modules/@codingame/monaco-vscode-api/vscode/src/vs/editor/common/config/editorOptions").FindComputedEditorOptionValueById<T>' is not assignable to type 'import("/home/oligami/projects/rubrc/node_modules/monaco-editor/vscode/src/vs/editor/editor.api").editor.FindComputedEditorOptionValueById<T>'.
+          Type 'FindComputedEditorOptionValueById<T>' is not assignable to type 'ComputedEditorOptionValue<{ acceptSuggestionOnCommitCharacter: IEditorOption<EditorOption.acceptSuggestionOnCommitCharacter, boolean>; acceptSuggestionOnEnter: IEditorOption<EditorOption.acceptSuggestionOnEnter, "off" | "on" | "smart">; ... 170 more ...; effectiveAllowVariableFonts: IEditorOption<...>; }[FindEditorO...'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/editor/browser/widget/codeEditor/codeEditorWidget.d.ts(173,5): error TS2416: Property 'getOption' in type 'CodeEditorWidget' is not assignable to the same property in base type 'ICodeEditor'.
+  Type '<T extends EditorOption>(id: T) => import("/home/oligami/projects/rubrc/node_modules/@codingame/monaco-vscode-api/vscode/src/vs/editor/common/config/editorOptions").FindComputedEditorOptionValueById<T>' is not assignable to type '<T extends EditorOption>(id: T) => import("/home/oligami/projects/rubrc/node_modules/monaco-editor/vscode/src/vs/editor/editor.api").editor.FindComputedEditorOptionValueById<T>'.
+    Type 'import("/home/oligami/projects/rubrc/node_modules/@codingame/monaco-vscode-api/vscode/src/vs/editor/common/config/editorOptions").FindComputedEditorOptionValueById<T>' is not assignable to type 'import("/home/oligami/projects/rubrc/node_modules/monaco-editor/vscode/src/vs/editor/editor.api").editor.FindComputedEditorOptionValueById<T>'.
+      Type 'FindComputedEditorOptionValueById<T>' is not assignable to type 'ComputedEditorOptionValue<{ acceptSuggestionOnCommitCharacter: IEditorOption<EditorOption.acceptSuggestionOnCommitCharacter, boolean>; acceptSuggestionOnEnter: IEditorOption<EditorOption.acceptSuggestionOnEnter, "off" | "on" | "smart">; ... 170 more ...; effectiveAllowVariableFonts: IEditorOption<...>; }[FindEditorO...'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/editor/browser/widget/diffEditor/diffEditorViewModel.d.ts(5,31): error TS2307: Cannot find module '@codingame/monaco-vscode-chat-service-override/vscode/vs/editor/common/diff/documentDiffProvider' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.d.ts(5,84): error TS2307: Cannot find module '@codingame/monaco-vscode-chat-service-override/vscode/vs/editor/common/diff/documentDiffProvider' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.service.d.ts(1,39): error TS2307: Cannot find module '@codingame/monaco-vscode-chat-service-override/vscode/vs/editor/common/diff/documentDiffProvider' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/editor/common/services/editorWorker.service.d.ts(4,61): error TS2307: Cannot find module '@codingame/monaco-vscode-chat-service-override/vscode/vs/editor/common/diff/documentDiffProvider' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/editor/common/services/treeSitter/treeSitterLibraryService.service.d.ts(1,41): error TS2307: Cannot find module '@vscode/tree-sitter-wasm' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/editor/standalone/browser/standaloneCodeEditor.d.ts(120,22): error TS2420: Class 'StandaloneCodeEditor' incorrectly implements interface 'IStandaloneCodeEditor'.
+  The types returned by 'getOptions().get(...)' are incompatible between these types.
+    Type 'import("/home/oligami/projects/rubrc/node_modules/@codingame/monaco-vscode-api/vscode/src/vs/editor/common/config/editorOptions").FindComputedEditorOptionValueById<T>' is not assignable to type 'import("/home/oligami/projects/rubrc/node_modules/monaco-editor/vscode/src/vs/editor/editor.api").editor.FindComputedEditorOptionValueById<T>'.
+      Type 'FindComputedEditorOptionValueById<T>' is not assignable to type 'ComputedEditorOptionValue<{ acceptSuggestionOnCommitCharacter: IEditorOption<EditorOption.acceptSuggestionOnCommitCharacter, boolean>; acceptSuggestionOnEnter: IEditorOption<EditorOption.acceptSuggestionOnEnter, "off" | "on" | "smart">; ... 170 more ...; effectiveAllowVariableFonts: IEditorOption<...>; }[FindEditorO...'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/editor/standalone/browser/standaloneCodeEditor.d.ts(128,22): error TS2420: Class 'StandaloneEditor' incorrectly implements interface 'IStandaloneCodeEditor'.
+  The types returned by 'getOptions().get(...)' are incompatible between these types.
+    Type 'import("/home/oligami/projects/rubrc/node_modules/@codingame/monaco-vscode-api/vscode/src/vs/editor/common/config/editorOptions").FindComputedEditorOptionValueById<T>' is not assignable to type 'import("/home/oligami/projects/rubrc/node_modules/monaco-editor/vscode/src/vs/editor/editor.api").editor.FindComputedEditorOptionValueById<T>'.
+      Type 'FindComputedEditorOptionValueById<T>' is not assignable to type 'ComputedEditorOptionValue<{ acceptSuggestionOnCommitCharacter: IEditorOption<EditorOption.acceptSuggestionOnCommitCharacter, boolean>; acceptSuggestionOnEnter: IEditorOption<EditorOption.acceptSuggestionOnEnter, "off" | "on" | "smart">; ... 170 more ...; effectiveAllowVariableFonts: IEditorOption<...>; }[FindEditorO...'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/assignment/common/assignment.d.ts(2,53): error TS2307: Cannot find module 'tas-client' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/encryption/common/encryptionService.service.d.ts(1,64): error TS2307: Cannot find module '@codingame/monaco-vscode-secret-storage-service-override/vscode/vs/platform/encryption/common/encryptionService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/extensions/common/extensions.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './vscode-dts/vscode.proposed.d.ts'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/extensions/common/extensions.d.ts(3,8): error TS2882: Cannot find module or type declarations for side-effect import of './vscode-dts/vscode.d.ts'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/instantiation/common/extensions.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './vscode-dts/vscode.proposed.d.ts'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/instantiation/common/extensions.d.ts(3,8): error TS2882: Cannot find module or type declarations for side-effect import of './vscode-dts/vscode.d.ts'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/mcp/common/mcpResourceScannerService.service.d.ts(3,55): error TS2307: Cannot find module '@codingame/monaco-vscode-mcp-service-override/vscode/vs/platform/mcp/common/mcpResourceScannerService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/remote/common/remoteSocketFactoryService.service.d.ts(4,32): error TS2307: Cannot find module '@codingame/monaco-vscode-remote-agent-service-override/vscode/vs/platform/remote/common/remoteSocketFactoryService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/secrets/common/secrets.service.d.ts(2,40): error TS2307: Cannot find module '@codingame/monaco-vscode-secret-storage-service-override/vscode/vs/platform/secrets/common/secrets' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/terminal/common/capabilities/capabilities.d.ts(6,30): error TS2307: Cannot find module '@xterm/headless' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/terminal/common/capabilities/commandDetection/promptInputModel.d.ts(1,31): error TS2307: Cannot find module '@xterm/headless' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/terminal/common/capabilities/commandDetection/terminalCommand.d.ts(3,40): error TS2307: Cannot find module '@xterm/headless' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/terminal/common/terminal.d.ts(7,61): error TS2307: Cannot find module '@codingame/monaco-vscode-xterm-common/vscode/vs/platform/terminal/common/environmentVariable' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/terminal/common/terminalProcess.d.ts(2,105): error TS2307: Cannot find module '@codingame/monaco-vscode-xterm-common/vscode/vs/platform/terminal/common/environmentVariable' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/theme/browser/defaultStyles.d.ts(14,30): error TS2307: Cannot find module '@codingame/monaco-vscode-user-data-profile-service-override/vscode/vs/base/browser/ui/radio/radio' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/userDataProfile/common/userDataProfileStorageService.service.d.ts(5,55): error TS2307: Cannot find module '@codingame/monaco-vscode-user-data-profile-service-override/vscode/vs/platform/userDataProfile/common/userDataProfileStorageService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/platform/userDataSync/common/userDataSyncAccount.service.d.ts(2,38): error TS2307: Cannot find module '@codingame/monaco-vscode-user-data-sync-service-override/vscode/vs/platform/userDataSync/common/userDataSyncAccount' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/browser/web.api.d.ts(3,40): error TS2307: Cannot find module '@codingame/monaco-vscode-remote-agent-service-override/vscode/vs/platform/remote/browser/browserSocketFactory' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/browser/web.api.d.ts(6,38): error TS2307: Cannot find module '@codingame/monaco-vscode-update-service-override/vscode/vs/workbench/services/update/browser/updateService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/browser/web.api.d.ts(9,45): error TS2307: Cannot find module '@codingame/monaco-vscode-secret-storage-service-override/vscode/vs/platform/secrets/common/secrets' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/browser/web.api.d.ts(15,47): error TS2307: Cannot find module '@codingame/monaco-vscode-terminal-service-override/vscode/vs/workbench/services/terminal/common/embedderTerminalService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/browser/window.d.ts(9,41): error TS2307: Cannot find module '@codingame/monaco-vscode-lifecycle-service-override/vscode/vs/workbench/services/lifecycle/browser/lifecycleService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/browser/attachments/chatAttachmentResolveService.service.d.ts(7,35): error TS2307: Cannot find module '@codingame/monaco-vscode-chat-service-override/vscode/vs/workbench/contrib/chat/browser/attachments/chatAttachmentResolveService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/browser/chat.d.ts(16,37): error TS2307: Cannot find module '@codingame/monaco-vscode-katex-common/vscode/vs/workbench/contrib/chat/browser/attachments/chatAttachmentModel' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/browser/chat.d.ts(17,31): error TS2307: Cannot find module '@codingame/monaco-vscode-katex-common/vscode/vs/workbench/contrib/chat/browser/widget/input/chatInputPart' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/browser/chat.d.ts(18,36): error TS2307: Cannot find module '@codingame/monaco-vscode-katex-common/vscode/vs/workbench/contrib/chat/browser/widget/chatWidget' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/browser/chat.d.ts(19,41): error TS2307: Cannot find module '@codingame/monaco-vscode-katex-common/vscode/vs/workbench/contrib/chat/browser/widget/chatContentParts/codeBlockPart' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/browser/chat.service.d.ts(9,28): error TS2307: Cannot find module '@codingame/monaco-vscode-katex-common/vscode/vs/workbench/contrib/chat/browser/widget/chatWidget' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/browser/chat.service.d.ts(10,36): error TS2307: Cannot find module '@codingame/monaco-vscode-chat-service-override/vscode/vs/workbench/contrib/chat/browser/widgetHosts/editor/chatEditor' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/browser/chatStatus/chatStatusItemService.service.d.ts(2,61): error TS2307: Cannot find module '@codingame/monaco-vscode-chat-service-override/vscode/vs/workbench/contrib/chat/browser/chatStatus/chatStatusItemService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/browser/contextContrib/chatContextService.service.d.ts(1,36): error TS2307: Cannot find module '@codingame/monaco-vscode-chat-service-override/vscode/vs/workbench/contrib/chat/browser/contextContrib/chatContextService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/browser/widget/chatContentParts/chatMarkdownAnchorService.service.d.ts(2,36): error TS2307: Cannot find module '@codingame/monaco-vscode-katex-common/vscode/vs/workbench/contrib/chat/browser/widget/chatContentParts/chatInlineAnchorWidget' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/common/editing/chatCodeMapperService.service.d.ts(3,97): error TS2307: Cannot find module '@codingame/monaco-vscode-chat-service-override/vscode/vs/workbench/contrib/chat/common/editing/chatCodeMapperService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/common/editing/chatEditingService.d.ts(7,31): error TS2307: Cannot find module '@codingame/monaco-vscode-chat-service-override/vscode/vs/editor/common/diff/documentDiffProvider' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/common/ignoredFiles.service.d.ts(4,51): error TS2307: Cannot find module '@codingame/monaco-vscode-chat-service-override/vscode/vs/workbench/contrib/chat/common/ignoredFiles' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/common/model/chatViewModel.d.ts(13,42): error TS2307: Cannot find module '@codingame/monaco-vscode-katex-common/vscode/vs/workbench/contrib/chat/common/widget/codeBlockModelCollection' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/common/participants/chatSlashCommands.service.d.ts(9,52): error TS2307: Cannot find module '@codingame/monaco-vscode-chat-service-override/vscode/vs/workbench/contrib/chat/common/participants/chatSlashCommands' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/common/requestParser/chatParserTypes.d.ts(6,32): error TS2307: Cannot find module '@codingame/monaco-vscode-chat-service-override/vscode/vs/workbench/contrib/chat/common/participants/chatSlashCommands' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/chat/common/widget/chatWidgetHistoryService.service.d.ts(4,35): error TS2307: Cannot find module '@codingame/monaco-vscode-katex-common/vscode/vs/workbench/contrib/chat/common/widget/chatWidgetHistoryService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/comments/browser/commentService.service.d.ts(8,30): error TS2307: Cannot find module '@codingame/monaco-vscode-comments-service-override/vscode/vs/workbench/contrib/comments/browser/commentMenus' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/comments/browser/commentService.service.d.ts(9,196): error TS2307: Cannot find module '@codingame/monaco-vscode-comments-service-override/vscode/vs/workbench/contrib/comments/browser/commentService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(19,35): error TS2307: Cannot find module '@codingame/monaco-vscode-debug-service-override/vscode/vs/workbench/contrib/debug/common/debugCompoundRoot' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(112,14): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(154,33): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(163,25): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(219,19): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(303,13): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(336,21): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(357,28): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(359,39): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(361,38): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(362,40): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(363,41): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(364,38): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(365,43): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(379,55): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(381,105): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(383,56): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(384,177): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(385,114): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(386,60): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(387,41): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(388,120): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(389,81): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(390,105): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(392,42): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(393,63): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(394,45): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(395,45): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(396,46): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(401,133): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(402,95): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(403,80): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(404,40): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(406,25): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(406,87): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(407,55): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(449,24): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(450,26): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(451,27): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(452,28): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(544,14): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(548,14): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(576,26): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(577,44): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(584,14): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(590,24): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(672,55): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(673,93): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(780,35): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(781,31): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(783,26): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(784,28): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(785,63): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(814,38): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(815,28): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(880,25): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(950,44): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.d.ts(1035,15): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debug.service.d.ts(133,72): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(11,30): error TS2307: Cannot find module '@codingame/monaco-vscode-debug-service-override/vscode/vs/workbench/contrib/debug/common/debugStorage' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(24,23): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(32,299): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(36,43): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(79,19): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(81,30): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(92,348): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(99,20): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(99,42): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(102,19): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(104,43): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(105,30): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(115,30): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(152,30): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(173,24): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(174,26): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(175,27): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(176,28): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(209,42): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(241,52): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(264,14): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(295,14): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(310,18): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(311,17): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(318,27): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(319,26): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(321,44): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(360,21): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(375,14): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(439,67): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(448,62): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(448,108): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(449,74): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(450,93): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugModel.d.ts(451,55): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugSource.d.ts(23,10): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugSource.d.ts(24,23): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugSource.d.ts(38,47): error TS2503: Cannot find namespace 'DebugProtocol'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/debug/common/debugVisualizers.service.d.ts(5,73): error TS2307: Cannot find module '@codingame/monaco-vscode-debug-service-override/vscode/vs/workbench/contrib/debug/common/debugVisualizers' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/editSessions/common/editSessions.service.d.ts(4,43): error TS2307: Cannot find module '@codingame/monaco-vscode-edit-sessions-service-override/vscode/vs/workbench/contrib/editSessions/common/editSessions' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/editSessions/common/editSessions.service.d.ts(5,41): error TS2307: Cannot find module '@codingame/monaco-vscode-edit-sessions-service-override/vscode/vs/workbench/contrib/editSessions/common/editSessionsStorageClient' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/extensions/common/extensions.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './vscode-dts/vscode.proposed.d.ts'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/extensions/common/extensions.d.ts(3,8): error TS2882: Cannot find module or type declarations for side-effect import of './vscode-dts/vscode.d.ts'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/inlineChat/browser/inlineChatSessionService.service.d.ts(8,41): error TS2307: Cannot find module '@codingame/monaco-vscode-katex-common/vscode/vs/workbench/contrib/inlineChat/browser/inlineChatSession' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/inlineChat/browser/inlineChatSessionService.service.d.ts(9,111): error TS2307: Cannot find module '@codingame/monaco-vscode-katex-common/vscode/vs/workbench/contrib/inlineChat/browser/inlineChatSessionService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/issue/common/issue.service.d.ts(1,35): error TS2307: Cannot find module '@codingame/monaco-vscode-issue-service-override/vscode/vs/workbench/contrib/issue/common/issue' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/mcp/common/mcpRegistryTypes.d.ts(5,32): error TS2307: Cannot find module '@codingame/monaco-vscode-mcp-service-override/vscode/vs/workbench/contrib/mcp/common/mcpTaskManager' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/mcp/common/mcpTypes.d.ts(16,42): error TS2307: Cannot find module '@codingame/monaco-vscode-mcp-service-override/vscode/vs/workbench/services/mcp/common/mcpWorkbenchManagementService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/mcp/common/mcpTypes.d.ts(18,41): error TS2307: Cannot find module '@codingame/monaco-vscode-mcp-service-override/vscode/vs/workbench/contrib/mcp/common/mcpServerRequestHandler' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/mcp/common/mcpTypes.d.ts(21,29): error TS2307: Cannot find module '@codingame/monaco-vscode-mcp-service-override/vscode/vs/workbench/contrib/mcp/common/uriTemplate' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/mcp/common/mcpTypes.service.d.ts(8,76): error TS2307: Cannot find module '@codingame/monaco-vscode-mcp-service-override/vscode/vs/workbench/services/mcp/common/mcpWorkbenchManagementService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/notebook/browser/diff/inlineDiff/notebookOriginalModelRefFactory.service.d.ts(3,35): error TS2307: Cannot find module '@codingame/monaco-vscode-notebook-service-override/vscode/vs/workbench/contrib/notebook/common/model/notebookTextModel' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/notebook/browser/notebookBrowser.d.ts(19,35): error TS2307: Cannot find module '@codingame/monaco-vscode-notebook-service-override/vscode/vs/workbench/contrib/notebook/common/model/notebookTextModel' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.d.ts(22,35): error TS2307: Cannot find module '@codingame/monaco-vscode-notebook-service-override/vscode/vs/workbench/contrib/notebook/common/model/notebookTextModel' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/notebook/browser/notebookOptions.d.ts(7,35): error TS2307: Cannot find module '@codingame/monaco-vscode-notebook-service-override/vscode/vs/workbench/contrib/notebook/common/model/notebookTextModel' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.d.ts(17,35): error TS2307: Cannot find module '@codingame/monaco-vscode-notebook-service-override/vscode/vs/workbench/contrib/notebook/common/model/notebookTextModel' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/notebook/common/notebookCommon.d.ts(21,35): error TS2307: Cannot find module '@codingame/monaco-vscode-notebook-service-override/vscode/vs/workbench/contrib/notebook/common/model/notebookTextModel' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.service.d.ts(4,35): error TS2307: Cannot find module '@codingame/monaco-vscode-notebook-service-override/vscode/vs/workbench/contrib/notebook/common/model/notebookTextModel' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/notebook/common/notebookService.service.d.ts(9,35): error TS2307: Cannot find module '@codingame/monaco-vscode-notebook-service-override/vscode/vs/workbench/contrib/notebook/common/model/notebookTextModel' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/notebook/common/notebookService.service.d.ts(11,38): error TS2307: Cannot find module '@codingame/monaco-vscode-notebook-service-override/vscode/vs/workbench/contrib/notebook/common/notebookProvider' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/remoteCodingAgents/common/remoteCodingAgentsService.service.d.ts(1,36): error TS2307: Cannot find module '@codingame/monaco-vscode-chat-service-override/vscode/vs/workbench/contrib/remoteCodingAgents/common/remoteCodingAgentsService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/scm/browser/quickDiffModel.service.d.ts(3,55): error TS2307: Cannot find module '@codingame/monaco-vscode-scm-service-override/vscode/vs/workbench/contrib/scm/browser/quickDiffModel' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.d.ts(9,32): error TS2307: Cannot find module '@codingame/monaco-vscode-search-service-override/vscode/vs/workbench/services/search/common/replace' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/tasks/common/taskService.d.ts(7,84): error TS2307: Cannot find module '@codingame/monaco-vscode-task-service-override/vscode/vs/workbench/contrib/tasks/common/taskSystem' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/tasks/common/taskService.service.d.ts(10,71): error TS2307: Cannot find module '@codingame/monaco-vscode-task-service-override/vscode/vs/workbench/contrib/tasks/common/taskSystem' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/tasks/common/tasks.d.ts(5,32): error TS2307: Cannot find module '@codingame/monaco-vscode-task-service-override/vscode/vs/workbench/contrib/tasks/common/problemMatcher' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/terminal/browser/terminal.d.ts(10,54): error TS2307: Cannot find module '@codingame/monaco-vscode-xterm-common/vscode/vs/platform/terminal/common/environmentVariable' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/terminal/browser/terminal.d.ts(14,37): error TS2307: Cannot find module '@codingame/monaco-vscode-xterm-common/vscode/vs/workbench/contrib/terminal/browser/terminalStatusList' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/terminal/browser/terminal.d.ts(15,31): error TS2307: Cannot find module '@codingame/monaco-vscode-xterm-addons-common/vscode/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/terminal/browser/terminal.d.ts(18,32): error TS2307: Cannot find module '@codingame/monaco-vscode-xterm-addons-common/vscode/vs/workbench/contrib/terminal/browser/xterm/markNavigationAddon' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/terminal/browser/terminal.d.ts(24,37): error TS2307: Cannot find module '@xterm/addon-progress' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/terminal/common/environmentVariable.d.ts(1,74): error TS2307: Cannot find module '@codingame/monaco-vscode-xterm-common/vscode/vs/platform/terminal/common/environmentVariable' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/terminal/common/environmentVariable.service.d.ts(2,86): error TS2307: Cannot find module '@codingame/monaco-vscode-xterm-common/vscode/vs/platform/terminal/common/environmentVariable' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/terminal/common/terminal.d.ts(9,54): error TS2307: Cannot find module '@codingame/monaco-vscode-xterm-common/vscode/vs/platform/terminal/common/environmentVariable' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/terminal/common/terminalExtensionPoints.service.d.ts(3,54): error TS2307: Cannot find module '@codingame/monaco-vscode-terminal-service-override/vscode/vs/workbench/contrib/terminal/common/terminalExtensionPoints' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.service.d.ts(6,37): error TS2307: Cannot find module '@codingame/monaco-vscode-terminal-service-override/vscode/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionItem' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.service.d.ts(7,45): error TS2307: Cannot find module '@codingame/monaco-vscode-terminal-service-override/vscode/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/testing/common/testExplorerFilterState.service.d.ts(3,58): error TS2307: Cannot find module '@codingame/monaco-vscode-testing-service-override/vscode/vs/workbench/contrib/testing/common/observableValue' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/testing/common/testExplorerFilterState.service.d.ts(4,32): error TS2307: Cannot find module '@codingame/monaco-vscode-testing-service-override/vscode/vs/workbench/contrib/testing/common/testExplorerFilterState' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/testing/common/testProfileService.service.d.ts(2,43): error TS2307: Cannot find module '@codingame/monaco-vscode-testing-service-override/vscode/vs/workbench/contrib/testing/common/testService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/testing/common/testResultService.service.d.ts(3,35): error TS2307: Cannot find module '@codingame/monaco-vscode-testing-service-override/vscode/vs/workbench/contrib/testing/common/testResultService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/testing/common/testService.service.d.ts(7,40): error TS2307: Cannot find module '@codingame/monaco-vscode-testing-service-override/vscode/vs/workbench/contrib/testing/common/observableValue' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/testing/common/testService.service.d.ts(8,32): error TS2307: Cannot find module '@codingame/monaco-vscode-testing-service-override/vscode/vs/workbench/contrib/testing/common/testExclusions' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/testing/common/testService.service.d.ts(10,138): error TS2307: Cannot find module '@codingame/monaco-vscode-testing-service-override/vscode/vs/workbench/contrib/testing/common/testService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/testing/common/testingDecorations.service.d.ts(4,33): error TS2307: Cannot find module '@codingame/monaco-vscode-testing-service-override/vscode/vs/workbench/contrib/testing/common/testingDecorations' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/testing/common/testingPeekOpener.service.d.ts(3,40): error TS2307: Cannot find module '@codingame/monaco-vscode-testing-service-override/vscode/vs/workbench/contrib/testing/common/observableValue' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedService.service.d.ts(2,83): error TS2307: Cannot find module '@codingame/monaco-vscode-walkthrough-service-override/vscode/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/services/authentication/browser/authenticationMcpAccessService.service.d.ts(2,34): error TS2307: Cannot find module '@codingame/monaco-vscode-mcp-service-override/vscode/vs/workbench/services/authentication/browser/authenticationMcpAccessService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/services/authentication/browser/authenticationMcpUsageService.service.d.ts(1,41): error TS2307: Cannot find module '@codingame/monaco-vscode-mcp-service-override/vscode/vs/workbench/services/authentication/browser/authenticationMcpUsageService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/services/authentication/browser/authenticationUsageService.service.d.ts(1,31): error TS2307: Cannot find module '@codingame/monaco-vscode-authentication-service-override/vscode/vs/workbench/services/authentication/browser/authenticationUsageService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/services/browserElements/browser/browserElementsService.service.d.ts(2,43): error TS2307: Cannot find module '@codingame/monaco-vscode-chat-service-override/vscode/vs/platform/browserElements/common/browserElements' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/services/extensions/common/extensions.d.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of './vscode-dts/vscode.proposed.d.ts'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/services/extensions/common/extensions.d.ts(3,8): error TS2882: Cannot find module or type declarations for side-effect import of './vscode-dts/vscode.d.ts'.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/services/mcp/common/mcpWorkbenchManagementService.service.d.ts(5,213): error TS2307: Cannot find module '@codingame/monaco-vscode-mcp-service-override/vscode/vs/workbench/services/mcp/common/mcpWorkbenchManagementService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/services/preferences/common/preferences.service.d.ts(7,38): error TS2307: Cannot find module '@codingame/monaco-vscode-preferences-service-override/vscode/vs/workbench/services/preferences/common/preferencesModels' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/services/remote/common/remoteAgentService.service.d.ts(4,64): error TS2307: Cannot find module '@codingame/monaco-vscode-remote-agent-service-override/vscode/vs/workbench/services/remote/common/remoteAgentService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/services/terminal/common/embedderTerminalService.service.d.ts(3,42): error TS2307: Cannot find module '@codingame/monaco-vscode-terminal-service-override/vscode/vs/workbench/services/terminal/common/embedderTerminalService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/services/textMate/browser/textMateTokenizationFeature.service.d.ts(1,26): error TS7016: Could not find a declaration file for module '../../../../../../../_virtual/main.js'. '/home/oligami/projects/rubrc/node_modules/@codingame/monaco-vscode-api/_virtual/main.js' implicitly has an 'any' type.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/services/timer/browser/timerService.service.d.ts(2,33): error TS2307: Cannot find module '@codingame/monaco-vscode-lifecycle-service-override/vscode/vs/workbench/services/timer/browser/timerService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/services/userData/browser/userDataInit.service.d.ts(1,38): error TS2307: Cannot find module '@codingame/monaco-vscode-user-data-profile-service-override/vscode/vs/workbench/services/userData/browser/userDataInit' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/services/workingCopy/common/workingCopyEditorService.service.d.ts(5,43): error TS2307: Cannot find module '@codingame/monaco-vscode-working-copy-service-override/vscode/vs/workbench/services/workingCopy/common/workingCopyEditorService' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/services/workingCopy/common/workingCopyHistory.service.d.ts(5,104): error TS2307: Cannot find module '@codingame/monaco-vscode-working-copy-service-override/vscode/vs/workbench/services/workingCopy/common/workingCopyHistory' or its corresponding type declarations.
+node_modules/@codingame/monaco-vscode-api/vscode/src/vs/workbench/services/workingCopy/common/workingCopyService.service.d.ts(5,39): error TS2307: Cannot find module '@codingame/monaco-vscode-working-copy-service-override/vscode/vs/workbench/services/workingCopy/common/workingCopyService' or its corresponding type declarations.
+node_modules/@monaco-editor/loader/node_modules/monaco-editor/esm/vs/editor/editor.api.d.ts(12,9): error TS2451: Cannot redeclare block-scoped variable 'MonacoEnvironment'.
+node_modules/@oligami/browser_wasi_shim-threads/dist/index.d.ts(2,37): error TS2307: Cannot find module './polyfill.js' or its corresponding type declarations.
+node_modules/@oligami/browser_wasi_shim-threads/dist/index.d.ts(4,53): error TS2307: Cannot find module './shared_array_buffer/worker_background/worker_background_worker_minify.js' or its corresponding type declarations.
+node_modules/monaco-editor/vscode/src/vs/editor/editor.api.d.ts(7,9): error TS2451: Cannot redeclare block-scoped variable 'MonacoEnvironment'.
+node_modules/rolldown/dist/shared/define-config-BBz954-q.d.mts(2032,11): error TS2320: Interface 'MinimalPluginContext' cannot simultaneously extend types 'PluginContextExtension' and 'PluginContextExtension'.
+  Named property 'environment' of types 'PluginContextExtension' and 'PluginContextExtension' are not identical.
+node_modules/vscode-jsonrpc/lib/browser/main.d.ts(6,46): error TS2304: Cannot find name 'DedicatedWorkerGlobalScope'.
+node_modules/vscode-jsonrpc/lib/browser/main.d.ts(12,46): error TS2304: Cannot find name 'DedicatedWorkerGlobalScope'.
+node_modules/vscode-jsonrpc/lib/common/linkedMap.d.ts(28,5): error TS2416: Property 'forEach' in type 'LinkedMap<K, V>' is not assignable to the same property in base type 'Map<K, V>'.
+  Type '(callbackfn: (value: V, key: K, map: LinkedMap<K, V>) => void, thisArg?: any) => void' is not assignable to type '(callbackfn: (value: V, key: K, map: Map<K, V>) => void, thisArg?: any) => void'.
+    Types of parameters 'callbackfn' and 'callbackfn' are incompatible.
+      Types of parameters 'map' and 'map' are incompatible.
+        Type 'LinkedMap<K, V>' is missing the following properties from type 'Map<K, V>': getOrInsert, getOrInsertComputed
+node_modules/vscode-jsonrpc/lib/common/linkedMap.d.ts(29,5): error TS2416: Property 'keys' in type 'LinkedMap<K, V>' is not assignable to the same property in base type 'Map<K, V>'.
+  Type '() => IterableIterator<K>' is not assignable to type '() => MapIterator<K>'.
+    Type 'IterableIterator<K>' is missing the following properties from type 'MapIterator<K>': map, filter, take, drop, and 9 more.
+node_modules/vscode-jsonrpc/lib/common/linkedMap.d.ts(30,5): error TS2416: Property 'values' in type 'LinkedMap<K, V>' is not assignable to the same property in base type 'Map<K, V>'.
+  Type '() => IterableIterator<V>' is not assignable to type '() => MapIterator<V>'.
+    Type 'IterableIterator<V>' is missing the following properties from type 'MapIterator<V>': map, filter, take, drop, and 9 more.
+node_modules/vscode-jsonrpc/lib/common/linkedMap.d.ts(31,5): error TS2416: Property 'entries' in type 'LinkedMap<K, V>' is not assignable to the same property in base type 'Map<K, V>'.
+  Type '() => IterableIterator<[K, V]>' is not assignable to type '() => MapIterator<[K, V]>'.
+    Type 'IterableIterator<[K, V]>' is missing the following properties from type 'MapIterator<[K, V]>': map, filter, take, drop, and 9 more.
+node_modules/vscode-jsonrpc/lib/common/linkedMap.d.ts(32,5): error TS2416: Property '[Symbol.iterator]' in type 'LinkedMap<K, V>' is not assignable to the same property in base type 'Map<K, V>'.
+  Type '() => IterableIterator<[K, V]>' is not assignable to type '() => MapIterator<[K, V]>'.
+    Type 'IterableIterator<[K, V]>' is missing the following properties from type 'MapIterator<[K, V]>': map, filter, take, drop, and 9 more.
+node_modules/vscode/extension.api.d.ts(6,1): error TS1203: Export assignment cannot be used when targeting ECMAScript modules. Consider using 'export default' or another module format instead.
+page/dist/assets/inst-FrDerNtV.ts(6,8): error TS2307: Cannot find module '../../sysroot_protocol.ts' or its corresponding type declarations.
+page/dist/assets/inst-FrDerNtV.ts(7,34): error TS2307: Cannot find module '../../vfs_debug_trace.ts' or its corresponding type declarations.
+page/dist/assets/inst-FrDerNtV.ts(8,43): error TS2307: Cannot find module './child_process_import.ts' or its corresponding type declarations.
+page/dist/assets/inst-FrDerNtV.ts(9,35): error TS2307: Cannot find module './http_import.ts' or its corresponding type declarations.
+page/dist/assets/inst-FrDerNtV.ts(10,59): error TS2307: Cannot find module './vfs.js' or its corresponding type declarations.
+page/dist/assets/inst-FrDerNtV.ts(82,10): error TS7006: Parameter 'line' implicitly has an 'any' type.
+page/dist/assets/inst-FrDerNtV.ts(104,4): error TS7006: Parameter '_path' implicitly has an 'any' type.
+page/dist/assets/inst-FrDerNtV.ts(232,10): error TS7006: Parameter 'module' implicitly has an 'any' type.
+page/dist/assets/inst-FrDerNtV.ts(232,18): error TS7006: Parameter 'imports' implicitly has an 'any' type.
+page/dist/assets/inst-FrDerNtV.ts(237,4): error TS2741: Property 'exports' is missing in type 'WebAssemblyInstantiatedSource' but required in type 'Instance'.
+page/dist/assets/thread_spawn-DvDz8KXQ.ts(2,33): error TS2307: Cannot find module './common.ts' or its corresponding type declarations.
+page/dist/assets/thread_spawn-DvDz8KXQ.ts(3,36): error TS2307: Cannot find module './inst.ts' or its corresponding type declarations.
+page/dist/assets/thread_spawn-DvDz8KXQ.ts(29,7): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+page/dist/assets/thread_spawn-DvDz8KXQ.ts(29,12): error TS7006: Parameter 'unknown' implicitly has an 'any' type.
+page/src/App.tsx(30,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/StartupOverlay.tsx(3,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/StartupOverlay.tsx(7,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_runtime.ts(1,45): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_runtime_test.ts(7,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_runtime_test.ts(15,46): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_runtime_test.ts(16,38): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_runtime_test.ts(375,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(437,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(464,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(481,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(506,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(554,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(576,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(606,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(641,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(663,3): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(683,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(702,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(761,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(779,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(863,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(904,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(969,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1004,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1039,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1131,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1246,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1294,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1358,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1398,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1425,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1482,3): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1531,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1548,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1601,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1622,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1638,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1656,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1680,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1702,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1721,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1767,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1788,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1802,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1831,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1860,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1889,3): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1926,3): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1955,3): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(1990,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(2009,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(2032,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(2063,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(2094,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(2117,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(2142,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(2189,3): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(2262,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(2295,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(2337,3): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(2379,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(2405,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(2430,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(2458,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_runtime_test.ts(2502,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(1,48): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_startup_lifecycle_test.ts(3,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(29,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(30,31): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_startup_lifecycle_test.ts(82,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(84,5): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_startup_lifecycle_test.ts(104,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(106,5): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_startup_lifecycle_test.ts(126,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(128,5): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_startup_lifecycle_test.ts(161,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(162,31): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_startup_lifecycle_test.ts(199,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(200,31): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_startup_lifecycle_test.ts(243,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(245,5): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_startup_lifecycle_test.ts(275,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(276,31): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_startup_lifecycle_test.ts(323,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(325,5): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_startup_lifecycle_test.ts(362,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(364,5): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_startup_lifecycle_test.ts(413,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(415,5): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_startup_lifecycle_test.ts(455,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(457,5): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_startup_lifecycle_test.ts(496,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(498,5): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_startup_lifecycle_test.ts(528,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(530,5): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_startup_lifecycle_test.ts(553,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(555,5): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/app_startup_lifecycle_test.ts(578,1): error TS2304: Cannot find name 'Deno'.
+page/src/app_startup_lifecycle_test.ts(580,5): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/btn_test.ts(1,8): error TS1192: Module '"/home/oligami/projects/rubrc/page/src/btn"' has no default export.
+page/src/btn_test.ts(1,23): error TS5097: An import path can only end with a '.tsx' extension when 'allowImportingTsExtensions' is enabled.
+page/src/btn_test.ts(2,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/btn_test.ts(17,1): error TS2304: Cannot find name 'Deno'.
+page/src/btn_test.ts(47,1): error TS2304: Cannot find name 'Deno'.
+page/src/btn_test.ts(75,1): error TS2304: Cannot find name 'Deno'.
+page/src/btn_test.ts(99,1): error TS2304: Cannot find name 'Deno'.
+page/src/btn_test.ts(125,1): error TS2304: Cannot find name 'Deno'.
+page/src/deferred_document_sync_test.ts(1,34): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/deferred_document_sync_test.ts(2,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/deferred_document_sync_test.ts(10,1): error TS2304: Cannot find name 'Deno'.
+page/src/deferred_document_sync_test.ts(18,1): error TS2304: Cannot find name 'Deno'.
+page/src/deferred_document_sync_test.ts(26,1): error TS2304: Cannot find name 'Deno'.
+page/src/deferred_document_sync_test.ts(37,1): error TS2304: Cannot find name 'Deno'.
+page/src/deferred_document_sync_test.ts(45,1): error TS2304: Cannot find name 'Deno'.
+page/src/deferred_document_sync_test.ts(53,1): error TS2304: Cannot find name 'Deno'.
+page/src/deferred_document_sync_test.ts(59,1): error TS2304: Cannot find name 'Deno'.
+page/src/deferred_project_activation_test.ts(1,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/deferred_project_activation_test.ts(3,1): error TS2304: Cannot find name 'Deno'.
+page/src/document_activation_gate_test.ts(1,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/document_activation_gate_test.ts(7,1): error TS2304: Cannot find name 'Deno'.
+page/src/document_activation_gate_test.ts(15,1): error TS2304: Cannot find name 'Deno'.
+page/src/document_activation_gate_test.ts(21,1): error TS2304: Cannot find name 'Deno'.
+page/src/document_activation_gate_test.ts(26,1): error TS2304: Cannot find name 'Deno'.
+page/src/index.tsx(8,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/index.tsx(9,35): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/index.tsx(10,53): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/index.tsx(11,41): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/index.tsx(12,40): error TS5097: An import path can only end with a '.tsx' extension when 'allowImportingTsExtensions' is enabled.
+page/src/index.tsx(13,36): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/index.tsx(14,48): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/index.tsx(20,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/index.tsx(21,17): error TS5097: An import path can only end with a '.tsx' extension when 'allowImportingTsExtensions' is enabled.
+page/src/index.tsx(50,11): error TS2739: Type '{ scheme: string; authority: string; path: string; }' is missing the following properties from type 'URI': query, fragment, fsPath, with, toJSON
+page/src/lsp_bridge.ts(18,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/lsp_bridge_test.ts(1,60): error TS2307: Cannot find module 'bun:test' or its corresponding type declarations.
+page/src/lsp_bridge_test.ts(2,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/lsp_bridge_test.ts(4,34): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/lsp_bridge_test.ts(249,68): error TS7019: Rest parameter 'args' implicitly has an 'any[]' type.
+page/src/lsp_bridge_test.ts(281,68): error TS7019: Rest parameter 'args' implicitly has an 'any[]' type.
+page/src/lsp_diagnostics_observer_test.ts(1,7): error TS2451: Cannot redeclare block-scoped variable 'assert'.
+page/src/lsp_diagnostics_observer_test.ts(5,31): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/lsp_diagnostics_observer_test.ts(9,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_diagnostics_observer_test.ts(20,18): error TS18048: 'observer' is possibly 'undefined'.
+page/src/lsp_diagnostics_observer_test.ts(43,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_diagnostics_observer_test.ts(51,3): error TS18048: 'observer' is possibly 'undefined'.
+page/src/lsp_diagnostics_observer_test.ts(68,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_diagnostics_observer_test.ts(72,12): error TS18048: 'observer' is possibly 'undefined'.
+page/src/lsp_diagnostics_observer_test.ts(81,3): error TS18048: 'observer' is possibly 'undefined'.
+page/src/lsp_diagnostics_observer_test.ts(82,3): error TS18048: 'observer' is possibly 'undefined'.
+page/src/lsp_diagnostics_observer_test.ts(88,10): error TS18048: 'state.lspEvents' is possibly 'undefined'.
+page/src/lsp_protocol_test.ts(9,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/lsp_protocol_test.ts(15,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_protocol_test.ts(21,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_protocol_test.ts(39,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_protocol_test.ts(50,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_protocol_test.ts(66,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_protocol_test.ts(83,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_protocol_test.ts(107,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_protocol_test.ts(145,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_start_gate_test.ts(1,7): error TS2451: Cannot redeclare block-scoped variable 'assert'.
+page/src/lsp_start_gate_test.ts(5,38): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_start_gate_test.ts(7,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_start_gate_test.ts(99,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_start_gate_test.ts(126,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_start_gate_test.ts(169,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_start_gate_test.ts(198,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_start_gate_test.ts(243,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_start_gate_test.ts(269,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_start_gate_test.ts(314,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_start_gate_test.ts(323,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_start_gate_test.ts(354,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_start_gate_test.ts(372,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_start_gate_test.ts(397,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_test_api.ts(17,42): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/lsp_test_api_state_test.ts(6,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/lsp_test_api_state_test.ts(11,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/lsp_test_api_state_test.ts(12,29): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/lsp_test_api_state_test.ts(21,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_test_api_state_test.ts(47,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_test_api_state_test.ts(86,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_test_api_state_test.ts(122,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_test_api_state_test.ts(143,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_test_api_state_test.ts(190,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_test_api_state_test.ts(261,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_test_api_state_test.ts(282,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_test_api_state_test.ts(381,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_test_api_state_test.ts(466,1): error TS2304: Cannot find name 'Deno'.
+page/src/lsp_test_api_state_test.ts(499,1): error TS2304: Cannot find name 'Deno'.
+page/src/monaco_worker_test.ts(1,32): error TS2304: Cannot find name 'Deno'.
+page/src/monaco_worker_test.ts(4,22): error TS2304: Cannot find name 'Deno'.
+page/src/monaco_worker_test.ts(7,27): error TS2304: Cannot find name 'Deno'.
+page/src/monaco_worker_test.ts(11,9): error TS2304: Cannot find name 'Deno'.
+page/src/monaco_worker_test.ts(13,34): error TS2304: Cannot find name 'Deno'.
+page/src/monaco_worker_test.ts(17,1): error TS2304: Cannot find name 'Deno'.
+page/src/monaco_worker_test.ts(64,1): error TS2304: Cannot find name 'Deno'.
+page/src/monaco_worker_test.ts(89,1): error TS2304: Cannot find name 'Deno'.
+page/src/monaco_worker_test.ts(108,1): error TS2304: Cannot find name 'Deno'.
+page/src/monaco_worker_test.ts(120,1): error TS2304: Cannot find name 'Deno'.
+page/src/production_runtime.ts(10,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/production_runtime.ts(11,39): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/production_runtime.ts(12,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/production_runtime.ts(14,25): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/production_runtime.ts(19,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/production_runtime.ts(20,48): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/production_runtime.ts(21,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/production_runtime.ts(22,46): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/production_runtime.ts(27,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/production_runtime.ts(28,36): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/production_runtime.ts(29,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/production_runtime.ts(35,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/production_runtime.ts(39,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/production_runtime.ts(313,13): error TS18048: 'resources' is possibly 'undefined'.
+page/src/production_runtime_test.ts(1,22): error TS2307: Cannot find module 'bun:test' or its corresponding type declarations.
+page/src/production_runtime_test.ts(2,35): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/production_runtime_test.ts(3,36): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/production_runtime_test.ts(8,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/production_runtime_test.ts(10,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/run_after_flush_test.ts(1,8): error TS1192: Module '"/home/oligami/projects/rubrc/page/src/btn"' has no default export.
+page/src/run_after_flush_test.ts(1,20): error TS5097: An import path can only end with a '.tsx' extension when 'allowImportingTsExtensions' is enabled.
+page/src/run_after_flush_test.ts(7,1): error TS2304: Cannot find name 'Deno'.
+page/src/run_after_flush_test.ts(27,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service.ts(13,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/runtime_command_service.ts(15,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/runtime_command_service_test.ts(2,43): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/runtime_command_service_test.ts(7,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/runtime_command_service_test.ts(178,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(225,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(269,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(304,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(328,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(351,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(381,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(433,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(474,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(507,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(536,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(591,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(631,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(665,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(720,3): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(778,3): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(837,3): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(903,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(973,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(1021,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_command_service_test.ts(1048,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_entrypoint.ts(2,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/runtime_entrypoint_test.ts(2,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/runtime_entrypoint_test.ts(6,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/runtime_entrypoint_test.ts(12,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_entrypoint_test.ts(32,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_entrypoint_test.ts(48,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_entrypoint_test.ts(49,24): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_entrypoint_test.ts(62,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_entrypoint_test.ts(85,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_entrypoint_test.ts(132,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_entrypoint_test.ts(169,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_host_callbacks.ts(4,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/runtime_host_callbacks.ts(8,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/runtime_host_callbacks_test.ts(5,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/runtime_host_callbacks_test.ts(9,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/runtime_host_callbacks_test.ts(10,48): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/runtime_host_callbacks_test.ts(61,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_host_callbacks_test.ts(87,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_host_callbacks_test.ts(151,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_host_callbacks_test.ts(195,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_host_callbacks_test.ts(230,3): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_host_callbacks_test.ts(281,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_host_callbacks_test.ts(316,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_parallelism_test.ts(6,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/runtime_parallelism_test.ts(14,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_parallelism_test.ts(28,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_parallelism_test.ts(37,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_parallelism_test.ts(43,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service.ts(1,31): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/runtime_terminal_service_test.ts(1,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/runtime_terminal_service_test.ts(46,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(69,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(85,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(103,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(130,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(161,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(184,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(215,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(260,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(302,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(325,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(361,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(393,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(410,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(426,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(451,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(480,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(499,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(514,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_terminal_service_test.ts(533,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol.ts(605,23): error TS2345: Argument of type 'Error | undefined' is not assignable to parameter of type 'Error'.
+  Type 'undefined' is not assignable to type 'Error'.
+page/src/runtime_worker_protocol_test.ts(13,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/runtime_worker_protocol_test.ts(72,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(187,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(246,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(307,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(366,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(403,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(441,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(480,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(540,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(568,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(603,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(626,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(668,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(694,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(728,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(755,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(799,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(840,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(929,5): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(976,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1008,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1052,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1061,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1082,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1095,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1113,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1157,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1175,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1193,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1223,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1245,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1350,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1373,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1402,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1424,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1774,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1823,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1841,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1881,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1913,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1967,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(1999,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(2024,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(2034,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(2086,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(2108,29): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(2116,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(2117,24): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(2125,1): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(2127,23): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(2128,35): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(2152,25): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(2209,35): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(2229,26): error TS2304: Cannot find name 'Deno'.
+page/src/runtime_worker_protocol_test.ts(2236,11): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(4,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_analyzer_readiness_test.ts(19,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(70,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(106,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(124,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(183,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(223,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(229,28): error TS7006: Parameter '_method' implicitly has an 'any' type.
+page/src/rust_analyzer_readiness_test.ts(229,37): error TS7006: Parameter '_params' implicitly has an 'any' type.
+page/src/rust_analyzer_readiness_test.ts(229,46): error TS7006: Parameter 'token' implicitly has an 'any' type.
+page/src/rust_analyzer_readiness_test.ts(267,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(294,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(317,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(382,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(436,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(489,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(536,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(583,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(629,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(662,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(681,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(697,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(722,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(752,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_analyzer_readiness_test.ts(784,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(1,55): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_document_sync_test.ts(48,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(86,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(117,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(147,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(164,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(198,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(234,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(266,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(288,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(333,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(357,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(392,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(434,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(464,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(502,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(531,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(563,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(583,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(601,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_document_sync_test.ts(618,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_dispose.ts(2,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_client_runtime_test.ts(1,36): error TS2307: Cannot find module 'bun:test' or its corresponding type declarations.
+page/src/rust_lsp_client_runtime_test.ts(6,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_client_runtime_test.ts(8,44): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_client_runtime_test.ts(9,51): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_client_runtime_test.ts(24,49): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_client_runtime_test.ts(102,49): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_client_runtime_test.ts(236,49): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_client_test.ts(4,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_client_test.ts(8,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_client_test.ts(13,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_client_test.ts(14,50): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_client_test.ts(15,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_client_test.ts(16,34): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_client_test.ts(20,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_client_test.ts(26,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(38,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(56,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(84,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(123,3): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(175,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(216,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(306,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(359,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(425,3): error TS2684: The 'this' context of type '((value: { dispose(): void; }) => void) | undefined' is not assignable to method's 'this' of type '(this: RustLspResourceOwner, args_0: { dispose(): void; }) => void'.
+  Type 'undefined' is not assignable to type '(this: RustLspResourceOwner, args_0: { dispose(): void; }) => void'.
+page/src/rust_lsp_client_test.ts(425,3): error TS18048: 'setDisposable' is possibly 'undefined'.
+page/src/rust_lsp_client_test.ts(435,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(436,24): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(445,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(446,24): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(473,3): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(607,3): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(672,3): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(718,3): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(809,3): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(881,3): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(966,3): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1031,3): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1076,3): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1121,3): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1161,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1244,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1245,30): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1246,34): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1269,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1270,24): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1290,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1310,24): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1321,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1322,24): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1338,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1339,30): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1373,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1471,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1510,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1549,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1602,7): error TS18046: 'e' is of type 'unknown'.
+page/src/rust_lsp_client_test.ts(1615,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1643,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1659,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1674,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1689,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_client_test.ts(1714,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_config.ts(1,54): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_config_test.ts(5,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_config_test.ts(17,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_config_test.ts(32,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_config_test.ts(76,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_config_test.ts(93,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_config_test.ts(118,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_config_test.ts(148,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_config_test.ts(163,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_startup.ts(1,51): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_startup_test.ts(1,35): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_lsp_startup_test.ts(17,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_startup_test.ts(43,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_startup_test.ts(67,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_startup_test.ts(99,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_startup_test.ts(133,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_startup_test.ts(168,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_startup_test.ts(192,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_startup_test.ts(218,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_lsp_startup_test.ts(262,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_src_cache_test.ts(1,43): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_src_cache_test.ts(59,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_src_cache_test.ts(79,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_src_cache_test.ts(111,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_src_cache_test.ts(129,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_src_cache_test.ts(156,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_src_cache_test.ts(173,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_src_cache_test.ts(200,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_src_cache_test.ts(218,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_src_cache_test.ts(234,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_src_vfs_rpc_test.ts(7,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/rust_src_vfs_rpc_test.ts(117,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_src_vfs_rpc_test.ts(136,1): error TS2304: Cannot find name 'Deno'.
+page/src/rust_src_vfs_rpc_test.ts(148,1): error TS2304: Cannot find name 'Deno'.
+page/src/semantic_provider_gate_test.ts(1,38): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/semantic_provider_gate_test.ts(29,1): error TS2304: Cannot find name 'Deno'.
+page/src/semantic_provider_gate_test.ts(47,1): error TS2304: Cannot find name 'Deno'.
+page/src/solid_xterm_lifecycle_test.ts(1,36): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/solid_xterm_lifecycle_test.ts(7,1): error TS2304: Cannot find name 'Deno'.
+page/src/solid_xterm_lifecycle_test.ts(23,1): error TS2304: Cannot find name 'Deno'.
+page/src/solid_xterm_lifecycle_test.ts(56,1): error TS2304: Cannot find name 'Deno'.
+page/src/solid_xterm_lifecycle_test.ts(80,1): error TS2304: Cannot find name 'Deno'.
+page/src/solid_xterm_lifecycle_test.ts(113,1): error TS2304: Cannot find name 'Deno'.
+page/src/solid_xterm_lifecycle_test.ts(145,1): error TS2304: Cannot find name 'Deno'.
+page/src/solid_xterm_lifecycle_test.ts(170,1): error TS2304: Cannot find name 'Deno'.
+page/src/solid_xterm_lifecycle_test.ts(171,24): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(8,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/startup_coordinator_test.ts(82,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(153,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(205,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(285,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(339,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(375,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(416,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(449,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(483,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(503,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(526,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(553,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(581,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(621,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(737,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(757,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(782,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(821,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(864,3): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(891,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_coordinator_test.ts(926,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_measurements_test.ts(1,42): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/startup_measurements_test.ts(2,69): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/startup_measurements_test.ts(10,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_measurements_test.ts(18,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_measurements_test.ts(26,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_overlay_progress_test.ts(2,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/startup_overlay_progress_test.ts(21,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_overlay_progress_test.ts(37,1): error TS2304: Cannot find name 'Deno'.
+page/src/startup_sysroot_measurement_test.ts(1,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/startup_sysroot_measurement_test.ts(3,1): error TS2304: Cannot find name 'Deno'.
+page/src/stdlib_cache.ts(1,41): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/stdlib_cache_test.ts(1,54): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/stdlib_cache_test.ts(2,41): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/stdlib_cache_test.ts(8,1): error TS2304: Cannot find name 'Deno'.
+page/src/stdlib_cache_test.ts(19,1): error TS2304: Cannot find name 'Deno'.
+page/src/stdlib_cache_test.ts(41,1): error TS2304: Cannot find name 'Deno'.
+page/src/stdlib_cache_test.ts(95,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive.ts(1,43): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/sysroot_archive.ts(2,43): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/sysroot_archive.ts(139,23): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/sysroot_archive.ts(140,23): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/sysroot_archive.ts(214,19): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/sysroot_archive.ts(261,21): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/sysroot_archive.ts(263,21): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/sysroot_archive_store.ts(5,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/sysroot_archive_store.ts(6,39): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/sysroot_archive_store_test.ts(4,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/sysroot_archive_store_test.ts(41,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_store_test.ts(58,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_store_test.ts(90,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_store_test.ts(117,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_store_test.ts(160,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_store_test.ts(205,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_store_test.ts(240,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_store_test.ts(278,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_test.ts(6,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/sysroot_archive_test.ts(7,33): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/sysroot_archive_test.ts(13,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_test.ts(48,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_test.ts(79,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_test.ts(100,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_test.ts(124,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_test.ts(149,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_test.ts(173,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_test.ts(190,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_test.ts(197,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_test.ts(213,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_test.ts(240,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_test.ts(264,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_test.ts(274,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_test.ts(286,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_archive_test.ts(315,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_protocol_test.ts(5,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/sysroot_protocol_test.ts(9,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/sysroot_protocol_test.ts(37,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_protocol_test.ts(44,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_protocol_test.ts(69,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_protocol_test.ts(91,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_protocol_test.ts(92,34): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/sysroot_protocol_test.ts(111,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_protocol_test.ts(114,5): error TS2353: Object literal may only specify known properties, and 'parseEntries' does not exist in type 'SysrootArchiveStoreDependencies'.
+page/src/sysroot_protocol_test.ts(159,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_protocol_test.ts(162,5): error TS2353: Object literal may only specify known properties, and 'parseEntries' does not exist in type 'SysrootArchiveStoreDependencies'.
+page/src/sysroot_protocol_test.ts(183,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_protocol_test.ts(184,28): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_protocol_test.ts(187,34): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_protocol_test.ts(193,32): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_protocol_test.ts(196,31): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_transfer_timeout_test.ts(1,41): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/sysroot_transfer_timeout_test.ts(18,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_transfer_timeout_test.ts(32,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_transfer_timeout_test.ts(49,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_transfer_timeout_test.ts(67,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_transfer_timeout_test.ts(79,1): error TS2304: Cannot find name 'Deno'.
+page/src/sysroot_transfer_timeout_test.ts(95,1): error TS2304: Cannot find name 'Deno'.
+page/src/target_error_state_test.ts(1,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/target_error_state_test.ts(17,1): error TS2304: Cannot find name 'Deno'.
+page/src/target_error_state_test.ts(44,1): error TS2304: Cannot find name 'Deno'.
+page/src/target_error_state_test.ts(64,1): error TS2304: Cannot find name 'Deno'.
+page/src/target_selector_test.ts(1,43): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/target_selector_test.ts(2,8): error TS1192: Module '"/home/oligami/projects/rubrc/page/src/TargetSelector"' has no default export.
+page/src/target_selector_test.ts(2,34): error TS5097: An import path can only end with a '.tsx' extension when 'allowImportingTsExtensions' is enabled.
+page/src/target_selector_test.ts(8,1): error TS2304: Cannot find name 'Deno'.
+page/src/target_selector_test.ts(34,1): error TS2304: Cannot find name 'Deno'.
+page/src/terminal_channel_lifecycle.ts(1,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/terminal_channel_lifecycle_test.ts(9,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/terminal_channel_lifecycle_test.ts(19,1): error TS2304: Cannot find name 'Deno'.
+page/src/terminal_channel_lifecycle_test.ts(44,1): error TS2304: Cannot find name 'Deno'.
+page/src/terminal_channel_lifecycle_test.ts(57,1): error TS2304: Cannot find name 'Deno'.
+page/src/terminal_channel_lifecycle_test.ts(87,1): error TS2304: Cannot find name 'Deno'.
+page/src/terminal_channel_lifecycle_test.ts(113,1): error TS2304: Cannot find name 'Deno'.
+page/src/terminal_channel_lifecycle_test.ts(134,1): error TS2304: Cannot find name 'Deno'.
+page/src/terminal_channel_lifecycle_test.ts(171,1): error TS2304: Cannot find name 'Deno'.
+page/src/terminal_channel_lifecycle_test.ts(193,1): error TS2304: Cannot find name 'Deno'.
+page/src/terminal_channel_lifecycle_test.ts(205,1): error TS2304: Cannot find name 'Deno'.
+page/src/terminal_channel_lifecycle_test.ts(211,1): error TS2304: Cannot find name 'Deno'.
+page/src/terminal_channel_lifecycle_test.ts(232,1): error TS2304: Cannot find name 'Deno'.
+page/src/terminal_channel_lifecycle_test.ts(246,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(6,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/vfs_debug_trace_test.ts(121,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(134,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(147,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(163,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(178,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(194,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(210,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(231,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(286,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(337,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(368,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(409,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(446,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(479,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(509,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(539,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(573,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(603,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(622,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(648,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(673,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(696,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(716,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(738,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(755,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(781,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(805,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_debug_trace_test.ts(842,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_memory_measurements_test.ts(1,39): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/vfs_memory_measurements_test.ts(27,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_memory_measurements_test.ts(38,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_memory_measurements_test.ts(45,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_memory_measurements_test.ts(51,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_memory_measurements_test.ts(59,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(11,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/vfs_readiness_test.ts(30,38): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(36,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(65,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(72,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(89,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(127,3): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(136,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(149,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(195,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(243,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(277,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(311,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(330,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(331,31): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/vfs_readiness_test.ts(386,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(387,59): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/vfs_readiness_test.ts(405,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(406,59): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/vfs_readiness_test.ts(422,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(445,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(528,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(560,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(564,26): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(591,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(595,26): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(617,1): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(621,32): error TS2304: Cannot find name 'Deno'.
+page/src/vfs_readiness_test.ts(624,27): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/lifecycle_worker.ts(7,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/lsp_dispatch.ts(7,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/lsp_dispatch_test.ts(1,58): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/lsp_dispatch_test.ts(2,30): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/lsp_dispatch_test.ts(7,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/lsp_dispatch_test.ts(13,1): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/lsp_dispatch_test.ts(43,1): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/lsp_dispatch_test.ts(68,1): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/lsp_dispatch_test.ts(85,1): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/lsp_dispatch_test.ts(101,3): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+page/src/worker_process/lsp_dispatch_test.ts(106,3): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+page/src/worker_process/lsp_dispatch_test.ts(118,1): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/lsp_dispatch_test.ts(150,1): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/lsp_dispatch_test.ts(176,1): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/lsp_dispatch_test.ts(202,1): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/lsp_dispatch_test.ts(203,24): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/parallel_part_download_test.ts(1,42): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/parallel_part_download_test.ts(29,1): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/parallel_part_download_test.ts(103,1): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/parallel_part_download_test.ts(124,1): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/parallel_part_download_test.ts(179,1): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/parallel_part_download_test.ts(180,24): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/parallel_part_download_test.ts(203,1): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/runtime_worker_test_lifecycle.ts(1,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/runtime_worker_test_utility.ts(5,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/util_cmd.ts(1,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/util_cmd.ts(6,26): error TS2307: Cannot find module '../cat' or its corresponding type declarations.
+page/src/worker_process/util_cmd.ts(7,28): error TS2307: Cannot find module '../write_data' or its corresponding type declarations.
+page/src/worker_process/util_cmd.ts(10,35): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/util_cmd.ts(11,42): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/util_cmd.ts(13,42): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/util_cmd.ts(19,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/util_cmd.ts(20,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/util_cmd.ts(21,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/util_cmd.ts(26,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/util_cmd.ts(27,41): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/util_cmd.ts(28,45): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/util_cmd.ts(29,39): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/util_cmd.ts(36,58): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/vfs_bindings/common.ts(8,20): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/vfs_bindings/inst.ts(6,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/vfs_bindings/inst.ts(7,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/vfs_bindings/inst.ts(8,34): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/vfs_bindings/inst.ts(9,43): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/vfs_bindings/inst.ts(10,35): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/vfs_bindings/node_modules/postcss/lib/postcss.d.mts(40,3): error TS2578: Unused '@ts-expect-error' directive.
+page/src/worker_process/vfs_bindings/node_modules/vite/dist/node/index.d.ts(2465,3): error TS2416: Property 'environment' in type 'MinimalPluginContext$1<T>' is not assignable to the same property in base type 'MinimalPluginContext'.
+  Type 'T' is not assignable to type 'Environment'.
+    Type 'import("/home/oligami/projects/rubrc/page/src/worker_process/vfs_bindings/node_modules/vite/dist/node/index").Environment' is not assignable to type 'import("/home/oligami/projects/rubrc/node_modules/vite/dist/node/index").Environment'.
+      Type 'DevEnvironment' is not assignable to type 'Environment'.
+        Type 'import("/home/oligami/projects/rubrc/page/src/worker_process/vfs_bindings/node_modules/vite/dist/node/index").DevEnvironment' is not assignable to type 'import("/home/oligami/projects/rubrc/node_modules/vite/dist/node/index").DevEnvironment'.
+          Types of property 'pluginContainer' are incompatible.
+            Type 'EnvironmentPluginContainer<import("/home/oligami/projects/rubrc/page/src/worker_process/vfs_bindings/node_modules/vite/dist/node/index").DevEnvironment>' is not assignable to type 'EnvironmentPluginContainer<import("/home/oligami/projects/rubrc/node_modules/vite/dist/node/index").DevEnvironment>'.
+              Types have separate declarations of a private property '_pluginContextMap'.
+                Type 'T' is not assignable to type 'UnknownEnvironment'.
+                  Type 'Environment' is not assignable to type 'UnknownEnvironment'.
+                    Type 'DevEnvironment' is not assignable to type 'UnknownEnvironment'.
+                      Types of property 'mode' are incompatible.
+                        Type '"dev"' is not assignable to type '"unknown"'.
+page/src/worker_process/vfs_bindings/test_run.ts(6,33): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/vfs_bindings/test_run.ts(12,10): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/vfs_bindings/test_run.ts(38,9): error TS2749: 'Terminal' refers to a value, but is being used as a type here. Did you mean 'typeof Terminal'?
+page/src/worker_process/vfs_bindings/test_run.ts(40,21): error TS2749: 'Terminal' refers to a value, but is being used as a type here. Did you mean 'typeof Terminal'?
+page/src/worker_process/vfs_bindings/test_run.ts(69,26): error TS7017: Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.
+page/src/worker_process/vfs_bindings/test_run.ts(70,16): error TS7017: Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.
+page/src/worker_process/vfs_bindings/test_run.ts(88,20): error TS2339: Property 'on' does not exist on type 'Worker'.
+page/src/worker_process/vfs_bindings/test_run.ts(89,10): error TS2339: Property 'on' does not exist on type 'Worker'.
+page/src/worker_process/vfs_bindings/test_run.ts(93,26): error TS7017: Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.
+page/src/worker_process/vfs_bindings/test_run.ts(94,16): error TS7017: Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.
+page/src/worker_process/vfs_bindings/test_run.ts(97,10): error TS2339: Property 'on' does not exist on type 'Worker'.
+page/src/worker_process/vfs_bindings/test_run.ts(101,27): error TS7017: Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.
+page/src/worker_process/vfs_bindings/test_run.ts(102,17): error TS7017: Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.
+page/src/worker_process/vfs_bindings/test_run.ts(111,26): error TS7017: Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.
+page/src/worker_process/vfs_bindings/test_run.ts(112,16): error TS7017: Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.
+page/src/worker_process/vfs_bindings/test_run.ts(119,27): error TS7017: Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.
+page/src/worker_process/vfs_bindings/test_run.ts(120,17): error TS7017: Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.
+page/src/worker_process/vfs_bindings/thread_spawn.ts(2,33): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/vfs_bindings/thread_spawn.ts(3,36): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/vfs_bindings/worker.ts(2,33): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/vfs_bindings/worker.ts(3,36): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/worker_process/vfs_bindings/worker.ts(9,10): error TS2304: Cannot find name 'Deno'.
+page/src/worker_process/vfs_bindings/worker.ts(12,29): error TS7006: Parameter 'url' implicitly has an 'any' type.
+page/src/worker_process/vfs_bindings/worker_background_worker.ts(5,33): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/workspace_file_provider.ts(23,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/workspace_file_provider.ts(29,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/workspace_file_provider_test.ts(2,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/workspace_file_provider_test.ts(3,43): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/workspace_file_provider_test.ts(9,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/workspace_file_provider_test.ts(29,1): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_file_provider_test.ts(46,1): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_file_provider_test.ts(60,1): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_file_provider_test.ts(85,1): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_file_provider_test.ts(115,1): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_file_provider_test.ts(135,1): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_file_provider_test.ts(136,24): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_file_provider_test.ts(148,1): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_file_provider_test.ts(210,1): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_fs.ts(7,31): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/workspace_fs.ts(8,47): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/workspace_fs_test.ts(2,47): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/workspace_fs_test.ts(3,55): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/workspace_fs_test.ts(10,1): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_fs_test.ts(31,1): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_fs_test.ts(49,1): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_fs_test.ts(105,1): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_fs_test.ts(128,1): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_fs_test.ts(150,1): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_fs_test.ts(151,24): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_sync.ts(1,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/workspace_sync.ts(3,58): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/workspace_sync_test.ts(1,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/workspace_sync_test.ts(2,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/workspace_sync_test.ts(6,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+page/src/workspace_sync_test.ts(12,1): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_sync_test.ts(26,1): error TS2304: Cannot find name 'Deno'.
+page/src/workspace_sync_test.ts(47,1): error TS2304: Cannot find name 'Deno'.
+page/vite.config.ts(9,47): error TS7016: Could not find a declaration file for module '../scripts/local_crates_proxy.mjs'. '/home/oligami/projects/rubrc/scripts/local_crates_proxy.mjs' implicitly has an 'any' type.
+page/vite.config.ts(10,24): error TS7016: Could not find a declaration file for module '../scripts/finalize_vfs_asset.mjs'. '/home/oligami/projects/rubrc/scripts/finalize_vfs_asset.mjs' implicitly has an 'any' type.
+page/vite.config.ts(64,12): error TS7006: Parameter 'handled' implicitly has an 'any' type.
+page/vite.config.ts(185,29): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Argument of type '({ command, isPreview }: ConfigEnv) => Promise<{ define: { __RUBRC_SOURCE_REVISION__: string; __RUBRC_BUILD_EPOCH__: string; }; resolve: { alias: { "monaco-editor": string; }; dedupe: string[]; }; plugins: (Plugin<...> | Plugin<...>[])[]; ... 5 more ...; base: string; }>' is not assignable to parameter of type 'UserConfigExport'.
+      Type '({ command, isPreview }: ConfigEnv) => Promise<{ define: { __RUBRC_SOURCE_REVISION__: string; __RUBRC_BUILD_EPOCH__: string; }; resolve: { alias: { "monaco-editor": string; }; dedupe: string[]; }; plugins: (Plugin<...> | Plugin<...>[])[]; ... 5 more ...; base: string; }>' is not assignable to type 'UserConfigFnObject'.
+        Type 'Promise<{ define: { __RUBRC_SOURCE_REVISION__: string; __RUBRC_BUILD_EPOCH__: string; }; resolve: { alias: { "monaco-editor": string; }; dedupe: string[]; }; plugins: (Plugin<any> | Plugin<any>[])[]; ... 5 more ...; base: string; }>' has no properties in common with type 'UserConfig'.
