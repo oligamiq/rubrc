@@ -1,0 +1,15 @@
+✔ recursive ancestors counted once per sample (1.136286ms)
+✔ different module identities remain separate (0.214214ms)
+✔ excluded leaf removes whole sample, not only leaf (0.767402ms)
+✔ malformed samples or graph fail closed (5.213504ms)
+✔ aggregate call-tree duplicates but retain distinct script identities (1.932759ms)
+✔ reject malformed sample metadata rather than silently dropping time (1.98166ms)
+✔ empty sample list is explicit and finite (0.164842ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.629127
