@@ -1,0 +1,24 @@
+{
+  "profile": {
+    "name": "strong-compatible-v1",
+    "rust": {
+      "optLevel": 3,
+      "lto": "fat",
+      "codegenUnits": 1
+    },
+    "analyzerWasm": "O3",
+    "wvlStages": "O4-with-O3-for-try-table",
+    "finalCore": "O3",
+    "exceptionCeiling": "Binaryen-131-Flatten-does-not-support-TryTable",
+    "wvlSizeRollback": false,
+    "shellDebugLog": false,
+    "prebuiltGuests": "fixed-inputs-reoptimized-at-compatible-ceiling",
+    "unsafeOptimizationAssumptions": false
+  },
+  "invocationTraceSha256": "cfec892cd5b458694c071172039bafbcadc774631351f641a97f2e459224da52",
+  "rustCommands": 5,
+  "optimizerCommands": 12,
+  "reusedOptimizerOutputs": 10,
+  "optimizerExecutions": 2,
+  "acceptedWvlOutputs": 10
+}

@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — final retry attempt2, 2026-12-04 10:48 JST
+## Current handoff — attempt2 build success, startup OVER BUDGET
+
+2026-12-04 14:00JST: run47177831619 attempt2 SUCCESS; actual cold45.07s/reload42.40s, strict witnesses valid, 30sFAIL. Finishtrace/patch/producer auditsPASS; final output-byte verification pending download `bash-1c934f390777434a` (finishcache then preview). Watcher collectedexit0. [Result and next actions](<ATTEMPT2-STARTUP-RESULT.md>). No newCargo dispatched yet; do not duplicate downloads. Goal unfinished.
+
+## Earlier handoff — final retry attempt2, 2026-12-04 10:48 JST
 
 Failed-only retry dispatched once, same run47177831619/source571125a3. Finish job144751482113 active; no seed/lower/component rebuild active. Resource settings inspected, root cause still unproven. Only watcher `bash-c3e3afb601634ae5`. [Retry evidence](<FINISH-RETRY-ATTEMPT2.md>) and [dispatch audit](<finish-retry-attempt2-audit.json>). First failure retained. No performance results; goal unfinished.
 

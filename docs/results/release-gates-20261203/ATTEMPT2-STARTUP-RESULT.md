@@ -1,0 +1,9 @@
+# Attempt2 succeeds; actual startup still exceeds30s
+
+2026-12-04 13:45–14:00JST. Watchbash-c3e3afb601634ae5 collectedexit0. Run47177831619attempt2 finish/build and measure SUCCESS. Downloaded finishlogs and startupmeasurements to deterministic-finish-47177831619-attempt2 and deterministic-startup-47177831619-attempt2. Latest strict auditStartupGate actual stdcompletion/error/overlay passes functional validation but statusOVER-BUDGET: cold45070.093201ms/reload42395.169282ms. Ready42663.05113/39661.843747ms;completion1412.606121/976.022045;diagnostic330.862083/989.92986. No30sclaim.
+
+Compared old42809.737715/41601.741358, new +2260.355486/+793.427924ms (descriptive cross-run, not causal). Semanticwarming intervals improve3574.245/2138.035ms but VFSstart+sysrootloading+activation increase. See phase-delta.json; don't attribute all differences to indexcache without same-run control.
+
+Finishtrace independentcontinuityPASS:10restored+fresh11thkey0ec8f532...410c;12totaloutputs. Both exactpatches+componentcontinuityPASS. ProducerAPI auditPASSattempt2/source571125a3. Actual finalcachebytes NOTyetverified: large artifactdownload ongoing managedjobbash-1c934f390777434a, downloads659MBcompressedfinishcache then124MBpreview sequentially. At14:00extractedcache350MiB/free19GiB. DoNOTduplicate download. Onlyactivejobthisdownload; priorwatchdone. Allotherjobscollected.
+
+NEXT: collectdownload; run audit_finish_continuation.mjs with cache fiftharg,requireoutputBytesVerifiedtrue; safelyextractpreview/checkSHA/allfiles/metadata/splitBrotlicore/startuphashbinding. Then dispatch final-candidate-cargo from separatefreshbranch using latestharness, preview_run47177831619 (not candidatebranch). No Cargo dispatched yet. Goalremainsunfinishedandactive;30sfailed, not blocked. Investigate remaining18ssemanticwarming and ~9sactivation after samecandidateCargo comparison.
