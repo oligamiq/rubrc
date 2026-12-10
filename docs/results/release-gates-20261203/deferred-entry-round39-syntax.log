@@ -1,0 +1,2 @@
+syntax PASS page/src/index.tsx
+syntax PASS page/src/rust_lsp_client.ts

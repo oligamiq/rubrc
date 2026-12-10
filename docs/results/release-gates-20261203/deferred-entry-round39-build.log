@@ -1,0 +1,14 @@
+22 | import UtilityWorkerPath from "./worker_process/util_cmd.ts?worker&url";
+                                   ^
+error: Could not resolve: "./worker_process/util_cmd.ts?worker&url"
+    at /home/oligami/projects/rubrc/page/src/index.tsx:22:31
+
+23 | import LifecycleWorkerPath from "./worker_process/lifecycle_worker.ts?worker&url";
+                                     ^
+error: Could not resolve: "./worker_process/lifecycle_worker.ts?worker&url"
+    at /home/oligami/projects/rubrc/page/src/index.tsx:23:33
+
+24 | import ChildProcessWorkerPath from "./worker_process/vfs_bindings/child_process_worker.ts?worker&url";
+                                        ^
+error: Could not resolve: "./worker_process/vfs_bindings/child_process_worker.ts?worker&url"
+    at /home/oligami/projects/rubrc/page/src/index.tsx:24:36

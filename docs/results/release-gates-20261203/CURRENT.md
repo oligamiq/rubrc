@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — protocol done, inspect post-reopen invalidation
+## Current handoff — deferred integration passes, frontend pair next
+
+2026-12-11 round39: explicitdeferredclient+legacy8runtime testsPASS afterbyteframefixturefix. BuildflagVITE_RUBRC_RA_DEFER_INITIAL_DOCUMENT added(defaultOFF;singleinit/sysrootsrequired). Localarchiveed71c26c rehashPASS. [Next clean-checkout frontendpair and caveats](<DEFERRED-ROUND39.md>). Noactivejobs/no newperformance. Preserve unrelatedgeneratedbindings. FullVitebuild/browserABBA stillneeded;startup30sunmet.
+
+## Earlier handoff — protocol done, inspect post-reopen invalidation
 
 Round33: CI47280115101SUCCESS/alljobscollected/noactivejobs. Freshdiagnosticsaftersecondopen~8.45/8.30s;overlappingproviderrequestsnotadditive. Uninstrumentedstartup33.90/34.11s stillOVER30. [Protocol result](<INDEX-PROTOCOL-RESULT.md>). NextinspectdidClose/didOpen necessity/invalidation beforecontrolledalternative;preservefreshreadinessproof. Goalunfinished.
 
