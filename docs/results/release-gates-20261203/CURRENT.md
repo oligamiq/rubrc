@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — deferred integration passes, frontend pair next
+## Current handoff — deferred same-core ABBA active
+
+Round40 2026-12-11: CI48576677028head6e31a67b dedicatedref active;onlywatch`bash-453f1445e3854969`. [Plan and identities](<DEFERRED-PAIR-ROUND40.md>). Cleanfrontendpair samecore/cache/sysroot/transport, deferredoff/on ABBA, actualcold/reloadwitnesses. No deployment/defaultenable. Awaitartifacts;goal30sunmet/newcandidateCargopending.
+
+## Earlier handoff — deferred integration passes, frontend pair next
 
 2026-12-11 round39: explicitdeferredclient+legacy8runtime testsPASS afterbyteframefixturefix. BuildflagVITE_RUBRC_RA_DEFER_INITIAL_DOCUMENT added(defaultOFF;singleinit/sysrootsrequired). Localarchiveed71c26c rehashPASS. [Next clean-checkout frontendpair and caveats](<DEFERRED-ROUND39.md>). Noactivejobs/no newperformance. Preserve unrelatedgeneratedbindings. FullVitebuild/browserABBA stillneeded;startup30sunmet.
 

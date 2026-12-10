@@ -1,0 +1,7 @@
+# Same-core deferred first-open ABBA dispatched
+
+2026-12-11 recoveryround40. CI48576677028 source6e31a67b999eab827e48bfb6e75c5ee5be748c09 dedicatedperf/deferred-document-pair-20261211. Onlywatchbash-453f1445e3854969. Remote47177831619preview notexpired(expires2026-12-11T03:17:45Z);localarchive retained. Hostavailable4871MiB/swap8191MiBfull: no localbrowserbuild. Allshortjobscollected.
+
+New deferred-document-comparison.yml downloads exactproducerpreview+finishlogs;archiveed71c26c/hashallfiles/metadata/source571125a3;adapter1c054b...df4hashguard;decodeexactcore68d1d28d into canonicalvfs.core.wasm incleanCIcheckout. Existingprepare_frontend_pair explicitRUBRC_DEFER_DOCUMENT_PAIR=1 keepssingleinit1/measurementtrace0,changesonlydeferredflagon/off;memoryimportlimitsrestored;copiesidenticalrustsrc/cache/targetsysroot/originalsplitBrotlitransport;shaidentitypair. No8hourcoreoptimization. Scriptnodecheck/YAML/bash/diffPASS. Parentexistingfrontendmode routesnewworkflowONLYpreview_run47177831619.
+
+Measureoff→on→on→off eachactualcold/reloadcompletion/error/overlay; summarydiagnosticonly. Save ci-logsandidentityartifactdeferred-document-comparison-48576677028;successfulonpreviewartifactdeferred-document-preview14days forfollowupidentity/Cargo. No deployment/defaultenable. Potentialbuild/runtimefailuresstillpossible;no timingsyet. Nextcollectnotify/checkbuildbeforeclaim; inspectpairidentityandlateststrictstartupgate. Newcandidate requiresfreshpublicCargo evenifstartupunder30. PriorcandidateCargo47%initialgain/18%unchangedregression remainshistoricalonly.
