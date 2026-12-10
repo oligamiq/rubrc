@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — deferred same-core ABBA active
+## Current handoff — deferred ABBA regression, do not promote
+
+Round41 2026-12-11: CI48576677028SUCCESS/independentall8witness+pairidentityPASS;allOVER30. Coldmedian33.21→34.50s(+3.89%),reload32.12→34.49s(+7.38%). [Negative result](<DEFERRED-PAIR-RESULT.md>). FlagstaysOFF;noactivejobs/allcollected. Nextactualcompute/queryinvestigation, not repeatlifecycle/polling. Goalunfinished;previousproductCargo complete onlyforitsarchive.
+
+## Earlier handoff — deferred same-core ABBA active
 
 Round40 2026-12-11: CI48576677028head6e31a67b dedicatedref active;onlywatch`bash-453f1445e3854969`. [Plan and identities](<DEFERRED-PAIR-ROUND40.md>). Cleanfrontendpair samecore/cache/sysroot/transport, deferredoff/on ABBA, actualcold/reloadwitnesses. No deployment/defaultenable. Awaitartifacts;goal30sunmet/newcandidateCargopending.
 
