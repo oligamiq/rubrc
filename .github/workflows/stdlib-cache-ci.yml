@@ -158,8 +158,11 @@ jobs:
       diagnose_stall: true
       patch_thread_flag: ${{ inputs.cargo_thread_flag_patch }}
       trace_thread_flag: ${{ inputs.cargo_thread_flag_trace }}
+  deferred-document-comparison:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'frontend-init-comparison' && inputs.preview_run == '47177831619'
+    uses: ./.github/workflows/deferred-document-comparison.yml
   frontend-init-comparison:
-    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'frontend-init-comparison'
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'frontend-init-comparison' && inputs.preview_run != '47177831619'
     uses: ./.github/workflows/startup-frontend-comparison.yml
   host-boundary-diagnostic:
     if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'host-boundary-diagnostic'

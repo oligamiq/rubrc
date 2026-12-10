@@ -19,17 +19,23 @@ if(process.env.RUBRC_LSP_FAILURE_DIAGNOSTIC==='1'){
  if(text.split(needle).length!==2)throw Error('ambiguous LSP diagnostic insertion');
  await writeFile(path,text.replace(needle,'console.error("[lsp-invalid-header]", JSON.stringify({header:header.slice(0,2048),bufferBytes:this.buffer.length,chunkBytes:bytes.length})); '+needle));
 }
+const deferred=process.env.RUBRC_DEFER_DOCUMENT_PAIR==='1';
 const identity=[];
 let transport;
 const originalCoreSha='1448142480a5d35519f5eb7048e1a4b684cb94ae3bc31ad09ae6bb276a665d25';
 for(const mode of ['off','on']){
  const dist=join(out,mode);
- const child=spawnSync('bun',['x','vite','build','--outDir',dist],{cwd:'page',env:{...process.env,NODE_ENV:'production',VITE_RUBRC_LSP_TEST:'1',VITE_RUBRC_RA_SINGLE_PROJECT_INIT:mode==='on'?'1':'0'},stdio:'inherit'});
+ const child=spawnSync('bun',['x','vite','build','--outDir',dist],{cwd:'page',env:{...process.env,NODE_ENV:'production',VITE_RUBRC_LSP_TEST:'1',VITE_RUBRC_RA_SINGLE_PROJECT_INIT:deferred?'1':mode==='on'?'1':'0',...(deferred?{VITE_RUBRC_RA_DEFER_INITIAL_DOCUMENT:mode==='on'?'1':'0'}:{})},stdio:'inherit'});
  if(child.status!==0)throw Error('frontend build failed '+mode);
  const verified=await finalizeVfsAsset({source:core,dist});
  await cp(join(preview,'v1'),join(dist,'v1'),{recursive:true});
  for(const name of await readdir(preview))if(name==='rust-src.sqfs'||name==='std-cache.json'||/^std-.*\.salsa\.part-\d+$/.test(name))await cp(join(preview,name),join(dist,name));
- if(verified.sha256===originalCoreSha){
+ if(deferred){
+   if(verified.sha256!=='68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0')throw Error('wrong deferred core');
+   const {verifyCoreTransport}=await import('./verify_core_transport.mjs');
+   await verifyCoreTransport(join(preview,'assets',`vfs.core-${verified.sha256}.wasm.br.json`),{source:core});
+  }
+  if(deferred||verified.sha256===originalCoreSha){
   for(const name of await readdir(join(preview,'assets')))if(name.includes('.wasm.br'))await cp(join(preview,'assets',name),join(dist,'assets',name));
  }else{
   if(!transport){const {prepareCoreTransport}=await import('./prepare_core_transport.mjs');transport=await prepareCoreTransport({source:core,output:verified.output,workDirectory:join(out,'transport')});await writeFile(join(out,'transport.json'),JSON.stringify(transport,null,2)+'\n');}
@@ -40,4 +46,4 @@ for(const mode of ['off','on']){
  identity.push({mode,memory,adapterSha:await digest('page/src/worker_process/vfs_bindings/vfs.js'),coreSha:verified.sha256,rustSrcSha:await digest(join(dist,'rust-src.sqfs')),cacheManifestSha:await digest(join(dist,'std-cache.json')),cacheParts});
 }
 if(JSON.stringify({...identity[0],mode:''})!==JSON.stringify({...identity[1],mode:''}))throw Error('identity mismatch');
-await writeFile(join(out,'identity.json'),JSON.stringify({source:process.env.SOURCE_SHA,identity,flag:'VITE_RUBRC_RA_SINGLE_PROJECT_INIT',scope:'same source/dependencies/core/cache; frontend-only flag pair'},null,2));
+await writeFile(join(out,'identity.json'),JSON.stringify({source:process.env.SOURCE_SHA,identity,flag:deferred?'VITE_RUBRC_RA_DEFER_INITIAL_DOCUMENT':'VITE_RUBRC_RA_SINGLE_PROJECT_INIT',scope:'same source/dependencies/core/cache; frontend-only flag pair'},null,2));

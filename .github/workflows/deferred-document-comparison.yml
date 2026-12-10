@@ -1,0 +1,78 @@
+name: Deferred first document same-core comparison
+on:
+  workflow_call:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.2'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.2'
+      - uses: actions/download-artifact@v4
+        with:
+          name: lock-preview-batching-on
+          run-id: 47177831619
+          github-token: ${{ github.token }}
+          path: archive
+      - uses: actions/download-artifact@v4
+        with:
+          name: lock-build-batching-on-finish
+          run-id: 47177831619
+          github-token: ${{ github.token }}
+          path: producer
+      - name: Verify original and restore exact generated inputs
+        run: |
+          set -euo pipefail
+          mkdir ci-logs candidate
+          printf '%s  %s\n' ed71c26c93fb71342bf2417ab51b12d37ed72b92da93f5bab2ff6e8426da1b0a archive/preview.tar.gz | sha256sum --check -
+          python3 - <<'PY'
+          import tarfile
+          with tarfile.open('archive/preview.tar.gz') as t: t.extractall('candidate',filter='data')
+          PY
+          python3 scripts/ci/verify_preview_archive.py archive/preview.tar.gz candidate ci-logs/archive-identity.json
+          node scripts/ci/audit_candidate_metadata.mjs candidate 571125a3b4e32d815b134424a4ac7435ac9b6386 ci-logs/metadata.json
+          printf '%s  %s\n' 1c054b321970ade528428adfa23ece00d7bfac46d78820a9b63d80078f18fdf4 producer/generated-vfs-bindings.txt | sha256sum --check -
+          cp producer/generated-vfs-bindings.txt page/src/worker_process/vfs_bindings/vfs.js
+          node scripts/ci/restore_verified_preview_core.mjs candidate producer/artifact-sha256.txt page/src/worker_process/vfs_bindings/vfs.core.wasm
+          bun install --frozen-lockfile
+          bun x puppeteer browsers install chrome
+          bun test ./page/src/deferred_client_runtime_test.ts ./page/src/rust_lsp_client_runtime_test.ts
+      - name: Build off and on with identical core and cache
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          RUBRC_DEFER_DOCUMENT_PAIR: '1'
+          VITE_RUBRC_MEASUREMENT_TRACE: '0'
+        run: node scripts/ci/prepare_frontend_pair.mjs candidate page/src/worker_process/vfs_bindings/vfs.core.wasm pair
+      - name: Measure actual interactions serially ABBA
+        env:
+          RUBRC_DIAGNOSTIC_MEMORY_GUARD: '1'
+        run: |
+          set -euo pipefail
+          node scripts/ci/measure_startup_diagnostic.mjs pair/off ci-logs/1-original
+          node scripts/ci/measure_startup_diagnostic.mjs pair/on ci-logs/2-fast
+          node scripts/ci/measure_startup_diagnostic.mjs pair/on ci-logs/3-fast
+          node scripts/ci/measure_startup_diagnostic.mjs pair/off ci-logs/4-original
+          node scripts/ci/summarize_graph_poll_pair.mjs ci-logs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deferred-document-comparison-${{ github.run_id }}
+          path: |
+            ci-logs
+            pair/identity.json
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deferred-document-preview
+          path: pair/on
+          retention-days: 14
