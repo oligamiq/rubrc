@@ -1,0 +1,5 @@
+# Count-only comparison prepared while lang-item correctness CI runs
+
+Round58 CI48821475862 in Requirelang-itemrestoreandinvalidationcorrectness; singlewatchbash-c7e1e157d43e4a51 remainsactive, shortquerycollected. No compile/testresultyet.
+
+Addedcompare_native_request_counts.py validatesrawprotocolphaseorder+successflag+drop0+freshv3E0308+nonemptyinlays+Vec, rejects sourcehashdifference, reportsperingredientbefore/after/delta. MissingrecordednameszeroONLYobservedwindow, no CPU/timegain. Independenttoolchain/patch/binaryidentitystillneeded. 2testsPASS; realbaseline48769756425selfcomparisonall0PASS(savednative-count-comparison-round58-self.json). ThisisNOTnewcandidatecomparison. NextafterCIartifactarrivalvalidatecorrectnesstests/fullsysroot/requestresultsandidentitythencompareagainstbaseline. Goal30sunmet;no shippedchanges.
