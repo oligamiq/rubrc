@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — deferred ABBA regression, do not promote
+## Current handoff — native named query diagnostic running
+
+Round43 2026-12-11: CI48687219393head0396f484 active;onlywatch`bash-1e025e41ff9b4699`. [Pinned inputs, commands and limitations](<NATIVE-QUERY-DISPATCH-ROUND43.md>). Nativehost/no browsercache;queryselectiononly,notstartupacceptance. DeferredflagOFF/rejected;goal30sunmet;Cargo currentproductcomplete.
+
+## Earlier handoff — deferred ABBA regression, do not promote
 
 Round41 2026-12-11: CI48576677028SUCCESS/independentall8witness+pairidentityPASS;allOVER30. Coldmedian33.21→34.50s(+3.89%),reload32.12→34.49s(+7.38%). [Negative result](<DEFERRED-PAIR-RESULT.md>). FlagstaysOFF;noactivejobs/allcollected. Nextactualcompute/queryinvestigation, not repeatlifecycle/polling. Goalunfinished;previousproductCargo complete onlyforitsarchive.
 
