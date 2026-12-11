@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — corrected restored request audit v2 running
+## Current handoff — restored LSP audit passed; narrow lang-item persistence next
+
+Round56 CI48769756425SUCCESS/independentidentities+phasePASS. Stddefmaps0recomputed,inlay9/Vec/freshv3E0308PASS;AttrFlags22845/langitems17executionsafterrestore. [Evidence, caveats, next prototype](<RESTORED-AUDIT-RESULT.md>). Langitemqueriesnotpersisted, scanmanyattributes; boundedresultpersistencecandidateNOTyetimplemented/proven. Noactivejobs/allcollected. Goal30sunmet;defaultdeferOFF;currentarchiveCargoalreadycomplete.
+
+## Earlier handoff — corrected restored request audit v2 running
 
 Round53: firstCI48726324675nativebuild/cachePASS but ancestor generatorrust-project.json shadoweduserCargo=>auditwaittimeout. [Root cause, fix, preservedfailure](<RESTORED-AUDIT-DISCOVERY-FIX-ROUND53.md>). Fixedsiblinggenerator+discoveryguard9testsPASS. NewCI48769756425/head443d5b3c;onlywatch`bash-53a769eefcbd4701`;oldjobscollected. Stillno actualrequestcounts/startupgain;goal30sunmet.
 
