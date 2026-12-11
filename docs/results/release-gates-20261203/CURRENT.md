@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — lang-item persistence correctness CI running
+## Current handoff — lang-item test FileId fixed, v2 CI running
+
+Round60: CI48821475862librarycompilePASS/testcompileE0308,NOtestresult. [RawFileId correction and preservedfailure](<LANG-ITEM-TEST-FIX-ROUND60.md>). Only2testlineschanged;productionpatchunchanged. NewCI48822424198/head79c33bac;onlywatch`bash-72dc881e3dc24cc7`. Awaitcorrectness/fullsysroot/LSP/countcomparison;notbrowserbuildyet. Goal30sunmet.
+
+## Earlier handoff — lang-item persistence correctness CI running
 
 Round57 2026-12-12: CI48821475862/headaba7f9da;onlywatch`bash-c7e1e157d43e4a51`. [Prototype, gates and limits](<LANG-ITEM-PROTOTYPE-ROUND57.md>). Persist2langitemqueries+boundedOptionIDresult, exactsamebinaryfullsysroot/restore/invalidation/realLSPgates. Notdefaultbuild/Rustcompileyet. BaselineAttrFlags22845/langitems17;compareonlyafterPASS. Goal30sunmet;Cargopreviousarchivecomplete.
 

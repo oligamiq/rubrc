@@ -1,0 +1,7 @@
+# Lang-item probe failed compilation in test; raw file ID correction
+
+Round60 CI48821475862failed Requirelang-itemrestoreandinvalidationcorrectness. hir-def/hir-ty/hir librarycompilepassedbutide-dbtestcompileE0308 at275/279: set_file_text requiresvfsFileId, Crate.root_file_id returnsEditionedFileId. ThusNOtestsrun;NOTcachecorrectnessPASS. Preservedrawartifactslang-item-probe-48821475862/buildtestlog/joblog/productionandcandidateanddiagnosticpatches. Watchbash-c7e1e157d43e4a51exit1collected/alloldjobscollected.
+
+ChangedONLY2testlines touser/core.data(&restored).root_file_id matchingexistingsemantic_cache_tests.rs164–166. gitdiffcheckPASS,exactfixpatchsavedlang-item-test-fix-round60.patch. Productioncandidateunchangedhashsavedlang-item-clean-patch-round60.sha256; no claiminvalidationssafeuntilrealtestsrun.
+
+CorrectedCI48822424198/head79c33bac5cd9721197b6d9cee44e865556579d77 dedicatedperf/lang-item-cache-probe-v2-20261212. Onlywatchbash-72dc881e3dc24cc7active. Nextcollecttest/fullsysroot/actualLSPaudit+countswithbaseline48769756425;preparecleanbrowserONLYaftergates. Goal30sunmet;no shippedchanges/currentCargoarchivepriorcomparisonunchanged.
