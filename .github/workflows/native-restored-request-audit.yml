@@ -1,6 +1,10 @@
 name: Native restored cache request execution audit
 on:
   workflow_call:
+    inputs:
+      persist_lang_items:
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -40,6 +44,10 @@ jobs:
           python3 scripts/ci/prepare_impl_index_candidate.py ../rust-analyzer
           git -C ../rust-analyzer diff > ../evidence/production.patch
           printf '%s  %s\n' 08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e ../evidence/production.patch | sha256sum --check -
+          if [ '${{ inputs.persist_lang_items }}' = 'true' ]; then
+            python3 scripts/ci/prepare_lang_item_candidate.py ../rust-analyzer
+            git -C ../rust-analyzer diff > ../evidence/lang-item-candidate.patch
+          fi
           python3 scripts/ci/prepare_restored_request_audit.py ../rust-analyzer
           git -C ../rust-analyzer diff > ../evidence/diagnostic.patch
           python3 scripts/ci/probe_native_restored_requests_test.py
@@ -53,6 +61,21 @@ jobs:
           Path('../evidence/cache-generator').mkdir()
           Path('../evidence/cache-generator/rust-project.json').write_text(json.dumps({'sysroot':root,'sysroot_src':root+'/lib/rustlib/src/rust/library','crates':[]}))
           PY
+      - name: Require lang-item restore and invalidation correctness
+        if: inputs.persist_lang_items
+        working-directory: rubrc
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path('../rust-analyzer')
+          facade=root/'crates/hir/src/lib.rs'
+          facade.write_text(facade.read_text()+'\npub use hir_def::lang_item::lang_items as cache_probe_lang_items;\n')
+          tests=root/'crates/ide-db/src/semantic_cache_tests.rs'
+          tests.write_text(tests.read_text()+'\n'+Path('scripts/ci/lang_item_persistence_probe.rs').read_text())
+          PY
+          git -C ../rust-analyzer diff > ../evidence/test-instrumented.patch
+          CARGO_PROFILE_TEST_DEBUG=0 CARGO_PROFILE_TEST_OPT_LEVEL=1 cargo test --locked --manifest-path ../rust-analyzer/Cargo.toml -p ide-db semantic_cache_tests -- --nocapture 2>&1 | tee ../evidence/lang-item-cache-tests.log
       - name: Build instrumented native analyzer
         working-directory: rust-analyzer
         run: |
