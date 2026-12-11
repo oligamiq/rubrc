@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-from probe_native_restored_requests import read_frame, frame, run
+from probe_native_restored_requests import read_frame, frame, run, validate_workspace_discovery
 
 
 class FramingTests(unittest.TestCase):
@@ -28,6 +28,29 @@ class FramingTests(unittest.TestCase):
         self.assertEqual(read_frame(Short(frame(message))), message)
 
 
+class DiscoveryTests(unittest.TestCase):
+    def test_parent_project_shadows_local_manifest(self):
+        for name in ['rust-project.json', '.rust-project.json']:
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                workspace = root / 'workload'
+                workspace.mkdir()
+                (workspace / 'Cargo.toml').write_text('[workspace]\n')
+                validate_workspace_discovery(workspace)
+                (root / name).write_text('{"crates":[]}')
+                with self.assertRaisesRegex(ValueError, 'shadow'):
+                    validate_workspace_discovery(workspace)
+
+    def test_sibling_generator_does_not_shadow(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'workload').mkdir()
+            (root / 'workload/Cargo.toml').write_text('[workspace]\n')
+            (root / 'cache-generator').mkdir()
+            (root / 'cache-generator/rust-project.json').write_text('{"crates":[]}')
+            validate_workspace_discovery(root / 'workload')
+
+
 class DriverTests(unittest.TestCase):
     def test_real_subprocess_transport_and_freshness(self):
         self.exercise_peer()
@@ -49,6 +72,7 @@ class DriverTests(unittest.TestCase):
             workspace = root / 'workspace'
             (workspace / 'src').mkdir(parents=True)
             (workspace / 'src/main.rs').write_text('fn main() {}\n')
+            (workspace / 'Cargo.toml').write_text('[package]\nname="probe"\nversion="0.0.0"\n')
             peer = root / 'peer'
             peer.write_text(f'''#!{sys.executable}
 import sys,json

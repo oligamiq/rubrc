@@ -39,7 +39,18 @@ def frame(message):
     return f'Content-Length: {len(data)}\r\n\r\n'.encode() + data
 
 
+def validate_workspace_discovery(workspace):
+    workspace = workspace.resolve()
+    if not (workspace / 'Cargo.toml').is_file():
+        raise ValueError('diagnostic workspace requires Cargo.toml')
+    for directory in [workspace, *workspace.parents]:
+        for name in ['rust-project.json', '.rust-project.json']:
+            if (directory / name).exists():
+                raise ValueError('ancestor rust-project.json would shadow diagnostic Cargo workspace')
+
+
 def run(binary, cache, workspace, output):
+    validate_workspace_discovery(workspace)
     output.mkdir(parents=True, exist_ok=False)
     deadline = time.monotonic() + 180
     messages = queue.Queue(maxsize=10000)

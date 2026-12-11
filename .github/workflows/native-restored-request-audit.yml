@@ -50,7 +50,8 @@ jobs:
           import os,json
           from pathlib import Path
           root=os.environ['SYSROOT']
-          Path('../evidence/rust-project.json').write_text(json.dumps({'sysroot':root,'sysroot_src':root+'/lib/rustlib/src/rust/library','crates':[]}))
+          Path('../evidence/cache-generator').mkdir()
+          Path('../evidence/cache-generator/rust-project.json').write_text(json.dumps({'sysroot':root,'sysroot_src':root+'/lib/rustlib/src/rust/library','crates':[]}))
           PY
       - name: Build instrumented native analyzer
         working-directory: rust-analyzer
@@ -62,7 +63,7 @@ jobs:
         working-directory: rust-analyzer
         run: |
           set -euo pipefail
-          (ulimit -v 12582912; /usr/bin/time -v timeout --kill-after=30s 900s target/debug/rust-analyzer generate-std-cache ../evidence/rust-project.json ../native-cache.bin) > ../evidence/cache-generation.log 2>&1
+          (ulimit -v 12582912; /usr/bin/time -v timeout --kill-after=30s 900s target/debug/rust-analyzer generate-std-cache ../evidence/cache-generator/rust-project.json ../native-cache.bin) > ../evidence/cache-generation.log 2>&1
           sha256sum ../native-cache.bin > ../evidence/cache-sha256.txt
       - name: Exercise restored default source and fresh semantic witnesses
         run: |
