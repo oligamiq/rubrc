@@ -1,0 +1,870 @@
+﻿2026-12-11T06:11:18.1888649Z Current runner version: '2.338.2'
+2026-12-11T06:11:18.1923119Z ##[group]Runner Image Provisioner
+2026-12-11T06:11:18.1924560Z Hosted Compute Agent
+2026-12-11T06:11:18.1925521Z Version: 20261111.635
+2026-12-11T06:11:18.1926694Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T06:11:18.1928019Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T06:11:18.1929123Z Worker ID: {5e866c20-0a02-438c-9d87-532832b96e36}
+2026-12-11T06:11:18.1930478Z Region: eastus
+2026-12-11T06:11:18.1931640Z Cloud: Azure
+2026-12-11T06:11:18.1932582Z ##[endgroup]
+2026-12-11T06:11:18.1934984Z ##[group]Operating System
+2026-12-11T06:11:18.1936480Z Ubuntu
+2026-12-11T06:11:18.1937577Z 24.04.5
+2026-12-11T06:11:18.1938463Z LTS
+2026-12-11T06:11:18.1939421Z ##[endgroup]
+2026-12-11T06:11:18.1940307Z ##[group]Runner Image
+2026-12-11T06:11:18.1941555Z Image: ubuntu-24.04
+2026-12-11T06:11:18.1942636Z Version: 20261129.29.1
+2026-12-11T06:11:18.1944749Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-11T06:11:18.1947500Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-11T06:11:18.1949400Z ##[endgroup]
+2026-12-11T06:11:18.1951702Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T06:11:18.1954746Z Contents: read
+2026-12-11T06:11:18.1955700Z Metadata: read
+2026-12-11T06:11:18.1956542Z ##[endgroup]
+2026-12-11T06:11:18.1959584Z Secret source: Actions
+2026-12-11T06:11:18.1961389Z Cache mode: write
+2026-12-11T06:11:18.1962922Z Prepare workflow directory
+2026-12-11T06:11:18.2401632Z Prepare all required actions
+2026-12-11T06:11:18.2470759Z Getting action download info
+2026-12-11T06:11:18.5516314Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T06:11:18.7567200Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T06:11:18.9639704Z Uses: oligamiq/rubrc/.github/workflows/native-restored-request-audit.yml@refs/heads/perf/native-restored-request-audit-20261211 (8b25328f9acfdd67a220f2a841d8ea38abe806c6)
+2026-12-11T06:11:18.9645242Z ##[group] Inputs
+2026-12-11T06:11:18.9645856Z   mode: native-restored-request-audit
+2026-12-11T06:11:18.9646886Z   startup_optimized: false
+2026-12-11T06:11:18.9647476Z   cargo_thread_flag_patch: false
+2026-12-11T06:11:18.9648054Z   cargo_thread_flag_trace: false
+2026-12-11T06:11:18.9648615Z   core_opt: none
+2026-12-11T06:11:18.9649094Z   initial_vfs_heap: false
+2026-12-11T06:11:18.9649621Z ##[endgroup]
+2026-12-11T06:11:18.9650202Z Complete job name: native-restored-request-audit / audit
+2026-12-11T06:11:19.0499116Z ##[group]Run set -euo pipefail
+2026-12-11T06:11:19.0499846Z [36;1mset -euo pipefail[0m
+2026-12-11T06:11:19.0500426Z [36;1m[[ "$SHA" =~ ^[a-f0-9]{40}$ ]][0m
+2026-12-11T06:11:19.0501362Z [36;1mgit init rubrc[0m
+2026-12-11T06:11:19.0502146Z [36;1mgit -C rubrc remote add origin https://github.com/oligamiq/rubrc.git[0m
+2026-12-11T06:11:19.0503088Z [36;1mgit -C rubrc fetch --depth=1 origin "$SHA"[0m
+2026-12-11T06:11:19.0503855Z [36;1mgit -C rubrc checkout --detach FETCH_HEAD[0m
+2026-12-11T06:11:19.0504524Z [36;1mmkdir evidence[0m
+2026-12-11T06:11:19.0555879Z shell: /usr/bin/bash -e {0}
+2026-12-11T06:11:19.0557159Z env:
+2026-12-11T06:11:19.0557943Z   RUSTUP_TOOLCHAIN: nightly-2026-09-13
+2026-12-11T06:11:19.0558578Z   CARGO_BUILD_JOBS: 2
+2026-12-11T06:11:19.0559082Z   CARGO_INCREMENTAL: 0
+2026-12-11T06:11:19.0559608Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-11T06:11:19.0560170Z   CARGO_PROFILE_DEV_OPT_LEVEL: 1
+2026-12-11T06:11:19.0561136Z   SHA: 8b25328f9acfdd67a220f2a841d8ea38abe806c6
+2026-12-11T06:11:19.0561790Z ##[endgroup]
+2026-12-11T06:11:19.0884547Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T06:11:19.0885844Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T06:11:19.0887836Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T06:11:19.0889357Z hint: call:
+2026-12-11T06:11:19.0890458Z hint:
+2026-12-11T06:11:19.0891303Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T06:11:19.0892111Z hint:
+2026-12-11T06:11:19.0892746Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T06:11:19.0893774Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T06:11:19.0894577Z hint:
+2026-12-11T06:11:19.0895018Z hint: 	git branch -m <name>
+2026-12-11T06:11:19.0895528Z hint:
+2026-12-11T06:11:19.0896205Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T06:11:19.0897320Z Initialized empty Git repository in /home/runner/work/rubrc/rubrc/rubrc/.git/
+2026-12-11T06:11:27.0769907Z From https://github.com/oligamiq/rubrc
+2026-12-11T06:11:27.0771776Z  * branch            8b25328f9acfdd67a220f2a841d8ea38abe806c6 -> FETCH_HEAD
+2026-12-11T06:11:28.5332685Z HEAD is now at 8b25328 diagnostic: exercise restored native cache through fresh LSP witnesses [skip ci]
+2026-12-11T06:11:28.5628497Z ##[group]Run actions/checkout@v4
+2026-12-11T06:11:28.5628878Z with:
+2026-12-11T06:11:28.5629166Z   repository: oligamiq/rust-analyzer
+2026-12-11T06:11:28.5629521Z   ref: 07e8d30e340e504655ebace245a8df17f7f91fbf
+2026-12-11T06:11:28.5629874Z   path: rust-analyzer
+2026-12-11T06:11:28.5630157Z   persist-credentials: false
+2026-12-11T06:11:28.5632869Z   token: ***
+2026-12-11T06:11:28.5633141Z   ssh-strict: true
+2026-12-11T06:11:28.5633406Z   ssh-user: git
+2026-12-11T06:11:28.5633651Z   clean: true
+2026-12-11T06:11:28.5633915Z   sparse-checkout-cone-mode: true
+2026-12-11T06:11:28.5634237Z   fetch-depth: 1
+2026-12-11T06:11:28.5634509Z   fetch-tags: false
+2026-12-11T06:11:28.5634764Z   show-progress: true
+2026-12-11T06:11:28.5635022Z   lfs: false
+2026-12-11T06:11:28.5635261Z   submodules: false
+2026-12-11T06:11:28.5635529Z   set-safe-directory: true
+2026-12-11T06:11:28.5635837Z   allow-unsafe-pr-checkout: false
+2026-12-11T06:11:28.5636142Z env:
+2026-12-11T06:11:28.5636454Z   RUSTUP_TOOLCHAIN: nightly-2026-09-13
+2026-12-11T06:11:28.5636785Z   CARGO_BUILD_JOBS: 2
+2026-12-11T06:11:28.5637049Z   CARGO_INCREMENTAL: 0
+2026-12-11T06:11:28.5637327Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-11T06:11:28.5637618Z   CARGO_PROFILE_DEV_OPT_LEVEL: 1
+2026-12-11T06:11:28.5637907Z ##[endgroup]
+2026-12-11T06:11:28.8411798Z Syncing repository: oligamiq/rust-analyzer
+2026-12-11T06:11:28.8413726Z ##[group]Getting Git version info
+2026-12-11T06:11:28.8414471Z Working directory is '/home/runner/work/rubrc/rubrc/rust-analyzer'
+2026-12-11T06:11:28.8415436Z [command]/usr/bin/git version
+2026-12-11T06:11:28.8435507Z git version 2.56.1
+2026-12-11T06:11:28.8458451Z ##[endgroup]
+2026-12-11T06:11:28.8476118Z Temporarily overriding HOME='/home/runner/work/_temp/1756abdb-95f7-4381-9145-95fc29852820' before making global git config changes
+2026-12-11T06:11:28.8477517Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T06:11:28.8484030Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rubrc/rubrc/rust-analyzer
+2026-12-11T06:11:28.8527376Z ##[group]Initializing the repository
+2026-12-11T06:11:28.8531505Z [command]/usr/bin/git init /home/runner/work/rubrc/rubrc/rust-analyzer
+2026-12-11T06:11:28.8575686Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T06:11:28.8576799Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T06:11:28.8577940Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T06:11:28.8578942Z hint: call:
+2026-12-11T06:11:28.8579511Z hint:
+2026-12-11T06:11:28.8580159Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T06:11:28.8581158Z hint:
+2026-12-11T06:11:28.8581866Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T06:11:28.8582948Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T06:11:28.8583797Z hint:
+2026-12-11T06:11:28.8584349Z hint: 	git branch -m <name>
+2026-12-11T06:11:28.8585245Z hint:
+2026-12-11T06:11:28.8586089Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T06:11:28.8587294Z Initialized empty Git repository in /home/runner/work/rubrc/rubrc/rust-analyzer/.git/
+2026-12-11T06:11:28.8589516Z [command]/usr/bin/git remote add origin https://github.com/oligamiq/rust-analyzer
+2026-12-11T06:11:28.8625781Z ##[endgroup]
+2026-12-11T06:11:28.8626470Z ##[group]Disabling automatic garbage collection
+2026-12-11T06:11:28.8631752Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T06:11:28.8665996Z ##[endgroup]
+2026-12-11T06:11:28.8666671Z ##[group]Setting up auth
+2026-12-11T06:11:28.8673958Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:11:28.8711400Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:11:28.9032970Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:11:28.9072324Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:11:28.9357678Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:11:28.9414007Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:11:28.9688729Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T06:11:28.9738621Z ##[endgroup]
+2026-12-11T06:11:28.9739356Z ##[group]Fetching the repository
+2026-12-11T06:11:28.9752148Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 07e8d30e340e504655ebace245a8df17f7f91fbf
+2026-12-11T06:11:30.2964026Z From https://github.com/oligamiq/rust-analyzer
+2026-12-11T06:11:30.2970973Z  * branch            07e8d30e340e504655ebace245a8df17f7f91fbf -> FETCH_HEAD
+2026-12-11T06:11:30.2972874Z ##[endgroup]
+2026-12-11T06:11:30.2973593Z ##[group]Determining the checkout info
+2026-12-11T06:11:30.2974418Z ##[endgroup]
+2026-12-11T06:11:30.2981155Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T06:11:30.3046003Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T06:11:30.3094040Z ##[group]Checking out the ref
+2026-12-11T06:11:30.3094780Z [command]/usr/bin/git checkout --progress --force 07e8d30e340e504655ebace245a8df17f7f91fbf
+2026-12-11T06:11:30.4898346Z Note: switching to '07e8d30e340e504655ebace245a8df17f7f91fbf'.
+2026-12-11T06:11:30.4899244Z 
+2026-12-11T06:11:30.4899679Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-11T06:11:30.4900756Z changes and commit them, and you can discard any commits you make in this
+2026-12-11T06:11:30.4901825Z state without impacting any branches by switching back to a branch.
+2026-12-11T06:11:30.4902317Z 
+2026-12-11T06:11:30.4902652Z If you want to create a new branch to retain commits you create, you may
+2026-12-11T06:11:30.4903419Z do so (now or later) by using -c with the switch command. Example:
+2026-12-11T06:11:30.4903871Z 
+2026-12-11T06:11:30.4904042Z   git switch -c <new-branch-name>
+2026-12-11T06:11:30.4904341Z 
+2026-12-11T06:11:30.4904504Z Or undo this operation with:
+2026-12-11T06:11:30.4904783Z 
+2026-12-11T06:11:30.4904932Z   git switch -
+2026-12-11T06:11:30.4905158Z 
+2026-12-11T06:11:30.4905529Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T06:11:30.4906030Z 
+2026-12-11T06:11:30.4906283Z HEAD is now at 07e8d30 feat: persist standard-library analysis for WASI [skip ci]
+2026-12-11T06:11:30.4914409Z ##[endgroup]
+2026-12-11T06:11:30.4978461Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T06:11:30.5015069Z 07e8d30e340e504655ebace245a8df17f7f91fbf
+2026-12-11T06:11:30.5027335Z ##[group]Removing auth
+2026-12-11T06:11:30.5032683Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:11:30.5074546Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:11:30.5317686Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:11:30.5354374Z http.https://github.com/.extraheader
+2026-12-11T06:11:30.5369900Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T06:11:30.5419186Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:11:30.5671170Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:11:30.5715640Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:11:30.5970364Z ##[endgroup]
+2026-12-11T06:11:30.6181502Z ##[group]Run set -euo pipefail
+2026-12-11T06:11:30.6181857Z [36;1mset -euo pipefail[0m
+2026-12-11T06:11:30.6182294Z [36;1mrustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rust-src[0m
+2026-12-11T06:11:30.6182826Z [36;1mtest -z "$(git -C ../rust-analyzer status --porcelain)"[0m
+2026-12-11T06:11:30.6183293Z [36;1mpython3 scripts/ci/prepare_impl_index_candidate.py ../rust-analyzer[0m
+2026-12-11T06:11:30.6183773Z [36;1mgit -C ../rust-analyzer diff > ../evidence/production.patch[0m
+2026-12-11T06:11:30.6184476Z [36;1mprintf '%s  %s\n' 08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e ../evidence/production.patch | sha256sum --check -[0m
+2026-12-11T06:11:30.6185215Z [36;1mpython3 scripts/ci/prepare_restored_request_audit.py ../rust-analyzer[0m
+2026-12-11T06:11:30.6185703Z [36;1mgit -C ../rust-analyzer diff > ../evidence/diagnostic.patch[0m
+2026-12-11T06:11:30.6186169Z [36;1mpython3 scripts/ci/probe_native_restored_requests_test.py[0m
+2026-12-11T06:11:30.6186847Z [36;1mpython3 scripts/ci/prepare_native_startup_workload.py page/src/config.ts ../evidence/workload > ../evidence/workload-identity.json[0m
+2026-12-11T06:11:30.6187746Z [36;1m{ git rev-parse HEAD; git -C ../rust-analyzer rev-parse HEAD; rustc -Vv; cargo -V; free -m; } > ../evidence/environment.txt[0m
+2026-12-11T06:11:30.6188343Z [36;1mexport SYSROOT="$(rustc --print sysroot)"[0m
+2026-12-11T06:11:30.6188649Z [36;1mpython3 - <<'PY'[0m
+2026-12-11T06:11:30.6188882Z [36;1mimport os,json[0m
+2026-12-11T06:11:30.6189123Z [36;1mfrom pathlib import Path[0m
+2026-12-11T06:11:30.6189384Z [36;1mroot=os.environ['SYSROOT'][0m
+2026-12-11T06:11:30.6189989Z [36;1mPath('../evidence/rust-project.json').write_text(json.dumps({'sysroot':root,'sysroot_src':root+'/lib/rustlib/src/rust/library','crates':[]}))[0m
+2026-12-11T06:11:30.6190771Z [36;1mPY[0m
+2026-12-11T06:11:30.6234936Z shell: /usr/bin/bash -e {0}
+2026-12-11T06:11:30.6235180Z env:
+2026-12-11T06:11:30.6235400Z   RUSTUP_TOOLCHAIN: nightly-2026-09-13
+2026-12-11T06:11:30.6235677Z   CARGO_BUILD_JOBS: 2
+2026-12-11T06:11:30.6235898Z   CARGO_INCREMENTAL: 0
+2026-12-11T06:11:30.6236131Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-11T06:11:30.6236367Z   CARGO_PROFILE_DEV_OPT_LEVEL: 1
+2026-12-11T06:11:30.6236601Z ##[endgroup]
+2026-12-11T06:11:30.6709986Z info: syncing channel updates for nightly-2026-09-13-x86_64-unknown-linux-gnu
+2026-12-11T06:11:31.0598397Z info: latest update on 2026-09-13 for version 1.100.0-nightly (809936eac 2026-09-12)
+2026-12-11T06:11:31.0598986Z info: downloading 4 components
+2026-12-11T06:11:39.7372816Z 
+2026-12-11T06:11:39.7442413Z   nightly-2026-09-13-x86_64-unknown-linux-gnu installed - rustc 1.100.0-nightly (809936eac 2026-09-12)
+2026-12-11T06:11:39.7443153Z 
+2026-12-11T06:11:40.0009230Z ../evidence/production.patch: OK
+2026-12-11T06:11:40.0970826Z ...
+2026-12-11T06:11:40.0971262Z ----------------------------------------------------------------------
+2026-12-11T06:11:40.0971760Z Ran 3 tests in 0.000s
+2026-12-11T06:11:40.0971976Z 
+2026-12-11T06:11:40.0972075Z OK
+2026-12-11T06:11:40.2068711Z ##[group]Run set -euo pipefail
+2026-12-11T06:11:40.2069050Z [36;1mset -euo pipefail[0m
+2026-12-11T06:11:40.2069505Z [36;1mcargo build --locked -p rust-analyzer --bin rust-analyzer 2>&1 | tee ../evidence/build.log[0m
+2026-12-11T06:11:40.2070125Z [36;1msha256sum target/debug/rust-analyzer > ../evidence/binary-sha256.txt[0m
+2026-12-11T06:11:40.2111731Z shell: /usr/bin/bash -e {0}
+2026-12-11T06:11:40.2111982Z env:
+2026-12-11T06:11:40.2112185Z   RUSTUP_TOOLCHAIN: nightly-2026-09-13
+2026-12-11T06:11:40.2112461Z   CARGO_BUILD_JOBS: 2
+2026-12-11T06:11:40.2112679Z   CARGO_INCREMENTAL: 0
+2026-12-11T06:11:40.2112895Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-11T06:11:40.2113131Z   CARGO_PROFILE_DEV_OPT_LEVEL: 1
+2026-12-11T06:11:40.2113379Z ##[endgroup]
+2026-12-11T06:11:40.2425035Z warning: unused workspace dependency `proc-macro-srv-cli`
+2026-12-11T06:11:40.2425910Z   --> Cargo.toml:75:1
+2026-12-11T06:11:40.2426281Z    |
+2026-12-11T06:11:40.2426802Z 75 | proc-macro-srv-cli = { path = "./crates/proc-macro-srv-cli", version = "0.0.0" }
+2026-12-11T06:11:40.2427558Z    | ^^^^^^^^^^^^^^^^^^
+2026-12-11T06:11:40.2427933Z    |
+2026-12-11T06:11:40.2433940Z    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+2026-12-11T06:11:40.2434751Z help: consider removing the workspace dependency `proc-macro-srv-cli`
+2026-12-11T06:11:40.2435447Z warning: workspace (manifest) generated 1 warning
+2026-12-11T06:11:40.2435946Z warning: missing `[lints]` to inherit `[workspace.lints]`
+2026-12-11T06:11:40.2436349Z   --> lib/ungrammar/ungrammar2json/Cargo.toml
+2026-12-11T06:11:40.2436785Z    = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+2026-12-11T06:11:40.2437213Z help: to inherit `workspace.lints, add:
+2026-12-11T06:11:40.2437516Z    |
+2026-12-11T06:11:40.2437758Z 12 ~ ungrammar = { path = "../", version = "1.1.0" }
+2026-12-11T06:11:40.2438083Z 13 + [lints]
+2026-12-11T06:11:40.2438293Z 14 + workspace = true
+2026-12-11T06:11:40.2438515Z    |
+2026-12-11T06:11:40.2438758Z help: to clarify your intent to not inherit, add:
+2026-12-11T06:11:40.2439072Z    |
+2026-12-11T06:11:40.2439281Z 12 ~ ungrammar = { path = "../", version = "1.1.0" }
+2026-12-11T06:11:40.2439559Z 13 + [lints]
+2026-12-11T06:11:40.2439731Z    |
+2026-12-11T06:11:40.2439966Z warning: `ungrammar2json` (manifest) generated 1 warning
+2026-12-11T06:11:40.2440338Z warning: missing `[lints]` to inherit `[workspace.lints]`
+2026-12-11T06:11:40.2440947Z   --> crates/proc-macro-srv/proc-macro-test/Cargo.toml
+2026-12-11T06:11:40.2441346Z    = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+2026-12-11T06:11:40.2441720Z help: to inherit `workspace.lints, add:
+2026-12-11T06:11:40.2441973Z    |
+2026-12-11T06:11:40.2442162Z 13 ~ cargo_metadata = "0.23.0"
+2026-12-11T06:11:40.2442395Z 14 + [lints]
+2026-12-11T06:11:40.2442578Z 15 + workspace = true
+2026-12-11T06:11:40.2442773Z    |
+2026-12-11T06:11:40.2442987Z help: to clarify your intent to not inherit, add:
+2026-12-11T06:11:40.2443261Z    |
+2026-12-11T06:11:40.2443440Z 13 ~ cargo_metadata = "0.23.0"
+2026-12-11T06:11:40.2443656Z 14 + [lints]
+2026-12-11T06:11:40.2443825Z    |
+2026-12-11T06:11:40.2444058Z warning: `proc-macro-test` (manifest) generated 1 warning
+2026-12-11T06:11:40.2444423Z warning: missing `[lints]` to inherit `[workspace.lints]`
+2026-12-11T06:11:40.2444759Z   --> crates/query-group-macro/Cargo.toml
+2026-12-11T06:11:40.2445115Z    = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+2026-12-11T06:11:40.2445482Z help: to inherit `workspace.lints, add:
+2026-12-11T06:11:40.2445729Z    |
+2026-12-11T06:11:40.2445919Z 24 ~ salsa-macros.workspace = true
+2026-12-11T06:11:40.2446159Z 25 + [lints]
+2026-12-11T06:11:40.2446341Z 26 + workspace = true
+2026-12-11T06:11:40.2446760Z    |
+2026-12-11T06:11:40.2446967Z help: to clarify your intent to not inherit, add:
+2026-12-11T06:11:40.2447238Z    |
+2026-12-11T06:11:40.2447426Z 24 ~ salsa-macros.workspace = true
+2026-12-11T06:11:40.2447672Z 25 + [lints]
+2026-12-11T06:11:40.2447843Z    |
+2026-12-11T06:11:40.2448267Z warning: `query-group-macro` (manifest) generated 1 warning
+2026-12-11T06:11:40.2448716Z warning: missing `[lints]` to inherit `[workspace.lints]`
+2026-12-11T06:11:40.2449037Z   --> crates/macros/Cargo.toml
+2026-12-11T06:11:40.2449361Z    = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+2026-12-11T06:11:40.2449726Z help: to inherit `workspace.lints, add:
+2026-12-11T06:11:40.2449971Z    |
+2026-12-11T06:11:40.2450157Z 19 ~ synstructure = "0.13.0"
+2026-12-11T06:11:40.2450375Z 20 + [lints]
+2026-12-11T06:11:40.2450688Z 21 + workspace = true
+2026-12-11T06:11:40.2450886Z    |
+2026-12-11T06:11:40.2451094Z help: to clarify your intent to not inherit, add:
+2026-12-11T06:11:40.2451368Z    |
+2026-12-11T06:11:40.2451548Z 19 ~ synstructure = "0.13.0"
+2026-12-11T06:11:40.2451761Z 20 + [lints]
+2026-12-11T06:11:40.2451931Z    |
+2026-12-11T06:11:40.2452157Z warning: `macros` (manifest) generated 1 warning
+2026-12-11T06:11:40.2654824Z     Updating crates.io index
+2026-12-11T06:11:40.8525801Z  Downloading crates ...
+2026-12-11T06:11:40.8891560Z   Downloaded zerofrom v0.1.6
+2026-12-11T06:11:40.8903739Z   Downloaded zerofrom-derive v0.1.6
+2026-12-11T06:11:40.8921848Z   Downloaded zerovec-derive v0.11.1
+2026-12-11T06:11:40.8958096Z   Downloaded arrayvec v0.7.6
+2026-12-11T06:11:40.8983033Z   Downloaded autocfg v1.5.0
+2026-12-11T06:11:40.9006728Z   Downloaded zerotrie v0.2.2
+2026-12-11T06:11:40.9056912Z   Downloaded zerovec v0.11.4
+2026-12-11T06:11:40.9162473Z   Downloaded allocator-api2 v0.2.21
+2026-12-11T06:11:40.9192546Z   Downloaded anyhow v1.0.100
+2026-12-11T06:11:40.9230231Z   Downloaded camino v1.2.2
+2026-12-11T06:11:40.9263482Z   Downloaded deranged v0.5.3
+2026-12-11T06:11:40.9280743Z   Downloaded potential_utf v0.1.3
+2026-12-11T06:11:40.9294967Z   Downloaded option-ext v0.2.0
+2026-12-11T06:11:40.9306297Z   Downloaded blake3 v1.8.7
+2026-12-11T06:11:40.9422703Z   Downloaded powerfmt v0.2.0
+2026-12-11T06:11:40.9437033Z   Downloaded percent-encoding v2.3.2
+2026-12-11T06:11:40.9448828Z   Downloaded pin-project-lite v0.2.16
+2026-12-11T06:11:40.9514649Z   Downloaded bitflags v1.3.2
+2026-12-11T06:11:40.9545476Z   Downloaded lsp-server v0.7.9
+2026-12-11T06:11:40.9558745Z   Downloaded perf-event-open-sys v4.0.0
+2026-12-11T06:11:40.9572351Z   Downloaded dissimilar v1.0.10
+2026-12-11T06:11:40.9588992Z   Downloaded parking_lot v0.12.4
+2026-12-11T06:11:40.9612954Z   Downloaded perf-event v0.4.8
+2026-12-11T06:11:40.9625878Z   Downloaded postcard v1.1.3
+2026-12-11T06:11:40.9647952Z   Downloaded proc-macro2 v1.0.101
+2026-12-11T06:11:40.9675610Z   Downloaded oorandom v11.1.5
+2026-12-11T06:11:40.9684842Z   Downloaded portable-atomic v1.11.1
+2026-12-11T06:11:40.9750463Z   Downloaded jod-thread v1.0.0
+2026-12-11T06:11:40.9758295Z   Downloaded ra-ap-rustc_hashes v0.165.0
+2026-12-11T06:11:40.9763722Z   Downloaded boxcar v0.2.14
+2026-12-11T06:11:40.9778591Z   Downloaded inventory v0.3.24
+2026-12-11T06:11:40.9798569Z   Downloaded petgraph v0.8.2
+2026-12-11T06:11:40.9993322Z   Downloaded cfg-if v1.0.3
+2026-12-11T06:11:41.0005605Z   Downloaded cfg_aliases v0.2.1
+2026-12-11T06:11:41.0014637Z   Downloaded crossbeam-deque v0.8.6
+2026-12-11T06:11:41.0027866Z   Downloaded derive-where v1.6.1
+2026-12-11T06:11:41.0065660Z   Downloaded icu_provider v2.0.0
+2026-12-11T06:11:41.0089799Z   Downloaded rustc_version v0.4.1
+2026-12-11T06:11:41.0102099Z   Downloaded base64 v0.22.1
+2026-12-11T06:11:41.0137861Z   Downloaded cargo-platform v0.3.1
+2026-12-11T06:11:41.0149256Z   Downloaded cargo_metadata v0.23.0
+2026-12-11T06:11:41.0166503Z   Downloaded dot v0.1.4
+2026-12-11T06:11:41.0176168Z   Downloaded rmp-serde v1.3.1
+2026-12-11T06:11:41.0193173Z   Downloaded rustc-hash v1.1.0
+2026-12-11T06:11:41.0201641Z   Downloaded serde_repr v0.1.20
+2026-12-11T06:11:41.0220763Z   Downloaded countme v3.0.1
+2026-12-11T06:11:41.0233316Z   Downloaded drop_bomb v0.1.5
+2026-12-11T06:11:41.0241483Z   Downloaded equivalent v1.0.2
+2026-12-11T06:11:41.0250446Z   Downloaded hashbrown v0.16.0
+2026-12-11T06:11:41.0297603Z   Downloaded crossbeam-utils v0.8.21
+2026-12-11T06:11:41.0323079Z   Downloaded icu_properties_data v2.0.1
+2026-12-11T06:11:41.0422189Z   Downloaded cobs v0.3.0
+2026-12-11T06:11:41.0435664Z   Downloaded crossbeam-queue v0.3.12
+2026-12-11T06:11:41.0447667Z   Downloaded dirs v6.0.0
+2026-12-11T06:11:41.0460279Z   Downloaded form_urlencoded v1.2.2
+2026-12-11T06:11:41.0467826Z   Downloaded rustc-hash v2.1.1
+2026-12-11T06:11:41.0480249Z   Downloaded rustc-literal-escaper v0.0.4
+2026-12-11T06:11:41.0493526Z   Downloaded serde_bytes v0.11.19
+2026-12-11T06:11:41.0508617Z   Downloaded nohash-hasher v0.2.0
+2026-12-11T06:11:41.0517551Z   Downloaded ra-ap-rustc_index_macros v0.165.0
+2026-12-11T06:11:41.0523949Z   Downloaded rmp v0.8.15
+2026-12-11T06:11:41.0562383Z   Downloaded semver v1.0.27
+2026-12-11T06:11:41.0584071Z   Downloaded shlex v1.3.0
+2026-12-11T06:11:41.0596643Z   Downloaded thiserror v1.0.69
+2026-12-11T06:11:41.0650017Z   Downloaded thiserror-impl v1.0.69
+2026-12-11T06:11:41.0663152Z   Downloaded hash32 v0.2.1
+2026-12-11T06:11:41.0678187Z   Downloaded num_threads v0.1.7
+2026-12-11T06:11:41.0688189Z   Downloaded ra-ap-rustc_lexer v0.165.0
+2026-12-11T06:11:41.0695812Z   Downloaded ra-ap-rustc_parse_format v0.165.0
+2026-12-11T06:11:41.0703246Z   Downloaded serde_spanned v1.0.3
+2026-12-11T06:11:41.0714788Z   Downloaded stable_deref_trait v1.2.0
+2026-12-11T06:11:41.0723508Z   Downloaded time-core v0.1.8
+2026-12-11T06:11:41.0734139Z   Downloaded cpufeatures v0.3.1
+2026-12-11T06:11:41.0748227Z   Downloaded displaydoc v0.2.5
+2026-12-11T06:11:41.0777282Z   Downloaded foldhash v0.1.5
+2026-12-11T06:11:41.0789201Z   Downloaded notify v8.2.0
+2026-12-11T06:11:41.0806292Z   Downloaded cov-mark v2.1.0
+2026-12-11T06:11:41.0816202Z   Downloaded memoffset v0.9.1
+2026-12-11T06:11:41.0827970Z   Downloaded dashmap v6.1.0
+2026-12-11T06:11:41.0851448Z   Downloaded dirs-sys v0.5.0
+2026-12-11T06:11:41.0862579Z   Downloaded embedded-io v0.4.0
+2026-12-11T06:11:41.0878771Z   Downloaded idna_adapter v1.2.1
+2026-12-11T06:11:41.0887750Z   Downloaded inotify-sys v0.1.5
+2026-12-11T06:11:41.0896506Z   Downloaded lazy_static v1.5.0
+2026-12-11T06:11:41.0913379Z   Downloaded num_cpus v1.17.0
+2026-12-11T06:11:41.0943769Z   Downloaded ra-ap-rustc_index v0.165.0
+2026-12-11T06:11:41.0957426Z   Downloaded scopeguard v1.2.0
+2026-12-11T06:11:41.0968829Z   Downloaded unicode-ident v1.0.24
+2026-12-11T06:11:41.0995232Z   Downloaded utf8_iter v1.0.4
+2026-12-11T06:11:41.1005562Z   Downloaded constant_time_eq v0.4.2
+2026-12-11T06:11:41.1025270Z   Downloaded crossbeam-epoch v0.9.18
+2026-12-11T06:11:41.1048635Z   Downloaded find-msvc-tools v0.1.2
+2026-12-11T06:11:41.1064255Z   Downloaded home v0.5.12
+2026-12-11T06:11:41.1073725Z   Downloaded itoa v1.0.15
+2026-12-11T06:11:41.1086934Z   Downloaded la-arena v0.3.1
+2026-12-11T06:11:41.1093293Z   Downloaded lock_api v0.4.13
+2026-12-11T06:11:41.1105851Z   Downloaded log v0.4.28
+2026-12-11T06:11:41.1129246Z   Downloaded notify-types v2.0.0
+2026-12-11T06:11:41.1161414Z   Downloaded once_cell v1.21.3
+2026-12-11T06:11:41.1185799Z   Downloaded yoke-derive v0.8.0
+2026-12-11T06:11:41.1195451Z   Downloaded byteorder v1.5.0
+2026-12-11T06:11:41.1211022Z   Downloaded either v1.15.0
+2026-12-11T06:11:41.1225200Z   Downloaded embedded-io v0.6.1
+2026-12-11T06:11:41.1237208Z   Downloaded ena v0.14.3
+2026-12-11T06:11:41.1252592Z   Downloaded erased-serde v0.4.10
+2026-12-11T06:11:41.1276285Z   Downloaded fixedbitset v0.5.7
+2026-12-11T06:11:41.1295015Z   Downloaded hashlink v0.10.0
+2026-12-11T06:11:41.1311927Z   Downloaded inotify v0.11.0
+2026-12-11T06:11:41.1329937Z   Downloaded litemap v0.8.0
+2026-12-11T06:11:41.1351260Z   Downloaded nu-ansi-term v0.50.3
+2026-12-11T06:11:41.1374355Z   Downloaded num-traits v0.2.19
+2026-12-11T06:11:41.1399328Z   Downloaded ra-ap-rustc_type_ir_macros v0.165.0
+2026-12-11T06:11:41.1405096Z   Downloaded same-file v1.0.6
+2026-12-11T06:11:41.1417966Z   Downloaded text-size v1.1.1
+2026-12-11T06:11:41.1434256Z   Downloaded xflags-macros v0.3.2
+2026-12-11T06:11:41.1450987Z   Downloaded yoke v0.8.0
+2026-12-11T06:11:41.1466499Z   Downloaded bitflags v2.9.4
+2026-12-11T06:11:41.1506898Z   Downloaded icu_normalizer v2.0.0
+2026-12-11T06:11:41.1540137Z   Downloaded lsp-types v0.95.0
+2026-12-11T06:11:41.1577110Z   Downloaded cc v1.2.38
+2026-12-11T06:11:41.1604331Z   Downloaded foldhash v0.2.0
+2026-12-11T06:11:41.1616469Z   Downloaded icu_collections v2.0.0
+2026-12-11T06:11:41.1682551Z   Downloaded icu_locale_core v2.0.0
+2026-12-11T06:11:41.1749429Z   Downloaded icu_normalizer_data v2.0.0
+2026-12-11T06:11:41.1769338Z   Downloaded icu_properties v2.0.1
+2026-12-11T06:11:41.1789593Z   Downloaded line-index v0.1.2
+2026-12-11T06:11:41.1797894Z   Downloaded memchr v2.7.6
+2026-12-11T06:11:41.1850050Z   Downloaded rustc-literal-escaper v0.0.7
+2026-12-11T06:11:41.1863552Z   Downloaded borsh v1.5.7
+2026-12-11T06:11:41.1930045Z   Downloaded crossbeam-channel v0.5.15
+2026-12-11T06:11:41.1969091Z   Downloaded hashbrown v0.14.5
+2026-12-11T06:11:41.2014546Z   Downloaded hashbrown v0.17.0
+2026-12-11T06:11:41.2065355Z   Downloaded heapless v0.7.17
+2026-12-11T06:11:41.2101255Z   Downloaded itertools v0.14.0
+2026-12-11T06:11:41.2169082Z   Downloaded mio v1.1.0
+2026-12-11T06:11:41.2226162Z   Downloaded num-conv v0.2.0
+2026-12-11T06:11:41.2235953Z   Downloaded hashbrown v0.15.5
+2026-12-11T06:11:41.2283061Z   Downloaded indexmap v2.11.4
+2026-12-11T06:11:41.2325323Z   Downloaded intrusive-collections v0.9.7
+2026-12-11T06:11:41.2346960Z   Downloaded idna v1.1.0
+2026-12-11T06:11:41.2381946Z   Downloaded protobuf-support v3.7.2
+2026-12-11T06:11:41.2397199Z   Downloaded tenthash v1.1.0
+2026-12-11T06:11:41.2407015Z   Downloaded ra-ap-rustc_ast_ir v0.165.0
+2026-12-11T06:11:41.2413232Z   Downloaded typed-arena v2.0.2
+2026-12-11T06:11:41.2424850Z   Downloaded typeid v1.0.3
+2026-12-11T06:11:41.2437058Z   Downloaded xflags v0.3.2
+2026-12-11T06:11:41.2447507Z   Downloaded thread_local v1.1.9
+2026-12-11T06:11:41.2462013Z   Downloaded tracing-log v0.2.0
+2026-12-11T06:11:41.2475058Z   Downloaded walkdir v2.5.0
+2026-12-11T06:11:41.2493949Z   Downloaded salsa-macro-rules v0.26.2
+2026-12-11T06:11:41.2509375Z   Downloaded smol_str v0.3.2
+2026-12-11T06:11:41.2524011Z   Downloaded thiserror-impl v2.0.16
+2026-12-11T06:11:41.2538296Z   Downloaded tinystr v0.8.1
+2026-12-11T06:11:41.2557869Z   Downloaded toml_datetime v0.7.3
+2026-12-11T06:11:41.2570444Z   Downloaded unicode-properties v0.1.4
+2026-12-11T06:11:41.2589007Z   Downloaded ra-ap-rustc_pattern_analysis v0.165.0
+2026-12-11T06:11:41.2609168Z   Downloaded rustc-stable-hash v0.1.2
+2026-12-11T06:11:41.2624458Z   Downloaded synstructure v0.13.2
+2026-12-11T06:11:41.2634028Z   Downloaded time-macros v0.2.27
+2026-12-11T06:11:41.2655918Z   Downloaded writeable v0.6.1
+2026-12-11T06:11:41.2673547Z   Downloaded nix v0.30.1
+2026-12-11T06:11:41.2785052Z   Downloaded salsa-macros v0.26.2
+2026-12-11T06:11:41.2804595Z   Downloaded smallvec v1.15.1
+2026-12-11T06:11:41.2824473Z   Downloaded toml_writer v1.0.4
+2026-12-11T06:11:41.2837904Z   Downloaded tracing-tree v0.4.0
+2026-12-11T06:11:41.2867694Z   Downloaded pulldown-cmark-to-cmark v10.0.4
+2026-12-11T06:11:41.2876823Z   Downloaded quote v1.0.40
+2026-12-11T06:11:41.2902293Z   Downloaded rayon-core v1.13.0
+2026-12-11T06:11:41.2937867Z   Downloaded ryu v1.0.20
+2026-12-11T06:11:41.2968384Z   Downloaded serde_core v1.0.229
+2026-12-11T06:11:41.2994817Z   Downloaded serde_derive v1.0.229
+2026-12-11T06:11:41.3024353Z   Downloaded spin v0.9.8
+2026-12-11T06:11:41.3046923Z   Downloaded thin-vec v0.2.16
+2026-12-11T06:11:41.3061442Z   Downloaded thiserror v2.0.16
+2026-12-11T06:11:41.3123986Z   Downloaded toml_parser v1.0.4
+2026-12-11T06:11:41.3145981Z   Downloaded tracing-attributes v0.1.30
+2026-12-11T06:11:41.3171632Z   Downloaded triomphe v0.1.14
+2026-12-11T06:11:41.3189451Z   Downloaded unicase v2.8.1
+2026-12-11T06:11:41.3203075Z   Downloaded rowan v0.15.18
+2026-12-11T06:11:41.3225397Z   Downloaded scip v0.7.1
+2026-12-11T06:11:41.3241847Z   Downloaded toml v0.9.8
+2026-12-11T06:11:41.3281458Z   Downloaded tracing-core v0.1.34
+2026-12-11T06:11:41.3307386Z   Downloaded ra-ap-rustc_abi v0.165.0
+2026-12-11T06:11:41.3325879Z   Downloaded sharded-slab v0.1.7
+2026-12-11T06:11:41.3358382Z   Downloaded rustc_apfloat v0.2.3+llvm-462a31f5a5ab
+2026-12-11T06:11:41.3385080Z   Downloaded serde v1.0.229
+2026-12-11T06:11:41.3418244Z   Downloaded url v2.5.7
+2026-12-11T06:11:41.3444176Z   Downloaded ra-ap-rustc_next_trait_solver v0.165.0
+2026-12-11T06:11:41.3475440Z   Downloaded tracing v0.1.41
+2026-12-11T06:11:41.3512478Z   Downloaded pulldown-cmark v0.9.6
+2026-12-11T06:11:41.3553709Z   Downloaded ra-ap-rustc_type_ir v0.165.0
+2026-12-11T06:11:41.3596113Z   Downloaded serde_json v1.0.145
+2026-12-11T06:11:41.3665997Z   Downloaded tracing-subscriber v0.3.20
+2026-12-11T06:11:41.3744510Z   Downloaded process-wrap v8.2.1
+2026-12-11T06:11:41.3806795Z   Downloaded rayon v1.11.0
+2026-12-11T06:11:41.3897596Z   Downloaded winnow v0.7.13
+2026-12-11T06:11:41.3986150Z   Downloaded protobuf v3.7.2
+2026-12-11T06:11:41.4092500Z   Downloaded time v0.3.47
+2026-12-11T06:11:41.4217520Z   Downloaded salsa v0.26.2
+2026-12-11T06:11:41.4410064Z   Downloaded syn v2.0.106
+2026-12-11T06:11:41.4511896Z   Downloaded syn v3.0.6
+2026-12-11T06:11:41.4614482Z   Downloaded libc v0.2.175
+2026-12-11T06:11:41.4870915Z   Downloaded fst v0.4.7
+2026-12-11T06:11:41.5879950Z    Compiling proc-macro2 v1.0.101
+2026-12-11T06:11:41.5881073Z    Compiling unicode-ident v1.0.24
+2026-12-11T06:11:41.6317215Z    Compiling serde_core v1.0.229
+2026-12-11T06:11:42.1269991Z    Compiling quote v1.0.40
+2026-12-11T06:11:42.2680112Z    Compiling syn v2.0.106
+2026-12-11T06:11:43.5130436Z    Compiling syn v3.0.6
+2026-12-11T06:11:45.0630480Z    Compiling serde v1.0.229
+2026-12-11T06:11:45.4243461Z    Compiling serde_derive v1.0.229
+2026-12-11T06:11:45.8433878Z    Compiling libc v0.2.175
+2026-12-11T06:11:47.0951842Z    Compiling synstructure v0.13.2
+2026-12-11T06:11:47.4705246Z    Compiling once_cell v1.21.3
+2026-12-11T06:11:47.5892408Z    Compiling autocfg v1.5.0
+2026-12-11T06:11:47.8060422Z    Compiling crossbeam-utils v0.8.21
+2026-12-11T06:11:47.9086489Z    Compiling tracing-core v0.1.34
+2026-12-11T06:11:47.9759710Z    Compiling equivalent v1.0.2
+2026-12-11T06:11:48.4326099Z    Compiling smallvec v1.15.1
+2026-12-11T06:11:48.5702556Z    Compiling tracing-attributes v0.1.30
+2026-12-11T06:11:48.5805655Z    Compiling hashbrown v0.16.0
+2026-12-11T06:11:49.0070089Z    Compiling pin-project-lite v0.2.16
+2026-12-11T06:11:49.0384611Z    Compiling indexmap v2.11.4
+2026-12-11T06:11:49.3067954Z    Compiling tracing v0.1.41
+2026-12-11T06:11:49.4792309Z    Compiling memchr v2.7.6
+2026-12-11T06:11:49.5973380Z    Compiling cfg-if v1.0.3
+2026-12-11T06:11:49.6198963Z    Compiling either v1.15.0
+2026-12-11T06:11:49.7701056Z    Compiling lock_api v0.4.13
+2026-12-11T06:11:49.8233071Z    Compiling rustc-hash v2.1.1
+2026-12-11T06:11:49.8908720Z    Compiling scopeguard v1.2.0
+2026-12-11T06:11:49.9226167Z    Compiling camino v1.2.2
+2026-12-11T06:11:50.4286650Z    Compiling crossbeam-channel v0.5.15
+2026-12-11T06:11:50.5265282Z    Compiling crossbeam-epoch v0.9.18
+2026-12-11T06:11:50.8106639Z    Compiling memoffset v0.9.1
+2026-12-11T06:11:50.8404408Z    Compiling parking_lot_core v0.9.11 (/home/runner/work/rubrc/rubrc/rust-analyzer/dummy_parking_lot_core)
+2026-12-11T06:11:50.8664422Z    Compiling rayon-core v1.13.0
+2026-12-11T06:11:50.9342778Z    Compiling crossbeam-deque v0.8.6
+2026-12-11T06:11:50.9609835Z    Compiling itertools v0.14.0
+2026-12-11T06:11:51.0406926Z    Compiling bitflags v2.9.4
+2026-12-11T06:11:51.2535420Z    Compiling allocator-api2 v0.2.21
+2026-12-11T06:11:51.4829954Z    Compiling jod-thread v1.0.0
+2026-12-11T06:11:52.2366246Z    Compiling stdx v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/stdx)
+2026-12-11T06:11:52.8600231Z    Compiling text-size v1.1.1
+2026-12-11T06:11:52.9324585Z    Compiling typeid v1.0.3
+2026-12-11T06:11:53.0201671Z    Compiling hashbrown v0.14.5
+2026-12-11T06:11:53.5118188Z    Compiling fst v0.4.7
+2026-12-11T06:11:53.6142974Z    Compiling unicode-properties v0.1.4
+2026-12-11T06:11:53.6735276Z    Compiling winnow v0.7.13
+2026-12-11T06:11:53.9230190Z    Compiling foldhash v0.1.5
+2026-12-11T06:11:54.0219675Z    Compiling hashbrown v0.15.5
+2026-12-11T06:11:54.4738536Z    Compiling ra-ap-rustc_lexer v0.165.0
+2026-12-11T06:11:54.8791585Z    Compiling rayon v1.11.0
+2026-12-11T06:11:55.3545657Z    Compiling paths v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/paths)
+2026-12-11T06:11:55.4869341Z    Compiling thin-vec v0.2.16
+2026-12-11T06:11:55.6711312Z    Compiling arrayvec v0.7.6
+2026-12-11T06:11:55.7917723Z    Compiling portable-atomic v1.11.1
+2026-12-11T06:11:55.9802145Z    Compiling nohash-hasher v0.2.0
+2026-12-11T06:11:56.0131484Z    Compiling erased-serde v0.4.10
+2026-12-11T06:11:56.7152047Z    Compiling triomphe v0.1.14
+2026-12-11T06:11:56.7891470Z    Compiling edition v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/edition)
+2026-12-11T06:11:56.8564655Z    Compiling rustc-hash v1.1.0
+2026-12-11T06:11:56.8818743Z    Compiling countme v3.0.1
+2026-12-11T06:11:56.8952425Z    Compiling foldhash v0.2.0
+2026-12-11T06:11:56.9937816Z    Compiling drop_bomb v0.1.5
+2026-12-11T06:11:57.0204850Z    Compiling rustc-literal-escaper v0.0.4
+2026-12-11T06:11:57.0372862Z    Compiling hashbrown v0.17.0
+2026-12-11T06:11:57.1234590Z    Compiling parser v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/parser)
+2026-12-11T06:11:57.5314219Z    Compiling rowan v0.15.18
+2026-12-11T06:11:59.4028978Z    Compiling vfs v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/vfs)
+2026-12-11T06:12:00.9242001Z    Compiling hashlink v0.10.0
+2026-12-11T06:12:00.9754609Z    Compiling parking_lot v0.12.4
+2026-12-11T06:12:01.1260483Z    Compiling intrusive-collections v0.9.7
+2026-12-11T06:12:01.4419816Z    Compiling crossbeam-queue v0.3.12
+2026-12-11T06:12:01.5189320Z    Compiling salsa-macros v0.26.2
+2026-12-11T06:12:01.6239435Z    Compiling boxcar v0.2.14
+2026-12-11T06:12:01.7384843Z    Compiling salsa-macro-rules v0.26.2
+2026-12-11T06:12:01.7676746Z    Compiling smol_str v0.3.2
+2026-12-11T06:12:01.9463321Z    Compiling inventory v0.3.24
+2026-12-11T06:12:01.9835380Z    Compiling syntax v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/syntax)
+2026-12-11T06:12:02.7998258Z    Compiling salsa v0.26.2
+2026-12-11T06:12:09.0084954Z    Compiling dashmap v6.1.0
+2026-12-11T06:12:09.3849862Z    Compiling la-arena v0.3.1
+2026-12-11T06:12:09.4839432Z    Compiling span v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/span)
+2026-12-11T06:12:13.5292000Z    Compiling intern v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/intern)
+2026-12-11T06:12:13.7000111Z    Compiling itoa v1.0.15
+2026-12-11T06:12:13.7701437Z    Compiling log v0.4.28
+2026-12-11T06:12:13.9242573Z    Compiling stable_deref_trait v1.2.0
+2026-12-11T06:12:13.9497021Z    Compiling zerofrom-derive v0.1.6
+2026-12-11T06:12:14.7093473Z    Compiling tt v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/tt)
+2026-12-11T06:12:15.9946698Z    Compiling semver v1.0.27
+2026-12-11T06:12:16.3785830Z    Compiling serde_json v1.0.145
+2026-12-11T06:12:16.4473835Z    Compiling zerofrom v0.1.6
+2026-12-11T06:12:16.5067939Z    Compiling yoke-derive v0.8.0
+2026-12-11T06:12:17.0376849Z    Compiling ra-ap-rustc_index_macros v0.165.0
+2026-12-11T06:12:17.2759466Z    Compiling ryu v1.0.20
+2026-12-11T06:12:19.6279998Z    Compiling ra-ap-rustc_index v0.165.0
+2026-12-11T06:12:19.8443281Z    Compiling yoke v0.8.0
+2026-12-11T06:12:19.9506471Z    Compiling cfg v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/cfg)
+2026-12-11T06:12:21.3040678Z    Compiling query-group-macro v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/query-group-macro)
+2026-12-11T06:12:21.7097719Z    Compiling rustc-stable-hash v0.1.2
+2026-12-11T06:12:21.8019444Z    Compiling ra-ap-rustc_hashes v0.165.0
+2026-12-11T06:12:21.8427367Z    Compiling base-db v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/base-db)
+2026-12-11T06:12:32.9580207Z    Compiling syntax-bridge v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/syntax-bridge)
+2026-12-11T06:12:33.5481861Z    Compiling zerovec-derive v0.11.1
+2026-12-11T06:12:34.1585055Z    Compiling powerfmt v0.2.0
+2026-12-11T06:12:34.2907832Z    Compiling rustc_apfloat v0.2.3+llvm-462a31f5a5ab
+2026-12-11T06:12:34.3710361Z    Compiling cov-mark v2.1.0
+2026-12-11T06:12:34.4822498Z    Compiling mbe v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/mbe)
+2026-12-11T06:12:36.2309088Z    Compiling deranged v0.5.3
+2026-12-11T06:12:37.0638016Z    Compiling zerovec v0.11.4
+2026-12-11T06:12:37.8550920Z    Compiling ra-ap-rustc_abi v0.165.0
+2026-12-11T06:12:38.7647232Z    Compiling displaydoc v0.2.5
+2026-12-11T06:12:39.0680326Z    Compiling num_threads v0.1.7
+2026-12-11T06:12:39.1757010Z    Compiling lazy_static v1.5.0
+2026-12-11T06:12:39.2073022Z    Compiling time-core v0.1.8
+2026-12-11T06:12:39.2756969Z    Compiling num-conv v0.2.0
+2026-12-11T06:12:39.3367453Z    Compiling time v0.3.47
+2026-12-11T06:12:39.3415897Z    Compiling sharded-slab v0.1.7
+2026-12-11T06:12:40.1119260Z    Compiling hir-expand v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir-expand)
+2026-12-11T06:12:40.6048063Z    Compiling tracing-log v0.2.0
+2026-12-11T06:12:40.7757083Z    Compiling ena v0.14.3
+2026-12-11T06:12:40.8934870Z    Compiling thread_local v1.1.9
+2026-12-11T06:12:41.0395133Z    Compiling num-traits v0.2.19
+2026-12-11T06:12:41.0937379Z    Compiling ra-ap-rustc_type_ir_macros v0.165.0
+2026-12-11T06:12:41.3609495Z    Compiling perf-event-open-sys v4.0.0
+2026-12-11T06:12:41.5201295Z    Compiling derive-where v1.6.1
+2026-12-11T06:12:42.2774810Z    Compiling ra-ap-rustc_ast_ir v0.165.0
+2026-12-11T06:12:42.3381179Z    Compiling rustc-literal-escaper v0.0.7
+2026-12-11T06:12:42.4043389Z    Compiling ra-ap-rustc_parse_format v0.165.0
+2026-12-11T06:12:42.8588453Z    Compiling ra-ap-rustc_type_ir v0.165.0
+2026-12-11T06:12:45.5128830Z    Compiling perf-event v0.4.8
+2026-12-11T06:12:45.8074336Z    Compiling tracing-subscriber v0.3.20
+2026-12-11T06:12:48.1467239Z    Compiling fixedbitset v0.5.7
+2026-12-11T06:12:48.4739487Z    Compiling nu-ansi-term v0.50.3
+2026-12-11T06:12:48.7749442Z    Compiling tracing-tree v0.4.0
+2026-12-11T06:12:49.1056111Z    Compiling petgraph v0.8.2
+2026-12-11T06:12:51.0374506Z    Compiling profile v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/profile)
+2026-12-11T06:12:51.1376991Z    Compiling ra-ap-rustc_next_trait_solver v0.165.0
+2026-12-11T06:12:52.5645705Z    Compiling hir-def v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir-def)
+2026-12-11T06:13:08.2403711Z    Compiling ra-ap-rustc_pattern_analysis v0.165.0
+2026-12-11T06:13:08.5969801Z    Compiling tinystr v0.8.1
+2026-12-11T06:13:08.6959865Z    Compiling macros v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/macros)
+2026-12-11T06:13:08.8884322Z    Compiling typed-arena v2.0.2
+2026-12-11T06:13:08.9392981Z    Compiling dissimilar v1.0.10
+2026-12-11T06:13:09.5937113Z    Compiling writeable v0.6.1
+2026-12-11T06:13:09.8815725Z    Compiling oorandom v11.1.5
+2026-12-11T06:13:09.9423565Z    Compiling litemap v0.8.0
+2026-12-11T06:13:10.0778839Z    Compiling icu_locale_core v2.0.0
+2026-12-11T06:13:11.8943228Z    Compiling hir-ty v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir-ty)
+2026-12-11T06:13:12.8529256Z warning: lifetime parameter `'db` never used
+2026-12-11T06:13:12.8530190Z    --> crates/hir-ty/src/method_resolution.rs:564:12
+2026-12-11T06:13:12.8531183Z     |
+2026-12-11T06:13:12.8531616Z 561 | #[salsa::tracked]
+2026-12-11T06:13:12.8532107Z     | ----------------- help: elide the unused lifetime
+2026-12-11T06:13:12.8532638Z ...
+2026-12-11T06:13:12.8533129Z 564 |     pub fn for_crate(db: &dyn HirDatabase, krate: Crate) -> Self {
+2026-12-11T06:13:12.8533786Z     |            ^^^^^^^^^
+2026-12-11T06:13:12.8534153Z     |
+2026-12-11T06:13:12.8534642Z     = note: requested on the command line with `-W unused-lifetimes`
+2026-12-11T06:13:12.8535132Z 
+2026-12-11T06:13:12.8536158Z warning: lifetime parameter `'db` never used
+2026-12-11T06:13:12.8537321Z    --> crates/hir-ty/src/method_resolution.rs:673:12
+2026-12-11T06:13:12.8538068Z     |
+2026-12-11T06:13:12.8538430Z 670 | #[salsa::tracked]
+2026-12-11T06:13:12.8539206Z     | ----------------- help: elide the unused lifetime
+2026-12-11T06:13:12.8539760Z ...
+2026-12-11T06:13:12.8540282Z 673 |     pub fn for_crate(db: &dyn HirDatabase, krate: Crate) -> Arc<Self> {
+2026-12-11T06:13:12.8541187Z     |            ^^^^^^^^^
+2026-12-11T06:13:12.8541434Z 
+2026-12-11T06:13:16.7582163Z warning: unused import: `Ty`
+2026-12-11T06:13:16.7583740Z  --> crates/hir-ty/src/mir/lower/as_place.rs:4:44
+2026-12-11T06:13:16.7584664Z   |
+2026-12-11T06:13:16.7585343Z 4 | use rustc_type_ir::inherent::{Region as _, Ty as _};
+2026-12-11T06:13:16.7586139Z   |                                            ^^
+2026-12-11T06:13:16.7586822Z   |
+2026-12-11T06:13:16.7587585Z   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+2026-12-11T06:13:16.7588337Z 
+2026-12-11T06:14:49.2808977Z    Compiling test-utils v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/test-utils)
+2026-12-11T06:14:50.9591812Z    Compiling rmp v0.8.15
+2026-12-11T06:14:51.1936182Z    Compiling zerotrie v0.2.2
+2026-12-11T06:14:51.4643748Z    Compiling potential_utf v0.1.3
+2026-12-11T06:14:51.5529016Z    Compiling icu_normalizer_data v2.0.0
+2026-12-11T06:14:51.6086727Z    Compiling shlex v1.3.0
+2026-12-11T06:14:51.6892861Z    Compiling thiserror v2.0.16
+2026-12-11T06:14:51.7931366Z    Compiling find-msvc-tools v0.1.2
+2026-12-11T06:14:51.9059055Z    Compiling icu_properties_data v2.0.1
+2026-12-11T06:14:51.9702820Z    Compiling cc v1.2.38
+2026-12-11T06:14:52.8764237Z    Compiling icu_collections v2.0.0
+2026-12-11T06:14:53.4381434Z    Compiling icu_provider v2.0.0
+2026-12-11T06:14:53.6740260Z    Compiling rmp-serde v1.3.1
+2026-12-11T06:14:53.9620746Z    Compiling test-fixture v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/test-fixture)
+2026-12-11T06:14:55.0838268Z    Compiling hir v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir)
+2026-12-11T06:15:12.4338491Z    Compiling line-index v0.1.2
+2026-12-11T06:15:12.8064760Z    Compiling thiserror-impl v2.0.16
+2026-12-11T06:15:13.5349682Z    Compiling serde_bytes v0.11.19
+2026-12-11T06:15:13.8175193Z    Compiling rustc_version v0.4.1
+2026-12-11T06:15:13.9567348Z    Compiling ide-db v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-db)
+2026-12-11T06:15:30.1442759Z warning: `hir-ty` (lib) generated 3 warnings (run `cargo fix --lib -p hir-ty` to apply 2 suggestions)
+2026-12-11T06:15:30.2101728Z    Compiling blake3 v1.8.7
+2026-12-11T06:15:30.3982799Z    Compiling icu_properties v2.0.1
+2026-12-11T06:15:31.6423531Z    Compiling icu_normalizer v2.0.0
+2026-12-11T06:15:32.5392983Z    Compiling heapless v0.7.17
+2026-12-11T06:15:32.6132621Z    Compiling byteorder v1.5.0
+2026-12-11T06:15:32.7069851Z    Compiling thiserror v1.0.69
+2026-12-11T06:15:32.8331657Z    Compiling hash32 v0.2.1
+2026-12-11T06:15:32.9440305Z    Compiling idna_adapter v1.2.1
+2026-12-11T06:15:32.9972152Z    Compiling spin v0.9.8
+2026-12-11T06:15:33.1021761Z    Compiling inotify-sys v0.1.5
+2026-12-11T06:15:33.1361182Z    Compiling thiserror-impl v1.0.69
+2026-12-11T06:15:33.7908371Z    Compiling pulldown-cmark v0.9.6
+2026-12-11T06:15:33.8404974Z    Compiling cfg_aliases v0.2.1
+2026-12-11T06:15:33.8637761Z    Compiling same-file v1.0.6
+2026-12-11T06:15:33.9496479Z    Compiling home v0.5.12
+2026-12-11T06:15:34.0085671Z    Compiling anyhow v1.0.100
+2026-12-11T06:15:34.1183257Z    Compiling percent-encoding v2.3.2
+2026-12-11T06:15:34.2362473Z    Compiling utf8_iter v1.0.4
+2026-12-11T06:15:34.3026868Z    Compiling idna v1.1.0
+2026-12-11T06:15:35.9954164Z    Compiling form_urlencoded v1.2.2
+2026-12-11T06:15:36.1478739Z    Compiling toolchain v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/toolchain)
+2026-12-11T06:15:36.2752137Z    Compiling walkdir v2.5.0
+2026-12-11T06:15:36.7476631Z    Compiling nix v0.30.1
+2026-12-11T06:15:36.9502257Z    Compiling inotify v0.11.0
+2026-12-11T06:15:38.7271668Z    Compiling cobs v0.3.0
+2026-12-11T06:15:38.8537559Z    Compiling mio v1.1.0
+2026-12-11T06:15:39.1078960Z    Compiling toml_parser v1.0.4
+2026-12-11T06:15:40.1463997Z    Compiling cargo-platform v0.3.1
+2026-12-11T06:15:40.4407765Z    Compiling serde_spanned v1.0.3
+2026-12-11T06:15:40.4636019Z    Compiling toml_datetime v0.7.3
+2026-12-11T06:15:40.4998815Z    Compiling toml_writer v1.0.4
+2026-12-11T06:15:40.6208855Z    Compiling protobuf v3.7.2
+2026-12-11T06:15:40.7070205Z    Compiling unicase v2.8.1
+2026-12-11T06:15:40.7147418Z    Compiling cpufeatures v0.3.1
+2026-12-11T06:15:40.8483780Z    Compiling notify-types v2.0.0
+2026-12-11T06:15:40.8485999Z    Compiling constant_time_eq v0.4.2
+2026-12-11T06:15:41.0204118Z    Compiling notify v8.2.0
+2026-12-11T06:15:43.8081782Z    Compiling toml v0.9.8
+2026-12-11T06:15:43.9077424Z    Compiling cargo_metadata v0.23.0
+2026-12-11T06:15:46.8509061Z    Compiling postcard v1.1.3
+2026-12-11T06:15:46.8602845Z    Compiling protobuf-support v3.7.2
+2026-12-11T06:15:47.5292500Z    Compiling url v2.5.7
+2026-12-11T06:15:47.6096398Z    Compiling option-ext v0.2.0
+2026-12-11T06:15:47.6388243Z    Compiling temp-dir v0.1.16 (/home/runner/work/rubrc/rubrc/rust-analyzer/dummy_temp_dir)
+2026-12-11T06:15:47.7266810Z    Compiling project-model v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/project-model)
+2026-12-11T06:15:49.1661253Z    Compiling dirs-sys v0.5.0
+2026-12-11T06:15:51.4842549Z    Compiling proc-macro-api v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/proc-macro-api)
+2026-12-11T06:15:59.0387722Z    Compiling pulldown-cmark-to-cmark v10.0.4
+2026-12-11T06:15:59.2876381Z    Compiling vfs-notify v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/vfs-notify)
+2026-12-11T06:16:02.0781707Z    Compiling rust-analyzer v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/rust-analyzer)
+2026-12-11T06:16:02.5568883Z    Compiling ide-completion v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-completion)
+2026-12-11T06:16:16.1389524Z    Compiling ide-diagnostics v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-diagnostics)
+2026-12-11T06:16:17.2069121Z    Compiling ide-assists v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-assists)
+2026-12-11T06:16:24.7454830Z    Compiling ide-ssr v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-ssr)
+2026-12-11T06:16:28.4133408Z    Compiling serde_repr v0.1.20
+2026-12-11T06:16:28.6109828Z    Compiling bitflags v1.3.2
+2026-12-11T06:16:28.7358079Z    Compiling dot v0.1.4
+2026-12-11T06:16:29.0078870Z    Compiling xflags-macros v0.3.2
+2026-12-11T06:16:29.9676149Z    Compiling xflags v0.3.2
+2026-12-11T06:16:30.0907806Z    Compiling ide v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide)
+2026-12-11T06:16:56.0346452Z    Compiling lsp-types v0.95.0
+2026-12-11T06:17:01.2132945Z    Compiling load-cargo v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/load-cargo)
+2026-12-11T06:17:02.7630381Z    Compiling scip v0.7.1
+2026-12-11T06:17:03.2516821Z    Compiling process-wrap v8.2.1
+2026-12-11T06:17:03.7687679Z    Compiling dirs v6.0.0
+2026-12-11T06:17:03.8358158Z    Compiling lsp-server v0.7.9
+2026-12-11T06:17:05.9941157Z    Compiling num_cpus v1.17.0
+2026-12-11T06:17:06.3541146Z    Compiling tenthash v1.1.0
+2026-12-11T06:17:06.4227000Z    Compiling base64 v0.22.1
+2026-12-11T06:17:07.1273767Z warning: unused imports: `ChildStderr` and `ChildStdout`
+2026-12-11T06:17:07.1274523Z   --> crates/rust-analyzer/src/command.rs:10:15
+2026-12-11T06:17:07.1274894Z    |
+2026-12-11T06:17:07.1275257Z 10 |     process::{ChildStderr, ChildStdout, Command, Stdio},
+2026-12-11T06:17:07.1275680Z    |               ^^^^^^^^^^^  ^^^^^^^^^^^
+2026-12-11T06:17:07.1275999Z    |
+2026-12-11T06:17:07.1276366Z    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+2026-12-11T06:17:07.1276758Z 
+2026-12-11T06:17:07.1276958Z warning: unused import: `stdx::process::streaming_output`
+2026-12-11T06:17:07.1277425Z   --> crates/rust-analyzer/src/command.rs:17:5
+2026-12-11T06:17:07.1278085Z    |
+2026-12-11T06:17:07.1278353Z 17 | use stdx::process::streaming_output;
+2026-12-11T06:17:07.1278730Z    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T06:17:07.1278958Z 
+2026-12-11T06:17:42.6132679Z warning: `rust-analyzer` (lib) generated 2 warnings (run `cargo fix --lib -p rust-analyzer` to apply 2 suggestions)
+2026-12-11T06:17:46.5003862Z     Finished `dev` profile [optimized] target(s) in 6m 06s
+2026-12-11T06:17:46.5036601Z warning: the following packages contain code that will be rejected by a future version of Rust: nix v0.30.1
+2026-12-11T06:17:46.5038008Z note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+2026-12-11T06:17:46.6739634Z ##[group]Run set -euo pipefail
+2026-12-11T06:17:46.6739969Z [36;1mset -euo pipefail[0m
+2026-12-11T06:17:46.6741097Z [36;1m(ulimit -v 12582912; /usr/bin/time -v timeout --kill-after=30s 900s target/debug/rust-analyzer generate-std-cache ../evidence/rust-project.json ../native-cache.bin) > ../evidence/cache-generation.log 2>&1[0m
+2026-12-11T06:17:46.6742060Z [36;1msha256sum ../native-cache.bin > ../evidence/cache-sha256.txt[0m
+2026-12-11T06:17:46.6783422Z shell: /usr/bin/bash -e {0}
+2026-12-11T06:17:46.6783669Z env:
+2026-12-11T06:17:46.6783891Z   RUSTUP_TOOLCHAIN: nightly-2026-09-13
+2026-12-11T06:17:46.6784181Z   CARGO_BUILD_JOBS: 2
+2026-12-11T06:17:46.6784397Z   CARGO_INCREMENTAL: 0
+2026-12-11T06:17:46.6784616Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-11T06:17:46.6784862Z   CARGO_PROFILE_DEV_OPT_LEVEL: 1
+2026-12-11T06:17:46.6785103Z ##[endgroup]
+2026-12-11T06:17:53.6798286Z ##[group]Run set -euo pipefail
+2026-12-11T06:17:53.6798624Z [36;1mset -euo pipefail[0m
+2026-12-11T06:17:53.6799349Z [36;1mprintf '%s\n' 'Native host diagnostic, same-binary cache; post-graph WillExecute counts include background work. No CPU or browser startup acceptance.' > evidence/SCOPE.txt[0m
+2026-12-11T06:17:53.6800929Z [36;1mtimeout --kill-after=15s 200s python3 rubrc/scripts/ci/probe_native_restored_requests.py rust-analyzer/target/debug/rust-analyzer native-cache.bin evidence/workload evidence/requests[0m
+2026-12-11T06:17:53.6842037Z shell: /usr/bin/bash -e {0}
+2026-12-11T06:17:53.6842290Z env:
+2026-12-11T06:17:53.6842501Z   RUSTUP_TOOLCHAIN: nightly-2026-09-13
+2026-12-11T06:17:53.6842778Z   CARGO_BUILD_JOBS: 2
+2026-12-11T06:17:53.6842994Z   CARGO_INCREMENTAL: 0
+2026-12-11T06:17:53.6843222Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-11T06:17:53.6843464Z   CARGO_PROFILE_DEV_OPT_LEVEL: 1
+2026-12-11T06:17:53.6843711Z ##[endgroup]
+2026-12-11T06:20:53.8212823Z Traceback (most recent call last):
+2026-12-11T06:20:53.8213966Z   File "/home/runner/work/rubrc/rubrc/rubrc/scripts/ci/probe_native_restored_requests.py", line 139, in <module>
+2026-12-11T06:20:53.8215018Z     run(args.binary, args.cache, args.workspace, args.output)
+2026-12-11T06:20:53.8216077Z   File "/home/runner/work/rubrc/rubrc/rubrc/scripts/ci/probe_native_restored_requests.py", line 94, in run
+2026-12-11T06:20:53.8217435Z     audit = wait(lambda m: m.get('method') == 'rust-analyzer/stdlibCacheStatus' and
+2026-12-11T06:20:53.8218349Z             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T06:20:53.8219489Z   File "/home/runner/work/rubrc/rubrc/rubrc/scripts/ci/probe_native_restored_requests.py", line 65, in wait
+2026-12-11T06:20:53.8220872Z     message = messages.get(timeout=remaining)
+2026-12-11T06:20:53.8221477Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T06:20:53.8221948Z   File "/usr/lib/python3.12/queue.py", line 179, in get
+2026-12-11T06:20:53.8264562Z     raise Empty
+2026-12-11T06:20:53.8264909Z _queue.Empty
+2026-12-11T06:20:53.8421194Z ##[error]Process completed with exit code 1.
+2026-12-11T06:20:53.8573180Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T06:20:53.8573482Z with:
+2026-12-11T06:20:53.8573725Z   name: native-restored-request-audit-48726324675
+2026-12-11T06:20:53.8574032Z   path: evidence
+2026-12-11T06:20:53.8574240Z   retention-days: 30
+2026-12-11T06:20:53.8574703Z   if-no-files-found: warn
+2026-12-11T06:20:53.8574933Z   compression-level: 6
+2026-12-11T06:20:53.8575142Z   overwrite: false
+2026-12-11T06:20:53.8575356Z   include-hidden-files: false
+2026-12-11T06:20:53.8575585Z env:
+2026-12-11T06:20:53.8575785Z   RUSTUP_TOOLCHAIN: nightly-2026-09-13
+2026-12-11T06:20:53.8576048Z   CARGO_BUILD_JOBS: 2
+2026-12-11T06:20:53.8576258Z   CARGO_INCREMENTAL: 0
+2026-12-11T06:20:53.8576477Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-11T06:20:53.8576726Z   CARGO_PROFILE_DEV_OPT_LEVEL: 1
+2026-12-11T06:20:53.8576963Z ##[endgroup]
+2026-12-11T06:20:54.0294274Z (node:6860) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T06:20:54.0295627Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T06:20:54.0404187Z With the provided path, there will be 15 files uploaded
+2026-12-11T06:20:54.0431703Z Artifact name is valid!
+2026-12-11T06:20:54.0432157Z Root directory input is valid!
+2026-12-11T06:20:54.2544733Z Beginning upload of artifact content to blob storage
+2026-12-11T06:20:54.2939011Z (node:6860) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T06:20:54.3411903Z Uploaded bytes 19012
+2026-12-11T06:20:54.3602067Z Finished uploading artifact content to blob storage!
+2026-12-11T06:20:54.3603019Z SHA256 digest of uploaded artifact zip is 4d7bdf2e5afb6750cebe952e7ea6f5286192fbce7f794b88385d46f8e2edbb18
+2026-12-11T06:20:54.3605040Z Finalizing artifact upload
+2026-12-11T06:20:54.6792096Z Artifact native-restored-request-audit-48726324675.zip successfully finalized. Artifact ID 16493125963
+2026-12-11T06:20:54.6793727Z Artifact native-restored-request-audit-48726324675 has been successfully uploaded! Final size is 19012 bytes. Artifact ID is 16493125963
+2026-12-11T06:20:54.6799045Z Artifact download URL: https://github.com/oligamiq/rubrc/actions/runs/48726324675/artifacts/16493125963
+2026-12-11T06:20:54.7017116Z Post job cleanup.
+2026-12-11T06:20:54.7901936Z [command]/usr/bin/git version
+2026-12-11T06:20:54.7941319Z git version 2.56.1
+2026-12-11T06:20:54.7991795Z Temporarily overriding HOME='/home/runner/work/_temp/9057fd81-f099-45fd-94c7-845c0ca78ad8' before making global git config changes
+2026-12-11T06:20:54.7993660Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T06:20:54.7995062Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rubrc/rubrc/rust-analyzer
+2026-12-11T06:20:54.8026395Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T06:20:54.8064825Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T06:20:54.8341694Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T06:20:54.8394361Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T06:20:54.8696542Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T06:20:54.8739386Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T06:20:54.9189666Z Cleaning up orphan processes
+2026-12-11T06:20:54.9650975Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

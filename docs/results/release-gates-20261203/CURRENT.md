@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — restored native request audit running
+## Current handoff — corrected restored request audit v2 running
+
+Round53: firstCI48726324675nativebuild/cachePASS but ancestor generatorrust-project.json shadoweduserCargo=>auditwaittimeout. [Root cause, fix, preservedfailure](<RESTORED-AUDIT-DISCOVERY-FIX-ROUND53.md>). Fixedsiblinggenerator+discoveryguard9testsPASS. NewCI48769756425/head443d5b3c;onlywatch`bash-53a769eefcbd4701`;oldjobscollected. Stillno actualrequestcounts/startupgain;goal30sunmet.
+
+## Earlier handoff — restored native request audit running
 
 Round49: CI48726324675/head8b25328f;onlywatch`bash-5129ed94b8b04a8c`. [Commands, witnesses and limits](<RESTORED-AUDIT-DISPATCH-ROUND49.md>). Samebinaryfullsysrootcache+LSP,postgraphWillExecutecounts;driver3testsPASS,realRust/LSPpending. Notbrowserperformanceacceptance. Goal30sunmet;deferOFF;currentarchiveCargoalreadycompared.
 

@@ -1,0 +1,7 @@
+# First real request audit failed: ancestor project shadowing corrected
+
+2026-12-11 round53 (20:04JST). CI48726324675 build+fullsysrootgenerationPASS, nativecacheloaded87637118bytes/decode896ms andmergedactivation1ms. Requeststagefailed_queue.Empty after180s awaiting audit; rawprotocolcontainsNOaudit/didOpen, onlysysrootgraph. Rootcauseconfirmedsourceproject-model/src/lib.rs131–139: findsancestor rust-project.json BEFORE Cargo.toml. Generatorprojectevidence/rust-project.json crates[] shadowschild evidence/workload/Cargo.toml => nousercrate => conditionalCacheAudit.finishneverruns. Notproductcachefailure, no semanticrequestmeasurement.
+
+Rawartifactsnative-restored-audit-48726324675/job.log+protocol/stderr/build/cachehashes retained. gh--log-failedempty, directjoblogsdownloadconfirmedtrace814–825. Watchbash-5129ed94b8b04a8c exit1collected/alloldjobscollected. Fixedgeneratorpath siblingevidence/cache-generator/rust-project.json; addeddriverpreflightrejectancestorprojectjson andrequireCargo.toml. Tests9PASSincludingparentdot/non-dotshadowreject/siblingallowed/7existingdrivercases; workflowYAML/bashPASS. Noanalyzerpatch/strictwitnessweakening.
+
+CorrectedCI48769756425/head443d5b3cf45343bd3542f8a64d50faf8663900f7 dedicatedperf/native-restored-request-audit-v2-20261211. Onlyactivewatchbash-53a769eefcbd4701. Artifactsnative-restored-request-audit-48769756425. Samefullnativebuildnecessarybecausebinarynotretainedpriorartifact; noWasmrebuild. Nextcollectactualusercrateaudit/freshsemanticwitnesses/querycounts. Goal30sunmet;no newproductcandidate/Cargochange.
