@@ -1,6 +1,10 @@
 import io
+import json
+from pathlib import Path
+import sys
+import tempfile
 import unittest
-from probe_native_restored_requests import read_frame, frame
+from probe_native_restored_requests import read_frame, frame, run
 
 
 class FramingTests(unittest.TestCase):
@@ -22,6 +26,49 @@ class FramingTests(unittest.TestCase):
             def read(self, n=-1): return super().read(min(n, 2))
         message = {'id': 3, 'result': ['Vec']}
         self.assertEqual(read_frame(Short(frame(message))), message)
+
+
+class DriverTests(unittest.TestCase):
+    def test_real_subprocess_transport_and_freshness(self):
+        # Fake protocol peer, not an analyzer correctness or performance test.
+        module_dir = str(Path(__file__).resolve().parent)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            workspace = root / 'workspace'
+            (workspace / 'src').mkdir(parents=True)
+            (workspace / 'src/main.rs').write_text('fn main() {}\n')
+            peer = root / 'peer'
+            peer.write_text(f'''#!{sys.executable}
+import sys,json
+sys.path.insert(0,{module_dir!r})
+from probe_native_restored_requests import frame,read_frame
+def send(m):
+ sys.stdout.buffer.write(frame(m));sys.stdout.buffer.flush()
+while True:
+ m=read_frame(sys.stdin.buffer);method=m.get('method')
+ if method=='initialize':send({{'id':m['id'],'result':{{'capabilities':{{}}}}}})
+ elif method=='initialized':
+  send({{'id':'progress','method':'window/workDoneProgress/create','params':{{'token':'test'}}}})
+  response=read_frame(sys.stdin.buffer)
+  assert response['id']=='progress' and response['result'] is None
+  send({{'method':'rust-analyzer/stdlibCacheStatus','params':{{'message':'[stdlib-cache] audit: recomputed_defmaps=0'}}}})
+ elif method=='textDocument/inlayHint':send({{'id':m['id'],'result':[]}})
+ elif method=='textDocument/completion':send({{'id':m['id'],'result':{{'items':[{{'label':'Vec'}}]}}}})
+ elif method=='textDocument/didChange' and m['params']['textDocument']['version']==3:
+  for version in [2,3]:
+   send({{'method':'textDocument/publishDiagnostics','params':{{'uri':m['params']['textDocument']['uri'],'version':version,'diagnostics':[{{'code':'E0308','message':'expected i32, found &str'}}]}}}})
+ elif method=='shutdown':
+  print('[restored-request-audit] '+json.dumps({{'counts':{{'infer_query':1}},'dropped':0}}),file=sys.stderr,flush=True)
+  send({{'id':m['id'],'result':None}})
+ elif method=='exit':break
+''')
+            peer.chmod(0o700)
+            run(peer, root / 'unused-cache', workspace, root / 'result')
+            result = json.loads((root / 'result/result.json').read_text())
+            self.assertTrue(result['passed'])
+            self.assertEqual(result['freshDiagnostic']['params']['version'], 3)
+            self.assertEqual(result['requestExecutionAudit']['counts'], {'infer_query': 1})
+            self.assertFalse(result['releaseAcceptance'])
 
 
 if __name__ == '__main__': unittest.main()
