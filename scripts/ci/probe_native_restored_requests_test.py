@@ -30,6 +30,18 @@ class FramingTests(unittest.TestCase):
 
 class DriverTests(unittest.TestCase):
     def test_real_subprocess_transport_and_freshness(self):
+        self.exercise_peer()
+
+    def test_truncated_execution_audit_rejected(self):
+        self.exercise_peer(dropped=1, error='truncated restored execution audit')
+
+    def test_missing_standard_completion_rejected(self):
+        self.exercise_peer(label='NotVec', error='std Vec completion missing')
+
+    def test_recomputed_defmaps_rejected(self):
+        self.exercise_peer(recomputed=1, error='restored defmap reuse not proven')
+
+    def exercise_peer(self, dropped=0, label='Vec', recomputed=0, error=None):
         # Fake protocol peer, not an analyzer correctness or performance test.
         module_dir = str(Path(__file__).resolve().parent)
         with tempfile.TemporaryDirectory() as directory:
@@ -51,18 +63,23 @@ while True:
   send({{'id':'progress','method':'window/workDoneProgress/create','params':{{'token':'test'}}}})
   response=read_frame(sys.stdin.buffer)
   assert response['id']=='progress' and response['result'] is None
-  send({{'method':'rust-analyzer/stdlibCacheStatus','params':{{'message':'[stdlib-cache] audit: recomputed_defmaps=0'}}}})
+  send({{'method':'rust-analyzer/stdlibCacheStatus','params':{{'message':'[stdlib-cache] audit: recomputed_defmaps={recomputed}'}}}})
  elif method=='textDocument/inlayHint':send({{'id':m['id'],'result':[]}})
- elif method=='textDocument/completion':send({{'id':m['id'],'result':{{'items':[{{'label':'Vec'}}]}}}})
+ elif method=='textDocument/completion':send({{'id':m['id'],'result':{{'items':[{{'label':{label!r}}}]}}}})
  elif method=='textDocument/didChange' and m['params']['textDocument']['version']==3:
   for version in [2,3]:
    send({{'method':'textDocument/publishDiagnostics','params':{{'uri':m['params']['textDocument']['uri'],'version':version,'diagnostics':[{{'code':'E0308','message':'expected i32, found &str'}}]}}}})
  elif method=='shutdown':
-  print('[restored-request-audit] '+json.dumps({{'counts':{{'infer_query':1}},'dropped':0}}),file=sys.stderr,flush=True)
+  print('[restored-request-audit] '+json.dumps({{'counts':{{'infer_query':1}},'dropped':{dropped}}}),file=sys.stderr,flush=True)
   send({{'id':m['id'],'result':None}})
  elif method=='exit':break
 ''')
             peer.chmod(0o700)
+            if error:
+                with self.assertRaisesRegex(RuntimeError, error):
+                    run(peer, root / 'unused-cache', workspace, root / 'result')
+                self.assertFalse((root / 'result/result.json').exists())
+                return
             run(peer, root / 'unused-cache', workspace, root / 'result')
             result = json.loads((root / 'result/result.json').read_text())
             self.assertTrue(result['passed'])
