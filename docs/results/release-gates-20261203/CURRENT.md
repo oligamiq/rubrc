@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — restored LSP audit passed; narrow lang-item persistence next
+## Current handoff — lang-item persistence correctness CI running
+
+Round57 2026-12-12: CI48821475862/headaba7f9da;onlywatch`bash-c7e1e157d43e4a51`. [Prototype, gates and limits](<LANG-ITEM-PROTOTYPE-ROUND57.md>). Persist2langitemqueries+boundedOptionIDresult, exactsamebinaryfullsysroot/restore/invalidation/realLSPgates. Notdefaultbuild/Rustcompileyet. BaselineAttrFlags22845/langitems17;compareonlyafterPASS. Goal30sunmet;Cargopreviousarchivecomplete.
+
+## Earlier handoff — restored LSP audit passed; narrow lang-item persistence next
 
 Round56 CI48769756425SUCCESS/independentidentities+phasePASS. Stddefmaps0recomputed,inlay9/Vec/freshv3E0308PASS;AttrFlags22845/langitems17executionsafterrestore. [Evidence, caveats, next prototype](<RESTORED-AUDIT-RESULT.md>). Langitemqueriesnotpersisted, scanmanyattributes; boundedresultpersistencecandidateNOTyetimplemented/proven. Noactivejobs/allcollected. Goal30sunmet;defaultdeferOFF;currentarchiveCargoalreadycomplete.
 
