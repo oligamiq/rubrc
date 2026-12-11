@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — native profile complete, restored-cache query evidence next
+## Current handoff — restored native request audit running
+
+Round49: CI48726324675/head8b25328f;onlywatch`bash-5129ed94b8b04a8c`. [Commands, witnesses and limits](<RESTORED-AUDIT-DISPATCH-ROUND49.md>). Samebinaryfullsysrootcache+LSP,postgraphWillExecutecounts;driver3testsPASS,realRust/LSPpending. Notbrowserperformanceacceptance. Goal30sunmet;deferOFF;currentarchiveCargoalreadycompared.
+
+## Earlier handoff — native profile complete, restored-cache query evidence next
 
 Round47: CI48687219393SUCCESS/identitiesPASS/raw+parsedretained. [Result and limitations](<NATIVE-QUERY-RESULT.md>). Uncachednativeinfer436ms includesindex423ms; BOTHinherent+traituseidenticalspanlabel,doNOTattributeinherent-only. Mostlyalreadycachedwork;needactualrestored-cacheWillExecuteevidencebeforebroadenpersistence. Noactivejobs/allcollected. Goal30sunmet;no newproduct/Cargochange.
 
