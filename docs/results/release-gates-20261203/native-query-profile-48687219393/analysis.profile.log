@@ -1,0 +1,211 @@
+Failed to create perf counter: Permission denied (os error 13)
+      37ms rustc_cfg::get
+      18ms load_cargo::load_crate_craph/LoadedChanged
+        13ms Vfs::set_file_contents (3217 calls)
+      23ms RootDatabase::apply_change
+        23ms FileChange::apply
+Database loaded:     362.02ms, 55mb (metadata 238.43ms, 160kb)
+Failed to create perf counter: Permission denied (os error 13)
+Failed to create perf counter: Permission denied (os error 13)
+      12ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(656, Edition2024) }) 
+        11ms parse  @ file_id = EditionedFileId { field: EditionedFileId(656, Edition2024) } 
+          11ms SourceFile::parse
+            11ms parse_text
+      11ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(1358, Edition2024) }) 
+      11ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2191, Edition2024) }) 
+      19ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2240, Edition2024) }) 
+        15ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2240, Edition2024) } 
+          15ms SourceFile::parse
+            15ms parse_text
+      14ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2244, Edition2024) }) 
+        11ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2244, Edition2024) } 
+          11ms SourceFile::parse
+            11ms parse_text
+      10ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2421, Edition2024) }) 
+      14ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2437, Edition2024) }) 
+        11ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2437, Edition2024) } 
+          11ms SourceFile::parse
+            11ms parse_text
+      29ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2536, Edition2024) }) 
+        23ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2536, Edition2024) } 
+          23ms SourceFile::parse
+            23ms parse_text
+      15ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2538, Edition2024) }) 
+        12ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2538, Edition2024) } 
+          12ms SourceFile::parse
+            12ms parse_text
+      33ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2677, Edition2024) }) 
+        24ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2677, Edition2024) } 
+          24ms SourceFile::parse
+            24ms parse_text
+      12ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2685, Edition2024) }) 
+      20ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2687, Edition2024) }) 
+        14ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2687, Edition2024) } 
+          14ms SourceFile::parse
+            14ms parse_text
+      14ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2690, Edition2024) }) 
+      26ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2692, Edition2024) }) 
+        20ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2692, Edition2024) } 
+          20ms SourceFile::parse
+            20ms parse_text
+      23ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2697, Edition2024) }) 
+        16ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2697, Edition2024) } 
+          16ms SourceFile::parse
+            16ms parse_text
+      14ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2699, Edition2024) }) 
+      14ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2700, Edition2024) }) 
+        10ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2700, Edition2024) } 
+          10ms SourceFile::parse
+            10ms parse_text
+      11ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2705, Edition2024) }) 
+     145ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2712, Edition2024) }) 
+       104ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2712, Edition2024) } 
+         104ms SourceFile::parse
+           104ms parse_text
+      52ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2714, Edition2024) }) 
+        37ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2714, Edition2024) } 
+          37ms SourceFile::parse
+            37ms parse_text
+      10ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2726, Edition2024) }) 
+      23ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2731, Edition2024) }) 
+        16ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2731, Edition2024) } 
+          16ms SourceFile::parse
+            16ms parse_text
+      57ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2742, Edition2024) }) 
+        42ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2742, Edition2024) } 
+          42ms SourceFile::parse
+            42ms parse_text
+      11ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2750, Edition2024) }) 
+      12ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2753, Edition2024) }) 
+      16ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2768, Edition2024) }) 
+        12ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2768, Edition2024) } 
+          12ms SourceFile::parse
+            12ms parse_text
+      35ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2772, Edition2024) }) 
+        26ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2772, Edition2024) } 
+          26ms SourceFile::parse
+            26ms parse_text
+      13ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2794, Edition2024) }) 
+        10ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2794, Edition2024) } 
+          10ms SourceFile::parse
+            10ms parse_text
+      76ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2802, Edition2024) }) 
+        55ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2802, Edition2024) } 
+          55ms SourceFile::parse
+            55ms parse_text
+      60ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2806, Edition2024) }) 
+        42ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2806, Edition2024) } 
+          42ms SourceFile::parse
+            42ms parse_text
+      29ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2810, Edition2024) }) 
+        21ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2810, Edition2024) } 
+          21ms SourceFile::parse
+            21ms parse_text
+     119ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2811, Edition2024) }) 
+        86ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2811, Edition2024) } 
+          86ms SourceFile::parse
+            86ms parse_text
+     150ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2815, Edition2024) }) 
+       107ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2815, Edition2024) } 
+         107ms SourceFile::parse
+           107ms parse_text
+      12ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2816, Edition2024) }) 
+      10ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(172, Edition2024) }) 
+      10ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(382, Edition2024) }) 
+      10ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(399, Edition2024) }) 
+      11ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(526, Edition2024) }) 
+  item trees: 1
+  dependency lines of code: 1_478_357, item trees: 2_969
+  dependency item stats: traits: 860, impl: 9_717, mods: 3_002, macro calls: 5_613, macro rules: 1_062
+Item Tree Collection: 3.05s, 430mb
+  Total Statistics:
+Failed to create perf counter: Permission denied (os error 13)
+    4303ms crate_def_map_query @ name = "core" 
+      3429ms DefCollector::collect
+        3429ms DefCollector::resolution_loop
+          3429ms resolve_macros loop (210 calls)
+       871ms seed_with_top_level
+         784ms file_item_tree_query @ file_id = MacroFile(MacroCallId { loc: MacroCallLoc { def: MacroDefId { krate: Crate(Id(4000)), edition: Edition2024, kind: Declarative(InFileWrapper { file_id: FileId(EditionedFileId { field: EditionedFileId(1005, Edition2024) }), value: FileAstId::<syntax::ast::node_ext::Macro>(ErasedFileAstId { kind: MacroRules, index: 0, hash: 8A5E }) }, MacroCallStyles(FN_LIKE)), local_inner: false, allow_internal_unsafe: false }, krate: Crate(Id(4000)), kind: FnLike { ast_id: InFileWrapper { file_id: FileId(EditionedFileId { field: EditionedFileId(1005, Edition2024) }), value: FileAstId::<syntax::ast::generated::nodes::MacroCall>(ErasedFileAstId { kind: MacroCall, index: 0, hash: 8A5E }) }, expand_to: Items, eager: None }, ctxt: SyntaxContext(4294967040) } })  (3382 calls)
+           653ms parse_macro_expansion (3382 calls)
+     126ms crate_def_map_query @ name = "compiler_builtins" 
+        15ms DefCollector::collect
+          15ms DefCollector::resolution_loop
+            15ms resolve_macros loop
+       111ms seed_with_top_level
+         101ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2, Edition2024) })  (686 calls)
+            82ms parse_macro_expansion (510 calls)
+      61ms crate_def_map_query @ name = "alloc" 
+        38ms DefCollector::collect
+          38ms DefCollector::resolution_loop
+            38ms resolve_macros loop (7 calls)
+        22ms seed_with_top_level
+          18ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(0, Edition2024) })  (161 calls)
+     369ms crate_def_map_query @ name = "libc" 
+        48ms DefCollector::collect
+          48ms DefCollector::resolution_loop
+            48ms resolve_macros loop
+       320ms seed_with_top_level
+         309ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(20, Edition2021) })  (1399 calls)
+            23ms parse  @ file_id = EditionedFileId { field: EditionedFileId(20, Edition2021) }  (49 calls)
+           238ms parse_macro_expansion (1350 calls)
+      39ms crate_def_map_query @ name = "std_detect" 
+        38ms seed_with_top_level
+          35ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(10, Edition2024) })  (30 calls)
+            30ms parse_macro_expansion (13 calls)
+      64ms crate_def_map_query @ name = "rand" 
+        27ms DefCollector::collect
+          27ms DefCollector::resolution_loop
+            27ms resolve_macros loop (29 calls)
+        36ms seed_with_top_level
+          34ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(21, Edition2021) })  (129 calls)
+            12ms parse  @ file_id = EditionedFileId { field: EditionedFileId(21, Edition2021) }  (26 calls)
+            13ms parse_macro_expansion (103 calls)
+     282ms crate_def_map_query @ name = "std" 
+       227ms DefCollector::collect
+         227ms DefCollector::resolution_loop
+           227ms resolve_macros loop (14 calls)
+        55ms seed_with_top_level
+          48ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(9, Edition2024) })  (321 calls)
+            29ms parse_macro_expansion (101 calls)
+      26ms crate_def_map_query @ name = "proc_macro" 
+        21ms seed_with_top_level
+          18ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(7, Edition2024) })  (68 calls)
+            15ms parse_macro_expansion (51 calls)
+    crates: 1, mods: 1, decls: 1, bodies: 1, adts: 0, consts: 0, signatures: 1, variants: 0
+  Workspace:
+    traits: 0, macro_rules macros: 0, proc_macros: 0
+    lines of code: 14, item trees: 1
+    usages: traits: 0, impl: 0, mods: 0, macro calls: 0, macro rules: 0
+  Dependencies:
+    lines of code: 1_478_357, item trees: 2_969
+    declarations: traits: 860, impl: 9_717, mods: 3_002, macro calls: 5_613, macro rules: 1_062
+Item Collection:     5.60s, 190mb
+Failed to create perf counter: Permission denied (os error 13)
+     344ms crate_lang_items_query
+        92ms collect_lang_item (17247 calls)
+       237ms impl_items_with_diagnostics_query (599 calls)
+         168ms parse_macro_expansion (60 calls)
+            17ms TopEntryPoint::parse @ self = MacroItems  (60 calls)
+            64ms macro_expand (60 calls)
+      12ms crate_lang_items_query
+      17ms crate_lang_items_query
+        10ms collect_lang_item (3024 calls)
+Crate lang items:    375.93ms, 29mb
+Failed to create perf counter: Permission denied (os error 13)
+Expression Store Lowering: 808.15µs, 189kb
+Failed to create perf counter: Permission denied (os error 13)
+     436ms infer_query
+       423ms inherent_impls_in_crate_query @ krate = Crate(Id(400f))  (24 calls)
+          74ms body_with_source_map_query (338 calls)
+            20ms DefCollector::collect (352 calls)
+            18ms file_item_tree_query @ file_id = MacroFile(MacroCallId { loc: MacroCallLoc { def: MacroDefId { krate: Crate(Id(4007)), edition: Edition2024, kind: Declarative(InFileWrapper { file_id: FileId(EditionedFileId { field: EditionedFileId(2655, Edition2024) }), value: FileAstId::<syntax::ast::node_ext::Macro>(ErasedFileAstId { kind: MacroRules, index: 0, hash: EBFF }) }, MacroCallStyles(FN_LIKE)), local_inner: false, allow_internal_unsafe: false }, krate: Crate(Id(4007)), kind: FnLike { ast_id: InFileWrapper { file_id: MacroFile(MacroCallId { loc: MacroCallLoc { def: MacroDefId { krate: Crate(Id(4007)), edition: Edition2024, kind: Declarative(InFileWrapper { file_id: FileId(EditionedFileId { field: EditionedFileId(2655, Edition2024) }), value: FileAstId::<syntax::ast::node_ext::Macro>(ErasedFileAstId { kind: MacroRules, index: 0, hash: F218 }) }, MacroCallStyles(FN_LIKE)), local_inner: false, allow_internal_unsafe: false }, krate: Crate(Id(4007)), kind: FnLike { ast_id: InFileWrapper { file_id: FileId(EditionedFileId { field: EditionedFileId(2653, Edition2024) }), value: FileAstId::<syntax::ast::generated::nodes::MacroCall>(ErasedFileAstId { kind: MacroCall, index: 0, hash: F218 }) }, expand_to: Items, eager: None }, ctxt: SyntaxContext(4294967040) } }), value: FileAstId::<syntax::ast::generated::nodes::MacroCall>(ErasedFileAstId { kind: MacroCall, index: 0, hash: 9A01 }) }, expand_to: Statements, eager: None }, ctxt: SyntaxContext(90119) } })  (602 calls)
+            12ms parse_macro_expansion (660 calls)
+         128ms lower_ty_ext @ type_ref_id = Idx::<TypeRef>(0)  (20209 calls)
+            49ms lower_ty_ext @ type_ref_id = Idx::<TypeRef>(0)  (14259 calls)
+            20ms resolve_path_in_type_ns (15364 calls)
+          17ms resolve_path_in_type_ns (12505 calls)
+  exprs: 58, ??ty: 0 (0%), ?ty: 0 (0%), !ty: 0
+  pats: 8, ??ty: 0 (0%), ?ty: 0 (0%), !ty: 0
+  panics: 0
+Inference:           456.09ms, 37mb
+Total:               9.50s, 639mb

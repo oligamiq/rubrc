@@ -1,0 +1,3 @@
+RA_PROFILE=*@4>10
+analysis-stats --no-test --disable-build-scripts --disable-proc-macros --skip-mir-stats --skip-data-layout --skip-const-eval evidence/workload
+diagnostics --disable-build-scripts --disable-proc-macros evidence/workload

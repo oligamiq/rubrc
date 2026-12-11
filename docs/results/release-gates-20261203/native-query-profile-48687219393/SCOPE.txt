@@ -1,0 +1,1 @@
+Native host-target diagnostic; exact browser default source; no restored browser cache; different compiler backend and optimization. Query selection only, NOT startup timing acceptance.

@@ -1,0 +1,74 @@
+      33ms rustc_cfg::get
+      15ms load_cargo::load_crate_craph/LoadedChanged
+        11ms Vfs::set_file_contents (3217 calls)
+      24ms RootDatabase::apply_change
+        24ms FileChange::apply
+    5025ms crate_def_map_query @ name = "core" 
+      3455ms DefCollector::collect
+        3455ms DefCollector::resolution_loop
+          3455ms resolve_macros loop (210 calls)
+      1567ms seed_with_top_level
+        1480ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(3, Edition2024) })  (3763 calls)
+           502ms parse  @ file_id = EditionedFileId { field: EditionedFileId(3, Edition2024) }  (381 calls)
+           666ms parse_macro_expansion (3382 calls)
+     178ms crate_def_map_query @ name = "compiler_builtins" 
+        14ms DefCollector::collect
+          14ms DefCollector::resolution_loop
+            14ms resolve_macros loop
+       163ms seed_with_top_level
+         152ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(2, Edition2024) })  (686 calls)
+            42ms parse  @ file_id = EditionedFileId { field: EditionedFileId(2, Edition2024) }  (176 calls)
+            82ms parse_macro_expansion (510 calls)
+     147ms crate_def_map_query @ name = "alloc" 
+        38ms DefCollector::collect
+          38ms DefCollector::resolution_loop
+            38ms resolve_macros loop (7 calls)
+       109ms seed_with_top_level
+         105ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(0, Edition2024) })  (161 calls)
+            70ms parse  @ file_id = EditionedFileId { field: EditionedFileId(0, Edition2024) }  (85 calls)
+     362ms crate_def_map_query @ name = "libc" 
+        48ms DefCollector::collect
+          48ms DefCollector::resolution_loop
+            48ms resolve_macros loop
+       313ms seed_with_top_level
+         302ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(20, Edition2021) })  (1399 calls)
+            23ms parse  @ file_id = EditionedFileId { field: EditionedFileId(20, Edition2021) }  (49 calls)
+           233ms parse_macro_expansion (1350 calls)
+      41ms crate_def_map_query @ name = "std_detect" 
+        41ms seed_with_top_level
+          37ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(10, Edition2024) })  (30 calls)
+            31ms parse_macro_expansion (13 calls)
+      32ms crate_def_map_query @ name = "hashbrown" 
+        28ms seed_with_top_level
+          28ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(19, Edition2024) })  (33 calls)
+            19ms parse  @ file_id = EditionedFileId { field: EditionedFileId(19, Edition2024) }  (17 calls)
+      64ms crate_def_map_query @ name = "rand" 
+        27ms DefCollector::collect
+          27ms DefCollector::resolution_loop
+            27ms resolve_macros loop (29 calls)
+        36ms seed_with_top_level
+          33ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(21, Edition2021) })  (129 calls)
+            12ms parse  @ file_id = EditionedFileId { field: EditionedFileId(21, Edition2021) }  (26 calls)
+            13ms parse_macro_expansion (103 calls)
+     394ms crate_def_map_query @ name = "std" 
+       228ms DefCollector::collect
+         228ms DefCollector::resolution_loop
+           228ms resolve_macros loop (14 calls)
+       165ms seed_with_top_level
+         157ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(9, Edition2024) })  (321 calls)
+            90ms parse  @ file_id = EditionedFileId { field: EditionedFileId(9, Edition2024) }  (220 calls)
+            29ms parse_macro_expansion (101 calls)
+      36ms crate_def_map_query @ name = "proc_macro" 
+        31ms seed_with_top_level
+          29ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(7, Edition2024) })  (68 calls)
+            15ms parse_macro_expansion (51 calls)
+      20ms crate_def_map_query @ name = "test" 
+        14ms seed_with_top_level
+          13ms file_item_tree_query @ file_id = FileId(EditionedFileId { field: EditionedFileId(12, Edition2024) })  (24 calls)
+            10ms parse  @ file_id = EditionedFileId { field: EditionedFileId(12, Edition2024) }  (24 calls)
+     831ms semantic_diagnostics
+       831ms diagnostics @ name = None 
+         378ms body_with_source_map_query
+           377ms lang_items_query
+         451ms infer_query
+           438ms inherent_impls_in_crate_query @ krate = Crate(Id(400f))  (24 calls)

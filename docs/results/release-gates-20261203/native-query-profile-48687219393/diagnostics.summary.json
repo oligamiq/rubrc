@@ -1,0 +1,841 @@
+{
+  "scope": "native elapsed spans; parent/child overlap; filtered and rounded; NOT CPU, browser latency, or additive costs",
+  "spanRows": 74,
+  "rows": [
+    {
+      "line": 1,
+      "depth": 0,
+      "elapsedMs": 33,
+      "name": "rustc_cfg::get",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 2,
+      "depth": 0,
+      "elapsedMs": 15,
+      "name": "load_cargo::load_crate_craph/LoadedChanged",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 3,
+      "depth": 1,
+      "elapsedMs": 11,
+      "name": "Vfs::set_file_contents",
+      "calls": 3217,
+      "details": "(3217 calls)"
+    },
+    {
+      "line": 4,
+      "depth": 0,
+      "elapsedMs": 24,
+      "name": "RootDatabase::apply_change",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 5,
+      "depth": 1,
+      "elapsedMs": 24,
+      "name": "FileChange::apply",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 6,
+      "depth": 0,
+      "elapsedMs": 5025,
+      "name": "crate_def_map_query",
+      "calls": 1,
+      "details": "@ name = \"core\""
+    },
+    {
+      "line": 7,
+      "depth": 1,
+      "elapsedMs": 3455,
+      "name": "DefCollector::collect",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 8,
+      "depth": 2,
+      "elapsedMs": 3455,
+      "name": "DefCollector::resolution_loop",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 9,
+      "depth": 3,
+      "elapsedMs": 3455,
+      "name": "resolve_macros",
+      "calls": 210,
+      "details": "loop (210 calls)"
+    },
+    {
+      "line": 10,
+      "depth": 1,
+      "elapsedMs": 1567,
+      "name": "seed_with_top_level",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 11,
+      "depth": 2,
+      "elapsedMs": 1480,
+      "name": "file_item_tree_query",
+      "calls": 3763,
+      "details": "@ file_id = FileId(EditionedFileId { field: EditionedFileId(3, Edition2024) })  (3763 calls)"
+    },
+    {
+      "line": 12,
+      "depth": 3,
+      "elapsedMs": 502,
+      "name": "parse",
+      "calls": 381,
+      "details": "@ file_id = EditionedFileId { field: EditionedFileId(3, Edition2024) }  (381 calls)"
+    },
+    {
+      "line": 13,
+      "depth": 3,
+      "elapsedMs": 666,
+      "name": "parse_macro_expansion",
+      "calls": 3382,
+      "details": "(3382 calls)"
+    },
+    {
+      "line": 14,
+      "depth": 0,
+      "elapsedMs": 178,
+      "name": "crate_def_map_query",
+      "calls": 1,
+      "details": "@ name = \"compiler_builtins\""
+    },
+    {
+      "line": 15,
+      "depth": 1,
+      "elapsedMs": 14,
+      "name": "DefCollector::collect",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 16,
+      "depth": 2,
+      "elapsedMs": 14,
+      "name": "DefCollector::resolution_loop",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 17,
+      "depth": 3,
+      "elapsedMs": 14,
+      "name": "resolve_macros",
+      "calls": 1,
+      "details": "loop"
+    },
+    {
+      "line": 18,
+      "depth": 1,
+      "elapsedMs": 163,
+      "name": "seed_with_top_level",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 19,
+      "depth": 2,
+      "elapsedMs": 152,
+      "name": "file_item_tree_query",
+      "calls": 686,
+      "details": "@ file_id = FileId(EditionedFileId { field: EditionedFileId(2, Edition2024) })  (686 calls)"
+    },
+    {
+      "line": 20,
+      "depth": 3,
+      "elapsedMs": 42,
+      "name": "parse",
+      "calls": 176,
+      "details": "@ file_id = EditionedFileId { field: EditionedFileId(2, Edition2024) }  (176 calls)"
+    },
+    {
+      "line": 21,
+      "depth": 3,
+      "elapsedMs": 82,
+      "name": "parse_macro_expansion",
+      "calls": 510,
+      "details": "(510 calls)"
+    },
+    {
+      "line": 22,
+      "depth": 0,
+      "elapsedMs": 147,
+      "name": "crate_def_map_query",
+      "calls": 1,
+      "details": "@ name = \"alloc\""
+    },
+    {
+      "line": 23,
+      "depth": 1,
+      "elapsedMs": 38,
+      "name": "DefCollector::collect",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 24,
+      "depth": 2,
+      "elapsedMs": 38,
+      "name": "DefCollector::resolution_loop",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 25,
+      "depth": 3,
+      "elapsedMs": 38,
+      "name": "resolve_macros",
+      "calls": 7,
+      "details": "loop (7 calls)"
+    },
+    {
+      "line": 26,
+      "depth": 1,
+      "elapsedMs": 109,
+      "name": "seed_with_top_level",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 27,
+      "depth": 2,
+      "elapsedMs": 105,
+      "name": "file_item_tree_query",
+      "calls": 161,
+      "details": "@ file_id = FileId(EditionedFileId { field: EditionedFileId(0, Edition2024) })  (161 calls)"
+    },
+    {
+      "line": 28,
+      "depth": 3,
+      "elapsedMs": 70,
+      "name": "parse",
+      "calls": 85,
+      "details": "@ file_id = EditionedFileId { field: EditionedFileId(0, Edition2024) }  (85 calls)"
+    },
+    {
+      "line": 29,
+      "depth": 0,
+      "elapsedMs": 362,
+      "name": "crate_def_map_query",
+      "calls": 1,
+      "details": "@ name = \"libc\""
+    },
+    {
+      "line": 30,
+      "depth": 1,
+      "elapsedMs": 48,
+      "name": "DefCollector::collect",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 31,
+      "depth": 2,
+      "elapsedMs": 48,
+      "name": "DefCollector::resolution_loop",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 32,
+      "depth": 3,
+      "elapsedMs": 48,
+      "name": "resolve_macros",
+      "calls": 1,
+      "details": "loop"
+    },
+    {
+      "line": 33,
+      "depth": 1,
+      "elapsedMs": 313,
+      "name": "seed_with_top_level",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 34,
+      "depth": 2,
+      "elapsedMs": 302,
+      "name": "file_item_tree_query",
+      "calls": 1399,
+      "details": "@ file_id = FileId(EditionedFileId { field: EditionedFileId(20, Edition2021) })  (1399 calls)"
+    },
+    {
+      "line": 35,
+      "depth": 3,
+      "elapsedMs": 23,
+      "name": "parse",
+      "calls": 49,
+      "details": "@ file_id = EditionedFileId { field: EditionedFileId(20, Edition2021) }  (49 calls)"
+    },
+    {
+      "line": 36,
+      "depth": 3,
+      "elapsedMs": 233,
+      "name": "parse_macro_expansion",
+      "calls": 1350,
+      "details": "(1350 calls)"
+    },
+    {
+      "line": 37,
+      "depth": 0,
+      "elapsedMs": 41,
+      "name": "crate_def_map_query",
+      "calls": 1,
+      "details": "@ name = \"std_detect\""
+    },
+    {
+      "line": 38,
+      "depth": 1,
+      "elapsedMs": 41,
+      "name": "seed_with_top_level",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 39,
+      "depth": 2,
+      "elapsedMs": 37,
+      "name": "file_item_tree_query",
+      "calls": 30,
+      "details": "@ file_id = FileId(EditionedFileId { field: EditionedFileId(10, Edition2024) })  (30 calls)"
+    },
+    {
+      "line": 40,
+      "depth": 3,
+      "elapsedMs": 31,
+      "name": "parse_macro_expansion",
+      "calls": 13,
+      "details": "(13 calls)"
+    },
+    {
+      "line": 41,
+      "depth": 0,
+      "elapsedMs": 32,
+      "name": "crate_def_map_query",
+      "calls": 1,
+      "details": "@ name = \"hashbrown\""
+    },
+    {
+      "line": 42,
+      "depth": 1,
+      "elapsedMs": 28,
+      "name": "seed_with_top_level",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 43,
+      "depth": 2,
+      "elapsedMs": 28,
+      "name": "file_item_tree_query",
+      "calls": 33,
+      "details": "@ file_id = FileId(EditionedFileId { field: EditionedFileId(19, Edition2024) })  (33 calls)"
+    },
+    {
+      "line": 44,
+      "depth": 3,
+      "elapsedMs": 19,
+      "name": "parse",
+      "calls": 17,
+      "details": "@ file_id = EditionedFileId { field: EditionedFileId(19, Edition2024) }  (17 calls)"
+    },
+    {
+      "line": 45,
+      "depth": 0,
+      "elapsedMs": 64,
+      "name": "crate_def_map_query",
+      "calls": 1,
+      "details": "@ name = \"rand\""
+    },
+    {
+      "line": 46,
+      "depth": 1,
+      "elapsedMs": 27,
+      "name": "DefCollector::collect",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 47,
+      "depth": 2,
+      "elapsedMs": 27,
+      "name": "DefCollector::resolution_loop",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 48,
+      "depth": 3,
+      "elapsedMs": 27,
+      "name": "resolve_macros",
+      "calls": 29,
+      "details": "loop (29 calls)"
+    },
+    {
+      "line": 49,
+      "depth": 1,
+      "elapsedMs": 36,
+      "name": "seed_with_top_level",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 50,
+      "depth": 2,
+      "elapsedMs": 33,
+      "name": "file_item_tree_query",
+      "calls": 129,
+      "details": "@ file_id = FileId(EditionedFileId { field: EditionedFileId(21, Edition2021) })  (129 calls)"
+    },
+    {
+      "line": 51,
+      "depth": 3,
+      "elapsedMs": 12,
+      "name": "parse",
+      "calls": 26,
+      "details": "@ file_id = EditionedFileId { field: EditionedFileId(21, Edition2021) }  (26 calls)"
+    },
+    {
+      "line": 52,
+      "depth": 3,
+      "elapsedMs": 13,
+      "name": "parse_macro_expansion",
+      "calls": 103,
+      "details": "(103 calls)"
+    },
+    {
+      "line": 53,
+      "depth": 0,
+      "elapsedMs": 394,
+      "name": "crate_def_map_query",
+      "calls": 1,
+      "details": "@ name = \"std\""
+    },
+    {
+      "line": 54,
+      "depth": 1,
+      "elapsedMs": 228,
+      "name": "DefCollector::collect",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 55,
+      "depth": 2,
+      "elapsedMs": 228,
+      "name": "DefCollector::resolution_loop",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 56,
+      "depth": 3,
+      "elapsedMs": 228,
+      "name": "resolve_macros",
+      "calls": 14,
+      "details": "loop (14 calls)"
+    },
+    {
+      "line": 57,
+      "depth": 1,
+      "elapsedMs": 165,
+      "name": "seed_with_top_level",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 58,
+      "depth": 2,
+      "elapsedMs": 157,
+      "name": "file_item_tree_query",
+      "calls": 321,
+      "details": "@ file_id = FileId(EditionedFileId { field: EditionedFileId(9, Edition2024) })  (321 calls)"
+    },
+    {
+      "line": 59,
+      "depth": 3,
+      "elapsedMs": 90,
+      "name": "parse",
+      "calls": 220,
+      "details": "@ file_id = EditionedFileId { field: EditionedFileId(9, Edition2024) }  (220 calls)"
+    },
+    {
+      "line": 60,
+      "depth": 3,
+      "elapsedMs": 29,
+      "name": "parse_macro_expansion",
+      "calls": 101,
+      "details": "(101 calls)"
+    },
+    {
+      "line": 61,
+      "depth": 0,
+      "elapsedMs": 36,
+      "name": "crate_def_map_query",
+      "calls": 1,
+      "details": "@ name = \"proc_macro\""
+    },
+    {
+      "line": 62,
+      "depth": 1,
+      "elapsedMs": 31,
+      "name": "seed_with_top_level",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 63,
+      "depth": 2,
+      "elapsedMs": 29,
+      "name": "file_item_tree_query",
+      "calls": 68,
+      "details": "@ file_id = FileId(EditionedFileId { field: EditionedFileId(7, Edition2024) })  (68 calls)"
+    },
+    {
+      "line": 64,
+      "depth": 3,
+      "elapsedMs": 15,
+      "name": "parse_macro_expansion",
+      "calls": 51,
+      "details": "(51 calls)"
+    },
+    {
+      "line": 65,
+      "depth": 0,
+      "elapsedMs": 20,
+      "name": "crate_def_map_query",
+      "calls": 1,
+      "details": "@ name = \"test\""
+    },
+    {
+      "line": 66,
+      "depth": 1,
+      "elapsedMs": 14,
+      "name": "seed_with_top_level",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 67,
+      "depth": 2,
+      "elapsedMs": 13,
+      "name": "file_item_tree_query",
+      "calls": 24,
+      "details": "@ file_id = FileId(EditionedFileId { field: EditionedFileId(12, Edition2024) })  (24 calls)"
+    },
+    {
+      "line": 68,
+      "depth": 3,
+      "elapsedMs": 10,
+      "name": "parse",
+      "calls": 24,
+      "details": "@ file_id = EditionedFileId { field: EditionedFileId(12, Edition2024) }  (24 calls)"
+    },
+    {
+      "line": 69,
+      "depth": 0,
+      "elapsedMs": 831,
+      "name": "semantic_diagnostics",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 70,
+      "depth": 1,
+      "elapsedMs": 831,
+      "name": "diagnostics",
+      "calls": 1,
+      "details": "@ name = None"
+    },
+    {
+      "line": 71,
+      "depth": 2,
+      "elapsedMs": 378,
+      "name": "body_with_source_map_query",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 72,
+      "depth": 3,
+      "elapsedMs": 377,
+      "name": "lang_items_query",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 73,
+      "depth": 2,
+      "elapsedMs": 451,
+      "name": "infer_query",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 74,
+      "depth": 3,
+      "elapsedMs": 438,
+      "name": "inherent_impls_in_crate_query",
+      "calls": 24,
+      "details": "@ krate = Crate(Id(400f))  (24 calls)"
+    }
+  ],
+  "largestIndividualRows": [
+    {
+      "line": 6,
+      "depth": 0,
+      "elapsedMs": 5025,
+      "name": "crate_def_map_query",
+      "calls": 1,
+      "details": "@ name = \"core\""
+    },
+    {
+      "line": 7,
+      "depth": 1,
+      "elapsedMs": 3455,
+      "name": "DefCollector::collect",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 8,
+      "depth": 2,
+      "elapsedMs": 3455,
+      "name": "DefCollector::resolution_loop",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 9,
+      "depth": 3,
+      "elapsedMs": 3455,
+      "name": "resolve_macros",
+      "calls": 210,
+      "details": "loop (210 calls)"
+    },
+    {
+      "line": 10,
+      "depth": 1,
+      "elapsedMs": 1567,
+      "name": "seed_with_top_level",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 11,
+      "depth": 2,
+      "elapsedMs": 1480,
+      "name": "file_item_tree_query",
+      "calls": 3763,
+      "details": "@ file_id = FileId(EditionedFileId { field: EditionedFileId(3, Edition2024) })  (3763 calls)"
+    },
+    {
+      "line": 69,
+      "depth": 0,
+      "elapsedMs": 831,
+      "name": "semantic_diagnostics",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 70,
+      "depth": 1,
+      "elapsedMs": 831,
+      "name": "diagnostics",
+      "calls": 1,
+      "details": "@ name = None"
+    },
+    {
+      "line": 13,
+      "depth": 3,
+      "elapsedMs": 666,
+      "name": "parse_macro_expansion",
+      "calls": 3382,
+      "details": "(3382 calls)"
+    },
+    {
+      "line": 12,
+      "depth": 3,
+      "elapsedMs": 502,
+      "name": "parse",
+      "calls": 381,
+      "details": "@ file_id = EditionedFileId { field: EditionedFileId(3, Edition2024) }  (381 calls)"
+    },
+    {
+      "line": 73,
+      "depth": 2,
+      "elapsedMs": 451,
+      "name": "infer_query",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 74,
+      "depth": 3,
+      "elapsedMs": 438,
+      "name": "inherent_impls_in_crate_query",
+      "calls": 24,
+      "details": "@ krate = Crate(Id(400f))  (24 calls)"
+    },
+    {
+      "line": 53,
+      "depth": 0,
+      "elapsedMs": 394,
+      "name": "crate_def_map_query",
+      "calls": 1,
+      "details": "@ name = \"std\""
+    },
+    {
+      "line": 71,
+      "depth": 2,
+      "elapsedMs": 378,
+      "name": "body_with_source_map_query",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 72,
+      "depth": 3,
+      "elapsedMs": 377,
+      "name": "lang_items_query",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 29,
+      "depth": 0,
+      "elapsedMs": 362,
+      "name": "crate_def_map_query",
+      "calls": 1,
+      "details": "@ name = \"libc\""
+    },
+    {
+      "line": 33,
+      "depth": 1,
+      "elapsedMs": 313,
+      "name": "seed_with_top_level",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 34,
+      "depth": 2,
+      "elapsedMs": 302,
+      "name": "file_item_tree_query",
+      "calls": 1399,
+      "details": "@ file_id = FileId(EditionedFileId { field: EditionedFileId(20, Edition2021) })  (1399 calls)"
+    },
+    {
+      "line": 36,
+      "depth": 3,
+      "elapsedMs": 233,
+      "name": "parse_macro_expansion",
+      "calls": 1350,
+      "details": "(1350 calls)"
+    },
+    {
+      "line": 54,
+      "depth": 1,
+      "elapsedMs": 228,
+      "name": "DefCollector::collect",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 55,
+      "depth": 2,
+      "elapsedMs": 228,
+      "name": "DefCollector::resolution_loop",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 56,
+      "depth": 3,
+      "elapsedMs": 228,
+      "name": "resolve_macros",
+      "calls": 14,
+      "details": "loop (14 calls)"
+    },
+    {
+      "line": 14,
+      "depth": 0,
+      "elapsedMs": 178,
+      "name": "crate_def_map_query",
+      "calls": 1,
+      "details": "@ name = \"compiler_builtins\""
+    },
+    {
+      "line": 57,
+      "depth": 1,
+      "elapsedMs": 165,
+      "name": "seed_with_top_level",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 18,
+      "depth": 1,
+      "elapsedMs": 163,
+      "name": "seed_with_top_level",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 58,
+      "depth": 2,
+      "elapsedMs": 157,
+      "name": "file_item_tree_query",
+      "calls": 321,
+      "details": "@ file_id = FileId(EditionedFileId { field: EditionedFileId(9, Edition2024) })  (321 calls)"
+    },
+    {
+      "line": 19,
+      "depth": 2,
+      "elapsedMs": 152,
+      "name": "file_item_tree_query",
+      "calls": 686,
+      "details": "@ file_id = FileId(EditionedFileId { field: EditionedFileId(2, Edition2024) })  (686 calls)"
+    },
+    {
+      "line": 22,
+      "depth": 0,
+      "elapsedMs": 147,
+      "name": "crate_def_map_query",
+      "calls": 1,
+      "details": "@ name = \"alloc\""
+    },
+    {
+      "line": 26,
+      "depth": 1,
+      "elapsedMs": 109,
+      "name": "seed_with_top_level",
+      "calls": 1,
+      "details": ""
+    },
+    {
+      "line": 27,
+      "depth": 2,
+      "elapsedMs": 105,
+      "name": "file_item_tree_query",
+      "calls": 161,
+      "details": "@ file_id = FileId(EditionedFileId { field: EditionedFileId(0, Edition2024) })  (161 calls)"
+    }
+  ],
+  "releaseAcceptance": false
+}

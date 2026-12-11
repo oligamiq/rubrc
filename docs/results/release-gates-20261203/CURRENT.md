@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — native named query diagnostic running
+## Current handoff — native profile complete, restored-cache query evidence next
+
+Round47: CI48687219393SUCCESS/identitiesPASS/raw+parsedretained. [Result and limitations](<NATIVE-QUERY-RESULT.md>). Uncachednativeinfer436ms includesindex423ms; BOTHinherent+traituseidenticalspanlabel,doNOTattributeinherent-only. Mostlyalreadycachedwork;needactualrestored-cacheWillExecuteevidencebeforebroadenpersistence. Noactivejobs/allcollected. Goal30sunmet;no newproduct/Cargochange.
+
+## Earlier handoff — native named query diagnostic running
 
 Round43 2026-12-11: CI48687219393head0396f484 active;onlywatch`bash-1e025e41ff9b4699`. [Pinned inputs, commands and limitations](<NATIVE-QUERY-DISPATCH-ROUND43.md>). Nativehost/no browsercache;queryselectiononly,notstartupacceptance. DeferredflagOFF/rejected;goal30sunmet;Cargo currentproductcomplete.
 

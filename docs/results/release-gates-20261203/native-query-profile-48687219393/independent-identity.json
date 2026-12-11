@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "releaseAcceptance": false,
+  "checks": [
+    "workload identity",
+    "source bytes",
+    "production index patch",
+    "harness and analyzer revisions"
+  ]
+}
