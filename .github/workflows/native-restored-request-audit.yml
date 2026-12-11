@@ -1,0 +1,77 @@
+name: Native restored cache request execution audit
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      RUSTUP_TOOLCHAIN: nightly-2026-09-13
+      CARGO_BUILD_JOBS: '2'
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_DEV_OPT_LEVEL: '1'
+    steps:
+      - name: Checkout exact harness without submodules
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --depth=1 origin "$SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+          mkdir evidence
+      - uses: actions/checkout@v4
+        with:
+          repository: oligamiq/rust-analyzer
+          ref: 07e8d30e340e504655ebace245a8df17f7f91fbf
+          path: rust-analyzer
+          persist-credentials: false
+      - name: Apply verified production patch then diagnostic-only audit
+        working-directory: rubrc
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rust-src
+          test -z "$(git -C ../rust-analyzer status --porcelain)"
+          python3 scripts/ci/prepare_impl_index_candidate.py ../rust-analyzer
+          git -C ../rust-analyzer diff > ../evidence/production.patch
+          printf '%s  %s\n' 08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e ../evidence/production.patch | sha256sum --check -
+          python3 scripts/ci/prepare_restored_request_audit.py ../rust-analyzer
+          git -C ../rust-analyzer diff > ../evidence/diagnostic.patch
+          python3 scripts/ci/probe_native_restored_requests_test.py
+          python3 scripts/ci/prepare_native_startup_workload.py page/src/config.ts ../evidence/workload > ../evidence/workload-identity.json
+          { git rev-parse HEAD; git -C ../rust-analyzer rev-parse HEAD; rustc -Vv; cargo -V; free -m; } > ../evidence/environment.txt
+          export SYSROOT="$(rustc --print sysroot)"
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          root=os.environ['SYSROOT']
+          Path('../evidence/rust-project.json').write_text(json.dumps({'sysroot':root,'sysroot_src':root+'/lib/rustlib/src/rust/library','crates':[]}))
+          PY
+      - name: Build instrumented native analyzer
+        working-directory: rust-analyzer
+        run: |
+          set -euo pipefail
+          cargo build --locked -p rust-analyzer --bin rust-analyzer 2>&1 | tee ../evidence/build.log
+          sha256sum target/debug/rust-analyzer > ../evidence/binary-sha256.txt
+      - name: Generate full sysroot cache with same binary
+        working-directory: rust-analyzer
+        run: |
+          set -euo pipefail
+          (ulimit -v 12582912; /usr/bin/time -v timeout --kill-after=30s 900s target/debug/rust-analyzer generate-std-cache ../evidence/rust-project.json ../native-cache.bin) > ../evidence/cache-generation.log 2>&1
+          sha256sum ../native-cache.bin > ../evidence/cache-sha256.txt
+      - name: Exercise restored default source and fresh semantic witnesses
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'Native host diagnostic, same-binary cache; post-graph WillExecute counts include background work. No CPU or browser startup acceptance.' > evidence/SCOPE.txt
+          timeout --kill-after=15s 200s python3 rubrc/scripts/ci/probe_native_restored_requests.py rust-analyzer/target/debug/rust-analyzer native-cache.bin evidence/workload evidence/requests
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-restored-request-audit-${{ github.run_id }}
+          path: evidence
+          retention-days: 30
