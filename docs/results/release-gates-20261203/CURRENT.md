@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — lang-item test FileId fixed, v2 CI running
+## Current handoff — native lang-item owner index
+
+Round 62: [CI 48977868830](https://github.com/oligamiq/rubrc/actions/runs/48977868830) at e28d92c7 launched after the v2 inlay panic. [Experiment, reference hashes and validation](<LANG-OWNER-ROUND62.md>). Check CI directly; no local watch job. No Wasm build or browser timing for this prototype yet.
+
+## Earlier handoff — lang-item test FileId fixed, v2 CI running
 
 Round60: CI48821475862librarycompilePASS/testcompileE0308,NOtestresult. [RawFileId correction and preservedfailure](<LANG-ITEM-TEST-FIX-ROUND60.md>). Only2testlineschanged;productionpatchunchanged. NewCI48822424198/head79c33bac;onlywatch`bash-72dc881e3dc24cc7`. Awaitcorrectness/fullsysroot/LSP/countcomparison;notbrowserbuildyet. Goal30sunmet.
 
