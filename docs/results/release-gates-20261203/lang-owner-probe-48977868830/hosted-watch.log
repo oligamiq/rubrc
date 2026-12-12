@@ -1,0 +1,187 @@
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* perf/lang-owner-cache-20261212 Stdlib cache validation · 48977868830
+Triggered via workflow_dispatch about 8 minutes ago
+
+JOBS
+* lang-item-cache-probe / audit (ID 150643434516)
+  ✓ Set up job
+  ✓ Checkout exact harness without submodules
+  ✓ Run actions/checkout@v4
+  ✓ Apply verified production patch then diagnostic-only audit
+  ✓ Require lang-item restore and invalidation correctness
+  * Build instrumented native analyzer
+  * Generate full sysroot cache with same binary
+  * Exercise restored default source and fresh semantic witnesses
+  * Run actions/upload-artifact@v4
+  * Post Run actions/checkout@v4
+- native-restored-request-audit (ID 150643435590)
+- impl-index-sysroot-probe (ID 150643435683)
+- impl-index-cache-probe (ID 150643435764)
+- native-startup-query-profile (ID 150643435765)
+- mobile-replay (ID 150643435769)
+- optimized-semantic-profile (ID 150643435775)
+- block-relocation-gate (ID 150643435780)
+- release-startup-candidate (ID 150643435783)
+- startup-checkpoint-build (ID 150643435791)
+- lowering-replay-diagnostic (ID 150643435810)
+- host-boundary-diagnostic (ID 150643435821)
+- provider-gate-diagnostic (ID 150643435826)
+- index-protocol-trace-diagnostic (ID 150643435841)
+- original-global-batching (ID 150643435857)
+- memory-lock-comparison (ID 150643435922)
+- cargo-lifecycle-build (ID 150643435940)
+- deferred-document-comparison (ID 150643435947)
+- frontend-init-comparison (ID 150643435950)
+- wvl-determinism-gate (ID 150643435951)
+- protocol-trace-diagnostic (ID 150643435977)
+- inherent-persistence-probe (ID 150643435983)
+- cargo-stall-diagnostic (ID 150643436047)
+- block-entry-batching (ID 150643436261)
+- cache-startup-diagnostic (ID 150643436404)
+- coherent-batching-pair (ID 150643436525)
+- final-candidate-cargo (ID 150643436535)
+- wasm-browser (ID 150643436985)
+- checks (ID 150643470751)
+- impl-index-startup-candidate (ID 150643483834)
+- graph-poll-diagnostic (ID 150643484988)
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* perf/lang-owner-cache-20261212 Stdlib cache validation · 48977868830
+Triggered via workflow_dispatch about 9 minutes ago
+
+JOBS
+* lang-item-cache-probe / audit (ID 150643434516)
+  ✓ Set up job
+  ✓ Checkout exact harness without submodules
+  ✓ Run actions/checkout@v4
+  ✓ Apply verified production patch then diagnostic-only audit
+  ✓ Require lang-item restore and invalidation correctness
+  * Build instrumented native analyzer
+  * Generate full sysroot cache with same binary
+  * Exercise restored default source and fresh semantic witnesses
+  * Run actions/upload-artifact@v4
+  * Post Run actions/checkout@v4
+- native-restored-request-audit (ID 150643435590)
+- impl-index-sysroot-probe (ID 150643435683)
+- impl-index-cache-probe (ID 150643435764)
+- native-startup-query-profile (ID 150643435765)
+- mobile-replay (ID 150643435769)
+- optimized-semantic-profile (ID 150643435775)
+- block-relocation-gate (ID 150643435780)
+- release-startup-candidate (ID 150643435783)
+- startup-checkpoint-build (ID 150643435791)
+- lowering-replay-diagnostic (ID 150643435810)
+- host-boundary-diagnostic (ID 150643435821)
+- provider-gate-diagnostic (ID 150643435826)
+- index-protocol-trace-diagnostic (ID 150643435841)
+- original-global-batching (ID 150643435857)
+- memory-lock-comparison (ID 150643435922)
+- cargo-lifecycle-build (ID 150643435940)
+- deferred-document-comparison (ID 150643435947)
+- frontend-init-comparison (ID 150643435950)
+- wvl-determinism-gate (ID 150643435951)
+- protocol-trace-diagnostic (ID 150643435977)
+- inherent-persistence-probe (ID 150643435983)
+- cargo-stall-diagnostic (ID 150643436047)
+- block-entry-batching (ID 150643436261)
+- cache-startup-diagnostic (ID 150643436404)
+- coherent-batching-pair (ID 150643436525)
+- final-candidate-cargo (ID 150643436535)
+- wasm-browser (ID 150643436985)
+- checks (ID 150643470751)
+- impl-index-startup-candidate (ID 150643483834)
+- graph-poll-diagnostic (ID 150643484988)
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* perf/lang-owner-cache-20261212 Stdlib cache validation · 48977868830
+Triggered via workflow_dispatch about 10 minutes ago
+
+JOBS
+* lang-item-cache-probe / audit (ID 150643434516)
+  ✓ Set up job
+  ✓ Checkout exact harness without submodules
+  ✓ Run actions/checkout@v4
+  ✓ Apply verified production patch then diagnostic-only audit
+  ✓ Require lang-item restore and invalidation correctness
+  ✓ Build instrumented native analyzer
+  ✓ Generate full sysroot cache with same binary
+  ✓ Exercise restored default source and fresh semantic witnesses
+  * Run actions/upload-artifact@v4
+  * Post Run actions/checkout@v4
+- native-restored-request-audit (ID 150643435590)
+- impl-index-sysroot-probe (ID 150643435683)
+- impl-index-cache-probe (ID 150643435764)
+- native-startup-query-profile (ID 150643435765)
+- mobile-replay (ID 150643435769)
+- optimized-semantic-profile (ID 150643435775)
+- block-relocation-gate (ID 150643435780)
+- release-startup-candidate (ID 150643435783)
+- startup-checkpoint-build (ID 150643435791)
+- lowering-replay-diagnostic (ID 150643435810)
+- host-boundary-diagnostic (ID 150643435821)
+- provider-gate-diagnostic (ID 150643435826)
+- index-protocol-trace-diagnostic (ID 150643435841)
+- original-global-batching (ID 150643435857)
+- memory-lock-comparison (ID 150643435922)
+- cargo-lifecycle-build (ID 150643435940)
+- deferred-document-comparison (ID 150643435947)
+- frontend-init-comparison (ID 150643435950)
+- wvl-determinism-gate (ID 150643435951)
+- protocol-trace-diagnostic (ID 150643435977)
+- inherent-persistence-probe (ID 150643435983)
+- cargo-stall-diagnostic (ID 150643436047)
+- block-entry-batching (ID 150643436261)
+- cache-startup-diagnostic (ID 150643436404)
+- coherent-batching-pair (ID 150643436525)
+- final-candidate-cargo (ID 150643436535)
+- wasm-browser (ID 150643436985)
+- checks (ID 150643470751)
+- impl-index-startup-candidate (ID 150643483834)
+- graph-poll-diagnostic (ID 150643484988)
+✓ perf/lang-owner-cache-20261212 Stdlib cache validation · 48977868830
+Triggered via workflow_dispatch about 11 minutes ago
+
+JOBS
+✓ lang-item-cache-probe / audit in 10m20s (ID 150643434516)
+  ✓ Set up job
+  ✓ Checkout exact harness without submodules
+  ✓ Run actions/checkout@v4
+  ✓ Apply verified production patch then diagnostic-only audit
+  ✓ Require lang-item restore and invalidation correctness
+  ✓ Build instrumented native analyzer
+  ✓ Generate full sysroot cache with same binary
+  ✓ Exercise restored default source and fresh semantic witnesses
+  ✓ Run actions/upload-artifact@v4
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+- native-restored-request-audit (ID 150643435590)
+- impl-index-sysroot-probe (ID 150643435683)
+- impl-index-cache-probe (ID 150643435764)
+- native-startup-query-profile (ID 150643435765)
+- mobile-replay (ID 150643435769)
+- optimized-semantic-profile (ID 150643435775)
+- block-relocation-gate (ID 150643435780)
+- release-startup-candidate (ID 150643435783)
+- startup-checkpoint-build (ID 150643435791)
+- lowering-replay-diagnostic (ID 150643435810)
+- host-boundary-diagnostic (ID 150643435821)
+- provider-gate-diagnostic (ID 150643435826)
+- index-protocol-trace-diagnostic (ID 150643435841)
+- original-global-batching (ID 150643435857)
+- memory-lock-comparison (ID 150643435922)
+- cargo-lifecycle-build (ID 150643435940)
+- deferred-document-comparison (ID 150643435947)
+- frontend-init-comparison (ID 150643435950)
+- wvl-determinism-gate (ID 150643435951)
+- protocol-trace-diagnostic (ID 150643435977)
+- inherent-persistence-probe (ID 150643435983)
+- cargo-stall-diagnostic (ID 150643436047)
+- block-entry-batching (ID 150643436261)
+- cache-startup-diagnostic (ID 150643436404)
+- coherent-batching-pair (ID 150643436525)
+- final-candidate-cargo (ID 150643436535)
+- wasm-browser (ID 150643436985)
+- checks (ID 150643470751)
+- impl-index-startup-candidate (ID 150643483834)
+- graph-poll-diagnostic (ID 150643484988)

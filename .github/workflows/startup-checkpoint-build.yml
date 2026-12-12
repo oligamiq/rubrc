@@ -5,6 +5,9 @@ on:
       impl_index_cache:
         type: boolean
         default: false
+      lang_owner_cache:
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -43,6 +46,7 @@ jobs:
       wvl_revision: ${{ needs.identity.outputs.wvl }}
       startup_candidate: true
       impl_index_cache: ${{ inputs.impl_index_cache }}
+      lang_owner_cache: ${{ inputs.lang_owner_cache }}
   lower:
     needs: [identity, seed]
     uses: ./.github/workflows/memory-lock-build.yml
@@ -55,6 +59,7 @@ jobs:
       wvl_revision: ${{ needs.identity.outputs.wvl }}
       startup_candidate: true
       impl_index_cache: ${{ inputs.impl_index_cache }}
+      lang_owner_cache: ${{ inputs.lang_owner_cache }}
   component:
     needs: [identity, lower]
     uses: ./.github/workflows/memory-lock-build.yml
@@ -67,6 +72,7 @@ jobs:
       wvl_revision: ${{ needs.identity.outputs.wvl }}
       startup_candidate: true
       impl_index_cache: ${{ inputs.impl_index_cache }}
+      lang_owner_cache: ${{ inputs.lang_owner_cache }}
   finish:
     needs: [identity, component]
     uses: ./.github/workflows/memory-lock-build.yml
@@ -79,6 +85,7 @@ jobs:
       wvl_revision: ${{ needs.identity.outputs.wvl }}
       startup_candidate: true
       impl_index_cache: ${{ inputs.impl_index_cache }}
+      lang_owner_cache: ${{ inputs.lang_owner_cache }}
   measure:
     needs: finish
     runs-on: ubuntu-24.04

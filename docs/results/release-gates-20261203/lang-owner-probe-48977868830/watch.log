@@ -1,0 +1,8 @@
+unknown flag: --compact
+
+Usage:  gh run watch <run-id> [flags]
+
+Flags:
+      --exit-status    Exit with non-zero status if run fails
+  -i, --interval int   Refresh interval in seconds (default 3)
+  

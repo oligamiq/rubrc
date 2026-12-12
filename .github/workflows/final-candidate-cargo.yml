@@ -50,7 +50,7 @@ jobs:
           const jobs=JSON.parse(readFileSync('ci-logs/producer-jobs.json')).jobs;
           const result=auditCargoProducer(run,jobs,process.env.PREVIEW_RUN);
           writeFileSync('ci-logs/producer-audit.json',JSON.stringify(result,null,2)+'\n');
-          appendFileSync(process.env.GITHUB_ENV,`CANDIDATE_SOURCE_SHA=${result.sourceSha}\nCANDIDATE_IMPL_INDEX_CACHE=${result.implIndexCache}\n`);
+          appendFileSync(process.env.GITHUB_ENV,`CANDIDATE_SOURCE_SHA=${result.sourceSha}\nCANDIDATE_IMPL_INDEX_CACHE=${result.implIndexCache}\nCANDIDATE_LANG_OWNER_CACHE=${result.langOwnerCache}\n`);
           JS
       - uses: actions/download-artifact@v4
         with:
@@ -86,6 +86,10 @@ jobs:
           node scripts/ci/audit_impl_index_patch.mjs producer-finish-evidence > ci-logs/producer-index-patch-audit.json
           node scripts/ci/audit_wvl_order_patch.mjs producer-finish-evidence > ci-logs/producer-wvl-order-audit.json
           test "$(cut -d ' ' -f1 producer-finish-evidence/impl-index-candidate.sha256)" = 08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e
+      - name: Require language-owner identity across final producer phases
+        if: env.CANDIDATE_LANG_OWNER_CACHE == 'true'
+        working-directory: rubrc
+        run: node scripts/ci/audit_lang_owner_patch.mjs producer-finish-evidence producer-component-evidence > ci-logs/producer-owner-patch-audit.json
       - name: Verify candidate archive and exact public snapshot
         working-directory: rubrc
         run: |

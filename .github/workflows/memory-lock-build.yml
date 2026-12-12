@@ -24,6 +24,9 @@ on:
       impl_index_cache:
         type: boolean
         default: false
+      lang_owner_cache:
+        type: boolean
+        default: false
       startup_candidate:
         type: boolean
         default: false
@@ -86,6 +89,7 @@ jobs:
       - name: Validate phase contract
         env:
           RESTORE_PHASE: ${{ inputs.restore_phase }}
+          OWNER_CONFIG_OK: ${{ !inputs.lang_owner_cache || (inputs.startup_candidate && inputs.impl_index_cache && inputs.mode == 'batching-on' && inputs.restore_run == '' && inputs.source_sha == github.sha) }}
           WVL_REVISION: ${{ inputs.wvl_revision }}
         run: |
           node --input-type=module <<'NODE'
@@ -93,6 +97,7 @@ jobs:
           import {readFileSync} from 'node:fs';
           import {isAbsolute} from 'node:path';
           const env = process.env;
+          assert.equal(env.OWNER_CONFIG_OK, 'true', 'owner cache requires fresh same-run startup index chain');
           assert.ok(['batching-off', 'batching-on'].includes(env.RUBRC_MEMORY_LOCK_MODE));
           const phases = {
             seed: ['', '8'],
@@ -121,6 +126,21 @@ jobs:
           node scripts/ci/audit_impl_index_patch.mjs ci-logs > ci-logs/impl-index-patch-audit.json
           # Exact production-shaped patch verified by native CI 47135945627.
           test "$(cut -d ' ' -f1 ci-logs/impl-index-candidate.sha256)" = 08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e
+      - name: Verify clean language-owner delta on pinned impl index
+        if: inputs.lang_owner_cache
+        run: |
+          set -euo pipefail
+          # A separate Git index records the delta without modifying checkout staging.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/owner-base.index"
+          git -C ../rust-analyzer read-tree HEAD
+          git -C ../rust-analyzer add -u
+          python3 scripts/ci/prepare_lang_item_candidate.py ../rust-analyzer
+          git -C ../rust-analyzer diff --abbrev=7 > ci-logs/lang-owner-delta.patch
+          unset GIT_INDEX_FILE
+          git -C ../rust-analyzer diff --check
+          git -C ../rust-analyzer diff > ci-logs/lang-owner-combined.patch
+          sha256sum ci-logs/lang-owner-combined.patch > ci-logs/lang-owner-combined.sha256
+          node scripts/ci/audit_lang_owner_patch.mjs ci-logs > ci-logs/lang-owner-audit.json
       - uses: actions/checkout@v4
         with:
           repository: oligamiq/wasi_virt_layer
@@ -174,6 +194,9 @@ jobs:
           set -euo pipefail
           node scripts/ci/audit_impl_index_patch.mjs ci-logs prior-checkpoint-evidence > ci-logs/impl-index-patch-continuity.json
           node scripts/ci/audit_wvl_order_patch.mjs ci-logs prior-checkpoint-evidence > ci-logs/wvl-order-continuity.json
+      - name: Require exact language-owner patch continuity
+        if: inputs.lang_owner_cache && inputs.restore_phase != ''
+        run: node scripts/ci/audit_lang_owner_patch.mjs ci-logs prior-checkpoint-evidence > ci-logs/lang-owner-continuity.json
       - name: Configure isolated dependency and verify resolved features
         run: node scripts/ci/wvl_experiment.mjs configure ../wasi_virt_layer "$RUBRC_MEMORY_LOCK_MODE"
       - name: Install pinned WASM tools
