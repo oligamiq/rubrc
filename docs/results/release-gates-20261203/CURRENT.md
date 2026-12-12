@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — native lang-item owner index
+## Current handoff — private owner-index Wasm producer running
+
+Round 63: [Native gate PASS and experiment record](<LANG-OWNER-NATIVE-RESULT-ROUND63.md>). [Producer 48978968051](https://github.com/oligamiq/rubrc/actions/runs/48978968051) source 789bbe6d, identity succeeded, seed installing pinned tools. No local jobs. Check hosted phases, save artifacts, measure both strict visits and compare exact final archive against public. Browser goal pending.
+
+## Earlier handoff — native lang-item owner index
 
 Round 62: [CI 48977868830](https://github.com/oligamiq/rubrc/actions/runs/48977868830) at e28d92c7 launched after the v2 inlay panic. [Experiment, reference hashes and validation](<LANG-OWNER-ROUND62.md>). Check CI directly; no local watch job. No Wasm build or browser timing for this prototype yet.
 
