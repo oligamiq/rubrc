@@ -21,6 +21,9 @@ for (const kind of ['thread_spawn','util_cmd']) {
     const names=(await readdir(assets)).filter(x=>x.startsWith(kind+'-')&&x.endsWith('.js'));
     assert.equal(names.length,1);
     const text=await readFile(join(assets,names[0]),'utf8');
+    if(kind==='util_cmd' && identity.boundedCoreBrotli){
+      assert.ok(text.includes('incomplete Brotli stream') && text.includes('unconsumed Brotli input'), 'bounded decoder missing');
+    }
     const request=/sysrootReadArchiveChunk:\(e,t\)=>\{let n=Jt\(t,!([01])\)/g;
     const matches=[...text.matchAll(request)];
     assert.equal(matches.length,1);

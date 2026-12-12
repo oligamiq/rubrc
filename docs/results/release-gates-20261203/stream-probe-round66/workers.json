@@ -1,0 +1,30 @@
+[
+  {
+    "kind": "util_cmd",
+    "mode": "off",
+    "name": "util_cmd-GzkCjYJ0.js",
+    "sha256": "0d7a7df3cf0ff5848ef5e753ca1ab7f054394504413a2137611d509d56821e68",
+    "anchor": "sysrootReadArchiveChunk:(e,t)=>{let n=Jt(t,!1)"
+  },
+  {
+    "kind": "util_cmd",
+    "mode": "on",
+    "name": "util_cmd-DP5sPGL7.js",
+    "sha256": "1130fd71f9d66bdb550a717f9522105084081e934f4600ad69c18e72c5eb5525",
+    "anchor": "sysrootReadArchiveChunk:(e,t)=>{let n=Jt(t,!0)"
+  },
+  {
+    "kind": "thread_spawn",
+    "mode": "off",
+    "name": "thread_spawn-BDPLNGMH.js",
+    "sha256": "67cae8ea8e3b12c8c703081a9fecdf633e28b692e104c5bbbb549adc4f38a131",
+    "anchor": "sysrootReadArchiveChunk:(e,t)=>{let n=Jt(t,!1)"
+  },
+  {
+    "kind": "thread_spawn",
+    "mode": "on",
+    "name": "thread_spawn-CGA_LpRp.js",
+    "sha256": "779ea7f4e6a0e8ec046ce3c5e1dc4821d79b2c2037f83fe43527099cad044b9d",
+    "anchor": "sysrootReadArchiveChunk:(e,t)=>{let n=Jt(t,!0)"
+  }
+]

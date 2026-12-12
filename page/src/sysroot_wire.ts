@@ -1,6 +1,6 @@
 import { validateSysrootChunkLength } from "./sysroot_protocol.ts";
 
-// WASIFarm's synchronous unknown-function channel serializes the reply as JSON.
+// WASIFarm serializes strict JSON values using a binary codec with packed byte arrays.
 // Keep this negotiation per request so old workers and hosts remain compatible.
 const BASE64 = "base64-v1";
 const MAX_CHUNK = 512 * 1024; // MAX_SYSROOT_ARCHIVE_READ_LEN in vfs-shell.

@@ -1,0 +1,8 @@
+{
+  "browser": "Chrome/150.0.7871.24",
+  "capabilities": {
+    "brotli": "TypeError: Failed to construct 'DecompressionStream': Unsupported compression format: 'brotli'",
+    "br": "TypeError: Failed to construct 'DecompressionStream': Unsupported compression format: 'br'",
+    "gzip": true
+  }
+}

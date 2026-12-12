@@ -1,0 +1,275 @@
+{
+  "rows": [
+    {
+      "arm": "1-off",
+      "visit": "cold",
+      "startedAt": "2026-12-12T15:45:09.348Z",
+      "finishedAt": "2026-12-12T15:46:39.548Z",
+      "readyMs": 40073.475972,
+      "endToEndMs": 43202.502544999996,
+      "phaseDurationsMs": {
+        "vfs-starting": 7726.22500000149,
+        "sysroots-loading": 5147.140000000596,
+        "analyzer-initializing": 697.4499999992549,
+        "project-activating": 8274.574999999255,
+        "semantic-warming": 15480.480000000447
+      },
+      "graphAttempts": 2,
+      "witness": {
+        "visit": "cold",
+        "versions": [
+          28,
+          72
+        ],
+        "publications": [
+          10,
+          21
+        ],
+        "messages": [
+          "Syntax Error: expected SEMICOLON",
+          "expected u32, found &'static str"
+        ]
+      },
+      "cacheLoaded": "[stdlib-cache] loaded: format=MessagePack bytes=35094767 validation_ms=161 decode_ms=1908 audit_enabled=false image_validation=true",
+      "cacheMerged": "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=18",
+      "sessionMinAvailableMiB": 6626
+    },
+    {
+      "arm": "1-off",
+      "visit": "reload",
+      "startedAt": "2026-12-12T15:45:09.348Z",
+      "finishedAt": "2026-12-12T15:46:39.548Z",
+      "readyMs": 42623.532476,
+      "endToEndMs": 45432.68515500001,
+      "phaseDurationsMs": {
+        "vfs-starting": 6763.994999997318,
+        "sysroots-loading": 5995.07500000298,
+        "analyzer-initializing": 649.9949999973178,
+        "project-activating": 14109.089999999851,
+        "semantic-warming": 14241.970000002533
+      },
+      "graphAttempts": 3,
+      "witness": {
+        "visit": "reload",
+        "versions": [
+          28,
+          72
+        ],
+        "publications": [
+          12,
+          26
+        ],
+        "messages": [
+          "Syntax Error: expected SEMICOLON",
+          "expected u32, found &'static str"
+        ]
+      },
+      "cacheLoaded": "[stdlib-cache] loaded: format=MessagePack bytes=35094767 validation_ms=161 decode_ms=2249 audit_enabled=false image_validation=true",
+      "cacheMerged": "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=29",
+      "sessionMinAvailableMiB": 6626
+    },
+    {
+      "arm": "2-on",
+      "visit": "cold",
+      "startedAt": "2026-12-12T15:46:39.822Z",
+      "finishedAt": "2026-12-12T15:48:10.016Z",
+      "readyMs": 40488.75419,
+      "endToEndMs": 45311.096585,
+      "phaseDurationsMs": {
+        "vfs-starting": 8084.949999999255,
+        "sysroots-loading": 5450.589999999851,
+        "analyzer-initializing": 667.4399999976158,
+        "project-activating": 8134.275000002235,
+        "semantic-warming": 16748.109999999404
+      },
+      "graphAttempts": 2,
+      "witness": {
+        "visit": "cold",
+        "versions": [
+          28,
+          72
+        ],
+        "publications": [
+          16,
+          27
+        ],
+        "messages": [
+          "Syntax Error: expected SEMICOLON",
+          "expected u32, found &'static str"
+        ]
+      },
+      "cacheLoaded": "[stdlib-cache] loaded: format=MessagePack bytes=35094767 validation_ms=176 decode_ms=1876 audit_enabled=false image_validation=true",
+      "cacheMerged": "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=14",
+      "sessionMinAvailableMiB": 6495
+    },
+    {
+      "arm": "2-on",
+      "visit": "reload",
+      "startedAt": "2026-12-12T15:46:39.822Z",
+      "finishedAt": "2026-12-12T15:48:10.016Z",
+      "readyMs": 40878.10930199999,
+      "endToEndMs": 44281.301505999996,
+      "phaseDurationsMs": {
+        "vfs-starting": 6792.230000000447,
+        "sysroots-loading": 6095.765000000596,
+        "analyzer-initializing": 750.019999999553,
+        "project-activating": 8415.504999998957,
+        "semantic-warming": 16381.169999998063
+      },
+      "graphAttempts": 2,
+      "witness": {
+        "visit": "reload",
+        "versions": [
+          28,
+          72
+        ],
+        "publications": [
+          8,
+          21
+        ],
+        "messages": [
+          "Syntax Error: expected SEMICOLON",
+          "expected u32, found &'static str"
+        ]
+      },
+      "cacheLoaded": "[stdlib-cache] loaded: format=MessagePack bytes=35094767 validation_ms=160 decode_ms=1896 audit_enabled=false image_validation=true",
+      "cacheMerged": "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=8",
+      "sessionMinAvailableMiB": 6495
+    },
+    {
+      "arm": "3-on",
+      "visit": "cold",
+      "startedAt": "2026-12-12T15:48:10.594Z",
+      "finishedAt": "2026-12-12T15:49:54.363Z",
+      "readyMs": 47075.790544,
+      "endToEndMs": 51705.911868,
+      "phaseDurationsMs": {
+        "vfs-starting": 10201.005000002682,
+        "sysroots-loading": 3794.644999999553,
+        "analyzer-initializing": 697.0599999986589,
+        "project-activating": 15974.38500000164,
+        "semantic-warming": 15034.504999998957
+      },
+      "graphAttempts": 3,
+      "witness": {
+        "visit": "cold",
+        "versions": [
+          28,
+          72
+        ],
+        "publications": [
+          12,
+          26
+        ],
+        "messages": [
+          "Syntax Error: expected SEMICOLON",
+          "expected u32, found &'static str"
+        ]
+      },
+      "cacheLoaded": "[stdlib-cache] loaded: format=MessagePack bytes=35094767 validation_ms=196 decode_ms=2517 audit_enabled=false image_validation=true",
+      "cacheMerged": "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=26",
+      "sessionMinAvailableMiB": 5012
+    },
+    {
+      "arm": "3-on",
+      "visit": "reload",
+      "startedAt": "2026-12-12T15:48:10.594Z",
+      "finishedAt": "2026-12-12T15:49:54.363Z",
+      "readyMs": 47817.30717700001,
+      "endToEndMs": 51246.506257,
+      "phaseDurationsMs": {
+        "vfs-starting": 10218.910000000149,
+        "sysroots-loading": 7346.689999997616,
+        "analyzer-initializing": 1447.460000000894,
+        "project-activating": 9553.234999999404,
+        "semantic-warming": 17220.304999999702
+      },
+      "graphAttempts": 2,
+      "witness": {
+        "visit": "reload",
+        "versions": [
+          28,
+          72
+        ],
+        "publications": [
+          7,
+          23
+        ],
+        "messages": [
+          "expected u32, found &'static str"
+        ]
+      },
+      "cacheLoaded": "[stdlib-cache] loaded: format=MessagePack bytes=35094767 validation_ms=612 decode_ms=2600 audit_enabled=false image_validation=true",
+      "cacheMerged": "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=20",
+      "sessionMinAvailableMiB": 5012
+    },
+    {
+      "arm": "4-off",
+      "visit": "cold",
+      "startedAt": "2026-12-12T15:49:54.827Z",
+      "finishedAt": "2026-12-12T15:51:56.469Z",
+      "readyMs": 58835.26161,
+      "endToEndMs": 64325.255826,
+      "phaseDurationsMs": {
+        "vfs-starting": 11573.954999998212,
+        "sysroots-loading": 8043.585000000894,
+        "analyzer-initializing": 969.6750000007451,
+        "project-activating": 10671.765000000596,
+        "semantic-warming": 26136.52499999851
+      },
+      "graphAttempts": 2,
+      "witness": {
+        "visit": "cold",
+        "versions": [
+          28,
+          72
+        ],
+        "publications": [
+          13,
+          25
+        ],
+        "messages": [
+          "Syntax Error: expected SEMICOLON",
+          "expected u32, found &'static str"
+        ]
+      },
+      "cacheLoaded": "[stdlib-cache] loaded: format=MessagePack bytes=35094767 validation_ms=265 decode_ms=3249 audit_enabled=false image_validation=true",
+      "cacheMerged": "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=7",
+      "sessionMinAvailableMiB": 4782
+    },
+    {
+      "arm": "4-off",
+      "visit": "reload",
+      "startedAt": "2026-12-12T15:49:54.827Z",
+      "finishedAt": "2026-12-12T15:51:56.469Z",
+      "readyMs": 52002.541151000005,
+      "endToEndMs": 56260.907811000005,
+      "phaseDurationsMs": {
+        "vfs-starting": 10167.579999998212,
+        "sysroots-loading": 7347.115000002086,
+        "analyzer-initializing": 1129.6349999979138,
+        "project-activating": 16056.855000000447,
+        "semantic-warming": 15164.914999999106
+      },
+      "graphAttempts": 3,
+      "witness": {
+        "visit": "reload",
+        "versions": [
+          28,
+          72
+        ],
+        "publications": [
+          12,
+          23
+        ],
+        "messages": [
+          "expected u32, found &'static str"
+        ]
+      },
+      "cacheLoaded": "[stdlib-cache] loaded: format=MessagePack bytes=35094767 validation_ms=250 decode_ms=2970 audit_enabled=false image_validation=true",
+      "cacheMerged": "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=20",
+      "sessionMinAvailableMiB": 4782
+    }
+  ],
+  "scope": "Separate actual local navigations; phase changes sampled every 50 ms, not exclusive times. Memory minimum is per two-navigation session."
+}

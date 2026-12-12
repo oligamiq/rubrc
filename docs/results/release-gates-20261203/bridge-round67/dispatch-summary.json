@@ -1,0 +1,262 @@
+{
+  "sessions": [
+    {
+      "id": "off",
+      "status": "fail",
+      "error": "TimeoutError: Waiting failed: 300000ms exceeded",
+      "startedAt": "2026-12-12T16:05:47.921Z",
+      "finishedAt": "2026-12-12T16:10:52.794Z",
+      "marks": [
+        {
+          "triple": "rust-src",
+          "start": 2284.429999999702,
+          "calls": 60,
+          "bytes": 3887104,
+          "readMs": 255.94500000029802,
+          "maxMs": 19.00500000268221,
+          "histogram": {
+            "20480": 1,
+            "65536": 59
+          },
+          "encoded": 0,
+          "total": 3887104,
+          "elapsedMs": 283.5
+        },
+        {
+          "triple": "wasm32-wasip1",
+          "start": 2772.375,
+          "calls": 1131,
+          "bytes": 74096640,
+          "readMs": 3906.414999950677,
+          "maxMs": 21.820000000298023,
+          "histogram": {
+            "40960": 1,
+            "65536": 1130
+          },
+          "encoded": 0,
+          "total": 74096640,
+          "elapsedMs": 4558.179999999702
+        }
+      ],
+      "endToEndMs": []
+    },
+    {
+      "id": "on",
+      "status": "complete",
+      "startedAt": "2026-12-12T16:11:09.076Z",
+      "finishedAt": "2026-12-12T16:12:40.977Z",
+      "marks": [
+        {
+          "triple": "rust-src",
+          "start": 3405.839999999851,
+          "calls": 60,
+          "bytes": 3887104,
+          "readMs": 235.4400000050664,
+          "maxMs": 13.195000000298023,
+          "histogram": {
+            "20480": 1,
+            "65536": 59
+          },
+          "encoded": 60,
+          "total": 3887104,
+          "elapsedMs": 274.410000000149
+        },
+        {
+          "triple": "wasm32-wasip1",
+          "start": 4024.484999999404,
+          "calls": 1131,
+          "bytes": 74096640,
+          "readMs": 4166.330000035465,
+          "maxMs": 23.860000003129244,
+          "histogram": {
+            "40960": 1,
+            "65536": 1130
+          },
+          "encoded": 1131,
+          "total": 74096640,
+          "elapsedMs": 5874.044999998063
+        },
+        {
+          "triple": "rust-src",
+          "start": 2291.570000000298,
+          "calls": 60,
+          "bytes": 3887104,
+          "readMs": 152.31000000983477,
+          "maxMs": 10.695000000298023,
+          "histogram": {
+            "20480": 1,
+            "65536": 59
+          },
+          "encoded": 60,
+          "total": 3887104,
+          "elapsedMs": 191.48499999940395
+        },
+        {
+          "triple": "wasm32-wasip1",
+          "start": 2712.460000000894,
+          "calls": 1131,
+          "bytes": 74096640,
+          "readMs": 3252.3749998882413,
+          "maxMs": 16.820000000298023,
+          "histogram": {
+            "40960": 1,
+            "65536": 1130
+          },
+          "encoded": 1131,
+          "total": 74096640,
+          "elapsedMs": 4722.804999999702
+        }
+      ],
+      "endToEndMs": [
+        47507.090567,
+        43474.517143000005
+      ]
+    },
+    {
+      "id": "channel-b",
+      "status": "complete",
+      "startedAt": "2026-12-12T16:19:25.657Z",
+      "finishedAt": "2026-12-12T16:20:40.618Z",
+      "marks": [
+        {
+          "triple": "rust-src",
+          "start": 1924.815000001341,
+          "calls": 60,
+          "bytes": 3887104,
+          "readMs": 190.64499999955297,
+          "maxMs": 40.934999998658895,
+          "histogram": {
+            "20480": 1,
+            "65536": 59
+          },
+          "encoded": 60,
+          "total": 3887104,
+          "elapsedMs": 239.2199999988079
+        },
+        {
+          "triple": "wasm32-wasip1",
+          "start": 2481.394999999553,
+          "calls": 1131,
+          "bytes": 74096640,
+          "readMs": 1304.034999974072,
+          "maxMs": 40.59499999880791,
+          "histogram": {
+            "40960": 1,
+            "65536": 1130
+          },
+          "encoded": 1131,
+          "total": 74096640,
+          "elapsedMs": 1661.245000001043
+        },
+        {
+          "triple": "rust-src",
+          "start": 1436.644999999553,
+          "calls": 60,
+          "bytes": 3887104,
+          "readMs": 55.66499999538064,
+          "maxMs": 6.339999999850988,
+          "histogram": {
+            "20480": 1,
+            "65536": 59
+          },
+          "encoded": 60,
+          "total": 3887104,
+          "elapsedMs": 73.91000000014901
+        },
+        {
+          "triple": "wasm32-wasip1",
+          "start": 1754.375,
+          "calls": 1131,
+          "bytes": 74096640,
+          "readMs": 926.5299999341369,
+          "maxMs": 18.140000000596046,
+          "histogram": {
+            "40960": 1,
+            "65536": 1130
+          },
+          "encoded": 1131,
+          "total": 74096640,
+          "elapsedMs": 1181.820000000298
+        }
+      ],
+      "endToEndMs": [
+        38893.870539,
+        34596.199904
+      ]
+    },
+    {
+      "id": "timer-repeat",
+      "status": "complete",
+      "startedAt": "2026-12-12T16:20:40.966Z",
+      "finishedAt": "2026-12-12T16:22:16.369Z",
+      "marks": [
+        {
+          "triple": "rust-src",
+          "start": 3055.52499999851,
+          "calls": 60,
+          "bytes": 3887104,
+          "readMs": 232.56999998167157,
+          "maxMs": 18.564999997615814,
+          "histogram": {
+            "20480": 1,
+            "65536": 59
+          },
+          "encoded": 60,
+          "total": 3887104,
+          "elapsedMs": 317.26999999955297
+        },
+        {
+          "triple": "wasm32-wasip1",
+          "start": 3682.474999997765,
+          "calls": 1131,
+          "bytes": 74096640,
+          "readMs": 3974.339999947697,
+          "maxMs": 15.304999999701977,
+          "histogram": {
+            "40960": 1,
+            "65536": 1130
+          },
+          "encoded": 1131,
+          "total": 74096640,
+          "elapsedMs": 5827.245000001043
+        },
+        {
+          "triple": "rust-src",
+          "start": 2826.184999998659,
+          "calls": 60,
+          "bytes": 3887104,
+          "readMs": 203.15999998897314,
+          "maxMs": 10.589999999850988,
+          "histogram": {
+            "20480": 1,
+            "65536": 59
+          },
+          "encoded": 60,
+          "total": 3887104,
+          "elapsedMs": 300.55000000074506
+        },
+        {
+          "triple": "wasm32-wasip1",
+          "start": 3547.125,
+          "calls": 1131,
+          "bytes": 74096640,
+          "readMs": 2532.494999974966,
+          "maxMs": 17.054999999701977,
+          "histogram": {
+            "40960": 1,
+            "65536": 1130
+          },
+          "encoded": 1131,
+          "total": 74096640,
+          "elapsedMs": 3576.004999998957
+        }
+      ],
+      "endToEndMs": [
+        47954.171783,
+        46813.172385
+      ]
+    }
+  ],
+  "releaseAcceptance": false,
+  "scope": "Instrumented transfer probes only; off failed and does not match the on/channel/timer sequence."
+}

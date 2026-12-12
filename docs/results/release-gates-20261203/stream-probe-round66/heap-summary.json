@@ -1,0 +1,79 @@
+{
+  "status": "all-eight-verified",
+  "rows": [
+    {
+      "mode": "baseline",
+      "visit": "network",
+      "heapMiB": 263.875,
+      "calls": 479,
+      "checked": 499427623,
+      "wallMs": 8189.900000002235
+    },
+    {
+      "mode": "baseline",
+      "visit": "cache",
+      "heapMiB": 182,
+      "calls": 477,
+      "checked": 499427623,
+      "wallMs": 5836.855000000447
+    },
+    {
+      "mode": "free",
+      "visit": "network",
+      "heapMiB": 21.25,
+      "calls": 479,
+      "checked": 499427623,
+      "wallMs": 6057.345000002533
+    },
+    {
+      "mode": "free",
+      "visit": "cache",
+      "heapMiB": 22.625,
+      "calls": 478,
+      "checked": 499427623,
+      "wallMs": 5582.375
+    },
+    {
+      "mode": "free",
+      "visit": "network",
+      "heapMiB": 21.5,
+      "calls": 478,
+      "checked": 499427623,
+      "wallMs": 6773.52499999851
+    },
+    {
+      "mode": "free",
+      "visit": "cache",
+      "heapMiB": 21.75,
+      "calls": 478,
+      "checked": 499427623,
+      "wallMs": 8847.98500000313
+    },
+    {
+      "mode": "baseline",
+      "visit": "network",
+      "heapMiB": 430.25,
+      "calls": 478,
+      "checked": 499427623,
+      "wallMs": 9311.145000003278
+    },
+    {
+      "mode": "baseline",
+      "visit": "cache",
+      "heapMiB": 437.625,
+      "calls": 477,
+      "checked": 499427623,
+      "wallMs": 8160.035000000149
+    }
+  ],
+  "baselineMiB": [
+    182,
+    437.625
+  ],
+  "freeMiB": [
+    21.25,
+    22.625
+  ],
+  "minAvailableKiB": 7302508,
+  "scope": "Decoder linear memory capacity only. Instrumented wall time is neither startup time nor evidence of a 30 second pass. Separate unverified first compile failed."
+}
