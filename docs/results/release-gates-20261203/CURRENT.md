@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — seed building, fresh startup and Cargo checks rehearsed
+## Current handoff — seed independently verified, lower building
+
+Round 65: [Wire trials and seed verification](<SYSROOT-WIRE-ROUND65.md>), d9f6bc21. Old-core bundle trial timed out on enabled reload, separate compiled control failed on reload during VFS compilation before wire use. No comparison or acceptance. No local jobs. [Owner producer 48978968051](https://github.com/oligamiq/rubrc/actions/runs/48978968051) unchanged at 789bbe6d; retrieve next phases and verify prefix. Preserve producer branch. Use separate comparison ref containing e96a6d36 for the original owner candidate. Keep experimental wire off.
+
+## Earlier handoff — seed building, fresh startup and Cargo checks rehearsed
 
 Round 64: [Owner producer 48978968051](https://github.com/oligamiq/rubrc/actions/runs/48978968051) still building seed, 789bbe6d. [Fresh witness rehearsal and commands](<LANG-OWNER-FRESH-ROUND64.md>) on OLD archive only. No local jobs. Preserve this producer ref; use a separate comparison ref containing the refreshed harness after build/identity checks.
 

@@ -1,0 +1,1787 @@
+{
+  "scope": "single frontend diagnostic, not published baseline acceptance",
+  "root": "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-pair-d9f6bc21/off",
+  "startedAt": "2026-12-12T15:13:18.334Z",
+  "visits": [
+    {
+      "visit": "cold",
+      "readyMs": 55611.492150000005,
+      "endToEndMs": 58034.297999,
+      "state": {
+        "phase": "ready",
+        "history": [
+          "editor-visible",
+          "vfs-starting",
+          "sysroots-loading",
+          "analyzer-initializing",
+          "project-activating",
+          "semantic-warming",
+          "ready"
+        ],
+        "overlayVisible": false,
+        "crateGraphReady": true,
+        "diagnosticsVersion": 1,
+        "inlayHintVersion": 1,
+        "cargoCallsBeforeProjectActivation": 0,
+        "projectProgress": {
+          "attempt": 2,
+          "elapsedMs": 5849.125,
+          "remainingMs": 294150.875,
+          "labels": [
+            "rubrc_main",
+            "core",
+            "alloc",
+            "std"
+          ],
+          "ready": true
+        }
+      },
+      "phases": [
+        {
+          "phase": "vfs-starting",
+          "ms": 2162.125
+        },
+        {
+          "phase": "sysroots-loading",
+          "ms": 10465.980000000447
+        },
+        {
+          "phase": "analyzer-initializing",
+          "ms": 16316.839999999851
+        },
+        {
+          "phase": "project-activating",
+          "ms": 17029.185000002384
+        },
+        {
+          "phase": "semantic-warming",
+          "ms": 22970.595000002533
+        },
+        {
+          "phase": "ready",
+          "ms": 55617.550000000745
+        }
+      ],
+      "interaction": {
+        "completionMs": 1078.965995999999,
+        "completionCount": 12,
+        "completionSample": [
+          "alloc::",
+          "any::",
+          "arch::",
+          "array::",
+          "ascii::",
+          "assert!(…)macro_rules! assert",
+          "assert_eq!(…)macro_rules! assert_eq",
+          "assert_matches::",
+          "assert_ne!(…)macro_rules! assert_ne",
+          "async_iter::"
+        ],
+        "diagnosticMs": 636.5590779999984,
+        "diagnostics": [
+          "Syntax Error: expected SEMICOLON",
+          "expected u32, found &'static str"
+        ],
+        "fresh": {
+          "before": {
+            "version": 28,
+            "uri": "file:///src/main.rs",
+            "source": "fn main() { let _ = std:: }",
+            "publications": 4,
+            "diagnostics": [
+              "Syntax Error: expected identifier, `self`, `super`, `crate`, or `Self`",
+              "Syntax Error: expected SEMICOLON"
+            ],
+            "overlay": false
+          },
+          "after": {
+            "diagnostics": [
+              "Syntax Error: expected SEMICOLON",
+              "expected u32, found &'static str"
+            ],
+            "version": 72,
+            "source": "fn main() { let value: u32 = \"type error\"; }",
+            "uri": "file:///src/main.rs",
+            "publications": 19,
+            "overlay": false
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "phases": [],
+  "console": [
+    {
+      "epochMs": 1797088401709,
+      "type": "log",
+      "text": "loading virtualized vfs component"
+    },
+    {
+      "epochMs": 1797088407969,
+      "type": "log",
+      "text": "vfs component instantiated [object Object]"
+    },
+    {
+      "epochMs": 1797088408066,
+      "type": "debug",
+      "text": "thread_spawn worker 1 start"
+    },
+    {
+      "epochMs": 1797088408066,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 1 arg 3224328"
+    },
+    {
+      "epochMs": 1797088408111,
+      "type": "debug",
+      "text": "thread_spawn worker 2 start"
+    },
+    {
+      "epochMs": 1797088408111,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 2 arg 5322504"
+    },
+    {
+      "epochMs": 1797088408154,
+      "type": "debug",
+      "text": "thread_spawn worker 3 start"
+    },
+    {
+      "epochMs": 1797088408154,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 3 arg 7420360"
+    },
+    {
+      "epochMs": 1797088408230,
+      "type": "debug",
+      "text": "thread_spawn worker 4 start"
+    },
+    {
+      "epochMs": 1797088408230,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 4 arg 9518216"
+    },
+    {
+      "epochMs": 1797088408332,
+      "type": "debug",
+      "text": "thread_spawn worker 5 start"
+    },
+    {
+      "epochMs": 1797088408332,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 5 arg 11616072"
+    },
+    {
+      "epochMs": 1797088408335,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797088408405,
+      "type": "debug",
+      "text": "thread_spawn worker 6 start"
+    },
+    {
+      "epochMs": 1797088408405,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 6 arg 13715016"
+    },
+    {
+      "epochMs": 1797088408475,
+      "type": "debug",
+      "text": "thread_spawn worker 7 start"
+    },
+    {
+      "epochMs": 1797088408475,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 7 arg 15812872"
+    },
+    {
+      "epochMs": 1797088408476,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797088408477,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797088408478,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797088408539,
+      "type": "debug",
+      "text": "thread_spawn worker 8 start"
+    },
+    {
+      "epochMs": 1797088408540,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 8 arg 17910728"
+    },
+    {
+      "epochMs": 1797088408542,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797088408542,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797088408555,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797088408555,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797088408555,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797088408557,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797088408562,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797088408562,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797088408562,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797088408569,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797088408569,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797088408569,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797088408569,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797088408569,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797088408569,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797088408570,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797088408570,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797088408573,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797088408573,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797088408573,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797088408574,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797088408577,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797088408579,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797088408582,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797088408586,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797088408586,
+      "type": "log",
+      "text": "[WASI main] done."
+    },
+    {
+      "epochMs": 1797088410086,
+      "type": "log",
+      "text": "Sysroot fetch start [object Object]"
+    },
+    {
+      "epochMs": 1797088410096,
+      "type": "log",
+      "text": "sysrootArchiveGetMeta returned [object Object]"
+    },
+    {
+      "epochMs": 1797088410900,
+      "type": "log",
+      "text": "Sysroot fetch start [object Object]"
+    },
+    {
+      "epochMs": 1797088410907,
+      "type": "log",
+      "text": "sysrootArchiveGetMeta returned [object Object]"
+    },
+    {
+      "epochMs": 1797088410933,
+      "type": "info",
+      "text": "[startup-sysroot] {\"kind\":\"rust-src\",\"epochMs\":1797088410930.025}"
+    },
+    {
+      "epochMs": 1797088415768,
+      "type": "info",
+      "text": "[startup-sysroot] {\"kind\":\"target-sysroot\",\"epochMs\":1797088415767.29}"
+    },
+    {
+      "epochMs": 1797088415870,
+      "type": "debug",
+      "text": "thread_spawn worker 9 start"
+    },
+    {
+      "epochMs": 1797088415870,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 9 arg 145657496"
+    },
+    {
+      "epochMs": 1797088416543,
+      "type": "debug",
+      "text": "thread_spawn worker 10 start"
+    },
+    {
+      "epochMs": 1797088416543,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 10 arg 147755016"
+    },
+    {
+      "epochMs": 1797088416580,
+      "type": "debug",
+      "text": "thread_spawn worker 11 start"
+    },
+    {
+      "epochMs": 1797088416580,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 11 arg 149852536"
+    },
+    {
+      "epochMs": 1797088416615,
+      "type": "debug",
+      "text": "thread_spawn worker 12 start"
+    },
+    {
+      "epochMs": 1797088416617,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 12 arg 151950056"
+    },
+    {
+      "epochMs": 1797088416654,
+      "type": "debug",
+      "text": "thread_spawn worker 13 start"
+    },
+    {
+      "epochMs": 1797088416654,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 13 arg 154047576"
+    },
+    {
+      "epochMs": 1797088416822,
+      "type": "info",
+      "text": "[stdlib-cache] rejected: cache checksum mismatch"
+    },
+    {
+      "epochMs": 1797088417175,
+      "type": "debug",
+      "text": "thread_spawn worker 14 start"
+    },
+    {
+      "epochMs": 1797088417177,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 14 arg 156145096"
+    },
+    {
+      "epochMs": 1797088417264,
+      "type": "debug",
+      "text": "thread_spawn worker 15 start"
+    },
+    {
+      "epochMs": 1797088417264,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 15 arg 158242616"
+    },
+    {
+      "epochMs": 1797088417329,
+      "type": "debug",
+      "text": "thread_spawn worker 16 start"
+    },
+    {
+      "epochMs": 1797088417337,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 16 arg 160340136"
+    },
+    {
+      "epochMs": 1797088417401,
+      "type": "debug",
+      "text": "thread_spawn worker 17 start"
+    },
+    {
+      "epochMs": 1797088417401,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 17 arg 162437656"
+    },
+    {
+      "epochMs": 1797088418711,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797088458986,
+      "type": "log",
+      "text": "loading virtualized vfs component"
+    },
+    {
+      "epochMs": 1797088460765,
+      "type": "error",
+      "text": "Staged startup failed: Error: WebAssembly compilation aborted: Network error: Failed to read from a ReadableStream."
+    },
+    {
+      "epochMs": 1797088460768,
+      "type": "error",
+      "text": "Runtime startup failed: AggregateError: runtime cleanup failed"
+    }
+  ],
+  "memoryGuard": true,
+  "memorySamples": [
+    {
+      "epochMs": 1797088398335,
+      "MemTotal": 16136176,
+      "MemAvailable": 10666932,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312620
+    },
+    {
+      "epochMs": 1797088401330,
+      "MemTotal": 16136176,
+      "MemAvailable": 11162336,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312932
+    },
+    {
+      "epochMs": 1797088403330,
+      "MemTotal": 16136176,
+      "MemAvailable": 10844888,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312936
+    },
+    {
+      "epochMs": 1797088405330,
+      "MemTotal": 16136176,
+      "MemAvailable": 10054192,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312936
+    },
+    {
+      "epochMs": 1797088407331,
+      "MemTotal": 16136176,
+      "MemAvailable": 9669252,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312972
+    },
+    {
+      "epochMs": 1797088409333,
+      "MemTotal": 16136176,
+      "MemAvailable": 9029272,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312972
+    },
+    {
+      "epochMs": 1797088411334,
+      "MemTotal": 16136176,
+      "MemAvailable": 8979852,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312976
+    },
+    {
+      "epochMs": 1797088413336,
+      "MemTotal": 16136176,
+      "MemAvailable": 8930032,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312976
+    },
+    {
+      "epochMs": 1797088415336,
+      "MemTotal": 16136176,
+      "MemAvailable": 8829136,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312976
+    },
+    {
+      "epochMs": 1797088417337,
+      "MemTotal": 16136176,
+      "MemAvailable": 7926520,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312860
+    },
+    {
+      "epochMs": 1797088419338,
+      "MemTotal": 16136176,
+      "MemAvailable": 7563920,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312740
+    },
+    {
+      "epochMs": 1797088421339,
+      "MemTotal": 16136176,
+      "MemAvailable": 7866060,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312296
+    },
+    {
+      "epochMs": 1797088423340,
+      "MemTotal": 16136176,
+      "MemAvailable": 7914484,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312296
+    },
+    {
+      "epochMs": 1797088425342,
+      "MemTotal": 16136176,
+      "MemAvailable": 7509940,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312296
+    },
+    {
+      "epochMs": 1797088427345,
+      "MemTotal": 16136176,
+      "MemAvailable": 8172828,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312296
+    },
+    {
+      "epochMs": 1797088429346,
+      "MemTotal": 16136176,
+      "MemAvailable": 8161324,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312296
+    },
+    {
+      "epochMs": 1797088431347,
+      "MemTotal": 16136176,
+      "MemAvailable": 8208056,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312296
+    },
+    {
+      "epochMs": 1797088433348,
+      "MemTotal": 16136176,
+      "MemAvailable": 8270108,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312296
+    },
+    {
+      "epochMs": 1797088435350,
+      "MemTotal": 16136176,
+      "MemAvailable": 8391884,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312296
+    },
+    {
+      "epochMs": 1797088437352,
+      "MemTotal": 16136176,
+      "MemAvailable": 8424548,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312296
+    },
+    {
+      "epochMs": 1797088439353,
+      "MemTotal": 16136176,
+      "MemAvailable": 8474072,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312296
+    },
+    {
+      "epochMs": 1797088441355,
+      "MemTotal": 16136176,
+      "MemAvailable": 8535052,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312296
+    },
+    {
+      "epochMs": 1797088443358,
+      "MemTotal": 16136176,
+      "MemAvailable": 8246276,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312300
+    },
+    {
+      "epochMs": 1797088445360,
+      "MemTotal": 16136176,
+      "MemAvailable": 8153032,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312300
+    },
+    {
+      "epochMs": 1797088447361,
+      "MemTotal": 16136176,
+      "MemAvailable": 8469400,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312304
+    },
+    {
+      "epochMs": 1797088449363,
+      "MemTotal": 16136176,
+      "MemAvailable": 8066840,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312308
+    },
+    {
+      "epochMs": 1797088451364,
+      "MemTotal": 16136176,
+      "MemAvailable": 8075996,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312308
+    },
+    {
+      "epochMs": 1797088453366,
+      "MemTotal": 16136176,
+      "MemAvailable": 8615728,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312308
+    },
+    {
+      "epochMs": 1797088455367,
+      "MemTotal": 16136176,
+      "MemAvailable": 8315684,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312308
+    },
+    {
+      "epochMs": 1797088457367,
+      "MemTotal": 16136176,
+      "MemAvailable": 8365940,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312308
+    },
+    {
+      "epochMs": 1797088459367,
+      "MemTotal": 16136176,
+      "MemAvailable": 8064128,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312308
+    },
+    {
+      "epochMs": 1797088461368,
+      "MemTotal": 16136176,
+      "MemAvailable": 9346160,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088463369,
+      "MemTotal": 16136176,
+      "MemAvailable": 9490504,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088465370,
+      "MemTotal": 16136176,
+      "MemAvailable": 9579304,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088467372,
+      "MemTotal": 16136176,
+      "MemAvailable": 9813648,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088469374,
+      "MemTotal": 16136176,
+      "MemAvailable": 10393320,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088471375,
+      "MemTotal": 16136176,
+      "MemAvailable": 10346084,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088473376,
+      "MemTotal": 16136176,
+      "MemAvailable": 10067932,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088475377,
+      "MemTotal": 16136176,
+      "MemAvailable": 9964940,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088477378,
+      "MemTotal": 16136176,
+      "MemAvailable": 10018640,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088479378,
+      "MemTotal": 16136176,
+      "MemAvailable": 10065036,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088481380,
+      "MemTotal": 16136176,
+      "MemAvailable": 10027880,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088483382,
+      "MemTotal": 16136176,
+      "MemAvailable": 9971100,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088485384,
+      "MemTotal": 16136176,
+      "MemAvailable": 9837624,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088487386,
+      "MemTotal": 16136176,
+      "MemAvailable": 9436792,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088489387,
+      "MemTotal": 16136176,
+      "MemAvailable": 9223584,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088491389,
+      "MemTotal": 16136176,
+      "MemAvailable": 9471748,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088493391,
+      "MemTotal": 16136176,
+      "MemAvailable": 9210924,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088495393,
+      "MemTotal": 16136176,
+      "MemAvailable": 8426172,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088497395,
+      "MemTotal": 16136176,
+      "MemAvailable": 8590372,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088499397,
+      "MemTotal": 16136176,
+      "MemAvailable": 8598036,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312312
+    },
+    {
+      "epochMs": 1797088501399,
+      "MemTotal": 16136176,
+      "MemAvailable": 8662008,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312776
+    },
+    {
+      "epochMs": 1797088503401,
+      "MemTotal": 16136176,
+      "MemAvailable": 8680888,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312792
+    },
+    {
+      "epochMs": 1797088505403,
+      "MemTotal": 16136176,
+      "MemAvailable": 8889108,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312956
+    },
+    {
+      "epochMs": 1797088507405,
+      "MemTotal": 16136176,
+      "MemAvailable": 8927784,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312956
+    },
+    {
+      "epochMs": 1797088509407,
+      "MemTotal": 16136176,
+      "MemAvailable": 8948164,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312956
+    },
+    {
+      "epochMs": 1797088511409,
+      "MemTotal": 16136176,
+      "MemAvailable": 8992272,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312956
+    },
+    {
+      "epochMs": 1797088513410,
+      "MemTotal": 16136176,
+      "MemAvailable": 9987100,
+      "SwapTotal": 8388604,
+      "SwapFree": 4313268
+    },
+    {
+      "epochMs": 1797088515412,
+      "MemTotal": 16136176,
+      "MemAvailable": 9985172,
+      "SwapTotal": 8388604,
+      "SwapFree": 4313816
+    },
+    {
+      "epochMs": 1797088517414,
+      "MemTotal": 16136176,
+      "MemAvailable": 9736320,
+      "SwapTotal": 8388604,
+      "SwapFree": 4313816
+    },
+    {
+      "epochMs": 1797088519415,
+      "MemTotal": 16136176,
+      "MemAvailable": 10989088,
+      "SwapTotal": 8388604,
+      "SwapFree": 4314844
+    },
+    {
+      "epochMs": 1797088521416,
+      "MemTotal": 16136176,
+      "MemAvailable": 11026180,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316308
+    },
+    {
+      "epochMs": 1797088523418,
+      "MemTotal": 16136176,
+      "MemAvailable": 11059532,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316308
+    },
+    {
+      "epochMs": 1797088525420,
+      "MemTotal": 16136176,
+      "MemAvailable": 11088228,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316308
+    },
+    {
+      "epochMs": 1797088527422,
+      "MemTotal": 16136176,
+      "MemAvailable": 11139216,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316308
+    },
+    {
+      "epochMs": 1797088529423,
+      "MemTotal": 16136176,
+      "MemAvailable": 11187256,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317760
+    },
+    {
+      "epochMs": 1797088531425,
+      "MemTotal": 16136176,
+      "MemAvailable": 11132864,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317760
+    },
+    {
+      "epochMs": 1797088533427,
+      "MemTotal": 16136176,
+      "MemAvailable": 11020800,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317760
+    },
+    {
+      "epochMs": 1797088535429,
+      "MemTotal": 16136176,
+      "MemAvailable": 11275672,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317364
+    },
+    {
+      "epochMs": 1797088537430,
+      "MemTotal": 16136176,
+      "MemAvailable": 10937188,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317364
+    },
+    {
+      "epochMs": 1797088539432,
+      "MemTotal": 16136176,
+      "MemAvailable": 10878636,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317364
+    },
+    {
+      "epochMs": 1797088541434,
+      "MemTotal": 16136176,
+      "MemAvailable": 10739840,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317364
+    },
+    {
+      "epochMs": 1797088543436,
+      "MemTotal": 16136176,
+      "MemAvailable": 10616384,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317364
+    },
+    {
+      "epochMs": 1797088545437,
+      "MemTotal": 16136176,
+      "MemAvailable": 10383376,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317364
+    },
+    {
+      "epochMs": 1797088547438,
+      "MemTotal": 16136176,
+      "MemAvailable": 9836500,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317364
+    },
+    {
+      "epochMs": 1797088549440,
+      "MemTotal": 16136176,
+      "MemAvailable": 9886088,
+      "SwapTotal": 8388604,
+      "SwapFree": 4315908
+    },
+    {
+      "epochMs": 1797088551442,
+      "MemTotal": 16136176,
+      "MemAvailable": 10031436,
+      "SwapTotal": 8388604,
+      "SwapFree": 4315880
+    },
+    {
+      "epochMs": 1797088553443,
+      "MemTotal": 16136176,
+      "MemAvailable": 10013516,
+      "SwapTotal": 8388604,
+      "SwapFree": 4315880
+    },
+    {
+      "epochMs": 1797088555444,
+      "MemTotal": 16136176,
+      "MemAvailable": 10058636,
+      "SwapTotal": 8388604,
+      "SwapFree": 4315784
+    },
+    {
+      "epochMs": 1797088557446,
+      "MemTotal": 16136176,
+      "MemAvailable": 10103536,
+      "SwapTotal": 8388604,
+      "SwapFree": 4315784
+    },
+    {
+      "epochMs": 1797088559448,
+      "MemTotal": 16136176,
+      "MemAvailable": 10913036,
+      "SwapTotal": 8388604,
+      "SwapFree": 4315784
+    },
+    {
+      "epochMs": 1797088561448,
+      "MemTotal": 16136176,
+      "MemAvailable": 11256868,
+      "SwapTotal": 8388604,
+      "SwapFree": 4315788
+    },
+    {
+      "epochMs": 1797088563450,
+      "MemTotal": 16136176,
+      "MemAvailable": 11041844,
+      "SwapTotal": 8388604,
+      "SwapFree": 4315788
+    },
+    {
+      "epochMs": 1797088565452,
+      "MemTotal": 16136176,
+      "MemAvailable": 11014120,
+      "SwapTotal": 8388604,
+      "SwapFree": 4315788
+    },
+    {
+      "epochMs": 1797088567454,
+      "MemTotal": 16136176,
+      "MemAvailable": 11121216,
+      "SwapTotal": 8388604,
+      "SwapFree": 4315788
+    },
+    {
+      "epochMs": 1797088569456,
+      "MemTotal": 16136176,
+      "MemAvailable": 11155856,
+      "SwapTotal": 8388604,
+      "SwapFree": 4315788
+    },
+    {
+      "epochMs": 1797088571458,
+      "MemTotal": 16136176,
+      "MemAvailable": 11322840,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316380
+    },
+    {
+      "epochMs": 1797088573460,
+      "MemTotal": 16136176,
+      "MemAvailable": 11077764,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316380
+    },
+    {
+      "epochMs": 1797088575462,
+      "MemTotal": 16136176,
+      "MemAvailable": 10999420,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316380
+    },
+    {
+      "epochMs": 1797088577463,
+      "MemTotal": 16136176,
+      "MemAvailable": 11165216,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088579463,
+      "MemTotal": 16136176,
+      "MemAvailable": 10895696,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088581465,
+      "MemTotal": 16136176,
+      "MemAvailable": 10739600,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088583467,
+      "MemTotal": 16136176,
+      "MemAvailable": 10364792,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088585467,
+      "MemTotal": 16136176,
+      "MemAvailable": 10193284,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088587469,
+      "MemTotal": 16136176,
+      "MemAvailable": 9980864,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088589471,
+      "MemTotal": 16136176,
+      "MemAvailable": 10420756,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088591473,
+      "MemTotal": 16136176,
+      "MemAvailable": 10102084,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088593473,
+      "MemTotal": 16136176,
+      "MemAvailable": 9554052,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088595475,
+      "MemTotal": 16136176,
+      "MemAvailable": 10687096,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088597477,
+      "MemTotal": 16136176,
+      "MemAvailable": 10690256,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088599479,
+      "MemTotal": 16136176,
+      "MemAvailable": 10197524,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088601479,
+      "MemTotal": 16136176,
+      "MemAvailable": 9862336,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088603481,
+      "MemTotal": 16136176,
+      "MemAvailable": 9654788,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088605483,
+      "MemTotal": 16136176,
+      "MemAvailable": 9511020,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088607485,
+      "MemTotal": 16136176,
+      "MemAvailable": 9827432,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088609486,
+      "MemTotal": 16136176,
+      "MemAvailable": 9617460,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088611488,
+      "MemTotal": 16136176,
+      "MemAvailable": 10517872,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088613490,
+      "MemTotal": 16136176,
+      "MemAvailable": 10755400,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316376
+    },
+    {
+      "epochMs": 1797088615492,
+      "MemTotal": 16136176,
+      "MemAvailable": 10849392,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316404
+    },
+    {
+      "epochMs": 1797088617494,
+      "MemTotal": 16136176,
+      "MemAvailable": 10957640,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316404
+    },
+    {
+      "epochMs": 1797088619496,
+      "MemTotal": 16136176,
+      "MemAvailable": 11044316,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316404
+    },
+    {
+      "epochMs": 1797088621498,
+      "MemTotal": 16136176,
+      "MemAvailable": 10979900,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316404
+    },
+    {
+      "epochMs": 1797088623500,
+      "MemTotal": 16136176,
+      "MemAvailable": 11000212,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316404
+    },
+    {
+      "epochMs": 1797088625502,
+      "MemTotal": 16136176,
+      "MemAvailable": 10891048,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316424
+    },
+    {
+      "epochMs": 1797088627503,
+      "MemTotal": 16136176,
+      "MemAvailable": 10779132,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316424
+    },
+    {
+      "epochMs": 1797088629505,
+      "MemTotal": 16136176,
+      "MemAvailable": 10501560,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316424
+    },
+    {
+      "epochMs": 1797088631507,
+      "MemTotal": 16136176,
+      "MemAvailable": 10099256,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316424
+    },
+    {
+      "epochMs": 1797088633509,
+      "MemTotal": 16136176,
+      "MemAvailable": 9780232,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316424
+    },
+    {
+      "epochMs": 1797088635511,
+      "MemTotal": 16136176,
+      "MemAvailable": 10173888,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316424
+    },
+    {
+      "epochMs": 1797088637514,
+      "MemTotal": 16136176,
+      "MemAvailable": 9675504,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316424
+    },
+    {
+      "epochMs": 1797088639515,
+      "MemTotal": 16136176,
+      "MemAvailable": 9719516,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316436
+    },
+    {
+      "epochMs": 1797088641517,
+      "MemTotal": 16136176,
+      "MemAvailable": 9806448,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316436
+    },
+    {
+      "epochMs": 1797088643520,
+      "MemTotal": 16136176,
+      "MemAvailable": 10831508,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316436
+    },
+    {
+      "epochMs": 1797088645521,
+      "MemTotal": 16136176,
+      "MemAvailable": 10922836,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316436
+    },
+    {
+      "epochMs": 1797088647523,
+      "MemTotal": 16136176,
+      "MemAvailable": 11032360,
+      "SwapTotal": 8388604,
+      "SwapFree": 4316436
+    },
+    {
+      "epochMs": 1797088649525,
+      "MemTotal": 16136176,
+      "MemAvailable": 10957588,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317612
+    },
+    {
+      "epochMs": 1797088651527,
+      "MemTotal": 16136176,
+      "MemAvailable": 10631212,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317616
+    },
+    {
+      "epochMs": 1797088653529,
+      "MemTotal": 16136176,
+      "MemAvailable": 10317516,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317616
+    },
+    {
+      "epochMs": 1797088655531,
+      "MemTotal": 16136176,
+      "MemAvailable": 10344732,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317616
+    },
+    {
+      "epochMs": 1797088657533,
+      "MemTotal": 16136176,
+      "MemAvailable": 10249548,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317616
+    },
+    {
+      "epochMs": 1797088659535,
+      "MemTotal": 16136176,
+      "MemAvailable": 10207784,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317616
+    },
+    {
+      "epochMs": 1797088661537,
+      "MemTotal": 16136176,
+      "MemAvailable": 10670232,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317616
+    },
+    {
+      "epochMs": 1797088663540,
+      "MemTotal": 16136176,
+      "MemAvailable": 10720412,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317616
+    },
+    {
+      "epochMs": 1797088665541,
+      "MemTotal": 16136176,
+      "MemAvailable": 10888716,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317616
+    },
+    {
+      "epochMs": 1797088667543,
+      "MemTotal": 16136176,
+      "MemAvailable": 10773108,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317616
+    },
+    {
+      "epochMs": 1797088669544,
+      "MemTotal": 16136176,
+      "MemAvailable": 10929708,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317616
+    },
+    {
+      "epochMs": 1797088671546,
+      "MemTotal": 16136176,
+      "MemAvailable": 11099164,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317616
+    },
+    {
+      "epochMs": 1797088673548,
+      "MemTotal": 16136176,
+      "MemAvailable": 11075828,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317616
+    },
+    {
+      "epochMs": 1797088675550,
+      "MemTotal": 16136176,
+      "MemAvailable": 10869312,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317616
+    },
+    {
+      "epochMs": 1797088677552,
+      "MemTotal": 16136176,
+      "MemAvailable": 10994948,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317620
+    },
+    {
+      "epochMs": 1797088679554,
+      "MemTotal": 16136176,
+      "MemAvailable": 11049608,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317620
+    },
+    {
+      "epochMs": 1797088681556,
+      "MemTotal": 16136176,
+      "MemAvailable": 10908000,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317660
+    },
+    {
+      "epochMs": 1797088683558,
+      "MemTotal": 16136176,
+      "MemAvailable": 11314080,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317660
+    },
+    {
+      "epochMs": 1797088685560,
+      "MemTotal": 16136176,
+      "MemAvailable": 11089552,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317660
+    },
+    {
+      "epochMs": 1797088687562,
+      "MemTotal": 16136176,
+      "MemAvailable": 10897820,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317660
+    },
+    {
+      "epochMs": 1797088689564,
+      "MemTotal": 16136176,
+      "MemAvailable": 10786484,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317660
+    },
+    {
+      "epochMs": 1797088691566,
+      "MemTotal": 16136176,
+      "MemAvailable": 10891308,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317660
+    },
+    {
+      "epochMs": 1797088693568,
+      "MemTotal": 16136176,
+      "MemAvailable": 10942184,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317660
+    },
+    {
+      "epochMs": 1797088695570,
+      "MemTotal": 16136176,
+      "MemAvailable": 10975512,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317660
+    },
+    {
+      "epochMs": 1797088697572,
+      "MemTotal": 16136176,
+      "MemAvailable": 11039208,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317660
+    },
+    {
+      "epochMs": 1797088699573,
+      "MemTotal": 16136176,
+      "MemAvailable": 11170936,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317712
+    },
+    {
+      "epochMs": 1797088701575,
+      "MemTotal": 16136176,
+      "MemAvailable": 11115216,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317708
+    },
+    {
+      "epochMs": 1797088703577,
+      "MemTotal": 16136176,
+      "MemAvailable": 11018984,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317708
+    },
+    {
+      "epochMs": 1797088705579,
+      "MemTotal": 16136176,
+      "MemAvailable": 10658588,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317708
+    },
+    {
+      "epochMs": 1797088707582,
+      "MemTotal": 16136176,
+      "MemAvailable": 10518560,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317708
+    },
+    {
+      "epochMs": 1797088709583,
+      "MemTotal": 16136176,
+      "MemAvailable": 10404656,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317708
+    },
+    {
+      "epochMs": 1797088711585,
+      "MemTotal": 16136176,
+      "MemAvailable": 10118784,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317708
+    },
+    {
+      "epochMs": 1797088713587,
+      "MemTotal": 16136176,
+      "MemAvailable": 9986400,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317708
+    },
+    {
+      "epochMs": 1797088715589,
+      "MemTotal": 16136176,
+      "MemAvailable": 9977668,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317708
+    },
+    {
+      "epochMs": 1797088717591,
+      "MemTotal": 16136176,
+      "MemAvailable": 9547900,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317708
+    },
+    {
+      "epochMs": 1797088719593,
+      "MemTotal": 16136176,
+      "MemAvailable": 9136332,
+      "SwapTotal": 8388604,
+      "SwapFree": 4317708
+    },
+    {
+      "epochMs": 1797088721595,
+      "MemTotal": 16136176,
+      "MemAvailable": 9195180,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312464
+    },
+    {
+      "epochMs": 1797088723597,
+      "MemTotal": 16136176,
+      "MemAvailable": 9136880,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312472
+    },
+    {
+      "epochMs": 1797088725599,
+      "MemTotal": 16136176,
+      "MemAvailable": 9197248,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312472
+    },
+    {
+      "epochMs": 1797088727601,
+      "MemTotal": 16136176,
+      "MemAvailable": 9991564,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312472
+    },
+    {
+      "epochMs": 1797088729602,
+      "MemTotal": 16136176,
+      "MemAvailable": 10188152,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312472
+    },
+    {
+      "epochMs": 1797088731604,
+      "MemTotal": 16136176,
+      "MemAvailable": 10229536,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312472
+    },
+    {
+      "epochMs": 1797088733606,
+      "MemTotal": 16136176,
+      "MemAvailable": 10239792,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312472
+    },
+    {
+      "epochMs": 1797088735608,
+      "MemTotal": 16136176,
+      "MemAvailable": 10300912,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312472
+    },
+    {
+      "epochMs": 1797088737610,
+      "MemTotal": 16136176,
+      "MemAvailable": 10205876,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312472
+    },
+    {
+      "epochMs": 1797088739613,
+      "MemTotal": 16136176,
+      "MemAvailable": 11131016,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312480
+    },
+    {
+      "epochMs": 1797088741615,
+      "MemTotal": 16136176,
+      "MemAvailable": 11142912,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312480
+    },
+    {
+      "epochMs": 1797088743619,
+      "MemTotal": 16136176,
+      "MemAvailable": 11005240,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312492
+    },
+    {
+      "epochMs": 1797088745621,
+      "MemTotal": 16136176,
+      "MemAvailable": 11042532,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312492
+    },
+    {
+      "epochMs": 1797088747623,
+      "MemTotal": 16136176,
+      "MemAvailable": 11092308,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312492
+    },
+    {
+      "epochMs": 1797088749625,
+      "MemTotal": 16136176,
+      "MemAvailable": 11158520,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312492
+    },
+    {
+      "epochMs": 1797088751627,
+      "MemTotal": 16136176,
+      "MemAvailable": 11225440,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312492
+    },
+    {
+      "epochMs": 1797088753629,
+      "MemTotal": 16136176,
+      "MemAvailable": 11258152,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312492
+    },
+    {
+      "epochMs": 1797088755631,
+      "MemTotal": 16136176,
+      "MemAvailable": 11076012,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312492
+    },
+    {
+      "epochMs": 1797088757633,
+      "MemTotal": 16136176,
+      "MemAvailable": 10847452,
+      "SwapTotal": 8388604,
+      "SwapFree": 4312492
+    }
+  ],
+  "browser": "Chrome/150.0.7871.24",
+  "status": "fail",
+  "error": "TimeoutError: Waiting failed: 300000ms exceeded",
+  "failureSnapshot": {
+    "visit": "reload",
+    "state": {
+      "phase": "vfs-starting",
+      "history": [
+        "editor-visible",
+        "vfs-starting"
+      ],
+      "overlayVisible": true,
+      "crateGraphReady": false,
+      "cargoCallsBeforeProjectActivation": 0
+    },
+    "phases": [
+      {
+        "phase": "vfs-starting",
+        "ms": 1389.245000001043
+      }
+    ]
+  },
+  "finishedAt": "2026-12-12T15:19:18.767Z"
+}
