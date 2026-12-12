@@ -11,6 +11,14 @@ export function auditFreshStartup(result, identity, binding) {
   assert.equal(binding.status, 'verified-startup-archive-binding');
   assert.equal(binding.archiveSha256, identity.archiveSha256, 'different producer and replay archives');
   assert.equal(result.root, identity.root, 'replay must serve the verified extracted root');
+  const {gate, witnesses} = auditFreshVisits(result);
+  return {status: 'verified-fresh-startup', archiveSha256: identity.archiveSha256, producer: binding.startup,
+    replay: gate, witnesses, releaseAcceptance: false,
+    scope: 'Model edit, new publication and new visible marker; model version is not the LSP publication version. Retain all visits including over-budget results.'};
+}
+
+// Diagnostics can share the functional checks without claiming archive equivalence.
+export function auditFreshVisits(result) {
   assert.equal(result.memoryGuard, true);
   assert.ok(result.memorySamples?.length > 0);
   const gate = auditStartupGate(result);
@@ -36,9 +44,7 @@ export function auditFreshStartup(result, identity, binding) {
     return {visit, versions: [before.version, after.version], publications: [before.publications, after.publications],
       messages: after.diagnostics};
   });
-  return {status: 'verified-fresh-startup', archiveSha256: identity.archiveSha256, producer: binding.startup,
-    replay: gate, witnesses, releaseAcceptance: false,
-    scope: 'Model edit, new publication and new visible marker; model version is not the LSP publication version. Retain all visits including over-budget results.'};
+  return {gate, witnesses};
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const dir = process.argv[2];

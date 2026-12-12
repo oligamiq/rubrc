@@ -4,6 +4,7 @@ import {
   maintainRustSrcArchiveCache,
 } from "./sysroot_archive.ts";
 import { takeExactSysrootChunk } from "./sysroot_protocol.ts";
+import { encodeSysrootChunk } from "./sysroot_wire.ts";
 
 export type SysrootArchiveProgress = {
   triple: string;
@@ -265,7 +266,7 @@ export function createSysrootArchiveCallbackAdapter(
     }
     if (message.name === "sysrootReadArchiveChunk") {
       const chunk = archiveStore.readChunk(message.args?.chunk_len as number);
-      return { chunk: Array.from(chunk) };
+      return encodeSysrootChunk(chunk, message.args?.chunk_encoding);
     }
     return undefined;
   };

@@ -5,6 +5,7 @@ import {
   validateExactSysrootChunk,
 } from "../../sysroot_protocol.ts";
 import { enableMeasurementTrace } from "../../measurement_trace_policy.ts";
+import { decodeSysrootChunk, sysrootReadArgs } from "../../sysroot_wire.ts";
 import { traceVfsHostCall } from "../../vfs_debug_trace.ts";
 import { createChildProcessImports } from "./child_process_import.ts";
 import { createHttpImports } from "./http_import.ts";
@@ -165,12 +166,13 @@ export const custom_instantiate = async (
             return status;
           },
           sysrootReadArchiveChunk: (data_ptr: number, chunk_len: number): void => {
+            const args = sysrootReadArgs(chunk_len, import.meta.env?.VITE_RUBRC_SYSROOT_BASE64 === "1");
             const res = tracedCallUnknownFn(0, {
               name: "sysrootReadArchiveChunk",
-              args: { chunk_len },
+              args,
             }) as { chunk: unknown };
             const chunk_bytes = validateExactSysrootChunk(
-              _toUint8Array(res?.chunk),
+              decodeSysrootChunk(res?.chunk, args, _toUint8Array),
               chunk_len,
             );
             const view8 = new Uint8Array(memory.memory.buffer);
