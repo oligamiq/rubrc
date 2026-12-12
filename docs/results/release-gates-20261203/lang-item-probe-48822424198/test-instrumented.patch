@@ -1,0 +1,555 @@
+diff --git a/crates/hir-def/src/lang_item.rs b/crates/hir-def/src/lang_item.rs
+index f9d5a84..a3d9126 100644
+--- a/crates/hir-def/src/lang_item.rs
++++ b/crates/hir-def/src/lang_item.rs
+@@ -33,7 +33,7 @@ impl_from!(
+ );
+ 
+ /// Salsa query. This will look for lang items in a specific crate.
+-#[salsa_macros::tracked(returns(as_deref))]
++#[salsa_macros::tracked(returns(as_deref), persist)]
+ pub fn crate_lang_items(db: &dyn DefDatabase, krate: Crate) -> Option<Box<LangItems>> {
+     let _p = tracing::info_span!("crate_lang_items_query").entered();
+ 
+@@ -111,7 +111,7 @@ pub fn crate_lang_items(db: &dyn DefDatabase, krate: Crate) -> Option<Box<LangIt
+ 
+ /// Salsa query. Look for a lang items, starting from the specified crate and recursively
+ /// traversing its dependencies.
+-#[salsa_macros::tracked(returns(ref))]
++#[salsa_macros::tracked(returns(ref), persist)]
+ pub fn lang_items(db: &dyn DefDatabase, start_crate: Crate) -> LangItems {
+     let _p = tracing::info_span!("lang_items_query").entered();
+ 
+@@ -347,7 +347,7 @@ macro_rules! language_item_table {
+         $( $resolve_manually:ident, $resolve_manually_type:ident; )*
+     ) => {
+         #[allow(non_snake_case)] // FIXME: Should we remove this?
+-        #[derive(Debug, Default, Clone, PartialEq, Eq, Hash)]
++        #[derive(Debug, Default, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+         pub struct $LangItems {
+             $(
+                 $(#[$attr])*
+diff --git a/crates/hir-def/src/nameres.rs b/crates/hir-def/src/nameres.rs
+index a72949d..15037c3 100644
+--- a/crates/hir-def/src/nameres.rs
++++ b/crates/hir-def/src/nameres.rs
+@@ -425,7 +425,7 @@ pub(crate) fn crate_local_def_map(db: &dyn DefDatabase, crate_id: Crate) -> DefM
+     DefMapPair::new(db, def_map, local_def_map)
+ }
+ 
+-#[salsa_macros::tracked(returns(ref))]
++#[salsa_macros::tracked(returns(ref), persist)]
+ pub fn block_def_map(db: &dyn DefDatabase, block_id: BlockId) -> DefMap {
+     let BlockLoc { ast_id, module } = *block_id.lookup(db);
+ 
+diff --git a/crates/hir-ty/src/method_resolution.rs b/crates/hir-ty/src/method_resolution.rs
+index 9e0188f..0d96583 100644
+--- a/crates/hir-ty/src/method_resolution.rs
++++ b/crates/hir-ty/src/method_resolution.rs
+@@ -560,7 +560,7 @@ pub struct InherentImpls {
+ 
+ #[salsa::tracked]
+ impl InherentImpls {
+-    #[salsa::tracked(returns(ref))]
++    #[salsa::tracked(returns(ref), persist)]
+     pub fn for_crate(db: &dyn HirDatabase, krate: Crate) -> Self {
+         let _p = tracing::info_span!("inherent_impls_in_crate_query", ?krate).entered();
+ 
+@@ -669,7 +669,7 @@ pub struct TraitImpls {
+ 
+ #[salsa::tracked]
+ impl TraitImpls {
+-    #[salsa::tracked(returns(ref))]
++    #[salsa::tracked(returns(ref), persist)]
+     pub fn for_crate(db: &dyn HirDatabase, krate: Crate) -> Arc<Self> {
+         let _p = tracing::info_span!("inherent_impls_in_crate_query", ?krate).entered();
+ 
+@@ -864,3 +864,229 @@ impl TraitImpls {
+         }
+     }
+ }
++
++// Isolated wire keys: definition IDs use existing Salsa-aware serde, never
++// raw addresses/IDs. Closure/coroutine interners remain unsupported (fail closed).
++mod index_key_codec {
++    use super::*;
++    use hir_def::{AdtId, TypeAliasId};
++    use rustc_ast_ir::Mutability;
++    use rustc_type_ir::{FloatTy, IntTy, UintTy};
++    use serde::{Deserialize, Serialize};
++    #[derive(Serialize, Deserialize)]
++    pub(super) enum Key {
++        Bool,
++        Char,
++        Int(Int),
++        Uint(Uint),
++        Float(Float),
++        Adt(AdtId),
++        Foreign(TypeAliasId),
++        Str,
++        Array,
++        Slice,
++        Ref(bool),
++        Ptr(bool),
++        Never,
++        Tuple(usize),
++        MarkerTraitObject,
++        Trait(TraitId),
++        FunctionDefinition(FunctionId),
++        Function(usize),
++        UnsafeBinder,
++        Placeholder,
++        Error,
++    }
++    macro_rules! scalar {
++        ($wire:ident, $native:ident, $($variant:ident),+ $(,)?) => {
++            #[derive(Serialize, Deserialize)]
++            pub(super) enum $wire { $($variant),+ }
++            impl From<$native> for $wire {
++                fn from(v:$native)->Self { match v { $($native::$variant=>Self::$variant),+ } }
++            }
++            impl From<$wire> for $native {
++                fn from(v:$wire)->Self { match v { $($wire::$variant=>Self::$variant),+ } }
++            }
++        }
++    }
++    scalar!(Int, IntTy, Isize, I8, I16, I32, I64, I128);
++    scalar!(Uint, UintTy, Usize, U8, U16, U32, U64, U128);
++    scalar!(Float, FloatTy, F16, F32, F64, F128);
++    impl TryFrom<&SimplifiedType> for Key {
++        type Error = &'static str;
++        fn try_from(v: &SimplifiedType) -> Result<Self, &'static str> {
++            use SimplifiedType as S;
++            Ok(match *v {
++                S::Bool => Self::Bool,
++                S::Char => Self::Char,
++                S::Int(x) => Self::Int(x.into()),
++                S::Uint(x) => Self::Uint(x.into()),
++                S::Float(x) => Self::Float(x.into()),
++                S::Adt(SolverDefId::AdtId(x)) => Self::Adt(x),
++                S::Foreign(SolverDefId::TypeAliasId(x)) => Self::Foreign(x),
++                S::Trait(SolverDefId::TraitId(x)) => Self::Trait(x),
++                S::Closure(SolverDefId::FunctionId(x)) => Self::FunctionDefinition(x),
++                S::Str => Self::Str,
++                S::Array => Self::Array,
++                S::Slice => Self::Slice,
++                S::Ref(x) => Self::Ref(x == Mutability::Mut),
++                S::Ptr(x) => Self::Ptr(x == Mutability::Mut),
++                S::Never => Self::Never,
++                S::Tuple(x) => Self::Tuple(x),
++                S::Function(x) => Self::Function(x),
++                S::MarkerTraitObject => Self::MarkerTraitObject,
++                S::UnsafeBinder => Self::UnsafeBinder,
++                S::Placeholder => Self::Placeholder,
++                S::Error => Self::Error,
++                _ => {
++                    return Err(
++                        "unsupported impl index key: closure/coroutine or unexpected definition kind",
++                    );
++                }
++            })
++        }
++    }
++    impl From<Key> for SimplifiedType {
++        fn from(v: Key) -> Self {
++            match v {
++                Key::Bool => Self::Bool,
++                Key::Char => Self::Char,
++                Key::Int(x) => Self::Int(x.into()),
++                Key::Uint(x) => Self::Uint(x.into()),
++                Key::Float(x) => Self::Float(x.into()),
++                Key::Adt(x) => Self::Adt(SolverDefId::AdtId(x)),
++                Key::Foreign(x) => Self::Foreign(SolverDefId::TypeAliasId(x)),
++                Key::Trait(x) => Self::Trait(SolverDefId::TraitId(x)),
++                Key::FunctionDefinition(x) => Self::Closure(SolverDefId::FunctionId(x)),
++                Key::Str => Self::Str,
++                Key::Array => Self::Array,
++                Key::Slice => Self::Slice,
++                Key::Ref(x) => Self::Ref(if x { Mutability::Mut } else { Mutability::Not }),
++                Key::Ptr(x) => Self::Ptr(if x { Mutability::Mut } else { Mutability::Not }),
++                Key::Never => Self::Never,
++                Key::Tuple(x) => Self::Tuple(x),
++                Key::Function(x) => Self::Function(x),
++                Key::MarkerTraitObject => Self::MarkerTraitObject,
++                Key::UnsafeBinder => Self::UnsafeBinder,
++                Key::Placeholder => Self::Placeholder,
++                Key::Error => Self::Error,
++            }
++        }
++    }
++}
++
++// Isolated index persistence prototype. Unsupported keys fail closed.
++mod persistence_probe {
++    use super::index_key_codec::Key;
++    use super::*;
++    use serde::{Deserialize, Deserializer, Serialize, Serializer};
++
++    impl Serialize for InherentImpls {
++        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
++            let mut entries = Vec::<(Key, Box<[ImplId]>)>::new();
++            for (key, impls) in &self.map {
++                let key = Key::try_from(key).map_err(serde::ser::Error::custom)?;
++                entries.push((key, impls.clone()));
++            }
++            entries.serialize(serializer)
++        }
++    }
++    impl<'de> Deserialize<'de> for InherentImpls {
++        fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
++            let entries = Vec::<(Key, Box<[ImplId]>)>::deserialize(deserializer)?;
++            let mut map = FxHashMap::default();
++            for (id, impls) in entries {
++                let key = SimplifiedType::from(id);
++                if map.insert(key, impls).is_some() {
++                    return Err(serde::de::Error::custom("duplicate inherent index key"));
++                }
++            }
++            Ok(Self { map })
++        }
++    }
++}
++
++// Companion index persistence codec. Unsupported keys fail closed.
++mod trait_persistence_probe {
++    use super::index_key_codec::Key;
++    use super::*;
++    use serde::{Deserialize, Deserializer, Serialize, Serializer};
++    type Bucket = (
++        Vec<(Key, Box<[ImplId]>, Box<[BuiltinDeriveImplId]>)>,
++        Box<[ImplId]>,
++    );
++    impl Serialize for TraitImpls {
++        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
++            let mut traits = Vec::<(TraitId, Bucket)>::new();
++            for (trait_id, data) in &self.map {
++                let mut entries = Vec::new();
++                for (key, (impls, derives)) in &data.non_blanket_impls {
++                    let key = Key::try_from(key).map_err(serde::ser::Error::custom)?;
++                    entries.push((key, impls.clone(), derives.clone()));
++                }
++                traits.push((*trait_id, (entries, data.blanket_impls.clone())));
++            }
++            traits.serialize(serializer)
++        }
++    }
++    impl<'de> Deserialize<'de> for TraitImpls {
++        fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
++            let entries = Vec::<(TraitId, Bucket)>::deserialize(deserializer)?;
++            let mut map = FxHashMap::default();
++            for (trait_id, (entries, blanket_impls)) in entries {
++                let mut non_blanket_impls = FxHashMap::default();
++                for (id, impls, derives) in entries {
++                    if non_blanket_impls
++                        .insert(SimplifiedType::from(id), (impls, derives))
++                        .is_some()
++                    {
++                        return Err(serde::de::Error::custom("duplicate trait index type key"));
++                    }
++                }
++                if map
++                    .insert(
++                        trait_id,
++                        OneTraitImpls {
++                            non_blanket_impls,
++                            blanket_impls,
++                        },
++                    )
++                    .is_some()
++                {
++                    return Err(serde::de::Error::custom("duplicate trait index trait key"));
++                }
++            }
++            Ok(Self { map })
++        }
++    }
++}
++
++// Initialize restored block-def-map query casters and preserve the creator
++// memos for tracked module identities reachable from persisted indexes.
++pub fn initialize_std_impl_index_blocks(db: &dyn HirDatabase, krate: Crate) {
++    let mut modules = Vec::new();
++    for ids in InherentImpls::for_crate(db, krate).map.values() {
++        modules.extend(ids.iter().map(|id| id.loc(db).container));
++    }
++    for bucket in TraitImpls::for_crate(db, krate).map.values() {
++        modules.extend(bucket.blanket_impls.iter().map(|id| id.loc(db).container));
++        for (ids, _) in bucket.non_blanket_impls.values() {
++            modules.extend(ids.iter().map(|id| id.loc(db).container));
++        }
++    }
++    let mut seen = std::collections::HashSet::new();
++    for mut module in modules {
++        loop {
++            if !seen.insert(module) {
++                break;
++            }
++            if let Some(block) = module.block(db) {
++                block_def_map(db, block);
++            }
++            match module.containing_module(db) {
++                Some(parent) => module = parent,
++                None => break,
++            }
++        }
++    }
++}
+diff --git a/crates/hir/src/lib.rs b/crates/hir/src/lib.rs
+index d187763..8639e5d 100644
+--- a/crates/hir/src/lib.rs
++++ b/crates/hir/src/lib.rs
+@@ -7465,3 +7465,50 @@ pub fn struct_tail_raw<'db>(
+     }
+     ty
+ }
++
++/// Initialize creator queries for block modules reachable from cached impls.
++pub fn initialize_std_impl_index_blocks(db: &dyn db::HirDatabase, krate: base_db::Crate) {
++    attach_db(db, || hir_ty::method_resolution::initialize_std_impl_index_blocks(db, krate));
++}
++
++/// Prepare both crate-wide impl indexes for a coherent stdlib snapshot.
++pub fn warm_std_impl_indexes(db: &dyn db::HirDatabase, krate: base_db::Crate) {
++    attach_db(db, || {
++        InherentImpls::for_crate(db, krate);
++        TraitImpls::for_crate(db, krate);
++    });
++}
++
++/// Validate restored impl indexes using the IDs preserved by the same snapshot.
++pub fn std_impl_indexes_equal(left: &dyn db::HirDatabase, right: &dyn db::HirDatabase, krate: base_db::Crate) -> bool {
++    attach_db(left, || {
++        let inherent = InherentImpls::for_crate(left, krate);
++        let traits = TraitImpls::for_crate(left, krate);
++        attach_db_allow_change(right, || {
++            inherent == InherentImpls::for_crate(right, krate)
++                && traits == TraitImpls::for_crate(right, krate)
++        })
++    })
++}
++
++/// Prepare only per-crate and transitive language item results for std snapshots.
++pub fn warm_std_lang_items(db: &dyn db::HirDatabase, krate: base_db::Crate) {
++    attach_db(db, || {
++        hir_def::lang_item::crate_lang_items(db, krate);
++        hir_def::lang_item::lang_items(db, krate);
++    });
++}
++
++/// Compare all language item targets across a same-build snapshot roundtrip.
++pub fn std_lang_items_equal(left: &dyn db::HirDatabase, right: &dyn db::HirDatabase, krate: base_db::Crate) -> bool {
++    attach_db(left, || {
++        let local = hir_def::lang_item::crate_lang_items(left, krate);
++        let transitive = hir_def::lang_item::lang_items(left, krate);
++        attach_db_allow_change(right, || {
++            local == hir_def::lang_item::crate_lang_items(right, krate)
++                && transitive == hir_def::lang_item::lang_items(right, krate)
++        })
++    })
++}
++
++pub use hir_def::lang_item::lang_items as cache_probe_lang_items;
+diff --git a/crates/ide-db/src/semantic_cache.rs b/crates/ide-db/src/semantic_cache.rs
+index d9a8b07..5df0ee7 100644
+--- a/crates/ide-db/src/semantic_cache.rs
++++ b/crates/ide-db/src/semantic_cache.rs
+@@ -139,6 +139,12 @@ impl RootDatabase {
+     }
+ 
+     fn initialize_cache_queries(&self) {
++        // Salsa view casters must be initialized before revision validation
++        // follows a restored impl-index dependency into name resolution.
++        for &krate in base_db::all_crates(self).iter() {
++            hir::crate_def_map(self, krate);
++            hir::initialize_std_impl_index_blocks(self, krate);
++        }
+         #[cfg(feature = "cache-item-trees")]
+         if let Some(&krate) = base_db::all_crates(self).first() {
+             self.file_item_tree(krate.root_file_id(self).into(), krate);
+diff --git a/crates/ide-db/src/semantic_cache_tests.rs b/crates/ide-db/src/semantic_cache_tests.rs
+index 2c7aa5e..5026c21 100644
+--- a/crates/ide-db/src/semantic_cache_tests.rs
++++ b/crates/ide-db/src/semantic_cache_tests.rs
+@@ -221,3 +221,64 @@ pub use core::Core;
+         .count();
+     assert_eq!(count, 0, "dependency ordering must not invalidate cached std name resolution");
+ }
++
++// Appended only to ide-db semantic_cache_tests in isolated correctness builds.
++#[test]
++fn restored_lang_items_reuse_and_invalidate() {
++    use salsa::Database as _;
++    let fixture = r#"
++//- /core/lib.rs crate:core library new_source_root:library
++#![no_core]
++#![feature(lang_items)]
++#[lang = "sized"]
++pub trait Sized {}
++//- /alloc/lib.rs crate:alloc deps:core library new_source_root:library
++#![no_core]
++extern crate core;
++"#;
++    let mut warm = RootDatabase::with_files(fixture);
++    let crates = all_crates(&warm).to_vec();
++    for &krate in &crates {
++        hir::crate_def_map(&warm, krate);
++        hir::warm_std_impl_indexes(&warm, krate);
++        hir::warm_std_lang_items(&warm, krate);
++    }
++    let core = crates[0];
++    let alloc = crates[1];
++    assert!(hir::cache_probe_lang_items(&warm, alloc).Sized.is_some());
++    let bytes = warm.serialize_cache().unwrap();
++    let events = Arc::new(Mutex::new(Vec::new()));
++    let recorded = events.clone();
++    let mut restored = RootDatabase::deserialize_cache_with_events(&bytes, Some(Box::new(move |event| {
++        if let salsa::EventKind::WillExecute { database_key } = event.kind {
++            recorded.lock().unwrap().push(database_key.ingredient_index());
++        }
++    }))).unwrap();
++    restored.synthetic_write(salsa::Durability::MEDIUM);
++    for &krate in &crates {
++        assert!(hir::std_lang_items_equal(&warm, &restored, krate));
++    }
++    let lang_executions = |db: &RootDatabase| -> usize {
++        events.lock().unwrap().iter().filter(|&&index| {
++            let name = (db as &dyn salsa::Database).ingredient_debug_name(index);
++            name == "crate_lang_items" || name == "lang_items"
++        }).count()
++    };
++    assert_eq!(lang_executions(&restored), 0, "restored language-item memo recomputed");
++    let user_fixture = format!("{fixture}//- /main.rs crate:main deps:alloc,core new_source_root:local\n#![no_core]\nextern crate alloc;\nfn main() {{}}\n");
++    test_fixture::ChangeFixture::parse(&user_fixture).change.apply(&mut restored);
++    events.lock().unwrap().clear();
++    hir::warm_std_lang_items(&restored, core);
++    hir::warm_std_lang_items(&restored, alloc);
++    assert_eq!(lang_executions(&restored), 0, "user attachment invalidated std language items");
++    let user = *all_crates(&restored).last().unwrap();
++    restored.set_file_text(user.data(&restored).root_file_id, "#![no_core]\nextern crate alloc;\nfn main() { let _x = 1; }\n");
++    events.lock().unwrap().clear();
++    hir::warm_std_lang_items(&restored, alloc);
++    assert_eq!(lang_executions(&restored), 0, "user edit invalidated std language items");
++    restored.set_file_text(core.data(&restored).root_file_id, "#![no_core]\n#![feature(lang_items)]\npub trait Sized {}\n");
++    events.lock().unwrap().clear();
++    assert!(hir::cache_probe_lang_items(&restored, alloc).Sized.is_none(), "stale transitive lang item after dependency edit");
++    assert!(lang_executions(&restored) > 0, "real std change did not invalidate lang item cache");
++    println!("[lang-item-persistence] roundtrip_equal=true medium_reuse=true user_attach_reuse=true user_edit_reuse=true dependency_invalidation=true bytes={}", bytes.len());
++}
+diff --git a/crates/rust-analyzer/src/main_loop.rs b/crates/rust-analyzer/src/main_loop.rs
+index a9ce6f7..e0365ba 100644
+--- a/crates/rust-analyzer/src/main_loop.rs
++++ b/crates/rust-analyzer/src/main_loop.rs
+@@ -1259,6 +1259,9 @@ impl GlobalState {
+     fn on_request(&mut self, req: Request) {
+         let mut dispatcher = RequestDispatcher { req: Some(req), global_state: self };
+         dispatcher.on_sync_mut::<lsp_types::request::Shutdown>(|s, ()| {
++            if let Some(audit) = s.cache_audit.take() {
++                audit.report_request_executions(s.analysis_host.raw_database());
++            }
+             s.shutdown_requested = true;
+             Ok(())
+         });
+diff --git a/crates/rust-analyzer/src/reload.rs b/crates/rust-analyzer/src/reload.rs
+index c5b65a7..ee10622 100644
+--- a/crates/rust-analyzer/src/reload.rs
++++ b/crates/rust-analyzer/src/reload.rs
+@@ -882,7 +882,7 @@ impl GlobalState {
+                 .iter()
+                 .any(|krate| !krate.data(self.analysis_host.raw_database()).origin.is_lang())
+             {
+-                if let Some(audit) = self.cache_audit.take() {
++                if let Some(audit) = self.cache_audit.clone() {
+                     let report = audit.finish(self.analysis_host.raw_database(), |message| {
+                         self.report_std_cache(message)
+                     });
+diff --git a/crates/rust-analyzer/src/semantic_cache.rs b/crates/rust-analyzer/src/semantic_cache.rs
+index 64865ed..d8ad0a1 100644
+--- a/crates/rust-analyzer/src/semantic_cache.rs
++++ b/crates/rust-analyzer/src/semantic_cache.rs
+@@ -71,8 +71,9 @@ impl PreparedCache {
+     }
+ }
+ 
+-#[derive(Debug)]
++#[derive(Debug, Clone)]
+ pub(crate) struct CacheAudit {
++    dropped: Arc<std::sync::atomic::AtomicUsize>,
+     events: Arc<Mutex<Vec<salsa::Event>>>,
+     finished: Arc<OnceLock<()>>,
+     inputs: Vec<(ide_db::base_db::Crate, [[u8; 32]; 5])>,
+@@ -80,21 +81,44 @@ pub(crate) struct CacheAudit {
+ 
+ impl CacheAudit {
+     fn new() -> Self {
+-        Self { events: Arc::default(), finished: Arc::default(), inputs: vec![] }
++        Self { dropped: Arc::default(), events: Arc::default(), finished: Arc::default(), inputs: vec![] }
+     }
+ 
+     fn event_callback(&self) -> Box<dyn Fn(salsa::Event) + Send + Sync> {
++        let dropped = Arc::clone(&self.dropped);
+         let events = Arc::clone(&self.events);
+         let finished = Arc::clone(&self.finished);
+         Box::new(move |event| {
+             if finished.get().is_none()
+                 && matches!(event.kind, salsa::EventKind::WillExecute { .. })
+             {
+-                events.lock().unwrap().push(event);
++                let mut events = events.lock().unwrap();
++                if events.len() < 1_000_000 { events.push(event); }
++                else { dropped.fetch_add(1, std::sync::atomic::Ordering::Relaxed); }
++
+             }
+         })
+     }
+ 
++    pub(crate) fn report_request_executions(&self, db: &RootDatabase) {
++        let _ = self.finished.set(());
++        let events = std::mem::take(&mut *self.events.lock().unwrap());
++        let mut counts = std::collections::BTreeMap::<String, usize>::new();
++        for event in events {
++            if let salsa::EventKind::WillExecute { database_key } = event.kind {
++                let name = (db as &dyn salsa::Database)
++                    .ingredient_debug_name(database_key.ingredient_index()).into_owned();
++                *counts.entry(name).or_default() += 1;
++            }
++        }
++        eprintln!("[restored-request-audit] {}", serde_json::json!({
++            "scope": "post-graph WillExecute counts, not CPU or request-exclusive costs",
++            "counts": counts,
++            "dropped": self.dropped.load(std::sync::atomic::Ordering::Relaxed),
++            "releaseAcceptance": false
++        }));
++    }
++
+     pub(crate) fn finish(self, db: &RootDatabase, progress: impl Fn(String)) -> String {
+         use salsa::plumbing::AsId;
+         let start = Instant::now();
+@@ -115,7 +139,9 @@ impl CacheAudit {
+                 crate_start.elapsed().as_millis()
+             ));
+         }
+-        let _ = self.finished.set(());
++        // Diagnostic build only: continue recording after graph activation.
++        // finish consumes a clone; the original remains in GlobalState.
++
+         let events = std::mem::take(&mut *self.events.lock().unwrap());
+         let executed: Vec<_> = events
+             .iter()
+@@ -298,6 +324,8 @@ pub(crate) fn generate(project: &Path, output: &Path, benchmark: bool) -> anyhow
+             "generate from a rust-project.json with sysroot and an empty crates array"
+         );
+         hir::crate_def_map(&db, krate);
++        hir::warm_std_impl_indexes(&db, krate);
++        hir::warm_std_lang_items(&db, krate);
+     }
+     let mut files = Vec::new();
+     for (id, path) in vfs.iter_all_paths() {
+@@ -338,6 +366,8 @@ pub(crate) fn generate(project: &Path, output: &Path, benchmark: bool) -> anyhow
+             hir::crate_def_map(&db, krate) == hir::crate_def_map(&restored, krate),
+             "restored sysroot name resolution differs"
+         );
++        ensure!(hir::std_impl_indexes_equal(&db, &restored, krate), "restored sysroot impl index differs");
++        ensure!(hir::std_lang_items_equal(&db, &restored, krate), "restored sysroot lang items differ");
+     }
+     drop(restored);
+     let envelope = CacheEnvelope {

@@ -1,0 +1,9 @@
+# Real request rejects language-item cache: associated ID creator missing
+
+2026-12-12 06:04JST round61. CI48822424198 FAIL at actualrequests, after5semanticcachetestsPASS + fullsysrootgeneration/roundtripPASS. Alljobscollected:watchbash-72dc881e3dc24cc7exit1/downloadbash-95abe97e380f48d1exit0. Noactivejobs. Cleanlang-itempatchbyteidenticaltofirstcompileattempt(independent-failure-identity.json).
+
+Rawstderrrequests/server.stderr.log: firstinlayHintpanics TypeAliasId(Id(7d2a))notinternedinlatestrevisiondurability; next_solver trait_ref_and_own_args_for_alias. SmalltestonlySizedTraitId didnotexerciseassociatedIDlookup. RoundtripcomparedIDs notvalidlocations. Strongrealrequestgate correctlyrejects; NO browserbuild/promotion/countspeedupclaim.
+
+Sourceinspectionhir-def/nameres/assoc.rs: TraitItems::query_with_diagnostics (48) and ImplItems::of (115) NOTpersisted, createassociatedIDs viaAssocItemCollector. Likelycreatorboundary forcachedDerefTarget TypeAliasId, notyetprovenexactIDorigin. PersistingLangItems alone bypassescreatorvalidation; serdewirepassinsufficient. Needtargetedcreatorpersist or safe rehydration; NEVERdisableSalsaassertion. DefDiagnostics lacksserdewrapperalthoughDefDiagnostic alreadyderives; addingcreatorpersistence requires correctcodec(empty/nonempty ThinArc) and MacroCallId/AstIdcreationvalidation. EnumVariants/function/const IDsalsorelevant; donotstopatfirstpanicwithoutfullrequestgate.
+
+AddedstrongerfixtureDeref/#[lang=deref_target]associatedtype + diagnosticfacadecache_probe_lang_target_location actuallookupafterMEDIUMrevisionanduseredit. Workflowloadsfacadefile. YAML/bash/diffPASS, testnotcompiled/runyet. No redispatch justto repeatknownfailure/fullbuild; nextimplementboundedcreatorproposal thenrunnegativecontrolandfixedprobeinoneCI ifpossible. Currentprototypeproductionpatchunchangedandunsafe/unaccepted. Goal30sunmet;currentpriorarchiveCargo47%initialgain/18%unchangedregression unchanged.

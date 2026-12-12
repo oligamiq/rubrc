@@ -14,12 +14,22 @@ def patch(root):
             raise ValueError(f'nonunique patch anchor {path}: {old[:80]}')
         texts[path] = texts[path].replace(old, new)
     lang = paths[0]
-    replace(lang, '#[salsa_macros::tracked(returns(as_deref))]\npub fn crate_lang_items',
-            '#[salsa_macros::tracked(returns(as_deref), persist)]\npub fn crate_lang_items')
-    replace(lang, '#[salsa_macros::tracked(returns(ref))]\npub fn lang_items',
-            '#[salsa_macros::tracked(returns(ref), persist)]\npub fn lang_items')
-    replace(lang, '#[derive(Debug, Default, Clone, PartialEq, Eq, Hash)]\n        pub struct $LangItems',
-            '#[derive(Debug, Default, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]\n        pub struct $LangItems')
+    # Keep both result queries revision-local. Only persist the expensive scan's
+    # selected definition-map parents. No nested target IDs cross the boundary.
+    start = texts[lang].index('    for (_, module_data) in crate_def_map.modules() {')
+    end = texts[lang].index('    if matches!(krate.data(db).origin', start)
+    replace(lang, texts[lang][start:end], '''    for &owner in lang_item_owners(db, krate) {
+        owner.visit(db, |attr, target| {
+            if let Some(name) = AttrFlags::lang_item(db, attr) {
+                lang_items.assign_lang_item(name, target);
+            }
+        });
+    }
+
+''')
+    start = texts[lang].index('impl LangItems {\n    fn collect_lang_item<T>')
+    end = texts[lang].index('fn resolve_core_trait(', start)
+    replace(lang, texts[lang][start:end], Path(__file__).with_name('lang_item_owner_index.rs').read_text() + '\n')
     facade = paths[1]
     if 'pub fn warm_std_lang_items' in texts[facade]:
         raise ValueError('lang-item facade already patched')

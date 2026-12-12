@@ -110,7 +110,7 @@ def run(binary, cache, workspace, output):
                 'uri': uri, 'languageId': 'rust', 'version': 1, 'text': source}}})
             hints = request('textDocument/inlayHint', {'textDocument': {'uri': uri}, 'range': {
                 'start': {'line': 0, 'character': 0}, 'end': {'line': len(source.splitlines()), 'character': 0}}})
-            if not isinstance(hints, list): raise RuntimeError('missing inlay response')
+            if not isinstance(hints, list) or not hints: raise RuntimeError('missing inlay response')
             completion_source = 'fn main() { let _ = std::vec::V; }\n'
             send({'method': 'textDocument/didChange', 'params': {'textDocument': {'uri': uri, 'version': 2},
                   'contentChanges': [{'text': completion_source}]}})
@@ -129,8 +129,10 @@ def run(binary, cache, workspace, output):
             process.wait(timeout=max(1, deadline - time.monotonic()))
             if process.returncode != 0: raise RuntimeError(f'analyzer exit {process.returncode}')
             prefix = '[restored-request-audit] '
-            reports = [json.loads(line.split(prefix, 1)[1]) for line in
-                       (output / 'server.stderr.log').read_text().splitlines() if prefix in line]
+            server_log = (output / 'server.stderr.log').read_text()
+            if 'panicked at' in server_log:
+                raise RuntimeError('analyzer worker panic during restored requests')
+            reports = [json.loads(line.split(prefix, 1)[1]) for line in server_log.splitlines() if prefix in line]
             if len(reports) != 1 or reports[0].get('dropped') != 0 or not reports[0].get('counts'):
                 raise RuntimeError('missing, empty, or truncated restored execution audit')
             result = {'requestExecutionAudit': reports[0], 'passed': True, 'releaseAcceptance': False, 'scope': 'native restored-cache requests; not browser timing',

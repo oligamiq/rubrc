@@ -70,7 +70,7 @@ jobs:
           from pathlib import Path
           root=Path('../rust-analyzer')
           facade=root/'crates/hir/src/lib.rs'
-          facade.write_text(facade.read_text()+'\npub use hir_def::lang_item::lang_items as cache_probe_lang_items;\n')
+          facade.write_text(facade.read_text()+'\n'+Path('scripts/ci/lang_item_location_test_facade.rs').read_text())
           tests=root/'crates/ide-db/src/semantic_cache_tests.rs'
           tests.write_text(tests.read_text()+'\n'+Path('scripts/ci/lang_item_persistence_probe.rs').read_text())
           PY
