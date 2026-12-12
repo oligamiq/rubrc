@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — seed independently verified, lower building
+## Current result — owner candidate met the 30 s startup bound; public Cargo comparison complete
+
+2026-12-13 JST. [Final report and reproduction](<LANG-OWNER-FINAL.md>), [independent result](<lang-owner-result.json>). Producer 48978968051 at 789bbe6d, attempt 1; comparison 49019733774 at e96a6d36, attempt 1. Same unmodified archive 4a54eb9b…2856b. Full startup cold/reload 23.816/26.265 s and 20.299/21.846 s with fresh publication evidence in the replay. Public → candidate Cargo medians 4.482→2.557 s initial (−42.95%), 0.942→1.281 s unchanged (+35.90%, slower). Four-run compile pattern true/false/true/false. No deployment. Do not apply these results to other archives. [Old-core diagnostics](<BRIDGE-ROUND67.md>) did not enter this build.
+
+## Earlier handoff — seed independently verified, lower building
 
 Round 65: [Wire trials and seed verification](<SYSROOT-WIRE-ROUND65.md>), d9f6bc21. Old-core bundle trial timed out on enabled reload, separate compiled control failed on reload during VFS compilation before wire use. No comparison or acceptance. No local jobs. [Owner producer 48978968051](https://github.com/oligamiq/rubrc/actions/runs/48978968051) unchanged at 789bbe6d; retrieve next phases and verify prefix. Preserve producer branch. Use separate comparison ref containing e96a6d36 for the original owner candidate. Keep experimental wire off.
 

@@ -1,0 +1,35 @@
+{
+  "phase": "component",
+  "status": 1,
+  "checkpoint": {
+    "schemaVersion": 1,
+    "phase": "component",
+    "misses": 1,
+    "budget": 1,
+    "nextKey": "2d688a1df0b24a570652700d5fcbe7573dcb21617dcb1a13bab7d8dbfbf5bd3a",
+    "nextIdentity": {
+      "schemaVersion": 1,
+      "inputSha256": "01a77bb02c3f3a4f0adf741c05e399aa655c514534bf8c7b33f329a25b734650",
+      "programSha256": "bad4b6524b2c8e4b27b9aa69bde1a4b9a05ec8887c77ef0d34300f5825acd97c",
+      "args": [
+        "--no-inline=__wvl_reactor_initialize",
+        "-O3",
+        "--enable-threads",
+        "--enable-bulk-memory",
+        "--enable-reference-types",
+        "--enable-simd",
+        "--enable-exception-handling",
+        "--enable-multivalue",
+        "--enable-multimemory",
+        "$INPUT",
+        "--output",
+        "$OUTPUT"
+      ],
+      "sourceSha": "789bbe6de5f0535e75837e6caba468c051d3e324",
+      "mode": "batching-on",
+      "profile": "strong-compatible-v1",
+      "binaryenCores": "1",
+      "stage": "wvl"
+    }
+  }
+}

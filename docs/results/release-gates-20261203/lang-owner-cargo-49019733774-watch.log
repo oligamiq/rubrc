@@ -1,0 +1,294 @@
+Refreshing run status every 40 seconds. Press Ctrl+C to quit.
+
+* perf/lang-owner-cargo-20261213 Stdlib cache validation · 49019733774
+Triggered via workflow_dispatch about 1 minute ago
+
+JOBS
+* final-candidate-cargo / measure (ID 150778224132)
+  ✓ Set up job
+  ✓ Checkout exact comparison harness
+  ✓ Run actions/setup-node@v4
+  ✓ Run oven-sh/setup-bun@v2
+  ✓ Bind requested preview to successful producer build
+  ✓ Run actions/download-artifact@v4
+  ✓ Run actions/download-artifact@v4
+  ✓ Run actions/download-artifact@v4
+  ✓ Require exact component to finish continuation before comparison
+  ✓ Require native-verified index patch on new candidate producer
+  ✓ Require language-owner identity across final producer phases
+  ✓ Verify candidate archive and exact public snapshot
+  ✓ Run actions/download-artifact@v4
+  ✓ Bind actual startup witnesses to the Cargo candidate archive
+  * Compare public and candidate serially with identical preparation
+  * Verify candidate initial unchanged edit and edited unchanged sequence
+  * Cross-check public resources, serial timing, workload and UI barriers
+  * Recheck actual owner startup and new diagnostic publication after Cargo
+  * Run actions/upload-artifact@v4
+  * Post Run oven-sh/setup-bun@v2
+  * Post Run actions/setup-node@v4
+- original-global-batching in 0s (ID 150778224881)
+- cargo-lifecycle-build (ID 150778225099)
+- native-startup-query-profile (ID 150778225354)
+- optimized-semantic-profile (ID 150778225452)
+- index-protocol-trace-diagnostic (ID 150778225455)
+- lang-item-cache-probe (ID 150778225461)
+- mobile-replay (ID 150778225556)
+- checks (ID 150778225583)
+- lowering-replay-diagnostic (ID 150778225626)
+- wasm-browser (ID 150778226191)
+- memory-lock-comparison (ID 150778256025)
+- inherent-persistence-probe (ID 150778257927)
+- startup-checkpoint-build (ID 150778262801)
+- coherent-batching-pair (ID 150778263540)
+- frontend-init-comparison (ID 150778265055)
+- impl-index-startup-candidate (ID 150778265458)
+- graph-poll-diagnostic (ID 150778267857)
+- cache-startup-diagnostic (ID 150778267951)
+- wvl-determinism-gate (ID 150778267963)
+- release-startup-candidate (ID 150778269190)
+- cargo-stall-diagnostic (ID 150778271250)
+- provider-gate-diagnostic (ID 150778271732)
+- host-boundary-diagnostic (ID 150778272098)
+- block-relocation-gate (ID 150778274020)
+- lang-owner-startup-candidate (ID 150778275848)
+- native-restored-request-audit (ID 150778276380)
+- impl-index-sysroot-probe (ID 150778277883)
+- impl-index-cache-probe (ID 150778277911)
+- deferred-document-comparison (ID 150778278638)
+- block-entry-batching (ID 150778280332)
+- protocol-trace-diagnostic (ID 150778280602)
+Refreshing run status every 40 seconds. Press Ctrl+C to quit.
+
+* perf/lang-owner-cargo-20261213 Stdlib cache validation · 49019733774
+Triggered via workflow_dispatch about 1 minute ago
+
+JOBS
+* final-candidate-cargo / measure (ID 150778224132)
+  ✓ Set up job
+  ✓ Checkout exact comparison harness
+  ✓ Run actions/setup-node@v4
+  ✓ Run oven-sh/setup-bun@v2
+  ✓ Bind requested preview to successful producer build
+  ✓ Run actions/download-artifact@v4
+  ✓ Run actions/download-artifact@v4
+  ✓ Run actions/download-artifact@v4
+  ✓ Require exact component to finish continuation before comparison
+  ✓ Require native-verified index patch on new candidate producer
+  ✓ Require language-owner identity across final producer phases
+  ✓ Verify candidate archive and exact public snapshot
+  ✓ Run actions/download-artifact@v4
+  ✓ Bind actual startup witnesses to the Cargo candidate archive
+  * Compare public and candidate serially with identical preparation
+  * Verify candidate initial unchanged edit and edited unchanged sequence
+  * Cross-check public resources, serial timing, workload and UI barriers
+  * Recheck actual owner startup and new diagnostic publication after Cargo
+  * Run actions/upload-artifact@v4
+  * Post Run oven-sh/setup-bun@v2
+  * Post Run actions/setup-node@v4
+- original-global-batching in 0s (ID 150778224881)
+- cargo-lifecycle-build (ID 150778225099)
+- native-startup-query-profile (ID 150778225354)
+- optimized-semantic-profile (ID 150778225452)
+- index-protocol-trace-diagnostic (ID 150778225455)
+- lang-item-cache-probe (ID 150778225461)
+- mobile-replay (ID 150778225556)
+- checks (ID 150778225583)
+- lowering-replay-diagnostic (ID 150778225626)
+- wasm-browser (ID 150778226191)
+- memory-lock-comparison (ID 150778256025)
+- inherent-persistence-probe (ID 150778257927)
+- startup-checkpoint-build (ID 150778262801)
+- coherent-batching-pair (ID 150778263540)
+- frontend-init-comparison (ID 150778265055)
+- impl-index-startup-candidate (ID 150778265458)
+- graph-poll-diagnostic (ID 150778267857)
+- cache-startup-diagnostic (ID 150778267951)
+- wvl-determinism-gate (ID 150778267963)
+- release-startup-candidate (ID 150778269190)
+- cargo-stall-diagnostic (ID 150778271250)
+- provider-gate-diagnostic (ID 150778271732)
+- host-boundary-diagnostic (ID 150778272098)
+- block-relocation-gate (ID 150778274020)
+- lang-owner-startup-candidate (ID 150778275848)
+- native-restored-request-audit (ID 150778276380)
+- impl-index-sysroot-probe (ID 150778277883)
+- impl-index-cache-probe (ID 150778277911)
+- deferred-document-comparison (ID 150778278638)
+- block-entry-batching (ID 150778280332)
+- protocol-trace-diagnostic (ID 150778280602)
+Refreshing run status every 40 seconds. Press Ctrl+C to quit.
+
+* perf/lang-owner-cargo-20261213 Stdlib cache validation · 49019733774
+Triggered via workflow_dispatch about 2 minutes ago
+
+JOBS
+* final-candidate-cargo / measure (ID 150778224132)
+  ✓ Set up job
+  ✓ Checkout exact comparison harness
+  ✓ Run actions/setup-node@v4
+  ✓ Run oven-sh/setup-bun@v2
+  ✓ Bind requested preview to successful producer build
+  ✓ Run actions/download-artifact@v4
+  ✓ Run actions/download-artifact@v4
+  ✓ Run actions/download-artifact@v4
+  ✓ Require exact component to finish continuation before comparison
+  ✓ Require native-verified index patch on new candidate producer
+  ✓ Require language-owner identity across final producer phases
+  ✓ Verify candidate archive and exact public snapshot
+  ✓ Run actions/download-artifact@v4
+  ✓ Bind actual startup witnesses to the Cargo candidate archive
+  ✓ Compare public and candidate serially with identical preparation
+  * Verify candidate initial unchanged edit and edited unchanged sequence
+  * Cross-check public resources, serial timing, workload and UI barriers
+  * Recheck actual owner startup and new diagnostic publication after Cargo
+  * Run actions/upload-artifact@v4
+  * Post Run oven-sh/setup-bun@v2
+  * Post Run actions/setup-node@v4
+- original-global-batching in 0s (ID 150778224881)
+- cargo-lifecycle-build (ID 150778225099)
+- native-startup-query-profile (ID 150778225354)
+- optimized-semantic-profile (ID 150778225452)
+- index-protocol-trace-diagnostic (ID 150778225455)
+- lang-item-cache-probe (ID 150778225461)
+- mobile-replay (ID 150778225556)
+- checks (ID 150778225583)
+- lowering-replay-diagnostic (ID 150778225626)
+- wasm-browser (ID 150778226191)
+- memory-lock-comparison (ID 150778256025)
+- inherent-persistence-probe (ID 150778257927)
+- startup-checkpoint-build (ID 150778262801)
+- coherent-batching-pair (ID 150778263540)
+- frontend-init-comparison (ID 150778265055)
+- impl-index-startup-candidate (ID 150778265458)
+- graph-poll-diagnostic (ID 150778267857)
+- cache-startup-diagnostic (ID 150778267951)
+- wvl-determinism-gate (ID 150778267963)
+- release-startup-candidate (ID 150778269190)
+- cargo-stall-diagnostic (ID 150778271250)
+- provider-gate-diagnostic (ID 150778271732)
+- host-boundary-diagnostic (ID 150778272098)
+- block-relocation-gate (ID 150778274020)
+- lang-owner-startup-candidate (ID 150778275848)
+- native-restored-request-audit (ID 150778276380)
+- impl-index-sysroot-probe (ID 150778277883)
+- impl-index-cache-probe (ID 150778277911)
+- deferred-document-comparison (ID 150778278638)
+- block-entry-batching (ID 150778280332)
+- protocol-trace-diagnostic (ID 150778280602)
+Refreshing run status every 40 seconds. Press Ctrl+C to quit.
+
+* perf/lang-owner-cargo-20261213 Stdlib cache validation · 49019733774
+Triggered via workflow_dispatch about 3 minutes ago
+
+JOBS
+* final-candidate-cargo / measure (ID 150778224132)
+  ✓ Set up job
+  ✓ Checkout exact comparison harness
+  ✓ Run actions/setup-node@v4
+  ✓ Run oven-sh/setup-bun@v2
+  ✓ Bind requested preview to successful producer build
+  ✓ Run actions/download-artifact@v4
+  ✓ Run actions/download-artifact@v4
+  ✓ Run actions/download-artifact@v4
+  ✓ Require exact component to finish continuation before comparison
+  ✓ Require native-verified index patch on new candidate producer
+  ✓ Require language-owner identity across final producer phases
+  ✓ Verify candidate archive and exact public snapshot
+  ✓ Run actions/download-artifact@v4
+  ✓ Bind actual startup witnesses to the Cargo candidate archive
+  ✓ Compare public and candidate serially with identical preparation
+  ✓ Verify candidate initial unchanged edit and edited unchanged sequence
+  ✓ Cross-check public resources, serial timing, workload and UI barriers
+  * Recheck actual owner startup and new diagnostic publication after Cargo
+  * Run actions/upload-artifact@v4
+  * Post Run oven-sh/setup-bun@v2
+  * Post Run actions/setup-node@v4
+- original-global-batching in 0s (ID 150778224881)
+- cargo-lifecycle-build (ID 150778225099)
+- native-startup-query-profile (ID 150778225354)
+- optimized-semantic-profile (ID 150778225452)
+- index-protocol-trace-diagnostic (ID 150778225455)
+- lang-item-cache-probe (ID 150778225461)
+- mobile-replay (ID 150778225556)
+- checks (ID 150778225583)
+- lowering-replay-diagnostic (ID 150778225626)
+- wasm-browser (ID 150778226191)
+- memory-lock-comparison (ID 150778256025)
+- inherent-persistence-probe (ID 150778257927)
+- startup-checkpoint-build (ID 150778262801)
+- coherent-batching-pair (ID 150778263540)
+- frontend-init-comparison (ID 150778265055)
+- impl-index-startup-candidate (ID 150778265458)
+- graph-poll-diagnostic (ID 150778267857)
+- cache-startup-diagnostic (ID 150778267951)
+- wvl-determinism-gate (ID 150778267963)
+- release-startup-candidate (ID 150778269190)
+- cargo-stall-diagnostic (ID 150778271250)
+- provider-gate-diagnostic (ID 150778271732)
+- host-boundary-diagnostic (ID 150778272098)
+- block-relocation-gate (ID 150778274020)
+- lang-owner-startup-candidate (ID 150778275848)
+- native-restored-request-audit (ID 150778276380)
+- impl-index-sysroot-probe (ID 150778277883)
+- impl-index-cache-probe (ID 150778277911)
+- deferred-document-comparison (ID 150778278638)
+- block-entry-batching (ID 150778280332)
+- protocol-trace-diagnostic (ID 150778280602)
+✓ perf/lang-owner-cargo-20261213 Stdlib cache validation · 49019733774
+Triggered via workflow_dispatch about 3 minutes ago
+
+JOBS
+✓ final-candidate-cargo / measure in 3m33s (ID 150778224132)
+  ✓ Set up job
+  ✓ Checkout exact comparison harness
+  ✓ Run actions/setup-node@v4
+  ✓ Run oven-sh/setup-bun@v2
+  ✓ Bind requested preview to successful producer build
+  ✓ Run actions/download-artifact@v4
+  ✓ Run actions/download-artifact@v4
+  ✓ Run actions/download-artifact@v4
+  ✓ Require exact component to finish continuation before comparison
+  ✓ Require native-verified index patch on new candidate producer
+  ✓ Require language-owner identity across final producer phases
+  ✓ Verify candidate archive and exact public snapshot
+  ✓ Run actions/download-artifact@v4
+  ✓ Bind actual startup witnesses to the Cargo candidate archive
+  ✓ Compare public and candidate serially with identical preparation
+  ✓ Verify candidate initial unchanged edit and edited unchanged sequence
+  ✓ Cross-check public resources, serial timing, workload and UI barriers
+  ✓ Recheck actual owner startup and new diagnostic publication after Cargo
+  ✓ Run actions/upload-artifact@v4
+  ✓ Post Run oven-sh/setup-bun@v2
+  ✓ Post Run actions/setup-node@v4
+  ✓ Complete job
+- original-global-batching in 0s (ID 150778224881)
+- cargo-lifecycle-build (ID 150778225099)
+- native-startup-query-profile (ID 150778225354)
+- optimized-semantic-profile (ID 150778225452)
+- index-protocol-trace-diagnostic (ID 150778225455)
+- lang-item-cache-probe (ID 150778225461)
+- mobile-replay (ID 150778225556)
+- checks (ID 150778225583)
+- lowering-replay-diagnostic (ID 150778225626)
+- wasm-browser (ID 150778226191)
+- memory-lock-comparison (ID 150778256025)
+- inherent-persistence-probe (ID 150778257927)
+- startup-checkpoint-build (ID 150778262801)
+- coherent-batching-pair (ID 150778263540)
+- frontend-init-comparison (ID 150778265055)
+- impl-index-startup-candidate (ID 150778265458)
+- graph-poll-diagnostic (ID 150778267857)
+- cache-startup-diagnostic (ID 150778267951)
+- wvl-determinism-gate (ID 150778267963)
+- release-startup-candidate (ID 150778269190)
+- cargo-stall-diagnostic (ID 150778271250)
+- provider-gate-diagnostic (ID 150778271732)
+- host-boundary-diagnostic (ID 150778272098)
+- block-relocation-gate (ID 150778274020)
+- lang-owner-startup-candidate (ID 150778275848)
+- native-restored-request-audit (ID 150778276380)
+- impl-index-sysroot-probe (ID 150778277883)
+- impl-index-cache-probe (ID 150778277911)
+- deferred-document-comparison (ID 150778278638)
+- block-entry-batching (ID 150778280332)
+- protocol-trace-diagnostic (ID 150778280602)

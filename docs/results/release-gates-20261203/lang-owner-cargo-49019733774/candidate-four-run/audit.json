@@ -1,0 +1,37 @@
+{
+  "status": "pass",
+  "auditedScope": "full",
+  "fullSequenceAccepted": true,
+  "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+  "excludedRuns": [],
+  "rows": [
+    {
+      "kind": "initial",
+      "elapsedMs": 3331.542623999998,
+      "witnessMs": 3281.3800000000047,
+      "compiling": true,
+      "sourceSha256": "ec9e6874251833c4c81d05f103130d1f922d8620bf44262d7d2ebaadc4b123f1"
+    },
+    {
+      "kind": "unchanged",
+      "elapsedMs": 977.3269220000002,
+      "witnessMs": 956.9100000000035,
+      "compiling": false,
+      "sourceSha256": "ec9e6874251833c4c81d05f103130d1f922d8620bf44262d7d2ebaadc4b123f1"
+    },
+    {
+      "kind": "edited",
+      "elapsedMs": 798.9870579999988,
+      "witnessMs": 782.3299999999872,
+      "compiling": true,
+      "sourceSha256": "fcf4512e6ca9b66ccafd715a382b4686541b5ec6598e007ad3229720cf1aef1a"
+    },
+    {
+      "kind": "edited-unchanged",
+      "elapsedMs": 199.10663100000238,
+      "witnessMs": 181.93499999999767,
+      "compiling": false,
+      "sourceSha256": "fcf4512e6ca9b66ccafd715a382b4686541b5ec6598e007ad3229720cf1aef1a"
+    }
+  ]
+}

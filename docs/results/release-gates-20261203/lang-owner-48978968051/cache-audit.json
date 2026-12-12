@@ -1,0 +1,28 @@
+{
+  "manifest": {
+    "version": 1,
+    "hash": "dc4c2b35c8ee7aa58403cc683e77513d3afa1a51afa457c95e91e53ebf5fee31",
+    "size": 35300020,
+    "parts": [
+      {
+        "file": "std-dc4c2b35c8ee7aa58403cc683e77513d3afa1a51afa457c95e91e53ebf5fee31.salsa.part-000",
+        "size": 25165824
+      },
+      {
+        "file": "std-dc4c2b35c8ee7aa58403cc683e77513d3afa1a51afa457c95e91e53ebf5fee31.salsa.part-001",
+        "size": 10134196
+      }
+    ]
+  },
+  "bytes": 35300020,
+  "logs": [
+    "[stdlib-cache] loaded: format=MessagePack bytes=35100850 validation_ms=142 decode_ms=1777 audit_enabled=false image_validation=true",
+    "[stdlib-cache] merge_prepared: moved_source_root_files=0",
+    "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=8",
+    "[stdlib-cache] loaded: format=MessagePack bytes=35100850 validation_ms=143 decode_ms=1776 audit_enabled=false image_validation=true",
+    "[stdlib-cache] merge_prepared: moved_source_root_files=0",
+    "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=8"
+  ],
+  "browser": "Chrome/150.0.7871.24",
+  "scope": "Archive cache hash matches Wasm generator preparation log. Browser reports MessagePack payload size separately."
+}
