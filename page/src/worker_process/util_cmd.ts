@@ -9,7 +9,7 @@ import { custom_instantiate } from "./vfs_bindings/inst";
 import { set_fake_worker } from "./vfs_bindings/common";
 import { prebindWasiMemory } from "./prebind_wasi_memory.ts";
 import { VFS_INITIAL_MEMORY_PAGES } from "./vfs_bindings/memory_limits.ts";
-import { get_brotli_decompress_stream } from "../../../lib/src/brotli_stream";
+import { createBoundedCoreDecoder, get_brotli_decompress_stream } from "../../../lib/src/brotli_stream";
 import { createParallelPartStream } from "./parallel_part_download.ts";
 import {
   createAdditionalSysrootStatusEndpoint,
@@ -134,6 +134,7 @@ async function prepareUtilityAnimal(
   const vfs_wasm_path = new URL("./vfs_bindings/vfs.core.wasm", import.meta.url)
     .href;
   let vfs_wasm: WebAssembly.Module | null = null;
+  let disposeCoreDecoder: (() => void) | undefined;
 
   try {
     if (import.meta.env.PROD) {
@@ -223,7 +224,11 @@ async function prepareUtilityAnimal(
         });
       } else {
         const total = manifest.compressedSize;
-        const decompressStream = await get_brotli_decompress_stream();
+        const bounded = import.meta.env?.VITE_RUBRC_BOUNDED_CORE_BROTLI === "1"
+          ? await createBoundedCoreDecoder()
+          : undefined;
+        disposeCoreDecoder = bounded?.dispose;
+        const decompressStream = bounded?.stream ?? await get_brotli_decompress_stream();
 
         let loaded = 0;
         let reportedLoaded = 0;
@@ -428,6 +433,8 @@ async function prepareUtilityAnimal(
       ),
     });
     throw err;
+  } finally {
+    disposeCoreDecoder?.();
   }
 
   if (!vfs_wasm) throw new Error("VFS module was not loaded");
