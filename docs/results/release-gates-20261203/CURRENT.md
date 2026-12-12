@@ -1,6 +1,10 @@
 # Current release-gates investigation
 
-## Current handoff — private owner-index Wasm producer running
+## Current handoff — seed building, fresh startup and Cargo checks rehearsed
+
+Round 64: [Owner producer 48978968051](https://github.com/oligamiq/rubrc/actions/runs/48978968051) still building seed, 789bbe6d. [Fresh witness rehearsal and commands](<LANG-OWNER-FRESH-ROUND64.md>) on OLD archive only. No local jobs. Preserve this producer ref; use a separate comparison ref containing the refreshed harness after build/identity checks.
+
+## Earlier handoff — private owner-index Wasm producer running
 
 Round 63: [Native gate PASS and experiment record](<LANG-OWNER-NATIVE-RESULT-ROUND63.md>). [Producer 48978968051](https://github.com/oligamiq/rubrc/actions/runs/48978968051) source 789bbe6d, identity succeeded, seed installing pinned tools. No local jobs. Check hosted phases, save artifacts, measure both strict visits and compare exact final archive against public. Browser goal pending.
 

@@ -1,0 +1,18 @@
+✔ keep original and repeat separate, enforce inclusive 30s on both visits (8.152352ms)
+✔ reject stale or unrelated publication, wrong archive, overlays and incomplete evidence (10.635372ms)
+✔ bind same archive while keeping startup outcome separate (2.051518ms)
+✔ reject mixed artifacts and invalid witnesses (1.962019ms)
+✔ only actual interactions below bound pass, release stays false (2.100287ms)
+✔ instrumented traces never qualify as uninstrumented acceptance (2.200199ms)
+✔ reject visible or unrecorded startup overlay (1.418949ms)
+✔ ready flag under30s does not excuse late diagnostic interaction (0.465563ms)
+✔ reject incomplete, fake or inconsistent functional evidence (12.889413ms)
+✔ retain successful diagnostic witness when markers clear before evaluate (5.848718ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 168.639254

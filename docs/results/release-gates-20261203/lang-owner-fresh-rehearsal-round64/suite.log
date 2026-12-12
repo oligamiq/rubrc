@@ -1,0 +1,30 @@
+✔ reproduce serial ABBA and four-run audit from recorded raw witnesses (223.769988ms)
+✔ reject wrong root, overlap, spoofed workload, missing barriers, or mixed artifacts (35.041514ms)
+✔ accept exact successful old and explicit index candidates (5.916337ms)
+✔ owner candidate requires both the existing index and owner gates (1.317289ms)
+✔ reject stale successful attempt or cross-run job (2.310501ms)
+✔ reject wrong run repo ambiguous unknown or failed producer (0.697053ms)
+✔ keep original and repeat separate, enforce inclusive 30s on both visits (6.669551ms)
+✔ reject stale or unrelated publication, wrong archive, overlays and incomplete evidence (5.440049ms)
+✔ prefix audit cannot turn failed edits into full acceptance (96.692792ms)
+✔ accept complete four-run UI evidence (0.438261ms)
+✔ reject invalid elapsed clocks and reordered snapshots (1.92595ms)
+✔ reject stale marker, wrong prompt, altered source, extra compilation and missing run (2.02736ms)
+✔ bind same archive while keeping startup outcome separate (2.564963ms)
+✔ reject mixed artifacts and invalid witnesses (2.822113ms)
+✔ only actual interactions below bound pass, release stays false (2.132009ms)
+✔ instrumented traces never qualify as uninstrumented acceptance (1.83794ms)
+✔ reject visible or unrecorded startup overlay (0.821151ms)
+✔ ready flag under30s does not excuse late diagnostic interaction (0.190581ms)
+✔ reject incomplete, fake or inconsistent functional evidence (19.245504ms)
+✔ ABBA descriptive medians never imply release acceptance (1.785641ms)
+✔ reject missing visits, altered arm order and invalid observations (9.936943ms)
+✔ retain successful diagnostic witness when markers clear before evaluate (14.202009ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 489.954915

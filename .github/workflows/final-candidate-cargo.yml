@@ -135,6 +135,22 @@ jobs:
           set -euo pipefail
           node scripts/ci/measure_public_ui_cargo.mjs candidate ci-logs/candidate-four-run
           node scripts/ci/audit_public_ui_cargo.mjs ci-logs/candidate-four-run/result.json ci-logs/candidate-four-run/audit.json
+      - name: Cross-check public resources, serial timing, workload and UI barriers
+        if: env.CANDIDATE_LANG_OWNER_CACHE == 'true'
+        working-directory: rubrc
+        run: node scripts/ci/audit_cargo_conditions.mjs ci-logs ci-logs/comparison-conditions.json
+      - name: Recheck actual owner startup and new diagnostic publication after Cargo
+        if: env.CANDIDATE_LANG_OWNER_CACHE == 'true'
+        working-directory: rubrc
+        env:
+          RUBRC_STARTUP_FRESH_EVIDENCE: '1'
+        run: |
+          set -euo pipefail
+          # Keep the replay after ABBA so neither arm receives a candidate-only warmup.
+          python3 scripts/ci/verify_preview_archive.py preview-archive/preview.tar.gz candidate ci-logs/recheck-identity.json
+          cmp ci-logs/candidate-identity.json ci-logs/recheck-identity.json
+          node scripts/ci/measure_startup_diagnostic.mjs candidate ci-logs/startup-recheck
+          node scripts/ci/audit_fresh_startup.mjs ci-logs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

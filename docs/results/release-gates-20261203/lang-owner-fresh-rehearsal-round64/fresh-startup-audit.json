@@ -1,0 +1,89 @@
+{
+  "status": "verified-fresh-startup",
+  "archiveSha256": "ed71c26c93fb71342bf2417ab51b12d37ed72b92da93f5bab2ff6e8426da1b0a",
+  "producer": {
+    "status": "over-budget",
+    "limitMs": 30000,
+    "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+    "releaseAcceptance": false,
+    "visits": [
+      {
+        "visit": "cold",
+        "readyMs": 42663.05113,
+        "completionMs": 1412.606120999997,
+        "diagnosticMs": 330.862083,
+        "endToEndMs": 45070.093201,
+        "withinLimit": false
+      },
+      {
+        "visit": "reload",
+        "readyMs": 39661.843747,
+        "completionMs": 976.0220450000052,
+        "diagnosticMs": 989.9298599999893,
+        "endToEndMs": 42395.169281999995,
+        "withinLimit": false
+      }
+    ]
+  },
+  "replay": {
+    "status": "over-budget",
+    "limitMs": 30000,
+    "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+    "releaseAcceptance": false,
+    "visits": [
+      {
+        "visit": "cold",
+        "readyMs": 40091.496697,
+        "completionMs": 1257.2506970000031,
+        "diagnosticMs": 496.8884659999967,
+        "endToEndMs": 43200.927347,
+        "withinLimit": false
+      },
+      {
+        "visit": "reload",
+        "readyMs": 38760.712985,
+        "completionMs": 1172.4734610000014,
+        "diagnosticMs": 882.6716210000013,
+        "endToEndMs": 41616.62409800001,
+        "withinLimit": false
+      }
+    ]
+  },
+  "witnesses": [
+    {
+      "visit": "cold",
+      "versions": [
+        28,
+        72
+      ],
+      "publications": [
+        9,
+        25
+      ],
+      "messages": [
+        "expected u32, found &'static str"
+      ]
+    },
+    {
+      "visit": "reload",
+      "versions": [
+        28,
+        72
+      ],
+      "publications": [
+        8,
+        22
+      ],
+      "messages": [
+        "Syntax Error: expected SEMICOLON",
+        "expected u32, found &'static str"
+      ]
+    }
+  ],
+  "releaseAcceptance": false,
+  "scope": "Model edit, new publication and new visible marker; model version is not the LSP publication version. Retain all visits including over-budget results.",
+  "rootResolution": {
+    "original": "/home/oligami/projects/rubrc/target/release-gates-20261203/deterministic-candidate-47177831619-attempt2",
+    "canonical": "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/deterministic-candidate-47177831619-attempt2"
+  }
+}
