@@ -53,6 +53,8 @@ These modules are invoked directly by the VFS runtime instead of being launched 
 - **Stability Issues**: Commands still occasionally throw errors that can render the session unusable.
 - **Performance**: In original v2 development measurements, one tested workflow improved from approximately 61s down to 12s. Actual results depend heavily on the browser, hardware, cache state, and workload. Bugs and performance constraints still exist.
 
+Before changing startup or benchmarking Cargo, see the [regression checklist and offline audit (日本語)](docs/STARTUP-CARGO-CHECKLIST.md). It covers cache failures, artifact checks and fair comparisons with the deployed demo.
+
 ## Building and Running
 
 **Prerequisites**: 
