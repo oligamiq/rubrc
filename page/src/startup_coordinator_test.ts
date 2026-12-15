@@ -754,6 +754,62 @@ Deno.test("flush rejects before ready and delegates after startup", async () => 
   assertEquals(flushes, 1, "ready flush did not delegate to the session");
 });
 
+Deno.test("early run mirrors current edits after sysroots, before analyzer readiness", async () => {
+  const initializing = deferred();
+  const analyzer = deferred<StagedAnalyzerSession>();
+  const activating = deferred();
+  const finish = deferred();
+  const writes: string[] = [];
+  let text = "initial";
+  const coordinator = new StartupCoordinator({
+    ...immediateDependencies(),
+    prepareStdlibCache: async () => true,
+    initializeAnalyzer: async () => {
+      initializing.resolve();
+      return await analyzer.promise;
+    },
+    writeEarlyMain: async (content) => { writes.push(content); },
+  });
+  const startup = coordinator.start({ getValue: () => text });
+  assert(await coordinator.flush().then(() => false, () => true), "flushed before sysroots");
+  await initializing.promise;
+  text = "early";
+  await coordinator.flush();
+  analyzer.resolve(fakeSession(writes, {
+    async activateProject() { activating.resolve(); await finish.promise; },
+  }));
+  await activating.promise;
+  text = "edited";
+  await coordinator.flush();
+  assertEquals(writes.join(), "early,flush,edited", "wrong early mirror or order");
+  finish.resolve();
+  await startup;
+  await coordinator.flush();
+  assertEquals(writes.join(), "early,flush,edited,flush", "normal sync changed");
+  await coordinator.dispose();
+});
+
+Deno.test("analyzer failure preserves execution; write errors and abort prevent it", async () => {
+  const writes: string[] = [];
+  const coordinator = new StartupCoordinator({
+    ...immediateDependencies(fakeSession([], {
+      async activateProject() { throw new Error("analyzer failed"); },
+    })),
+    async writeEarlyMain(content) {
+      writes.push(content);
+      if (writes.length === 1) throw new Error("mirror failed");
+    },
+  });
+  await coordinator.start({ getValue: () => "retry" }).catch(() => {});
+  assertEquals(coordinator.snapshot().phase, "failed", "lost analyzer failure");
+  assertEquals(await coordinator.flush().catch((e) => e.message), "mirror failed", "lost VFS failure");
+  await coordinator.flush();
+  coordinator.abort();
+  assert(await coordinator.flush().then(() => false, () => true), "allowed aborted run");
+  assertEquals(writes.join(), "retry,retry", "unexpected early writes");
+  await coordinator.dispose();
+});
+
 Deno.test("dispose waits for analyzer session disposal", async () => {
   const sessionDisposal = deferred<void>();
   let disposalStarted = false;

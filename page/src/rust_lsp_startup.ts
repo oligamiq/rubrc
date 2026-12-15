@@ -93,8 +93,6 @@ export async function activateRustProject<TModel>(
     throw new Error("Rust activation model changed after initialization");
   }
   signal.throwIfAborted();
-  const content = model.getValue();
-  signal.throwIfAborted();
   if (activation.projectSettings !== null) {
     await awaitMutationWithAbort(
       client.sendNotification("workspace/didChangeConfiguration", {
@@ -124,6 +122,9 @@ export async function activateRustProject<TModel>(
     signal.throwIfAborted();
     return;
   }
+  // Edits can be compiled while the crate graph is loading. Never revert them.
+  const content = model.getValue();
+  signal.throwIfAborted();
   await awaitMutationWithAbort(writeMain(content), signal);
   signal.throwIfAborted();
   readiness.noteDocumentChanged(model.getVersionId());

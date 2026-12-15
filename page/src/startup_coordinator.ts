@@ -60,6 +60,7 @@ export type StartupDependencies = {
     context: AnalyzerInitializationContext,
   ): Promise<StagedAnalyzerSession>;
   installSysroots(signal: AbortSignal): Promise<void>;
+  writeEarlyMain?: (content: string) => Promise<void>;
   prepareStdlibCache?: (signal: AbortSignal) => Promise<boolean>;
 };
 
@@ -163,6 +164,7 @@ export class StartupCoordinator {
   readonly #listeners = new Set<(snapshot: StartupSnapshot) => void>();
   #generation = 0;
   #snapshot = freezeSnapshot(0, "editor-visible", INITIAL_TASKS);
+  #executionModel: StartupModel | undefined;
   #session: StagedAnalyzerSession | undefined;
   #startup: Promise<void> | undefined;
   #disposal: Promise<void> | undefined;
@@ -192,11 +194,27 @@ export class StartupCoordinator {
     return startup;
   }
 
+  get executionReady(): boolean {
+    return this.#executionModel !== undefined && !this.#controller.signal.aborted;
+  }
+
   async flush(): Promise<void> {
-    if (this.#snapshot.phase !== "ready" || this.#session === undefined) {
-      throw new Error("Startup coordinator is not ready");
+    const signal = this.#controller.signal;
+    signal.throwIfAborted();
+    if (this.#snapshot.phase === "ready" && this.#session) {
+      await this.#session.flush();
+      signal.throwIfAborted();
+      return;
     }
-    await this.#session.flush();
+    const model = this.#executionModel;
+    const write = this.#dependencies.writeEarlyMain;
+    if (!model || !write) throw new Error("Startup coordinator is not ready");
+    // During initialization the LSP middleware may not yet observe edits.
+    // Drain any older scheduled writes before mirroring the live document.
+    await this.#session?.flush();
+    signal.throwIfAborted();
+    await write(model.getValue());
+    signal.throwIfAborted();
   }
 
   abort(
@@ -249,6 +267,7 @@ export class StartupCoordinator {
         this.#setPhase(generation, "sysroots-loading");
         await this.#dependencies.installSysroots(signal);
         signal.throwIfAborted();
+        this.#executionModel = model;
 
         this.#setPhase(generation, "analyzer-initializing");
         analyzer = await this.#dependencies.initializeAnalyzer(model, signal, {
@@ -268,6 +287,7 @@ export class StartupCoordinator {
         this.#setPhase(generation, "sysroots-loading");
         await this.#dependencies.installSysroots(signal);
         signal.throwIfAborted();
+        this.#executionModel = model;
       }
 
       this.#setPhase(generation, "project-activating");

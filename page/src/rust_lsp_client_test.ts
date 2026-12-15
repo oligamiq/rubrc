@@ -581,13 +581,13 @@ for (const singleProjectInitialization of [false, true]) {
     assert(
       order.join(",") ===
         [
-          "latest snapshot",
           ...(singleProjectInitialization
             ? []
             : ["didChangeConfiguration(full settings)"]),
           "crate graph request",
           "project progress:1",
           "crate graph ready",
+          "latest snapshot",
           "VFS write complete",
           "diagnostics listener armed:7",
           "didClose waiter armed",
@@ -769,6 +769,7 @@ for (const singleProjectInitialization of [false, true]) {
       readiness: {
         waitForCrateGraph: async () => {
           order.push("crate-graph");
+          text = "edited during graph load";
         },
         noteDocumentChanged: (current) => order.push(`version:${current}`),
         waitForSemanticReadiness: async () => {
@@ -796,7 +797,7 @@ for (const singleProjectInitialization of [false, true]) {
     await didOpenDispatch;
 
     assert(
-      writes.join("|") === `${initial}|${latest}`,
+      writes.join("|") === `edited during graph load|${latest}`,
       `activation did not mirror the latest text: ${writes}`,
     );
     assert(
