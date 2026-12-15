@@ -2548,3 +2548,23 @@ Deno.test("supervisor explicitly retains the complete quarantined ownership set"
     "quarantine dropped a runtime-owned LSP channel",
   );
 });
+
+Deno.test("run reserves the operation and flushes after the compiler handoff", async () => {
+  const handoff = deferred<void>();
+  const order: string[] = [];
+  const runtime = await createHarness({ run: async () => { order.push("run"); } }).supervisor.create();
+  runtime.adoptCoordinator({
+    waitForCompiler: () => handoff.promise,
+    flush: async () => { order.push("flush"); },
+    dispose: async () => {},
+  });
+  await runtime.start();
+  const run = runtime.run();
+  await Promise.resolve();
+  assertEquals(runtime.state.operation, "run", "no admission guard");
+  assertEquals(order, [], "stale snapshot taken before handoff");
+  handoff.resolve();
+  await run;
+  assertEquals(order, ["flush", "run"], "wrong compiler order");
+  await runtime.dispose();
+});

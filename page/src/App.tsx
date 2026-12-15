@@ -558,6 +558,7 @@ const App = (props: {
                 >
                   <SetupMyTerminal
                     runtime={runtime}
+                    waitForCompiler={() => coordinator.waitForCompiler()}
                     sessionId={sessionId}
                     isActive={isActive()}
                   />

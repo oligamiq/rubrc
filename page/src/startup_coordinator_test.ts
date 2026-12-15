@@ -1013,3 +1013,61 @@ Deno.test("coordinator falls back to original order when cache is unavailable", 
     "cache fallback startup ordering is incorrect",
   );
 });
+
+Deno.test("compiler handoff waits for post-graph fetch, not semantic readiness", async () => {
+  const project = deferred();
+  const finish = deferred();
+  let progress!: (token: string, kind: string) => void;
+  const coordinator = new StartupCoordinator({
+    ...immediateDependencies(),
+    prepareStdlibCache: async () => true,
+    async initializeAnalyzer(_model, _signal, context) {
+      progress = context.onToolProgress!;
+      return fakeSession([], {
+        async activateProject() { project.resolve(); await finish.promise; },
+      });
+    },
+  });
+  const startup = coordinator.start({ getValue: () => "edited" });
+  await project.promise;
+  let dispatched = false;
+  const run = coordinator.waitForCompiler().then(() => { dispatched = true; });
+  progress("rustAnalyzer/Fetching", "begin");
+  progress("rustAnalyzer/Fetching", "end");
+  progress("rustAnalyzer/Building CrateGraph", "end");
+  progress("rustAnalyzer/Fetching", "begin");
+  progress("rustAnalyzer/Roots Scanned", "end");
+  await tick();
+  assert(!dispatched, "initial fetch released compiler too soon");
+  progress("rustAnalyzer/Fetching", "end");
+  await run;
+  assertEquals(coordinator.snapshot().phase, "project-activating", "startup bypassed");
+  finish.resolve();
+  await startup;
+  await coordinator.dispose();
+});
+
+for (const mode of ["warming", "failure", "abort"] as const) {
+  Deno.test(`compiler handoff handles ${mode} without progress events`, async () => {
+    const active = deferred();
+    const finish = deferred();
+    let warming!: () => void;
+    const coordinator = new StartupCoordinator(immediateDependencies(fakeSession([], {
+      async activateProject(_model, _signal, startWarming) {
+        warming = startWarming;
+        active.resolve();
+        await finish.promise;
+      },
+    })));
+    const startup = coordinator.start({ getValue: () => "" }).catch(() => {});
+    await active.promise;
+    const run = coordinator.waitForCompiler().then(() => true, () => false);
+    if (mode === "warming") warming();
+    if (mode === "abort") coordinator.abort();
+    if (mode === "failure") finish.reject(new Error("project failed"));
+    assertEquals(await run, mode !== "abort", "wrong handoff result");
+    finish.resolve();
+    await startup;
+    await coordinator.dispose();
+  });
+}

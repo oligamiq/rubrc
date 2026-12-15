@@ -107,6 +107,7 @@ const mountGeneration = () =>
           }}
           startLspClient={(monaco, model, context) =>
             startRustLspClient(runtime.lspDependencies, monaco, model, undefined, {
+              onToolProgress: context.onToolProgress,
               deferInitialDocument:
                 import.meta.env.VITE_RUBRC_RA_DEFER_INITIAL_DOCUMENT === "1" &&
                 useSingleProjectInitialization(

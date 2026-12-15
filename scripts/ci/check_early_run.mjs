@@ -142,16 +142,49 @@ try {
   assert.match(before.phase, /project-activating|semantic-warming/);
   assert(!before.lines.includes(marker));
   await run.asElement().click();
+  // Either the compiler or analysis can finish first. Verify the shell actually
+  // received the command before readiness, not merely that the button worked.
+  await page.waitForFunction(
+    () =>
+      [...document.querySelectorAll(".xterm-rows>div")].some(
+        (x) =>
+          /^(?:\/ \$ )?cargo run$/.test(
+            x.textContent.replaceAll("\u00a0", " ").trim(),
+          ),
+      ),
+    { timeout: 60000 },
+  );
+  const submitted = await sample("submitted");
+  assert.match(submitted.phase, /project-activating|semantic-warming/);
+  await page.screenshot({ path: out + "/submitted.png" });
   await waitOutput(marker);
   const finished = await sample("cargo");
   await page.screenshot({ path: out + "/cargo.png" });
-  assert.match(finished.phase, /project-activating|semantic-warming/);
+  result.outputBeforeReady = finished.phase !== "ready";
   await page.waitForFunction(
     () => !document.querySelector("[data-rust-analyzer-parallelism]"),
     { timeout: 180000 },
   );
   const ready = await sample("ready");
   assert.equal(ready.runDisabled, false);
+  await replaceAndVerifyEditorSource(
+    page,
+    'fn main() { let n: u32 = "not a number"; }',
+  );
+  await page.waitForSelector(".monaco-editor .squiggly-error", {
+    visible: true,
+    timeout: 60000,
+  });
+  await page.keyboard.press("F8");
+  await page.waitForFunction(
+    () =>
+      /expected\s+`?u32`?,?\s+found\s+`?&('static )?str/i.test(
+        document.body.innerText.replaceAll("\u00a0", " "),
+      ),
+    { timeout: 20000 },
+  );
+  await page.screenshot({ path: out + "/diagnostic.png" });
+  result.diagnostic = true;
   assert.deepEqual(result.errors, []);
   result.status = "pass";
 } catch (error) {

@@ -2,6 +2,7 @@ import { createEffect, on, onCleanup } from "solid-js";
 import { FitAddon } from "@xterm/addon-fit";
 import type { Terminal } from "@xterm/xterm";
 import XTerm from "./solid_xterm";
+import { startupInput } from "./terminal_startup_input";
 import { isTouchCapableDevice } from "./mobile_terminal_gestures";
 import type { AppRuntime } from "./app_runtime.ts";
 
@@ -15,6 +16,7 @@ export type RuntimeTerminalBinding = Pick<
 
 export type SetupMyTerminalProps = {
   runtime: RuntimeTerminalBinding;
+  waitForCompiler: () => Promise<void>;
   sessionId: number;
   isActive: boolean;
 };
@@ -145,6 +147,9 @@ export const SetupMyTerminal = (props: SetupMyTerminalProps) => {
     }
   };
 
+  const input = startupInput(onData, props.waitForCompiler, console.error);
+  onCleanup(input.dispose);
+
   const onResize = (size: { cols: number; rows: number }) => {
     report(
       props.runtime.resizeTerminal(props.sessionId, size.cols, size.rows),
@@ -154,7 +159,7 @@ export const SetupMyTerminal = (props: SetupMyTerminalProps) => {
   return (
     <XTerm
       onMount={handleMount}
-      onData={onData}
+      onData={input.send}
       onResize={onResize}
       addons={[fitAddon]}
       options={{ scrollSensitivity: isTouchCapableDevice() ? 8 : 1 }}

@@ -61,6 +61,7 @@ export function startRustLspClient(
   startup?: {
     singleProjectInitialization?: boolean;
     deferInitialDocument?: boolean;
+    onToolProgress?: (token: string, kind: string) => void;
   },
 ): Promise<StagedAnalyzerSession>;
 
@@ -72,6 +73,7 @@ export async function startRustLspClient(
   startup: {
     singleProjectInitialization?: boolean;
     deferInitialDocument?: boolean;
+    onToolProgress?: (token: string, kind: string) => void;
   } = {},
 ): Promise<StagedAnalyzerSession> {
   const { ctx, signal } = runtime;
@@ -114,7 +116,19 @@ export async function startRustLspClient(
     let readiness: RustAnalyzerReadiness | undefined;
     const connection = createLspConnection(
       ctx,
-      (message) => readiness?.observeMessage(message),
+      (message) => {
+        readiness?.observeMessage(message);
+        const event = message as {
+          method?: unknown;
+          params?: { token?: unknown; value?: { kind?: unknown } };
+        } | null;
+        if (event?.method !== "$/progress") return;
+        const token = event.params?.token;
+        const kind = event.params?.value?.kind;
+        if (typeof token === "string" && typeof kind === "string") {
+          startup.onToolProgress?.(token, kind);
+        }
+      },
       runtime.factories,
     );
     owner.setConnection(connection);
