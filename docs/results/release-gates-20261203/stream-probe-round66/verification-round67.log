@@ -1,0 +1,21 @@
+✔ keep original and repeat separate, enforce inclusive 30s on both visits (3.746642ms)
+✔ reject stale or unrelated publication, wrong archive, overlays and incomplete evidence (3.766587ms)
+✔ only actual interactions below bound pass, release stays false (2.193875ms)
+✔ instrumented traces never qualify as uninstrumented acceptance (2.114148ms)
+✔ reject visible or unrecorded startup overlay (0.859055ms)
+✔ ready flag under30s does not excuse late diagnostic interaction (0.196025ms)
+✔ reject incomplete, fake or inconsistent functional evidence (9.960331ms)
+✔ actual Wasm owns independent output across explicit frees, fragmentation and multiple output buffers (561.426628ms)
+✔ real decoder rejects truncated, trailing, concatenated and empty streams (5.57925ms)
+✔ free results and decoder exactly once on output, malformed response and throws (1.924564ms)
+✔ upstream failure and downstream cancellation can release with no flush (1.104369ms)
+✔ trace defaults remain unchanged and timing opt-out leaves test API independent (0.849158ms)
+✔ both high-volume trace call sites use shared explicit policy (7.934754ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 775.765899

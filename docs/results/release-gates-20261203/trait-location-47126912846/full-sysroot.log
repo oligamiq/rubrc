@@ -1,0 +1,71 @@
+[impl-index-sysroot] warm crate=core ms=2235
+[impl-index-sysroot] warm crate=compiler_builtins ms=13
+[impl-index-sysroot] warm crate=alloc ms=145
+[impl-index-sysroot] warm crate=panic_abort ms=0
+[impl-index-sysroot] warm crate=libc ms=2
+[impl-index-sysroot] warm crate=unwind ms=0
+[impl-index-sysroot] warm crate=panic_unwind ms=0
+[impl-index-sysroot] warm crate=std_detect ms=105
+[impl-index-sysroot] warm crate=cfg_if ms=0
+[impl-index-sysroot] warm crate=foldhash ms=1
+[impl-index-sysroot] warm crate=hashbrown ms=26
+[impl-index-sysroot] warm crate=rand_core ms=1
+[impl-index-sysroot] warm crate=rand ms=25
+[impl-index-sysroot] warm crate=rand_xorshift ms=0
+[impl-index-sysroot] warm crate=rustc_demangle ms=1
+[impl-index-sysroot] warm crate=std ms=131
+[impl-index-sysroot] warm crate=rustc_literal_escaper ms=1
+[impl-index-sysroot] warm crate=proc_macro ms=20
+[impl-index-sysroot] warm crate=getopts ms=0
+[impl-index-sysroot] warm crate=test ms=3
+[impl-index-sysroot] encoded bytes=86949280 ms=2458
+[impl-index-difference] visit=0 indexed=false crate=core left_traits=245 right_traits=245 missing_traits=0 extra_traits=0 missing_types=0 extra_types=0 blanket_order=0 blanket_content=0 impl_order=0 impl_content=28 derive_order=0 derive_content=0
+[impl-index-locations] visit=0 indexed=false crate=core changed_buckets=28 ordered_locations_equal_buckets=0 examples=["trait=TraitId(7904) type=Float(f64) left_len=1 right_len=1 ordered_locations_equal=false examples=[\"slot=0 left_id=ImplId(1cc1a) right_id=ImplId(179d8) left_loc=ItemLoc { container: ModuleIdLt { [salsa id]: Id(1b924) }, id: InFileWrapper { file_id: MacroFile(MacroCallId(Id(105f6))), value: FileAstId::<syntax::ast::generated::nodes::Impl>(ErasedFileAstId { kind: Impl, index: 0, hash: 53B4 }) } } right_loc=ItemLoc { container: ModuleIdLt { [salsa id]: Id(1665f) }, id: InFileWrapper { file_id: MacroFile(MacroCallId(Id(105f6))), value: FileAstId::<syntax::ast::generated::nodes::Impl>(ErasedFileAstId { kind: Impl, index: 0, hash: 53B4 }) } }\"]", "trait=TraitId(7904) type=Float(f16) left_len=1 right_len=1 ordered_locations_equal=false examples=[\"slot=0 left_id=ImplId(1cc18) right_id=ImplId(179d6) left_loc=ItemLoc { container: ModuleIdLt { [salsa id]: Id(1b922) }, id: InFileWrapper { file_id: MacroFile(MacroCallId(Id(105f4))), value: FileAstId::<syntax::ast::generated::nodes::Impl>(ErasedFileAstId { kind: Impl, index: 0, hash: 53BE }) } } right_loc=ItemLoc { container: ModuleIdLt { [salsa id]: Id(1665d) }, id: InFileWrapper { file_id: MacroFile(MacroCallId(Id(105f4))), value: FileAstId::<syntax::ast::generated::nodes::Impl>(ErasedFileAstId { kind: Impl, index: 0, hash: 53BE }) } }\"]", "trait=TraitId(7904) type=Float(f128) left_len=1 right_len=1 ordered_locations_equal=false examples=[\"slot=0 left_id=ImplId(1cc1b) right_id=ImplId(179d9) left_loc=ItemLoc { container: ModuleIdLt { [salsa id]: Id(1b925) }, id: InFileWrapper { file_id: MacroFile(MacroCallId(Id(105f7))), value: FileAstId::<syntax::ast::generated::nodes::Impl>(ErasedFileAstId { kind: Impl, index: 0, hash: 6B10 }) } } right_loc=ItemLoc { container: ModuleIdLt { [salsa id]: Id(16660) }, id: InFileWrapper { file_id: MacroFile(MacroCallId(Id(105f7))), value: FileAstId::<syntax::ast::generated::nodes::Impl>(ErasedFileAstId { kind: Impl, index: 0, hash: 6B10 }) } }\"]"]
+Error: comparison trait index differs
+
+Stack backtrace:
+   0: <anyhow::Error>::msg::<&str>
+   1: anyhow::__private::format_err
+   2: rust_analyzer::semantic_cache::generate::{closure#4}
+   3: <hir_ty::next_solver::interner::tls_db::Attached>::attach::<core::result::Result<(), anyhow::Error>, rust_analyzer::semantic_cache::generate::{closure#4}>
+   4: hir_ty::next_solver::interner::tls_db::attach_db::<core::result::Result<(), anyhow::Error>, rust_analyzer::semantic_cache::generate::{closure#4}>::{closure#0}
+   5: <std::thread::local::LocalKey<hir_ty::next_solver::interner::tls_db::Attached>>::try_with::<hir_ty::next_solver::interner::tls_db::attach_db<core::result::Result<(), anyhow::Error>, rust_analyzer::semantic_cache::generate::{closure#4}>::{closure#0}, core::result::Result<(), anyhow::Error>>
+   6: <std::thread::local::LocalKey<hir_ty::next_solver::interner::tls_db::Attached>>::with::<hir_ty::next_solver::interner::tls_db::attach_db<core::result::Result<(), anyhow::Error>, rust_analyzer::semantic_cache::generate::{closure#4}>::{closure#0}, core::result::Result<(), anyhow::Error>>
+   7: hir_ty::next_solver::interner::tls_db::attach_db::<core::result::Result<(), anyhow::Error>, rust_analyzer::semantic_cache::generate::{closure#4}>
+   8: rust_analyzer::semantic_cache::generate
+   9: <rust_analyzer::cli::flags::GenerateStdCache>::run
+  10: rust_analyzer::actual_main
+  11: rust_analyzer::main
+  12: <fn() -> core::result::Result<std::process::ExitCode, anyhow::Error> as core::ops::function::FnOnce<()>>::call_once
+  13: std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<std::process::ExitCode, anyhow::Error>, core::result::Result<std::process::ExitCode, anyhow::Error>>
+  14: std::rt::lang_start::<core::result::Result<std::process::ExitCode, anyhow::Error>>::{closure#0}
+  15: std::rt::lang_start_internal
+  16: std::rt::lang_start::<core::result::Result<std::process::ExitCode, anyhow::Error>>
+  17: main
+  18: <unknown>
+  19: __libc_start_main
+  20: _start
+Command exited with non-zero status 1
+	Command being timed: "timeout --kill-after=30s 900s target/debug/rust-analyzer generate-std-cache ../evidence/rust-project.json ../native-sysroot-cache.bin"
+	User time (seconds): 34.36
+	System time (seconds): 0.76
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:34.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1167864
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 53
+	Minor (reclaiming a frame) page faults: 343334
+	Voluntary context switches: 10872
+	Involuntary context switches: 294
+	Swaps: 0
+	File system inputs: 80
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

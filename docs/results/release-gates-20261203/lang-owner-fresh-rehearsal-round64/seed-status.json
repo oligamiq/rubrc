@@ -1,0 +1,1 @@
+{"conclusion":null,"head_sha":"789bbe6de5f0535e75837e6caba468c051d3e324","status":"in_progress","steps":[{"conclusion":"success","name":"Verify clean language-owner delta on pinned impl index","started_at":"2026-12-12T13:20:00Z"},{"conclusion":null,"name":"Build to verified checkpoint or complete final phase","started_at":"2026-12-12T13:24:46Z"}]}

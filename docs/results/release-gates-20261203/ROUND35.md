@@ -1,0 +1,11 @@
+# Move bounded frontend diagnostic to independent CI host
+
+2026-12-03 JST. Localheadroomstill~4GiB/freeSwap~271MiB, no browserlaunched. OptimizerCI46986660946lowerbuilding,watchbash-3779f68ed4704256active.
+
+Implemented graph-poll-diagnostic.yml reusablemeasurement,entrymodegraph-poll-diagnostic in stdlib-cache-ci.yml. UsesfixedsourcepreviewCI46938130534/archiveSHA3fe09abe...,verifiesall231extractedfiles,exact500msfrontend-onlyreplacement. Serialoriginal-fast-fast-original,eachcold/reloadactualcompletion+diagnostic,guard6GiBpreflight/1GiBrunabort,no production/defaultchanges/deployment. Newsummaryauditsallvisits+chronologicalnonoverlap/matchingbrowser, reportsseparatecold/reloadmedians and activation+semantic. Runtime30mincap,alwaysuploadlogs/results.
+
+IMPORTANTparentworkflowconcurrencygroupisref-specificcancel-in-progress. Toavoidcancellingongoingoptimizer,checkedremoteisolatedbranchabsentthenpushednewrefperf/graph-poll-diagnostic-20261203 atb673d3a7,dispatchedthereONLY. Mainexperimentbranchalsocommittedb673d3a7 butnoredispatch. Postdispatchoptimizerstatussavedoptimizer-after-graph-dispatch.json. Newrun46998508427confirmedheadb673d3a7/inprogress,watchbash-1ecdaa94886c4675 active. NO publicdeployment/PRopened.
+
+YAMLparse+wiring/concurrencyassertionsPASS;node syntax/6guard+startupgates testsPASSround35-tests.log. Newharnessnotfinalreleasecandidate; ifbenefitobservedneedsourceopt-in+coherentbuild+tests,notpromotebundlehack. Originalgraphproof/reopen/diagnostics/semanticgateuntouched.
+
+Twoactivejobs: optimizerwatchbash-3779f68ed4704256 andgraphCIwatchbash-1ecdaa94886c4675. Neednotifications/artifactsandsummary,notrepeatlocalOOMprobe. Goal30sunmet,sourceCargoalreadydone.

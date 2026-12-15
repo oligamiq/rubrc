@@ -1,0 +1,11 @@
+{
+  "source": "/home/runner/work/rubrc/rubrc/rubrc/target/graph-poll/original",
+  "file": "assets/index-B6KbuuWM.js",
+  "beforeSha256": "885afe1a5dc7c5d5ad7dc39ba70d535622e32f44e690c242cb93f44a01f14265",
+  "afterSha256": "3c8d194ed0978fa93f4b567e73e734bc2cbae034f30bacbc3e6c74167f37dc14",
+  "needle": "this.graphSleep=n.sleep??(()=>new Promise(e=>setTimeout(e,xY)))",
+  "replacement": "this.graphSleep=n.sleep??(()=>new Promise(e=>setTimeout(e,500)))",
+  "intervalBeforeMs": 5000,
+  "intervalAfterMs": 500,
+  "scope": "frontend interval-only probe; graph labels, timeouts, document reopen, diagnostics and semantic proof unchanged; not release identity"
+}

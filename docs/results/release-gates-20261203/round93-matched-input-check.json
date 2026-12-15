@@ -1,0 +1,10 @@
+{
+  "status": "exact-source-fixture-match",
+  "paths": [
+    "scripts/ci/nested_impl_no_cache_control.rs",
+    "scripts/ci/nested_impl_persistence_probe.rs"
+  ],
+  "sourceBytes": 142,
+  "mediumRevisionPresent": true,
+  "limitation": "native control warms both but retains and compares only trait Arc; no claim about inherent equality"
+}

@@ -1,0 +1,18 @@
+diff --git a/scripts/ci/lang_item_persistence_probe.rs b/scripts/ci/lang_item_persistence_probe.rs
+index 765f63cb..407716fe 100644
+--- a/scripts/ci/lang_item_persistence_probe.rs
++++ b/scripts/ci/lang_item_persistence_probe.rs
+@@ -48,11 +48,11 @@ extern crate core;
+     hir::warm_std_lang_items(&restored, alloc);
+     assert_eq!(lang_executions(&restored), 0, "user attachment invalidated std language items");
+     let user = *all_crates(&restored).last().unwrap();
+-    restored.set_file_text(user.root_file_id(&restored), "#![no_core]\nextern crate alloc;\nfn main() { let _x = 1; }\n");
++    restored.set_file_text(user.data(&restored).root_file_id, "#![no_core]\nextern crate alloc;\nfn main() { let _x = 1; }\n");
+     events.lock().unwrap().clear();
+     hir::warm_std_lang_items(&restored, alloc);
+     assert_eq!(lang_executions(&restored), 0, "user edit invalidated std language items");
+-    restored.set_file_text(core.root_file_id(&restored), "#![no_core]\n#![feature(lang_items)]\npub trait Sized {}\n");
++    restored.set_file_text(core.data(&restored).root_file_id, "#![no_core]\n#![feature(lang_items)]\npub trait Sized {}\n");
+     events.lock().unwrap().clear();
+     assert!(hir::cache_probe_lang_items(&restored, alloc).Sized.is_none(), "stale transitive lang item after dependency edit");
+     assert!(lang_executions(&restored) > 0, "real std change did not invalidate lang item cache");

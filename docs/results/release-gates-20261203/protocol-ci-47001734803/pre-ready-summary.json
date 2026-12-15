@@ -1,0 +1,390 @@
+[
+  {
+    "visit": "cold",
+    "phases": [
+      {
+        "phase": "vfs-starting",
+        "ms": 1058.2200000000012
+      },
+      {
+        "phase": "sysroots-loading",
+        "ms": 6702.970000000001
+      },
+      {
+        "phase": "analyzer-initializing",
+        "ms": 11548.830000000002
+      },
+      {
+        "phase": "project-activating",
+        "ms": 12348.825000000004
+      },
+      {
+        "phase": "semantic-warming",
+        "ms": 20256.09500000001
+      },
+      {
+        "phase": "ready",
+        "ms": 38598.835
+      }
+    ],
+    "preReadyCounts": {
+      "send:initialize": 1,
+      "receive:response": 11,
+      "send:initialized": 1,
+      "send:rust-analyzer/viewCrateGraph": 2,
+      "send:textDocument/didOpen": 2,
+      "send:textDocument/foldingRange": 2,
+      "send:textDocument/documentSymbol": 1,
+      "send:textDocument/codeLens": 2,
+      "receive:rust-analyzer/stdlibCacheStatus": 3,
+      "receive:client/registerCapability": 2,
+      "send:response": 9,
+      "receive:window/workDoneProgress/create": 4,
+      "receive:$/progress": 23,
+      "receive:workspace/semanticTokens/refresh": 1,
+      "receive:workspace/codeLens/refresh": 1,
+      "receive:workspace/inlayHint/refresh": 1,
+      "receive:textDocument/publishDiagnostics": 4,
+      "send:textDocument/didClose": 1,
+      "send:textDocument/codeAction": 1,
+      "send:textDocument/inlayHint": 2
+    },
+    "requests": [
+      {
+        "id": 0,
+        "method": "initialize",
+        "startMs": 11543.04,
+        "endMs": 12310.505000000005,
+        "elapsedMs": 767.4650000000038,
+        "cancelRequested": false
+      },
+      {
+        "id": 1,
+        "method": "rust-analyzer/viewCrateGraph",
+        "startMs": 12334.010000000002,
+        "endMs": 15044.085,
+        "elapsedMs": 2710.074999999997,
+        "cancelRequested": false
+      },
+      {
+        "id": 2,
+        "method": "textDocument/foldingRange",
+        "startMs": 12525.170000000006,
+        "endMs": 15343.635000000002,
+        "elapsedMs": 2818.4649999999965,
+        "cancelRequested": false
+      },
+      {
+        "id": 3,
+        "method": "textDocument/documentSymbol",
+        "startMs": 12619.285000000003,
+        "endMs": 15371.279999999999,
+        "elapsedMs": 2751.9949999999953,
+        "cancelRequested": false
+      },
+      {
+        "id": 4,
+        "method": "textDocument/codeLens",
+        "startMs": 12975.550000000003,
+        "endMs": 15393.120000000003,
+        "elapsedMs": 2417.5699999999997,
+        "cancelRequested": false
+      },
+      {
+        "id": 5,
+        "method": "rust-analyzer/viewCrateGraph",
+        "startMs": 20050.625000000007,
+        "endMs": 20075.780000000006,
+        "elapsedMs": 25.154999999998836,
+        "cancelRequested": false
+      },
+      {
+        "id": 6,
+        "method": "textDocument/codeAction",
+        "startMs": 20255.890000000007,
+        "endMs": 38519.615,
+        "elapsedMs": 18263.72499999999,
+        "cancelRequested": false
+      },
+      {
+        "id": 7,
+        "method": "textDocument/inlayHint",
+        "startMs": 20255.939999999995,
+        "endMs": 38527.26500000001,
+        "elapsedMs": 18271.32500000001,
+        "cancelRequested": false
+      },
+      {
+        "id": 9,
+        "method": "textDocument/foldingRange",
+        "startMs": 22957.144999999997,
+        "endMs": 38548.674999999996,
+        "elapsedMs": 15591.529999999999,
+        "cancelRequested": false
+      },
+      {
+        "id": 8,
+        "method": "textDocument/codeLens",
+        "startMs": 22548.575000000004,
+        "endMs": 38554.62,
+        "elapsedMs": 16006.044999999998,
+        "cancelRequested": false
+      },
+      {
+        "id": 10,
+        "method": "textDocument/inlayHint",
+        "startMs": 38273.795000000006,
+        "endMs": 38565.795000000006,
+        "elapsedMs": 292,
+        "cancelRequested": false
+      }
+    ],
+    "notifications": [
+      {
+        "atMs": 12336.265,
+        "direction": "send",
+        "method": "textDocument/didOpen",
+        "uri": "file:///src/main.rs",
+        "version": 1
+      },
+      {
+        "atMs": 18947.725,
+        "direction": "receive",
+        "method": "textDocument/publishDiagnostics",
+        "uri": "file:///src/main.rs",
+        "version": 1,
+        "diagnosticCount": 0
+      },
+      {
+        "atMs": 20104.644999999997,
+        "direction": "send",
+        "method": "textDocument/didClose",
+        "uri": "file:///src/main.rs"
+      },
+      {
+        "atMs": 20153.284999999996,
+        "direction": "send",
+        "method": "textDocument/didOpen",
+        "uri": "file:///src/main.rs",
+        "version": 1
+      },
+      {
+        "atMs": 20253.9,
+        "direction": "receive",
+        "method": "textDocument/publishDiagnostics",
+        "uri": "file:///src/main.rs",
+        "diagnosticCount": 0
+      },
+      {
+        "atMs": 38265.04,
+        "direction": "receive",
+        "method": "textDocument/publishDiagnostics",
+        "uri": "file:///src/main.rs",
+        "version": 1,
+        "diagnosticCount": 0
+      },
+      {
+        "atMs": 38545.00000000001,
+        "direction": "receive",
+        "method": "textDocument/publishDiagnostics",
+        "uri": "file:///src/main.rs",
+        "version": 1,
+        "diagnosticCount": 0
+      }
+    ]
+  },
+  {
+    "visit": "reload",
+    "phases": [
+      {
+        "phase": "vfs-starting",
+        "ms": 516.6299999999901
+      },
+      {
+        "phase": "sysroots-loading",
+        "ms": 5799.104999999996
+      },
+      {
+        "phase": "analyzer-initializing",
+        "ms": 9841.069999999992
+      },
+      {
+        "phase": "project-activating",
+        "ms": 10541.199999999997
+      },
+      {
+        "phase": "semantic-warming",
+        "ms": 18724.944999999992
+      },
+      {
+        "phase": "ready",
+        "ms": 37291.185
+      }
+    ],
+    "preReadyCounts": {
+      "send:initialize": 1,
+      "receive:response": 11,
+      "send:initialized": 1,
+      "send:textDocument/didOpen": 2,
+      "send:rust-analyzer/viewCrateGraph": 2,
+      "send:textDocument/foldingRange": 2,
+      "send:textDocument/documentSymbol": 1,
+      "send:textDocument/codeLens": 2,
+      "receive:rust-analyzer/stdlibCacheStatus": 3,
+      "receive:client/registerCapability": 2,
+      "send:response": 9,
+      "receive:window/workDoneProgress/create": 4,
+      "receive:$/progress": 27,
+      "receive:workspace/semanticTokens/refresh": 1,
+      "receive:workspace/codeLens/refresh": 1,
+      "receive:workspace/inlayHint/refresh": 1,
+      "receive:textDocument/publishDiagnostics": 4,
+      "send:textDocument/didClose": 1,
+      "send:textDocument/codeAction": 1,
+      "send:textDocument/inlayHint": 2
+    },
+    "requests": [
+      {
+        "id": 0,
+        "method": "initialize",
+        "startMs": 9814.75499999999,
+        "endMs": 10534.369999999995,
+        "elapsedMs": 719.6150000000052,
+        "cancelRequested": false
+      },
+      {
+        "id": 1,
+        "method": "rust-analyzer/viewCrateGraph",
+        "startMs": 10544.604999999996,
+        "endMs": 12887.809999999998,
+        "elapsedMs": 2343.2050000000017,
+        "cancelRequested": false
+      },
+      {
+        "id": 2,
+        "method": "textDocument/foldingRange",
+        "startMs": 10738.645000000004,
+        "endMs": 13265.834999999992,
+        "elapsedMs": 2527.189999999988,
+        "cancelRequested": false
+      },
+      {
+        "id": 3,
+        "method": "textDocument/documentSymbol",
+        "startMs": 10837.035000000003,
+        "endMs": 13287.209999999992,
+        "elapsedMs": 2450.1749999999884,
+        "cancelRequested": false
+      },
+      {
+        "id": 4,
+        "method": "textDocument/codeLens",
+        "startMs": 11187.970000000001,
+        "endMs": 13300.774999999994,
+        "elapsedMs": 2112.804999999993,
+        "cancelRequested": false
+      },
+      {
+        "id": 5,
+        "method": "rust-analyzer/viewCrateGraph",
+        "startMs": 17888.955,
+        "endMs": 17900.955,
+        "elapsedMs": 12,
+        "cancelRequested": false
+      },
+      {
+        "id": 6,
+        "method": "textDocument/codeAction",
+        "startMs": 18723.440000000002,
+        "endMs": 37220.619999999995,
+        "elapsedMs": 18497.179999999993,
+        "cancelRequested": false
+      },
+      {
+        "id": 7,
+        "method": "textDocument/inlayHint",
+        "startMs": 18723.485,
+        "endMs": 37237.075,
+        "elapsedMs": 18513.589999999997,
+        "cancelRequested": false
+      },
+      {
+        "id": 9,
+        "method": "textDocument/foldingRange",
+        "startMs": 20480.175000000003,
+        "endMs": 37255.67,
+        "elapsedMs": 16775.494999999995,
+        "cancelRequested": false
+      },
+      {
+        "id": 8,
+        "method": "textDocument/codeLens",
+        "startMs": 20062.145000000004,
+        "endMs": 37262.05499999999,
+        "elapsedMs": 17199.90999999999,
+        "cancelRequested": false
+      },
+      {
+        "id": 10,
+        "method": "textDocument/inlayHint",
+        "startMs": 37009.86,
+        "endMs": 37278.759999999995,
+        "elapsedMs": 268.8999999999942,
+        "cancelRequested": false
+      }
+    ],
+    "notifications": [
+      {
+        "atMs": 10541.084999999992,
+        "direction": "send",
+        "method": "textDocument/didOpen",
+        "uri": "file:///src/main.rs",
+        "version": 1
+      },
+      {
+        "atMs": 16454.92,
+        "direction": "receive",
+        "method": "textDocument/publishDiagnostics",
+        "uri": "file:///src/main.rs",
+        "version": 1,
+        "diagnosticCount": 0
+      },
+      {
+        "atMs": 17918.015,
+        "direction": "send",
+        "method": "textDocument/didClose",
+        "uri": "file:///src/main.rs"
+      },
+      {
+        "atMs": 17970.384999999995,
+        "direction": "send",
+        "method": "textDocument/didOpen",
+        "uri": "file:///src/main.rs",
+        "version": 1
+      },
+      {
+        "atMs": 18722.190000000002,
+        "direction": "receive",
+        "method": "textDocument/publishDiagnostics",
+        "uri": "file:///src/main.rs",
+        "diagnosticCount": 0
+      },
+      {
+        "atMs": 36983.94,
+        "direction": "receive",
+        "method": "textDocument/publishDiagnostics",
+        "uri": "file:///src/main.rs",
+        "version": 1,
+        "diagnosticCount": 0
+      },
+      {
+        "atMs": 37246.675,
+        "direction": "receive",
+        "method": "textDocument/publishDiagnostics",
+        "uri": "file:///src/main.rs",
+        "version": 1,
+        "diagnosticCount": 0
+      }
+    ]
+  }
+]

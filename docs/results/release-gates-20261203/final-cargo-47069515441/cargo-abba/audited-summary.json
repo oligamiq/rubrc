@@ -1,0 +1,190 @@
+{
+  "scope": "two visits per product in serial ABBA; descriptive medians, not statistical assurance",
+  "rows": [
+    {
+      "kind": "initial",
+      "publishedMs": [
+        6647.3151020000005,
+        6747.920119999999
+      ],
+      "candidateMs": [
+        3947.2971739999994,
+        4064.5322730000044
+      ],
+      "publishedMedianMs": 6697.617611,
+      "candidateMedianMs": 4005.914723500002,
+      "candidateToPublished": 0.5981103962878961,
+      "observedMedianNonRegression": true
+    },
+    {
+      "kind": "unchanged",
+      "publishedMs": [
+        1094.1099649999996,
+        1322.6516370000027
+      ],
+      "candidateMs": [
+        1945.9531100000022,
+        791.6267129999978
+      ],
+      "publishedMedianMs": 1208.3808010000012,
+      "candidateMedianMs": 1368.7899115,
+      "candidateToPublished": 1.1327471525261337,
+      "observedMedianNonRegression": false
+    }
+  ],
+  "releaseAcceptance": false,
+  "editCorrectnessIncluded": false,
+  "environment": {
+    "browser": "Chrome/150.0.7871.24",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "hardwareConcurrencyHint": 4,
+    "promptPolicy": "^/[^\\r\\n]* \\$(?: \\[vfs-shell-debug\\] prompt:return tid=ThreadId\\(\\d+\\))?$",
+    "preparationPolicy": "target barrier, no visible Starting rust-analyzer overlay, then 1000ms terminal quiet after source changes",
+    "memoryGuard": true,
+    "memoryGuardSha256": "971f2a94b26c7aae8f5368148bf1bbc9e6514a27590290385a86459920072de7"
+  },
+  "harnessFiles": [
+    {
+      "name": "measure_public_ui_cargo.mjs",
+      "sha256": "3eade802032a5a3a12771999cf8c73e55a9232df1014441934b5a61731ce857f"
+    },
+    {
+      "name": "editor_ui_source.mjs",
+      "sha256": "f621d04a5965a9a76315b0322bf51729abeb2dd25fc96b3a6172f7a0e5f4d040"
+    },
+    {
+      "name": "measure_cargo_interactions.mjs",
+      "sha256": "5fe0b3b20d5f208ae78f9c83800d2ca84e22e281dde702536ea2101ff92ab739"
+    }
+  ],
+  "visits": [
+    {
+      "arm": "published",
+      "audit": {
+        "status": "prefix-pass",
+        "auditedScope": "initial-and-unchanged",
+        "fullSequenceAccepted": false,
+        "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+        "excludedRuns": [],
+        "rows": [
+          {
+            "kind": "initial",
+            "elapsedMs": 6647.3151020000005,
+            "witnessMs": 6629.945000000007,
+            "compiling": true,
+            "sourceSha256": "c3f84f432174ac92e62b16f790a79ff8d9ae8f97f3db2197844a4932277d25c0"
+          },
+          {
+            "kind": "unchanged",
+            "elapsedMs": 1094.1099649999996,
+            "witnessMs": 1075.7899999999936,
+            "compiling": false,
+            "sourceSha256": "c3f84f432174ac92e62b16f790a79ff8d9ae8f97f3db2197844a4932277d25c0"
+          }
+        ]
+      },
+      "origin": "http://127.0.0.1:36269/",
+      "root": "/home/runner/work/rubrc/rubrc/rubrc/public",
+      "externalHttpResources": [
+        "https://oligamiq.github.io/rust_wasm/v0.2.0/wasm32-wasip1.tar.br"
+      ]
+    },
+    {
+      "arm": "candidate",
+      "audit": {
+        "status": "prefix-pass",
+        "auditedScope": "initial-and-unchanged",
+        "fullSequenceAccepted": false,
+        "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+        "excludedRuns": [],
+        "rows": [
+          {
+            "kind": "initial",
+            "elapsedMs": 3947.2971739999994,
+            "witnessMs": 3933.3850000000093,
+            "compiling": true,
+            "sourceSha256": "33669abd7cd9aabb6d54f76f05a552a9058645edf6e22d5a5a32e56d39e3c477"
+          },
+          {
+            "kind": "unchanged",
+            "elapsedMs": 1945.9531100000022,
+            "witnessMs": 1928.2399999999907,
+            "compiling": false,
+            "sourceSha256": "33669abd7cd9aabb6d54f76f05a552a9058645edf6e22d5a5a32e56d39e3c477"
+          }
+        ]
+      },
+      "origin": "http://127.0.0.1:41355/",
+      "root": "/home/runner/work/rubrc/rubrc/rubrc/candidate",
+      "externalHttpResources": [
+        "https://oligamiq.github.io/rust_wasm/v0.2.1/wasm32-wasip1.tar.br"
+      ]
+    },
+    {
+      "arm": "candidate",
+      "audit": {
+        "status": "prefix-pass",
+        "auditedScope": "initial-and-unchanged",
+        "fullSequenceAccepted": false,
+        "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+        "excludedRuns": [],
+        "rows": [
+          {
+            "kind": "initial",
+            "elapsedMs": 4064.5322730000044,
+            "witnessMs": 4047.7850000000035,
+            "compiling": true,
+            "sourceSha256": "03e6c2b34f7510b969c99afee796e6cff5cdeb88b7fe6e0775d00c8b5f2e233b"
+          },
+          {
+            "kind": "unchanged",
+            "elapsedMs": 791.6267129999978,
+            "witnessMs": 773.4100000000035,
+            "compiling": false,
+            "sourceSha256": "03e6c2b34f7510b969c99afee796e6cff5cdeb88b7fe6e0775d00c8b5f2e233b"
+          }
+        ]
+      },
+      "origin": "http://127.0.0.1:39533/",
+      "root": "/home/runner/work/rubrc/rubrc/rubrc/candidate",
+      "externalHttpResources": [
+        "https://oligamiq.github.io/rust_wasm/v0.2.1/wasm32-wasip1.tar.br"
+      ]
+    },
+    {
+      "arm": "published",
+      "audit": {
+        "status": "prefix-pass",
+        "auditedScope": "initial-and-unchanged",
+        "fullSequenceAccepted": false,
+        "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+        "excludedRuns": [],
+        "rows": [
+          {
+            "kind": "initial",
+            "elapsedMs": 6747.920119999999,
+            "witnessMs": 6730.040000000008,
+            "compiling": true,
+            "sourceSha256": "26c6882cb10f6fe94e264a0a772abf2703a47378722c8e529a903a2dcff21133"
+          },
+          {
+            "kind": "unchanged",
+            "elapsedMs": 1322.6516370000027,
+            "witnessMs": 1301.5249999999942,
+            "compiling": false,
+            "sourceSha256": "26c6882cb10f6fe94e264a0a772abf2703a47378722c8e529a903a2dcff21133"
+          }
+        ]
+      },
+      "origin": "http://127.0.0.1:33523/",
+      "root": "/home/runner/work/rubrc/rubrc/rubrc/public",
+      "externalHttpResources": [
+        "https://oligamiq.github.io/rust_wasm/v0.2.0/wasm32-wasip1.tar.br"
+      ]
+    }
+  ],
+  "sourceShape": "fn main() {\n    let mut total = 0_u64;\n    for value in 1_u64..=100 {\n        total = total.checked_add(value.checked_mul(value).unwrap()).unwrap();\n    }\n    assert_eq!(total, 338350);\n    println!(\"CARGO_<TOKEN>_BASE_338350\");\n}\n"
+}

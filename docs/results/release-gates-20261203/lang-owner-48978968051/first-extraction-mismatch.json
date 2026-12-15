@@ -1,0 +1,22 @@
+{
+  "key": "2db0b1fb21fabcee841329d1c8980d0ba49e290efcc813ae10e6312e7a201fb1",
+  "expected": "b5b0b5c9a16e85ee3c06c83233e62ced9799e5aa3c3efd2b0bf5e490335ffa61",
+  "originalExtracted": "a66de64ff34fc1ba808730291231410a77a4343a09aadf556cd470fa06d2aadf",
+  "reread": "a66de64ff34fc1ba808730291231410a77a4343a09aadf556cd470fa06d2aadf",
+  "size": 499527356,
+  "differences": [
+    {
+      "offset": 374740573,
+      "decodedPreview": 13,
+      "firstExtracted": 9,
+      "reread": 9
+    },
+    {
+      "offset": 374742549,
+      "decodedPreview": 13,
+      "firstExtracted": 9,
+      "reread": 9
+    }
+  ],
+  "scope": "First local gh run download extraction only. Compared with streaming Node Brotli decode of retained preview in manifest order. No modification or substitution."
+}

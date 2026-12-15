@@ -1,0 +1,12 @@
+✔ accept exact successful old and explicit index candidates (1.117876ms)
+✔ reject wrong run repo ambiguous unknown or failed producer (4.867573ms)
+✔ accept exact ten-output prefix and component continuation (26.581936ms)
+✔ reject prefix replacement, missing continuation, changed source and failed finish (7.3297ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.609818

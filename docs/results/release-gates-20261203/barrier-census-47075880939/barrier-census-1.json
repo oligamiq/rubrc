@@ -1,0 +1,261 @@
+{
+  "accesses": 11272598,
+  "acquires": 4478605,
+  "barriers": {
+    "Block": 258848,
+    "Br": 294764,
+    "BrIf": 1080843,
+    "BrTable": 46084,
+    "Call": 1223217,
+    "CallIndirect": 147009,
+    "Else": 30930,
+    "End": 305934,
+    "GlobalGet": 59512,
+    "GlobalSet": 33925,
+    "I32AtomicLoad": 15610,
+    "I32AtomicLoad16U": 2,
+    "I32AtomicLoad8U": 963,
+    "I32AtomicRmw16AddU": 1,
+    "I32AtomicRmw8CmpxchgU": 2163,
+    "I32AtomicRmw8OrU": 22,
+    "I32AtomicRmw8XchgU": 14,
+    "I32AtomicRmwAdd": 2234,
+    "I32AtomicRmwAnd": 5,
+    "I32AtomicRmwCmpxchg": 1556,
+    "I32AtomicRmwOr": 131,
+    "I32AtomicRmwSub": 14005,
+    "I32AtomicRmwXchg": 1141,
+    "I32AtomicStore": 1510,
+    "I32AtomicStore16": 3,
+    "I32AtomicStore8": 712,
+    "I32DivS": 4746,
+    "I32DivU": 6124,
+    "I32RemS": 78,
+    "I32RemU": 414,
+    "I32TruncSatF32U": 2,
+    "I32TruncSatF64S": 12,
+    "I32TruncSatF64U": 1,
+    "I64AtomicLoad": 63,
+    "I64AtomicLoad32U": 4,
+    "I64AtomicRmwAdd": 382,
+    "I64AtomicRmwSub": 1,
+    "I64AtomicStore": 4,
+    "I64DivS": 219,
+    "I64DivU": 730,
+    "I64RemS": 39,
+    "I64RemU": 177,
+    "I64TruncSatF64S": 30,
+    "I64TruncSatF64U": 2,
+    "If": 762993,
+    "Loop": 74730,
+    "MemoryCopy": 19549,
+    "MemoryFill": 4041,
+    "Return": 14591,
+    "ThrowRef": 20119,
+    "TryTable": 16759,
+    "budget64": 31657
+  },
+  "scope": "read-only baseline classifier on post-combine input; static counts, not dynamic cost; verify counts against actual lowering",
+  "topFunctions": [
+    {
+      "accesses": 37176,
+      "acquires": 17420,
+      "definedOrdinal": 13550
+    },
+    {
+      "accesses": 28176,
+      "acquires": 14033,
+      "definedOrdinal": 93852
+    },
+    {
+      "accesses": 32480,
+      "acquires": 13181,
+      "definedOrdinal": 51573
+    },
+    {
+      "accesses": 22911,
+      "acquires": 11986,
+      "definedOrdinal": 10663
+    },
+    {
+      "accesses": 20027,
+      "acquires": 11376,
+      "definedOrdinal": 15418
+    },
+    {
+      "accesses": 33936,
+      "acquires": 11044,
+      "definedOrdinal": 52403
+    },
+    {
+      "accesses": 35241,
+      "acquires": 10416,
+      "definedOrdinal": 104054
+    },
+    {
+      "accesses": 22820,
+      "acquires": 10179,
+      "definedOrdinal": 4766
+    },
+    {
+      "accesses": 29517,
+      "acquires": 9201,
+      "definedOrdinal": 188930
+    },
+    {
+      "accesses": 30569,
+      "acquires": 9176,
+      "definedOrdinal": 137039
+    },
+    {
+      "accesses": 20252,
+      "acquires": 8708,
+      "definedOrdinal": 39579
+    },
+    {
+      "accesses": 19052,
+      "acquires": 8268,
+      "definedOrdinal": 168196
+    },
+    {
+      "accesses": 22874,
+      "acquires": 8064,
+      "definedOrdinal": 39251
+    },
+    {
+      "accesses": 26226,
+      "acquires": 7879,
+      "definedOrdinal": 219424
+    },
+    {
+      "accesses": 21580,
+      "acquires": 7483,
+      "definedOrdinal": 78311
+    },
+    {
+      "accesses": 33919,
+      "acquires": 6980,
+      "definedOrdinal": 105185
+    },
+    {
+      "accesses": 17070,
+      "acquires": 6712,
+      "definedOrdinal": 3571
+    },
+    {
+      "accesses": 17323,
+      "acquires": 6432,
+      "definedOrdinal": 228398
+    },
+    {
+      "accesses": 22073,
+      "acquires": 6303,
+      "definedOrdinal": 188871
+    },
+    {
+      "accesses": 21746,
+      "acquires": 6296,
+      "definedOrdinal": 85521
+    },
+    {
+      "accesses": 12606,
+      "acquires": 6296,
+      "definedOrdinal": 216749
+    },
+    {
+      "accesses": 27133,
+      "acquires": 6102,
+      "definedOrdinal": 85363
+    },
+    {
+      "accesses": 12796,
+      "acquires": 5715,
+      "definedOrdinal": 2409
+    },
+    {
+      "accesses": 15525,
+      "acquires": 5654,
+      "definedOrdinal": 216190
+    },
+    {
+      "accesses": 12608,
+      "acquires": 5082,
+      "definedOrdinal": 211830
+    },
+    {
+      "accesses": 13126,
+      "acquires": 4821,
+      "definedOrdinal": 42127
+    },
+    {
+      "accesses": 18510,
+      "acquires": 4573,
+      "definedOrdinal": 188900
+    },
+    {
+      "accesses": 14615,
+      "acquires": 4339,
+      "definedOrdinal": 126409
+    },
+    {
+      "accesses": 9776,
+      "acquires": 4320,
+      "definedOrdinal": 42057
+    },
+    {
+      "accesses": 10417,
+      "acquires": 4253,
+      "definedOrdinal": 119722
+    },
+    {
+      "accesses": 8379,
+      "acquires": 4149,
+      "definedOrdinal": 19873
+    },
+    {
+      "accesses": 11619,
+      "acquires": 4069,
+      "definedOrdinal": 47536
+    },
+    {
+      "accesses": 27327,
+      "acquires": 4063,
+      "definedOrdinal": 1258
+    },
+    {
+      "accesses": 73347,
+      "acquires": 4060,
+      "definedOrdinal": 183064
+    },
+    {
+      "accesses": 7562,
+      "acquires": 4028,
+      "definedOrdinal": 230359
+    },
+    {
+      "accesses": 13120,
+      "acquires": 3856,
+      "definedOrdinal": 84169
+    },
+    {
+      "accesses": 10437,
+      "acquires": 3843,
+      "definedOrdinal": 52079
+    },
+    {
+      "accesses": 11690,
+      "acquires": 3803,
+      "definedOrdinal": 132050
+    },
+    {
+      "accesses": 22891,
+      "acquires": 3553,
+      "definedOrdinal": 77861
+    },
+    {
+      "accesses": 12817,
+      "acquires": 3515,
+      "definedOrdinal": 104437
+    }
+  ]
+}

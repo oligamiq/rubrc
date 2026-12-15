@@ -1,0 +1,13 @@
+✔ prefix audit cannot turn failed edits into full acceptance (8.917258ms)
+✔ accept complete four-run UI evidence (0.438522ms)
+✔ reject stale marker, wrong prompt, altered source, extra compilation and missing run (1.971219ms)
+✔ ABBA descriptive medians never imply release acceptance (1.921983ms)
+✔ reject missing visits, altered arm order and invalid observations (8.731241ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94.123292

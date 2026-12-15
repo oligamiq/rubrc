@@ -1,0 +1,215 @@
+{
+  "actual": {
+    "status": "verified-cargo-producer",
+    "sourceSha": "789bbe6de5f0535e75837e6caba468c051d3e324",
+    "implIndexCache": true,
+    "langOwnerCache": true,
+    "runId": "48978968051",
+    "runAttempt": 1
+  },
+  "withinBudget": true,
+  "conditions": {
+    "status": "verified-cargo-conditions",
+    "archiveSha256": "4a54eb9bc062da2d069b66ea773d0c549e6f1fb47f83835bd0f0131f63c2856b",
+    "publishedResources": 83,
+    "uniqueWorkloads": 5,
+    "browser": "Chrome/150.0.7871.24",
+    "releaseAcceptance": false,
+    "comparisons": [
+      {
+        "kind": "initial",
+        "publishedMs": [
+          4748.641151999998,
+          4214.955341999999
+        ],
+        "candidateMs": [
+          2780.006182000001,
+          2333.685996
+        ],
+        "publishedMedianMs": 4481.798246999999,
+        "candidateMedianMs": 2556.8460890000006,
+        "candidateToPublished": 0.5704955796953797,
+        "observedMedianNonRegression": true
+      },
+      {
+        "kind": "unchanged",
+        "publishedMs": [
+          843.7537550000015,
+          1040.9698160000007
+        ],
+        "candidateMs": [
+          762.010419000002,
+          1799.2827389999984
+        ],
+        "publishedMedianMs": 942.3617855000011,
+        "candidateMedianMs": 1280.6465790000002,
+        "candidateToPublished": 1.3589755003918276,
+        "observedMedianNonRegression": false
+      }
+    ],
+    "sequence": [
+      {
+        "kind": "initial",
+        "elapsedMs": 3331.542623999998,
+        "witnessMs": 3281.3800000000047,
+        "compiling": true,
+        "sourceSha256": "ec9e6874251833c4c81d05f103130d1f922d8620bf44262d7d2ebaadc4b123f1"
+      },
+      {
+        "kind": "unchanged",
+        "elapsedMs": 977.3269220000002,
+        "witnessMs": 956.9100000000035,
+        "compiling": false,
+        "sourceSha256": "ec9e6874251833c4c81d05f103130d1f922d8620bf44262d7d2ebaadc4b123f1"
+      },
+      {
+        "kind": "edited",
+        "elapsedMs": 798.9870579999988,
+        "witnessMs": 782.3299999999872,
+        "compiling": true,
+        "sourceSha256": "fcf4512e6ca9b66ccafd715a382b4686541b5ec6598e007ad3229720cf1aef1a"
+      },
+      {
+        "kind": "edited-unchanged",
+        "elapsedMs": 199.10663100000238,
+        "witnessMs": 181.93499999999767,
+        "compiling": false,
+        "sourceSha256": "fcf4512e6ca9b66ccafd715a382b4686541b5ec6598e007ad3229720cf1aef1a"
+      }
+    ],
+    "scope": "two visits per product in serial ABBA; descriptive medians, not statistical assurance"
+  },
+  "fresh": {
+    "status": "verified-fresh-startup",
+    "archiveSha256": "4a54eb9bc062da2d069b66ea773d0c549e6f1fb47f83835bd0f0131f63c2856b",
+    "producer": {
+      "status": "pass",
+      "limitMs": 30000,
+      "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+      "releaseAcceptance": false,
+      "visits": [
+        {
+          "visit": "cold",
+          "readyMs": 22305.571347,
+          "completionMs": 796.3492479999986,
+          "diagnosticMs": 314.6320510000005,
+          "endToEndMs": 23816.048929,
+          "withinLimit": true
+        },
+        {
+          "visit": "reload",
+          "readyMs": 24058.803342999996,
+          "completionMs": 1323.414131999998,
+          "diagnosticMs": 387.13712600000144,
+          "endToEndMs": 26264.882378,
+          "withinLimit": true
+        }
+      ]
+    },
+    "replay": {
+      "status": "pass",
+      "limitMs": 30000,
+      "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+      "releaseAcceptance": false,
+      "visits": [
+        {
+          "visit": "cold",
+          "readyMs": 17896.046333000002,
+          "completionMs": 1066.510763000002,
+          "diagnosticMs": 944.1038780000017,
+          "endToEndMs": 20298.702013000002,
+          "withinLimit": true
+        },
+        {
+          "visit": "reload",
+          "readyMs": 19618.505145,
+          "completionMs": 1091.9059340000022,
+          "diagnosticMs": 527.386682999997,
+          "endToEndMs": 21846.329176000003,
+          "withinLimit": true
+        }
+      ]
+    },
+    "witnesses": [
+      {
+        "visit": "cold",
+        "versions": [
+          28,
+          72
+        ],
+        "publications": [
+          11,
+          26
+        ],
+        "messages": [
+          "Syntax Error: expected SEMICOLON",
+          "expected u32, found &'static str"
+        ]
+      },
+      {
+        "visit": "reload",
+        "versions": [
+          28,
+          72
+        ],
+        "publications": [
+          13,
+          26
+        ],
+        "messages": [
+          "Syntax Error: expected SEMICOLON",
+          "expected u32, found &'static str"
+        ]
+      }
+    ],
+    "releaseAcceptance": false,
+    "scope": "Model edit, new publication and new visible marker; model version is not the LSP publication version. Retain all visits including over-budget results."
+  },
+  "cache": [
+    "[stdlib-cache] loaded: format=MessagePack bytes=35100850 validation_ms=112 decode_ms=1199 audit_enabled=false image_validation=true",
+    "[stdlib-cache] merge_prepared: moved_source_root_files=0",
+    "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=22",
+    "[stdlib-cache] loaded: format=MessagePack bytes=35100850 validation_ms=109 decode_ms=1196 audit_enabled=false image_validation=true",
+    "[stdlib-cache] merge_prepared: moved_source_root_files=0",
+    "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=47"
+  ],
+  "environment": {
+    "platform": "linux",
+    "release": "7.0.0-1020-azure",
+    "cpus": [
+      "AMD EPYC 9V45 96-Core Processor",
+      "AMD EPYC 9V45 96-Core Processor",
+      "AMD EPYC 9V45 96-Core Processor",
+      "AMD EPYC 9V45 96-Core Processor"
+    ],
+    "totalmem": 16760320000,
+    "node": "v24.22.2"
+  },
+  "external": [
+    {
+      "arm": "published",
+      "urls": [
+        "https://oligamiq.github.io/rust_wasm/v0.2.0/wasm32-wasip1.tar.br"
+      ]
+    },
+    {
+      "arm": "candidate",
+      "urls": [
+        "https://oligamiq.github.io/rust_wasm/v0.2.1/wasm32-wasip1.tar.br"
+      ]
+    },
+    {
+      "arm": "candidate",
+      "urls": [
+        "https://oligamiq.github.io/rust_wasm/v0.2.1/wasm32-wasip1.tar.br"
+      ]
+    },
+    {
+      "arm": "published",
+      "urls": [
+        "https://oligamiq.github.io/rust_wasm/v0.2.0/wasm32-wasip1.tar.br"
+      ]
+    }
+  ],
+  "releaseAcceptance": false
+}

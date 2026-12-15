@@ -1,0 +1,6 @@
+{
+  "sourceRevision": "77f45543eb976e4e7843e78fcd67bd837acac6bd",
+  "fixedSourceSha256": "48dab16bc60ffc3538adfaf26ba99ea89bb9e9f6a9c721e5682caddda7c595be",
+  "resolvedLockSha256": "b3ca35f098fae7bc48a92b06bc1c398a4b482015c515582eaa890377ae68630e",
+  "scope": "offline locally resolved dependencies, not asserted identical to CI tool build; full post-combine fix plus validation/remapping test; no WVL pin change"
+}

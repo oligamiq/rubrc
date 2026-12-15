@@ -1,0 +1,1223 @@
+warning: binary `test_atomic_wait` should have a kebab-case name
+  |
+1 | /home/runner/work/rubrc/rubrc/wvl/target/.../test_atomic_wait
+  |                                              ^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `test-atomic-wait`, convert `package.name`
+ --> examples/test_wasm/test_atomic_wait/Cargo.toml:2:8
+  |
+2 - name = "test_atomic_wait"
+2 + name = "test-atomic-wait"
+  |
+help: to change the binary name to `test-atomic-wait`, specify `bin.name`
+ --> examples/test_wasm/test_atomic_wait/Cargo.toml:5:17
+  |
+5 ~ publish = false
+6 + [[bin]]
+7 + name = "test-atomic-wait"
+8 + path = "src/main.rs"
+  |
+warning: `test_atomic_wait` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/vfs/no_thread_with_thread_feature_vfs/Cargo.toml:12:1
+   |
+10 | repository.workspace = true
+   | ----------
+11 | documentation.workspace = true
+12 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `no_thread_with_thread_feature_vfs` (manifest) generated 1 warning
+warning: binary `print_args` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../print_args
+   |                                              ^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `print-args`, convert `package.name`
+  --> examples/threads/print_args/Cargo.toml:2:8
+   |
+ 2 - name = "print_args"
+ 2 + name = "print-args"
+   |
+help: to change the binary name to `print-args`, specify `bin.name`
+  --> examples/threads/print_args/Cargo.toml:14:16
+   |
+14 ~ [dependencies]
+15 + [[bin]]
+16 + name = "print-args"
+17 + path = "src/main.rs"
+   |
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/threads/print_args/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `print_args` (manifest) generated 2 warnings
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/test_wasm/write-single-target/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `write-single-target` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/vfs/run_on_thread/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `run_on_thread` (manifest) generated 1 warning
+warning: binary `vfs_host_test_target` should have a kebab-case name
+  |
+1 | /home/runner/work/rubrc/rubrc/wvl/target/.../vfs_host_test_target
+  |                                              ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `vfs-host-test-target`, convert `package.name`
+ --> examples/test_wasm/vfs_host_test_target/Cargo.toml:2:8
+  |
+2 - name = "vfs_host_test_target"
+2 + name = "vfs-host-test-target"
+  |
+help: to change the binary name to `vfs-host-test-target`, specify `bin.name`
+ --> examples/test_wasm/vfs_host_test_target/Cargo.toml:4:18
+  |
+4 ~ edition = "2024"
+5 + [[bin]]
+6 + name = "vfs-host-test-target"
+7 + path = "src/main.rs"
+  |
+warning: `vfs_host_test_target` (manifest) generated 1 warning
+warning: binary `test_unreachable_target` should have a kebab-case name
+  |
+1 | /home/runner/work/rubrc/rubrc/wvl/target/.../test_unreachable_target
+  |                                              ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `test-unreachable-target`, convert `package.name`
+ --> examples/test_wasm/test_unreachable_target/Cargo.toml:2:8
+  |
+2 - name = "test_unreachable_target"
+2 + name = "test-unreachable-target"
+  |
+help: to change the binary name to `test-unreachable-target`, specify `bin.name`
+ --> examples/test_wasm/test_unreachable_target/Cargo.toml:6:16
+  |
+6 ~ [dependencies]
+7 + [[bin]]
+8 + name = "test-unreachable-target"
+9 + path = "src/main.rs"
+  |
+warning: `test_unreachable_target` (manifest) generated 1 warning
+warning: binary `test_unwind_target` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../test_unwind_target
+   |                                              ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `test-unwind-target`, convert `package.name`
+  --> examples/test_unwind_target/Cargo.toml:2:8
+   |
+ 2 - name = "test_unwind_target"
+ 2 + name = "test-unwind-target"
+   |
+help: to change the binary name to `test-unwind-target`, specify `bin.name`
+  --> examples/test_unwind_target/Cargo.toml:14:16
+   |
+14 ~ [dependencies]
+15 + [[bin]]
+16 + name = "test-unwind-target"
+17 + path = "src/main.rs"
+   |
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/test_unwind_target/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `test_unwind_target` (manifest) generated 2 warnings
+warning: binary `test_threads` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../test_threads
+   |                                              ^^^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `test-threads`, convert `package.name`
+  --> examples/test_wasm/test_threads/Cargo.toml:2:8
+   |
+ 2 - name = "test_threads"
+ 2 + name = "test-threads"
+   |
+help: to change the binary name to `test-threads`, specify `bin.name`
+  --> examples/test_wasm/test_threads/Cargo.toml:16:16
+   |
+16 ~ [dependencies]
+17 + [[bin]]
+18 + name = "test-threads"
+19 + path = "src/main.rs"
+   |
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/test_wasm/test_threads/Cargo.toml:12:1
+   |
+10 | repository.workspace = true
+   | ----------
+11 | documentation.workspace = true
+12 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `test_threads` (manifest) generated 2 warnings
+warning: binary `wasi_virt_layer` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../wasi_virt_layer
+   |                                              ^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `wasi-virt-layer`, convert `bin.name`
+  --> wasi_virt_layer-cli/Cargo.toml:23:8
+   |
+23 - name = "wasi_virt_layer"
+23 + name = "wasi-virt-layer"
+   |
+warning: `wasi_virt_layer-cli` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/threads/complex-threads-vfs/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `complex-threads-vfs` (manifest) generated 1 warning
+warning: binary `self_vfs` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../self_vfs
+   |                                              ^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `self-vfs`, convert `package.name`
+  --> examples/vfs/self-vfs/Cargo.toml:2:8
+   |
+ 2 - name = "self_vfs"
+ 2 + name = "self-vfs"
+   |
+help: to change the binary name to `self-vfs`, specify `bin.name`
+  --> examples/vfs/self-vfs/Cargo.toml:16:2
+   |
+16 ~ 
+17 + [[bin]]
+18 + name = "self-vfs"
+19 + path = "src/main.rs"
+   |
+warning: `self_vfs` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/vfs/write-single-vfs/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `write-single-vfs` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/bare/self-rw-vfs/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `self-rw-vfs` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/threads/pool-threads-vfs/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `pool-threads-vfs` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/bare/ls2/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `ls2` (manifest) generated 1 warning
+warning: binary `tmp_test_encoder` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../tmp_test_encoder
+   |                                              ^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `tmp-test-encoder`, convert `package.name`
+  --> tmp_test_encoder/Cargo.toml:2:8
+   |
+ 2 - name = "tmp_test_encoder"
+ 2 + name = "tmp-test-encoder"
+   |
+help: to change the binary name to `tmp-test-encoder`, specify `bin.name`
+  --> tmp_test_encoder/Cargo.toml:15:26
+   |
+15 ~ wasm-encoder = "0.252.0"
+16 + [[bin]]
+17 + name = "tmp-test-encoder"
+18 + path = "src/main.rs"
+   |
+warning: `package.homepage` is redundant with `package.repository`
+  --> tmp_test_encoder/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `tmp_test_encoder` (manifest) generated 2 warnings
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/vfs/thread_direct_vfs/Cargo.toml:12:1
+   |
+10 | repository.workspace = true
+   | ----------
+11 | documentation.workspace = true
+12 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `thread_direct_vfs` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/bare/ls-vfs/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `ls-vfs` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/vfs/rustc_vfs/Cargo.toml:12:1
+   |
+10 | repository.workspace = true
+   | ----------
+11 | documentation.workspace = true
+12 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `rustc_vfs` (manifest) generated 1 warning
+warning: binary `self_rw_example` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../self_rw_example
+   |                                              ^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `self-rw-example`, convert `package.name`
+  --> examples/test_wasm/self_rw_example/Cargo.toml:2:8
+   |
+ 2 - name = "self_rw_example"
+ 2 + name = "self-rw-example"
+   |
+help: to change the binary name to `self-rw-example`, specify `bin.name`
+  --> examples/test_wasm/self_rw_example/Cargo.toml:14:16
+   |
+14 ~ [dependencies]
+15 + [[bin]]
+16 + name = "self-rw-example"
+17 + path = "src/main.rs"
+   |
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/test_wasm/self_rw_example/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `self_rw_example` (manifest) generated 2 warnings
+warning: binary `unreachable_threads_target` should have a kebab-case name
+  |
+1 | /home/runner/work/rubrc/rubrc/wvl/target/.../unreachable_threads_target
+  |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `unreachable-threads-target`, convert `package.name`
+ --> examples/test_wasm/unreachable_threads_target/Cargo.toml:2:8
+  |
+2 - name = "unreachable_threads_target"
+2 + name = "unreachable-threads-target"
+  |
+help: to change the binary name to `unreachable-threads-target`, specify `bin.name`
+ --> examples/test_wasm/unreachable_threads_target/Cargo.toml:6:16
+  |
+6 ~ [dependencies]
+7 + [[bin]]
+8 + name = "unreachable-threads-target"
+9 + path = "src/main.rs"
+  |
+warning: `unreachable_threads_target` (manifest) generated 1 warning
+warning: binary `test_unreachable_target2` should have a kebab-case name
+  |
+1 | /home/runner/work/rubrc/rubrc/wvl/target/.../test_unreachable_target2
+  |                                              ^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `test-unreachable-target2`, convert `bin.name`
+ --> examples/bare/test-unreachable-target2/Cargo.toml:7:8
+  |
+7 - name = "test_unreachable_target2"
+7 + name = "test-unreachable-target2"
+  |
+warning: `test-unreachable-target2` (manifest) generated 1 warning
+warning: binary `vtp_nested_spawn_target` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../vtp_nested_spawn_target
+   |                                              ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `vtp-nested-spawn-target`, convert `package.name`
+  --> wasi_virt_layer-cli/tests/fixtures/vtp_nested_spawn_target/Cargo.toml:2:8
+   |
+ 2 - name = "vtp_nested_spawn_target"
+ 2 + name = "vtp-nested-spawn-target"
+   |
+help: to change the binary name to `vtp-nested-spawn-target`, specify `bin.name`
+  --> wasi_virt_layer-cli/tests/fixtures/vtp_nested_spawn_target/Cargo.toml:7:16
+   |
+ 7 ~ [dependencies]
+ 8 + [[bin]]
+ 9 + name = "vtp-nested-spawn-target"
+10 + path = "src/main.rs"
+   |
+warning: `vtp_nested_spawn_target` (manifest) generated 1 warning
+warning: binary `mock_tool_four` should have a kebab-case name
+  |
+1 | /home/runner/work/rubrc/rubrc/wvl/target/.../mock_tool_four
+  |                                              ^^^^^^^^^^^^^^
+  |
+  = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `mock-tool-four`, convert `bin.name`
+ --> examples/mock-targets/location-2/subdir/Cargo.toml:7:8
+  |
+7 - name = "mock_tool_four"
+7 + name = "mock-tool-four"
+  |
+warning: `mock-tool-four` (manifest) generated 1 warning
+warning: binary `my_target` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../my_target
+   |                                              ^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `my-target`, convert `package.name`
+  --> examples/my_target/Cargo.toml:2:8
+   |
+ 2 - name = "my_target"
+ 2 + name = "my-target"
+   |
+help: to change the binary name to `my-target`, specify `bin.name`
+  --> examples/my_target/Cargo.toml:14:16
+   |
+14 ~ [dependencies]
+15 + [[bin]]
+16 + name = "my-target"
+17 + path = "src/main.rs"
+   |
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/my_target/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `my_target` (manifest) generated 2 warnings
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/vfs/no_std_vfs/Cargo.toml:12:1
+   |
+10 | repository.workspace = true
+   | ----------
+11 | documentation.workspace = true
+12 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `no_std_vfs` (manifest) generated 1 warning
+warning: binary `mock_tool_three` should have a kebab-case name
+  |
+1 | /home/runner/work/rubrc/rubrc/wvl/target/.../mock_tool_three
+  |                                              ^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `mock-tool-three`, convert `bin.name`
+ --> examples/mock-targets/location-1/subdir/Cargo.toml:7:8
+  |
+7 - name = "mock_tool_three"
+7 + name = "mock-tool-three"
+  |
+warning: `mock-tool-three` (manifest) generated 1 warning
+warning: binary `mock_tool_two` should have a kebab-case name
+  |
+1 | /home/runner/work/rubrc/rubrc/wvl/target/.../mock_tool_two
+  |                                              ^^^^^^^^^^^^^
+  |
+  = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `mock-tool-two`, convert `bin.name`
+ --> examples/mock-targets/location-2/Cargo.toml:7:8
+  |
+7 - name = "mock_tool_two"
+7 + name = "mock-tool-two"
+  |
+warning: `mock-tool-two` (manifest) generated 1 warning
+warning: binary `vtp_5threads_target` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../vtp_5threads_target
+   |                                              ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `vtp-5threads-target`, convert `package.name`
+  --> wasi_virt_layer-cli/tests/fixtures/vtp_5threads_target/Cargo.toml:2:8
+   |
+ 2 - name = "vtp_5threads_target"
+ 2 + name = "vtp-5threads-target"
+   |
+help: to change the binary name to `vtp-5threads-target`, specify `bin.name`
+  --> wasi_virt_layer-cli/tests/fixtures/vtp_5threads_target/Cargo.toml:7:16
+   |
+ 7 ~ [dependencies]
+ 8 + [[bin]]
+ 9 + name = "vtp-5threads-target"
+10 + path = "src/main.rs"
+   |
+warning: `vtp_5threads_target` (manifest) generated 1 warning
+warning: binary `mock_tool_one` should have a kebab-case name
+  |
+1 | /home/runner/work/rubrc/rubrc/wvl/target/.../mock_tool_one
+  |                                              ^^^^^^^^^^^^^
+  |
+  = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `mock-tool-one`, convert `bin.name`
+ --> examples/mock-targets/location-1/Cargo.toml:7:8
+  |
+7 - name = "mock_tool_one"
+7 + name = "mock-tool-one"
+  |
+warning: `mock-tool-one` (manifest) generated 1 warning
+warning: binary `big_alloc` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../big_alloc
+   |                                              ^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `big-alloc`, convert `package.name`
+  --> examples/test_wasm/alloc/Cargo.toml:2:8
+   |
+ 2 - name = "big_alloc"
+ 2 + name = "big-alloc"
+   |
+help: to change the binary name to `big-alloc`, specify `bin.name`
+  --> examples/test_wasm/alloc/Cargo.toml:8:19
+   |
+ 8 ~ walkdir = "2.5.0"
+ 9 + [[bin]]
+10 + name = "big-alloc"
+11 + path = "src/main.rs"
+   |
+warning: `big_alloc` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/vfs/thread_pool_vfs/Cargo.toml:12:1
+   |
+10 | repository.workspace = true
+   | ----------
+11 | documentation.workspace = true
+12 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `thread_pool_vfs` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/bare/tree/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `tree` (manifest) generated 1 warning
+warning: binary `test_wasm` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../test_wasm
+   |                                              ^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `test-wasm`, convert `package.name`
+  --> examples/test_wasm/example/Cargo.toml:2:8
+   |
+ 2 - name = "test_wasm"
+ 2 + name = "test-wasm"
+   |
+help: to change the binary name to `test-wasm`, specify `bin.name`
+  --> examples/test_wasm/example/Cargo.toml:8:19
+   |
+ 8 ~ walkdir = "2.5.0"
+ 9 + [[bin]]
+10 + name = "test-wasm"
+11 + path = "src/main.rs"
+   |
+warning: `test_wasm` (manifest) generated 1 warning
+warning: binary `test_poll` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../test_poll
+   |                                              ^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `test-poll`, convert `package.name`
+  --> examples/test_wasm/test_poll/Cargo.toml:2:8
+   |
+ 2 - name = "test_poll"
+ 2 + name = "test-poll"
+   |
+help: to change the binary name to `test-poll`, specify `bin.name`
+  --> examples/test_wasm/test_poll/Cargo.toml:7:16
+   |
+ 7 ~ [dependencies]
+ 8 + [[bin]]
+ 9 + name = "test-poll"
+10 + path = "src/main.rs"
+   |
+warning: `test_poll` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/bare/args-vfs/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `args-vfs` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/bare/smoke_vfs/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `smoke_vfs` (manifest) generated 1 warning
+warning: binary `test_pool_thread` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../test_pool_thread
+   |                                              ^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `test-pool-thread`, convert `package.name`
+  --> examples/test_wasm/test_pool_thread/Cargo.toml:2:8
+   |
+ 2 - name = "test_pool_thread"
+ 2 + name = "test-pool-thread"
+   |
+help: to change the binary name to `test-pool-thread`, specify `bin.name`
+  --> examples/test_wasm/test_pool_thread/Cargo.toml:16:16
+   |
+16 ~ [dependencies]
+17 + [[bin]]
+18 + name = "test-pool-thread"
+19 + path = "src/main.rs"
+   |
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/test_wasm/test_pool_thread/Cargo.toml:12:1
+   |
+10 | repository.workspace = true
+   | ----------
+11 | documentation.workspace = true
+12 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `test_pool_thread` (manifest) generated 2 warnings
+warning: binary `spawn_vfs_and_body_example` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../spawn_vfs_and_body_example
+   |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `spawn-vfs-and-body-example`, convert `package.name`
+  --> examples/test_wasm/spawn_vfs_and_body_example/Cargo.toml:2:8
+   |
+ 2 - name = "spawn_vfs_and_body_example"
+ 2 + name = "spawn-vfs-and-body-example"
+   |
+help: to change the binary name to `spawn-vfs-and-body-example`, specify `bin.name`
+  --> examples/test_wasm/spawn_vfs_and_body_example/Cargo.toml:15:16
+   |
+15 ~ [dependencies]
+16 + [[bin]]
+17 + name = "spawn-vfs-and-body-example"
+18 + path = "src/main.rs"
+   |
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/test_wasm/spawn_vfs_and_body_example/Cargo.toml:12:1
+   |
+10 | repository.workspace = true
+   | ----------
+11 | documentation.workspace = true
+12 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `spawn_vfs_and_body_example` (manifest) generated 2 warnings
+warning: binary `stderr_reentrancy_vfs` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../stderr_reentrancy_vfs
+   |                                              ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `stderr-reentrancy-vfs`, convert `package.name`
+  --> examples/vfs/stderr_reentrancy_vfs/Cargo.toml:2:8
+   |
+ 2 - name = "stderr_reentrancy_vfs"
+ 2 + name = "stderr-reentrancy-vfs"
+   |
+help: to change the binary name to `stderr-reentrancy-vfs`, specify `bin.name`
+  --> examples/vfs/stderr_reentrancy_vfs/Cargo.toml:15:5
+   |
+15 ~ ] }
+16 + [[bin]]
+17 + name = "stderr-reentrancy-vfs"
+18 + path = "src/main.rs"
+   |
+warning: `stderr_reentrancy_vfs` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> test_new_bare/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `test_new_bare` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/bare/ls/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `ls` (manifest) generated 1 warning
+warning: binary `test_write_single` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../test_write_single
+   |                                              ^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `test-write-single`, convert `package.name`
+  --> examples/test_wasm/test_write_single/Cargo.toml:2:8
+   |
+ 2 - name = "test_write_single"
+ 2 + name = "test-write-single"
+   |
+help: to change the binary name to `test-write-single`, specify `bin.name`
+  --> examples/test_wasm/test_write_single/Cargo.toml:14:16
+   |
+14 ~ [dependencies]
+15 + [[bin]]
+16 + name = "test-write-single"
+17 + path = "src/main.rs"
+   |
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/test_wasm/test_write_single/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `test_write_single` (manifest) generated 2 warnings
+warning: binary `test_unreachable_target1` should have a kebab-case name
+  |
+1 | /home/runner/work/rubrc/rubrc/wvl/target/.../test_unreachable_target1
+  |                                              ^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `test-unreachable-target1`, convert `bin.name`
+ --> examples/bare/test-unreachable-target1/Cargo.toml:7:8
+  |
+7 - name = "test_unreachable_target1"
+7 + name = "test-unreachable-target1"
+  |
+warning: `test-unreachable-target1` (manifest) generated 1 warning
+warning: binary `dis_wasm` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../dis_wasm
+   |                                              ^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `dis-wasm`, convert `package.name`
+  --> dis_wasm/Cargo.toml:2:8
+   |
+ 2 - name = "dis_wasm"
+ 2 + name = "dis-wasm"
+   |
+help: to change the binary name to `dis-wasm`, specify `bin.name`
+  --> dis_wasm/Cargo.toml:15:24
+   |
+15 ~ wasmparser = "0.252.0"
+16 + [[bin]]
+17 + name = "dis-wasm"
+18 + path = "src/main.rs"
+   |
+warning: `package.homepage` is redundant with `package.repository`
+  --> dis_wasm/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `dis_wasm` (manifest) generated 2 warnings
+warning: binary `pool_own_mem_target` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../pool_own_mem_target
+   |                                              ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `pool-own-mem-target`, convert `package.name`
+  --> wasi_virt_layer-cli/tests/fixtures/pool_own_mem_target/Cargo.toml:2:8
+   |
+ 2 - name = "pool_own_mem_target"
+ 2 + name = "pool-own-mem-target"
+   |
+help: to change the binary name to `pool-own-mem-target`, specify `bin.name`
+  --> wasi_virt_layer-cli/tests/fixtures/pool_own_mem_target/Cargo.toml:7:16
+   |
+ 7 ~ [dependencies]
+ 8 + [[bin]]
+ 9 + name = "pool-own-mem-target"
+10 + path = "src/main.rs"
+   |
+warning: `pool_own_mem_target` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/vfs/threads_vfs/Cargo.toml:12:1
+   |
+10 | repository.workspace = true
+   | ----------
+11 | documentation.workspace = true
+12 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `threads_vfs` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/vfs/anonymous_threads_vfs/Cargo.toml:12:1
+   |
+10 | repository.workspace = true
+   | ----------
+11 | documentation.workspace = true
+12 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `anonymous_threads_vfs` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/threads/ls-threads/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `ls-threads` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/threads/ls-threads-vfs/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `ls-threads-vfs` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/vfs/rayon_self_pool_vfs/Cargo.toml:12:1
+   |
+10 | repository.workspace = true
+   | ----------
+11 | documentation.workspace = true
+12 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `rayon_self_pool_vfs` (manifest) generated 1 warning
+warning: binary `rayon_self_pool_target` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../rayon_self_pool_target
+   |                                              ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `rayon-self-pool-target`, convert `package.name`
+  --> examples/test_wasm/rayon_self_pool_target/Cargo.toml:2:8
+   |
+ 2 - name = "rayon_self_pool_target"
+ 2 + name = "rayon-self-pool-target"
+   |
+help: to change the binary name to `rayon-self-pool-target`, specify `bin.name`
+  --> examples/test_wasm/rayon_self_pool_target/Cargo.toml:15:18
+   |
+15 ~ rayon = "1.12.0"
+16 + [[bin]]
+17 + name = "rayon-self-pool-target"
+18 + path = "src/main.rs"
+   |
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/test_wasm/rayon_self_pool_target/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `rayon_self_pool_target` (manifest) generated 2 warnings
+warning: binary `spawn_main_target` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../spawn_main_target
+   |                                              ^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `spawn-main-target`, convert `package.name`
+  --> wasi_virt_layer-cli/tests/fixtures/spawn_main_target/Cargo.toml:2:8
+   |
+ 2 - name = "spawn_main_target"
+ 2 + name = "spawn-main-target"
+   |
+help: to change the binary name to `spawn-main-target`, specify `bin.name`
+  --> wasi_virt_layer-cli/tests/fixtures/spawn_main_target/Cargo.toml:10:16
+   |
+10 ~ [dependencies]
+11 + [[bin]]
+12 + name = "spawn-main-target"
+13 + path = "src/main.rs"
+   |
+warning: `spawn_main_target` (manifest) generated 1 warning
+warning: binary `test_rayon_tls_project` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../test_rayon_tls_project
+   |                                              ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `test-rayon-tls-project`, convert `package.name`
+  --> examples/test_wasm/test_rayon_tls_project/Cargo.toml:2:8
+   |
+ 2 - name = "test_rayon_tls_project"
+ 2 + name = "test-rayon-tls-project"
+   |
+help: to change the binary name to `test-rayon-tls-project`, specify `bin.name`
+  --> examples/test_wasm/test_rayon_tls_project/Cargo.toml:15:18
+   |
+15 ~ rayon = "1.12.0"
+16 + [[bin]]
+17 + name = "test-rayon-tls-project"
+18 + path = "src/main.rs"
+   |
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/test_wasm/test_rayon_tls_project/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `test_rayon_tls_project` (manifest) generated 2 warnings
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/vfs/spawn_vfs_and_body_vfs/Cargo.toml:12:1
+   |
+10 | repository.workspace = true
+   | ----------
+11 | documentation.workspace = true
+12 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `spawn_vfs_and_body_vfs` (manifest) generated 1 warning
+warning: binary `test_mkdir` should have a kebab-case name
+  |
+1 | /home/runner/work/rubrc/rubrc/wvl/target/.../test_mkdir
+  |                                              ^^^^^^^^^^
+  |
+  = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `test-mkdir`, convert `package.name`
+ --> examples/test_wasm/test_mkdir/Cargo.toml:2:8
+  |
+2 - name = "test_mkdir"
+2 + name = "test-mkdir"
+  |
+help: to change the binary name to `test-mkdir`, specify `bin.name`
+ --> examples/test_wasm/test_mkdir/Cargo.toml:6:16
+  |
+6 ~ [dependencies]
+7 + [[bin]]
+8 + name = "test-mkdir"
+9 + path = "src/main.rs"
+  |
+warning: `test_mkdir` (manifest) generated 1 warning
+warning: binary `test_args` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../test_args
+   |                                              ^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `test-args`, convert `package.name`
+  --> examples/test_wasm/test_args/Cargo.toml:2:8
+   |
+ 2 - name = "test_args"
+ 2 + name = "test-args"
+   |
+help: to change the binary name to `test-args`, specify `bin.name`
+  --> examples/test_wasm/test_args/Cargo.toml:8:19
+   |
+ 8 ~ walkdir = "2.5.0"
+ 9 + [[bin]]
+10 + name = "test-args"
+11 + path = "src/main.rs"
+   |
+warning: `test_args` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/vfs/atomic_wait_vfs/Cargo.toml:12:1
+   |
+10 | repository.workspace = true
+   | ----------
+11 | documentation.workspace = true
+12 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `atomic_wait_vfs` (manifest) generated 1 warning
+warning: binary `smoke_target` should have a kebab-case name
+   |
+ 1 | /home/runner/work/rubrc/rubrc/wvl/target/.../smoke_target
+   |                                              ^^^^^^^^^^^^
+   |
+   = note: `cargo::non_kebab_case_bins` is set to `warn` by default
+help: to change the binary name to `smoke-target`, convert `package.name`
+  --> examples/bare/smoke_target/Cargo.toml:2:8
+   |
+ 2 - name = "smoke_target"
+ 2 + name = "smoke-target"
+   |
+help: to change the binary name to `smoke-target`, specify `bin.name`
+  --> examples/bare/smoke_target/Cargo.toml:14:16
+   |
+14 ~ [dependencies]
+15 + [[bin]]
+16 + name = "smoke-target"
+17 + path = "src/main.rs"
+   |
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/bare/smoke_target/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `smoke_target` (manifest) generated 2 warnings
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/threads/self-rw-vfs/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `self-rw-threads-vfs` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> examples/bare/args/Cargo.toml:11:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | documentation.workspace = true
+11 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `args` (manifest) generated 1 warning
+warning: trailing semicolon in macro used in expression position
+   --> wasi_virt_layer-cli/src/wasm_stream/passes/reactor_opt.rs:126:30
+    |
+126 |                         _ => eyre::bail!("unexpected export kind during reactor finalization"),
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+    = note: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+    = note: `#[warn(semicolon_in_expressions_from_non_local_macros)]` (part of `#[warn(future_incompatible)]`) on by default
+    = note: this warning originates in the macro `eyre::bail` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `wasi_virt_layer-cli` (lib) generated 1 warning
+   Compiling wasi_virt_layer-cli v0.10.0 (/home/runner/work/rubrc/rubrc/wvl/wasi_virt_layer-cli)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1.36s
+warning: the following packages contain code that will be rejected by a future version of Rust: nix v0.31.3, wasi_virt_layer-cli v0.10.0 (/home/runner/work/rubrc/rubrc/wvl/wasi_virt_layer-cli)
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 3`
+     Running tests/test_memory_lock_relocation.rs (target/debug/build/wasi_virt_layer-cli/521b57e7da7d3edb/out/test_memory_lock_relocation-521b57e7da7d3edb)
+
+running 3 tests
+test benchmark_log::accepts_raw_and_wasi_prefixed_guest_samples ... ok
+test benchmark_log::does_not_mistake_other_output_for_a_sample ... ok
+COMMAND: "/home/runner/work/rubrc/rubrc/wvl/target/debug/wasi_virt_layer"
+[wvl-memory-lock-batching] {"acquires":4,"elidedAcquires":0,"enabled":false,"maxBatchOperators":64,"scalarAccesses":4}
+Output directory: /home/runner/work/rubrc/rubrc/wvl/wasi_virt_layer-cli/tests/onetime/6d2c1d11-6d5b-4ba8-ba6f-926b1701eaf6/dist
+Process exited with exit status: 0.
+stdout: [WASI stdout] waiter-aware=false
+thread_spawn worker 1 start
+[WASI wasi_thread_start] tid 1 arg 3170704
+thread_spawn worker 2 start
+[WASI wasi_thread_start] tid 2 arg 5268432
+thread_spawn worker 3 start
+[WASI wasi_thread_start] tid 3 arg 7365984
+[WASI stdout] physical-relocations=32
+[WASI stdout] relocation sentinel checks passed
+[WASI stdout] [memory-lock-microbenchmark] {"sample":0,"elapsedNs":59373067,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":false}
+[WASI stdout] [memory-lock-microbenchmark] {"sample":1,"elapsedNs":59903741,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":false}
+[WASI stdout] [memory-lock-microbenchmark] {"sample":2,"elapsedNs":59322816,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":false}
+[WASI stdout] [memory-lock-microbenchmark] {"sample":3,"elapsedNs":60548610,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":false}
+[WASI stdout] [memory-lock-microbenchmark] {"sample":4,"elapsedNs":59320280,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":false}
+[WASI stdout] [memory-lock-microbenchmark] {"sample":5,"elapsedNs":59162448,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":false}
+[WASI stdout] [memory-lock-microbenchmark] {"sample":6,"elapsedNs":59138055,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":false}
+[WASI stdout] [memory-lock-microbenchmark] {"sample":7,"elapsedNs":59202955,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":false}
+[WASI stdout] [memory-lock-microbenchmark] {"sample":8,"elapsedNs":59219194,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":false}
+[WASI main] done.
+
+stderr: 
+Test run successful
+COMMAND: "/home/runner/work/rubrc/rubrc/wvl/target/debug/wasi_virt_layer"
+[wvl-memory-lock-batching] {"acquires":4,"elidedAcquires":0,"enabled":false,"maxBatchOperators":64,"scalarAccesses":4}
+Output directory: /home/runner/work/rubrc/rubrc/wvl/wasi_virt_layer-cli/tests/onetime/df5130ec-ff18-4cf9-88ba-4231e74da061/dist
+Process exited with exit status: 0.
+stdout: [WASI stdout] waiter-aware=true
+thread_spawn worker 1 start
+[WASI wasi_thread_start] tid 1 arg 3170720
+thread_spawn worker 2 start
+[WASI wasi_thread_start] tid 2 arg 5268448
+thread_spawn worker 3 start
+[WASI wasi_thread_start] tid 3 arg 7366000
+[WASI stdout] physical-relocations=32
+[WASI stdout] relocation sentinel checks passed
+[WASI stdout] [memory-lock-microbenchmark] {"sample":0,"elapsedNs":34454802,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":true}
+[WASI stdout] [memory-lock-microbenchmark] {"sample":1,"elapsedNs":34452728,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":true}
+[WASI stdout] [memory-lock-microbenchmark] {"sample":2,"elapsedNs":34324475,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":true}
+[WASI stdout] [memory-lock-microbenchmark] {"sample":3,"elapsedNs":34321690,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":true}
+[WASI stdout] [memory-lock-microbenchmark] {"sample":4,"elapsedNs":34368545,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":true}
+[WASI stdout] [memory-lock-microbenchmark] {"sample":5,"elapsedNs":34295048,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":true}
+[WASI stdout] [memory-lock-microbenchmark] {"sample":6,"elapsedNs":34279058,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":true}
+[WASI stdout] [memory-lock-microbenchmark] {"sample":7,"elapsedNs":34324052,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":true}
+[WASI stdout] [memory-lock-microbenchmark] {"sample":8,"elapsedNs":34296357,"guestCalls":64,"scalarAccesses":2097152,"waiterAware":true}
+[WASI main] done.
+
+stderr: 
+Test run successful
+test concurrent_guest_loads_survive_physical_relocation_in_both_modes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.94s
+

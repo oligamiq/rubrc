@@ -1,0 +1,8 @@
+
+running 3 tests
+test differing_ids_resolve_using_their_own_database ... ok
+test differing_ids_and_locations_are_not_equal ... ok
+test raw_equal_ids_are_not_covered_by_mismatch_only_diagnostic ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

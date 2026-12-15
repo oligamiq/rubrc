@@ -1,0 +1,42 @@
+[
+  {
+    "type": "debug",
+    "text": "[vfs-stall-trace] \r\n[vfs-debug] snapshot cargo=none rustc=none stdout_id=none stdout_bytes=0 stdout_eof=false stderr_id=none stderr_bytes=0 stderr_eof=false wait=none dropped_events=0 ra_boundary_dropped=0 lsp_pages=3916 thread_pool=trace-disabled\r\n"
+  },
+  {
+    "type": "info",
+    "text": "[startup-memory] {\"stage\":\"poll\",\"workerTimeOrigin\":1795963980167.69,\"epochMs\":1795964193544.31,\"status\":\"ready\",\"combinedBytes\":1609826304,\"hostLogicalPages\":8210,\"guestBaseBytes\":{\"cargo_opt\":1403977728,\"llvm_opt\":538050560,\"lsp_opt\":864092160,\"rustc_opt\":569507840,\"vfs_shell\":1541210112,\"vfs_external_memory_manager\":0},\"hostLogicalBytes\":538050560,\"hostPhysicalBytes\":538050560}"
+  },
+  {
+    "type": "debug",
+    "text": "[vfs-stall-trace] \r\n[vfs-debug] snapshot cargo=none rustc=none stdout_id=none stdout_bytes=0 stdout_eof=false stderr_id=none stderr_bytes=0 stderr_eof=false wait=none dropped_events=0 ra_boundary_dropped=0 lsp_pages=3916 thread_pool=trace-disabled\r\n"
+  },
+  {
+    "type": "info",
+    "text": "[startup-memory] {\"stage\":\"poll\",\"workerTimeOrigin\":1795963980167.69,\"epochMs\":1795964198544.3,\"status\":\"ready\",\"combinedBytes\":1609826304,\"hostLogicalPages\":8210,\"guestBaseBytes\":{\"cargo_opt\":1403977728,\"llvm_opt\":538050560,\"lsp_opt\":864092160,\"rustc_opt\":569507840,\"vfs_shell\":1541210112,\"vfs_external_memory_manager\":0},\"hostLogicalBytes\":538050560,\"hostPhysicalBytes\":538050560}"
+  },
+  {
+    "type": "debug",
+    "text": "[vfs-stall-trace] \r\n[vfs-debug] snapshot cargo=none rustc=none stdout_id=none stdout_bytes=0 stdout_eof=false stderr_id=none stderr_bytes=0 stderr_eof=false wait=none dropped_events=0 ra_boundary_dropped=0 lsp_pages=3916 thread_pool=trace-disabled\r\n"
+  },
+  {
+    "type": "error",
+    "text": "Client Rust Language Client: connection to server is erroring.\ninvalid LSP Content-Length header\nShutting down server."
+  },
+  {
+    "type": "error",
+    "text": "Rust Language Client client: couldn't create connection to server."
+  },
+  {
+    "type": "error",
+    "text": "Restarting server failed"
+  },
+  {
+    "type": "warn",
+    "text": "Error: Trying to add a disposable to a DisposableStore that has already been disposed of. The added object will be leaked!\n    at e.add (http://127.0.0.1:42229/assets/standaloneServices-Cjm5ivqq.js:49:932)\n    at Aw.doCreateOutputChannel (http://127.0.0.1:42229/assets/index-Cu4gVtax.js:45:2489)"
+  },
+  {
+    "type": "warn",
+    "text": "Error: Trying to add a disposable to a DisposableStore that has already been disposed of. The added object will be leaked!\n    at e.add (http://127.0.0.1:42229/assets/standaloneServices-Cjm5ivqq.js:49:932)\n    at Aw.doCreateOutputChannel (http://127.0.0.1:42229/assets/index-Cu4gVtax.js:45:2660)"
+  }
+]

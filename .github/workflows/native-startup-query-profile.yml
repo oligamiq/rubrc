@@ -1,0 +1,67 @@
+name: Native named startup query diagnostic
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      RUSTUP_TOOLCHAIN: nightly-2026-09-13
+      CARGO_BUILD_JOBS: '2'
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_DEV_OPT_LEVEL: '1'
+    steps:
+      - name: Checkout exact harness without submodules
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --depth=1 origin "$SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+          mkdir evidence
+      - uses: actions/checkout@v4
+        with:
+          repository: oligamiq/rust-analyzer
+          ref: 07e8d30e340e504655ebace245a8df17f7f91fbf
+          path: rust-analyzer
+          persist-credentials: false
+      - name: Prepare pinned compiler and exact production index patch
+        working-directory: rubrc
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rust-src
+          test -z "$(git -C ../rust-analyzer status --porcelain)"
+          python3 scripts/ci/prepare_impl_index_candidate.py ../rust-analyzer
+          git -C ../rust-analyzer diff > ../evidence/analyzer.patch
+          printf '%s  %s\n' 08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e ../evidence/analyzer.patch | sha256sum --check -
+          python3 scripts/ci/prepare_native_startup_workload.py page/src/config.ts ../evidence/workload > ../evidence/workload-identity.json
+          { git rev-parse HEAD; git -C ../rust-analyzer rev-parse HEAD; rustc -Vv; cargo -V; free -m; } > ../evidence/environment.txt
+      - name: Build native analyzer only
+        working-directory: rust-analyzer
+        run: |
+          set -euo pipefail
+          cargo build --locked -p rust-analyzer --bin rust-analyzer 2>&1 | tee ../evidence/build.log
+          sha256sum target/debug/rust-analyzer > ../evidence/binary-sha256.txt
+          target/debug/rust-analyzer --version > ../evidence/analyzer-version.txt
+      - name: Profile named queries on exact source without browser timing claims
+        env:
+          RA_PROFILE: '*@4>10'
+          RA_LOG: warn
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'Native host-target diagnostic; exact browser default source; no restored browser cache; different compiler backend and optimization. Query selection only, NOT startup timing acceptance.' > evidence/SCOPE.txt
+          printf '%s\n' 'RA_PROFILE=*@4>10' 'analysis-stats --no-test --disable-build-scripts --disable-proc-macros --skip-mir-stats --skip-data-layout --skip-const-eval evidence/workload' 'diagnostics --disable-build-scripts --disable-proc-macros evidence/workload' > evidence/commands.txt
+          timeout --signal=TERM --kill-after=15s 180s rust-analyzer/target/debug/rust-analyzer analysis-stats --no-test --disable-build-scripts --disable-proc-macros --skip-mir-stats --skip-data-layout --skip-const-eval evidence/workload > evidence/analysis.stdout.log 2> evidence/analysis.profile.log
+          timeout --signal=TERM --kill-after=15s 180s rust-analyzer/target/debug/rust-analyzer diagnostics --disable-build-scripts --disable-proc-macros evidence/workload > evidence/diagnostics.stdout.log 2> evidence/diagnostics.profile.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-startup-query-profile-${{ github.run_id }}
+          path: evidence
+          retention-days: 30

@@ -1,0 +1,33 @@
+{
+  "originalResultSha256": "b96a1bcfbd3455b5741c1465ca790434b7775b8412c9a098f3b4931c453b8ce7",
+  "status": "fail",
+  "rejection": "incomplete experiments are not timing samples\n\n'fail' !== 'complete'\n",
+  "sessions": [
+    {
+      "i": 0,
+      "mode": "off",
+      "observedRuns": 2,
+      "passingRuns": 1
+    },
+    {
+      "i": 1,
+      "mode": "on",
+      "observedRuns": 4,
+      "passingRuns": 4
+    },
+    {
+      "i": 2,
+      "mode": "on",
+      "observedRuns": 4,
+      "passingRuns": 4
+    },
+    {
+      "i": 3,
+      "mode": "off",
+      "observedRuns": 3,
+      "passingRuns": 2
+    }
+  ],
+  "performanceSummaryProduced": false,
+  "scope": "negative acceptance test: failed original ABBA remains excluded, even after prompt parser correction"
+}

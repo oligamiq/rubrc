@@ -1,0 +1,446 @@
+{
+  "startedAt": "2026-12-03T04:13:07.590Z",
+  "scope": "local public snapshot byte identity plus current public entry/manifest freshness; not fresh verification of every remote payload or external sysroot",
+  "resources": [
+    {
+      "path": "index.html",
+      "bytes": 3867,
+      "sha256": "60567272e916a8ed893bcccf4f0b23e9bbe015d79ce50a9540dd4d35cbaa950c"
+    },
+    {
+      "path": "assets/editorResolverService-CCPTekUU.css",
+      "bytes": 10781,
+      "sha256": "7d861bcfc987f7dd2d9b1f049f1bca6bc535db8fef9dee8e4a55f88064494582"
+    },
+    {
+      "path": "assets/files-D-i9Sw5U.css",
+      "bytes": 11187,
+      "sha256": "a40fc72624ad574217eb3c92a2cc388635d46223f615198ee629157a02de7a3c"
+    },
+    {
+      "path": "assets/index-C6l6F3eg.css",
+      "bytes": 24129,
+      "sha256": "a65620878950971bfb64414cbea254ea103a1ea694cf56f2b14a9eb9404283ec"
+    },
+    {
+      "path": "assets/standaloneServices-Bm0gmUL-.css",
+      "bytes": 48109,
+      "sha256": "5126d3bfeb0eff1b538aa53a380939bb634683969de45580f8a3a58e13563043"
+    },
+    {
+      "path": "assets/configuration-Dn3QhQI5.css",
+      "bytes": 31908,
+      "sha256": "3d5a140fd55b393996f097bbbdcc9fb7976806b27782aaa8479f66d6f4973699"
+    },
+    {
+      "path": "assets/monaco-vscode-extensions-service-override-BXk-Pgkw.css",
+      "bytes": 80947,
+      "sha256": "9c8f8284ea4465ad18cee7e97c8de31cac1849efb2af795115bbe1f4512cc5ad"
+    },
+    {
+      "path": "assets/rolldown-runtime-CNC7AqOf.js",
+      "bytes": 879,
+      "sha256": "d4a36920c7bab6ec97d0bdc5d1233622f28fe010198ca32bcdd80c8cb6b64aae"
+    },
+    {
+      "path": "assets/web-CzrtGP3P.js",
+      "bytes": 17853,
+      "sha256": "2cf4f55a02f506c7b99a7c5ddc6f6c250ef3d7700dc921f51363d2dfdd78aff0"
+    },
+    {
+      "path": "assets/languageConfiguration-Coi94h8u.js",
+      "bytes": 2116,
+      "sha256": "d12d06f1937ae0e3fabaab234aaef614d2cbb0ba544b6cd027149d1a9f08869f"
+    },
+    {
+      "path": "assets/platformObservableUtils-CfXSq0LN.js",
+      "bytes": 682,
+      "sha256": "4e9035caae303817eab1986e55c3246763254f50cef31deeb0f401bc2220bf3a"
+    },
+    {
+      "path": "assets/editorBrowser-De_Hm6W3.js",
+      "bytes": 1566,
+      "sha256": "693a16c6c051f7d127edf446e8279aee33bd5f41ca96a74ad0defa1c60d3685b"
+    },
+    {
+      "path": "assets/tools-DaiceNBk.js",
+      "bytes": 639,
+      "sha256": "4f47889a7ae1c299619540c85a5490e43e701f23c1b296cbd39e33443d6a6910"
+    },
+    {
+      "path": "assets/filesConfigurationService-D-Oy3wdf.js",
+      "bytes": 50471,
+      "sha256": "908a9593b03f3d27e098d44df95a37b05b0586544c03448f113f8986f7cb5946"
+    },
+    {
+      "path": "assets/index-CngPy3NA.js",
+      "bytes": 205558,
+      "sha256": "8f5abd14585292f82605c918f518d2cd06897827b6d23b1cd9b186452744bbde"
+    },
+    {
+      "path": "assets/languageStatusService.service-wypuo7W8.js",
+      "bytes": 3276,
+      "sha256": "0edc406a20975e6fbd49a61ecb7ae350bf66f805074afa6ffcc1e9e06ff854cf"
+    },
+    {
+      "path": "assets/extensionManagement.service-zWtwP8Z4.js",
+      "bytes": 357,
+      "sha256": "ff562990929312692c2abbb9410e5d5d09cf7682e3b44d397fc537d73ad673e7"
+    },
+    {
+      "path": "assets/preload-helper-kj0qgpxa.js",
+      "bytes": 1354,
+      "sha256": "bcfc372aa247dbcd8fb62056b71014f44fa2f99389f1ce3e7404ed97ceca57af"
+    },
+    {
+      "path": "assets/monaco-vscode-files-service-override-Ck8bihTm.js",
+      "bytes": 174368,
+      "sha256": "417f3de3e7256a9d28e4c0e1489f16e34bd45a610b61dd2bccd3331a20f8fd41"
+    },
+    {
+      "path": "assets/jsonErrorMessages-D08s27Z0.js",
+      "bytes": 754,
+      "sha256": "ad3c5c57c0502d4617c2011c4d2493da0a67121fab62a97e6ea0cb2f212d209d"
+    },
+    {
+      "path": "assets/extensions-CAvb1ZLb.js",
+      "bytes": 62883,
+      "sha256": "4d7f60245a3da3aa9282638aaa2eb48654c71fe971113403c5043e33606469d9"
+    },
+    {
+      "path": "assets/environmentService.service-Dt6NjhBg.js",
+      "bytes": 1907,
+      "sha256": "c74637469d8d78efb8f5c7f27ec8c321fae19b88c471f2e3be4dbbd2865a1da6"
+    },
+    {
+      "path": "assets/extensionFeatures-Bh9KRqwr.js",
+      "bytes": 18188,
+      "sha256": "e411f559954625eb6f647ae578d9096ca27017965ce7ce6769a8066fb3bd327e"
+    },
+    {
+      "path": "assets/webWorkerDescriptor-IpM6EHym.js",
+      "bytes": 226,
+      "sha256": "374a622a0609af66f13cbf9e81bb7421f77865b61196ffdb8ff3d8a8a56f2bd3"
+    },
+    {
+      "path": "assets/languageService-DdkAh4j9.js",
+      "bytes": 6580,
+      "sha256": "ce77fa3d75184497a87aa828b3d7feb8ccd88f47849d56daf8cc3247bd752e48"
+    },
+    {
+      "path": "assets/editorResolverService-DwK1216g.js",
+      "bytes": 892409,
+      "sha256": "c182140dbf1ef8346bddb30e88dba439eb914c3b0531e9e67f9629ab1c0c5f59"
+    },
+    {
+      "path": "assets/textEditorService.service-CZ7huEb9.js",
+      "bytes": 2741,
+      "sha256": "8aaa682241a9605ce2f288402255ba858cc21666b995c836fbc14dc9e48e6fe9"
+    },
+    {
+      "path": "assets/hostColorSchemeService.service-CHpcN9jU.js",
+      "bytes": 237,
+      "sha256": "a62b12e73e0c9c4a25a33b10750f20de713ed544a273b183f076fc8d351667ba"
+    },
+    {
+      "path": "assets/textMateTokenizationFeature.service-DffIEu_Y.js",
+      "bytes": 193,
+      "sha256": "95d481b6d7d8445e4867029fd5629545f428742a470716282e383a69e0a1250d"
+    },
+    {
+      "path": "assets/webview-C2C_D4mV.js",
+      "bytes": 236735,
+      "sha256": "fad055b839bb21dbd17c4e66f967d6e8437661ae7b333be258ea4423618dc940"
+    },
+    {
+      "path": "assets/files-Dx2V3grl.js",
+      "bytes": 75946,
+      "sha256": "8befb6be6116fb0db152c27f2d193c2ef11083a9589dadcc077010675f5d4c07"
+    },
+    {
+      "path": "assets/semanticTokensConfig-a9c3J34T.js",
+      "bytes": 227,
+      "sha256": "f9eeef2dabdde3e615c15863446e9552fa3fa4c1cb2ce9db231e7b25599a0d20"
+    },
+    {
+      "path": "assets/workbenchThemeService.service-n2n8cerQ.js",
+      "bytes": 112,
+      "sha256": "bdbd15dc284f60a10a6fe49f92eca41ee918048f028212c4f91a0b90f2e50e58"
+    },
+    {
+      "path": "assets/monaco-CfR50jnB.js",
+      "bytes": 6362,
+      "sha256": "17681f29f450ce876a59f2a4af01bf93083dc131201a8fd641e98049889829f6"
+    },
+    {
+      "path": "assets/configuration.service-BtDWlyWF.js",
+      "bytes": 731743,
+      "sha256": "6f85b2825c597e02b1938e05f69e46455291eecb338d0f0f4b88e01d7bb8805f"
+    },
+    {
+      "path": "assets/monaco-vscode-theme-defaults-default-extension-e22RwyWe.js",
+      "bytes": 26359,
+      "sha256": "8981f4ec99cc7efec233cf96dc489a0c08f8161c2d7da34020d2f0376b3c06ce"
+    },
+    {
+      "path": "assets/standaloneServices-CRFbKdNm.js",
+      "bytes": 1927585,
+      "sha256": "f4276f0a312b5760412f0056bde1ccf84d03c88d363238e19ae9029944f80e15"
+    },
+    {
+      "path": "assets/extension.api-CtQybf-F.js",
+      "bytes": 671245,
+      "sha256": "6fb6378b1c61a3aed374912fedc62d3626b75ce3ac41bebba5cd0303d0890faa"
+    },
+    {
+      "path": "assets/monaco-vscode-extensions-service-override-evE8n2ko.js",
+      "bytes": 2248938,
+      "sha256": "10c65b43ba5a2ff084f113ec7424093af7b0eca509a19150161df41299705c4d"
+    },
+    {
+      "path": "assets/monaco-vscode-textmate-service-override-2aWsC1O6.css",
+      "bytes": 1093,
+      "sha256": "df19c10d61614c679779ba74190f2165002d5022e1a06941b2985409a4f595d6"
+    },
+    {
+      "path": "assets/monaco-vscode-textmate-service-override-BYxKoQBy.js",
+      "bytes": 45597,
+      "sha256": "9420776ad28495127aacbb1d50beb25b6dd648b11c554adf60512c40d1876af1"
+    },
+    {
+      "path": "assets/tokenClassificationRegistry-CO4CTcDJ.js",
+      "bytes": 11149,
+      "sha256": "657eb3fdc300e35831e1da3c28974270a38780795095037cf779cc08978b10b0"
+    },
+    {
+      "path": "favicon.png",
+      "bytes": 169981,
+      "sha256": "6073e05b5dbfe98c9ed8e4a39d4aa4490e900923c11280baea79e06c145f9a9e"
+    },
+    {
+      "path": "assets/monaco-vscode-theme-service-override-LImk_yEy.js",
+      "bytes": 111478,
+      "sha256": "4470a7913992d6e0716f35177c1f6f6eb1c648bad8a010e0641415455c74998e"
+    },
+    {
+      "path": "assets/monaco-vscode-languages-service-override-ksi-rATV.js",
+      "bytes": 19912,
+      "sha256": "4aad4cea7d9fcc511d34bbed894ee823967e502185a0ba93f36407e8152988e3"
+    },
+    {
+      "path": "assets/monaco-vscode-editor-service-override-CMw84LzT.js",
+      "bytes": 3530,
+      "sha256": "136eb1a17a53ff2926b1efd9f4f807592978fbd1e63deada7bfa5041e160db42"
+    },
+    {
+      "path": "assets/fileCommands-BWjklncq.css",
+      "bytes": 55,
+      "sha256": "8ec847a2dec72a292729e4e74229735855f210965c04fd2d5a4efed0bafee821"
+    },
+    {
+      "path": "assets/editor-81vXoBPU.js",
+      "bytes": 13274,
+      "sha256": "c8e832e69922cc62dfb6d6f6ea1d312e261811d4a84561e5da93dae67f270497"
+    },
+    {
+      "path": "assets/fileCommands._save-Cr-Xhyay.js",
+      "bytes": 70293,
+      "sha256": "72bb9c3cc851b884c9bb1f24693991fb5589108fb2512f14d4c4dfa8d49715be"
+    },
+    {
+      "path": "assets/monaco-vscode-extensions-service-override-DkFbQWGf.js",
+      "bytes": 141,
+      "sha256": "c5b8b68d8b701edc6628987a6e3710f2b41cd1c9ed242948df82c6735aee03e1"
+    },
+    {
+      "path": "assets/light_modern-2Q9DJYhB.json",
+      "bytes": 5476,
+      "sha256": "177f7067a89011797e770945b6ced0db7e744ed6cfba4fc448a1906a0130f2bf"
+    },
+    {
+      "path": "assets/monaco-vscode-theme-defaults-default-extension-Cc7Q0Yj9.js",
+      "bytes": 104,
+      "sha256": "e0f38d799a01ab9a0e5abc4fa983d5a021fa4863e06e8bc28209dd01a3be1691"
+    },
+    {
+      "path": "assets/light_vs-DwwM7VRG.json",
+      "bytes": 7014,
+      "sha256": "6970360c40edfd5effa360efe914d91b16b452dce6f28b1128c718dea5165f6d"
+    },
+    {
+      "path": "assets/App-B5GW2Kcv.css",
+      "bytes": 2695,
+      "sha256": "e1443c8ea117ff0c2c13724cfb152bdd14aa897bed9131e5e947a8df68ac1387"
+    },
+    {
+      "path": "assets/dist-DNN2O_ON.js",
+      "bytes": 4144,
+      "sha256": "2fb691f24d149d14d5ea1354bb94527e8475e09142bbb1137881795b9b7740ef"
+    },
+    {
+      "path": "assets/compile_and_run-D343a3IQ.js",
+      "bytes": 629,
+      "sha256": "baeb56206f888a56cb46390b5b4b1ea720224fd47fb04ae44034ba090e1d65b5"
+    },
+    {
+      "path": "assets/App-fTdpCUsO.js",
+      "bytes": 686782,
+      "sha256": "8b0bdf0c23da3643b7e1bd884b5168a3faea8557fc85687a10dc5b6032478566"
+    },
+    {
+      "path": "assets/ctx-CEh2WCKM.js",
+      "bytes": 1333,
+      "sha256": "538826eaa78539e260aa2e251fa71a76a0dc803ab5159620863042ea4db5c852"
+    },
+    {
+      "path": "assets/worker-YirIfv8g.js",
+      "bytes": 81,
+      "sha256": "5baee9cb11b80a5cbd4443851af34d2ecf06760e92d2aa64ccc7427b81d2cf3d"
+    },
+    {
+      "path": "assets/cmd_parser-CWPYsLxR.js",
+      "bytes": 267,
+      "sha256": "16b0adb72d3a7a767c7084d6328cdd9ffdfe83d497bf597534317be152790c1f"
+    },
+    {
+      "path": "assets/monaco_worker-Dlkt8hF9.js",
+      "bytes": 423,
+      "sha256": "dad81ba2961aa94f596748bf62354f71aab80409f1787b5ced58ba732b5341c5"
+    },
+    {
+      "path": "assets/compile_and_run-8wCf9J0K.js",
+      "bytes": 85,
+      "sha256": "24373d9d97ff87e56927fa7ce1c265a2fd4c598635552dc3f64b74fd52b41849"
+    },
+    {
+      "path": "assets/dist-vkL2kBfE.css",
+      "bytes": 60054,
+      "sha256": "9e6f1e8b942ab9f2fe72faad5ab16e5f90f0cfff0530c0c88021714526f3f2fc"
+    },
+    {
+      "path": "assets/editor-C_MIXMFK.css",
+      "bytes": 65174,
+      "sha256": "aecc14b33b6faadc1de153e28f502f560c8c6a1cc5df5b27f76165d0ce74f8f8"
+    },
+    {
+      "path": "assets/monaco.contribution-Cbkh83MR.js",
+      "bytes": 5028,
+      "sha256": "bd238c172cb5e12f20475e081f8c3203f8cbaf8f5adb1aeadf9045d4e7a19aa1"
+    },
+    {
+      "path": "assets/dist-C0-g2n8h.js",
+      "bytes": 934195,
+      "sha256": "35dd12d66c8d0bdc4f258143baa0eb1bf3d72c134dc14fd671149757c2a909fa"
+    },
+    {
+      "path": "assets/worker-DeMJtd9P.js",
+      "bytes": 11580,
+      "sha256": "6b33ff0e6006248608d6ebb09b9c0f7947c8633659db7178da2fec5774c6df91"
+    },
+    {
+      "path": "assets/editor.api-D26iW1m9.js",
+      "bytes": 2258069,
+      "sha256": "ce563ac1fe567b10cfa401e1f1d020b66b470867ff56b2308f8b2289b87fbbff"
+    },
+    {
+      "path": "assets/util_cmd-Bxy799I_.js",
+      "bytes": 247991,
+      "sha256": "23aed11e89b84d3c02eae295f0974450281bf33e97cb29ba93b010989f90e144"
+    },
+    {
+      "path": "assets/rolldown-runtime-Bh1tDfsg.js",
+      "bytes": 567,
+      "sha256": "1b13387cb23dc39bf70e31677c21f6db5cad3377b96f286b6ee444496e5bfea7"
+    },
+    {
+      "path": "assets/vfs.core-G3YEEGQv.wasm.br.json",
+      "bytes": 421,
+      "sha256": "79601df16b33acce2524de4c5f977c5683ee58e8f68d407d1f1df0d3b680b9db"
+    },
+    {
+      "path": "assets/brotli_dec_wasm_bg-Dn-Szc7i.wasm",
+      "bytes": 206243,
+      "sha256": "7cb4663fd0b11185b88177d0b3b3048136572faf49e81c4c78dccafe37bb68d7"
+    },
+    {
+      "path": "assets/rust-DdL9SqIa.js",
+      "bytes": 3661,
+      "sha256": "306a2b66455042750a665f7329a1c5feb4a33b408dec0e54802755dae2963b87"
+    },
+    {
+      "path": "assets/editor.worker-SaMjm6gF.js",
+      "bytes": 366895,
+      "sha256": "5ef00a4603f9ecefb5c1251d4cf2cb7257d24a8a3372d2ce5518da95c0d235eb"
+    },
+    {
+      "path": "assets/codicon-DWH9l-dS.ttf",
+      "bytes": 79844,
+      "sha256": "e632fa86236488334a77a5f5ec172448e23a0b1a39f4924b688cca07877da837"
+    },
+    {
+      "path": "assets/vfs.core-G3YEEGQv.wasm.br.part-000",
+      "bytes": 25165824,
+      "sha256": "412199fe0fc9bc1b52662f5b0e0a97ff1a1e0098a45d5e6091adfb77887860af"
+    },
+    {
+      "path": "assets/vfs.core-G3YEEGQv.wasm.br.part-001",
+      "bytes": 25165824,
+      "sha256": "95800c02db86a8a153905f89f526467a728dd3bbb50ce458e6f99676bbd009e8"
+    },
+    {
+      "path": "assets/vfs.core-G3YEEGQv.wasm.br.part-002",
+      "bytes": 5583525,
+      "sha256": "432f9734ea08d310acd8b839ab395b4ea21ecfa8f9426e9328565fcf70e8471c"
+    },
+    {
+      "path": "assets/worker_background_worker-tkArdhGo.js",
+      "bytes": 14894,
+      "sha256": "c9e5133b1fb083d7e926cff97b923aaadd24c0d94b45c0cb06f281aff84a76b7"
+    },
+    {
+      "path": "assets/thread_spawn-BnDZP8uk.js",
+      "bytes": 229312,
+      "sha256": "3ce94fa79393eb9a4092ea9e05de8f58b31eb650b7f7085980e0c28d3c65bef3"
+    },
+    {
+      "path": "assets/brotli_stream-B-D-GM6e.js",
+      "bytes": 8373,
+      "sha256": "35a4c977bd51a92983ba7c3cb553d7b94ba70af9db754d32709831002c25b49e"
+    },
+    {
+      "path": "assets/parse_tar-C0P0ZEBY.js",
+      "bytes": 1355,
+      "sha256": "aa16ff0ac1448f5bf5d0fc9879db50b0aa94eb9681b0b5cd0d28a67c98d3dfcc"
+    },
+    {
+      "path": "assets/child_process_worker-C-J0gSOq.js",
+      "bytes": 73811,
+      "sha256": "9e38514a1e0fa4615f109e943f43c62d72d823fdd1ad8f876abcc8652664730f"
+    }
+  ],
+  "remote": [
+    {
+      "url": "https://rubrc.pages.dev/",
+      "status": 200,
+      "sha256": "60567272e916a8ed893bcccf4f0b23e9bbe015d79ce50a9540dd4d35cbaa950c",
+      "matches": true,
+      "etag": null
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/index-CngPy3NA.js",
+      "status": 200,
+      "sha256": "8f5abd14585292f82605c918f518d2cd06897827b6d23b1cd9b186452744bbde",
+      "matches": true,
+      "etag": "W/\"596c075f25c079f33b1293a95d06240e\""
+    },
+    {
+      "url": "https://rubrc.pages.dev/assets/vfs.core-G3YEEGQv.wasm.br.json",
+      "status": 200,
+      "sha256": "79601df16b33acce2524de4c5f977c5683ee58e8f68d407d1f1df0d3b680b9db",
+      "matches": true,
+      "etag": "W/\"5e9c3100fc91394858128ce6e1c21a79\""
+    }
+  ],
+  "status": "verified",
+  "finishedAt": "2026-12-03T04:13:08.751Z"
+}

@@ -1,0 +1,12 @@
+✔ actual Wasm owns independent output across explicit frees, fragmentation and multiple output buffers (594.826748ms)
+✔ real decoder rejects truncated, trailing, concatenated and empty streams (9.655144ms)
+✔ free results and decoder exactly once on output, malformed response and throws (1.914466ms)
+✔ upstream failure and downstream cancellation can release with no flush (1.395988ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 762.691278

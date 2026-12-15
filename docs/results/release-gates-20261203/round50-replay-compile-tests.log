@@ -1,0 +1,97 @@
+   Compiling wasi_virt_layer-cli v0.10.0 (/home/oligami/projects/rubrc/target/release-gates-20261203/wvl-order-regression/wasi_virt_layer-cli)
+    Finished `test` profile [optimized] target(s) in 11.83s
+     Running unittests src/lib.rs (target/release-gates-20261203/wvl-order-regression/target/debug/deps/wasi_virt_layer_cli-4484b677be558e12)
+
+running 89 tests
+test compile::toolchain_tests::nightly_without_commit_date_is_rejected ... ok
+test compile::toolchain_tests::parses_rustc_verbose_output ... ok
+test compile::toolchain_tests::nightly_threaded_vfs_uses_wasi_sdk_34_boundary ... ok
+test fallback_command::tests::test_fallback_command ... ignored, self-call fallback cannot execute an arbitrary test closure
+test compile::toolchain_tests::stable_threaded_vfs_requires_1_100 ... ok
+test gen_ts_helper::tests::test_generate_pseudo_wasm ... ok
+test gen_ts_helper::tests::test_no_duplicate_exports ... ok
+test gen_ts_helper::tests::test_parse_pseudo_wasm_export ... ok
+test gen_ts_helper::tests::test_parse_shared_memory_export ... ok
+test tests::implicit_vfs_features_include_deadlock_detection_when_requested ... ok
+test gen_ts_helper::tests::test_generate_shared_memory ... ok
+test unique_name::tests::test_unique_name_start_alternative ... ok
+test gen_ts_helper::tests::test_detect_vfs_exports ... ok
+test unique_name::tests::test_unique_name_threads_import_anchor_is_prefixed ... ok
+test unique_name::tests::test_unique_name_to_str ... ok
+test unique_name::unique_name_iterator_tests::test_unique_name_iterator_start_alternative ... ok
+test util::bits::tests::test_add_assign ... ok
+test util::bits::tests::test_increment ... ok
+test util::tests::test_feature_combination_iterator ... ok
+test util::tests::test_feature_combination_iterator_complex_cycle - should panic ... ok
+test util::tests::test_feature_combination_iterator_complex_diamond ... ok
+test util::tests::test_bit_generator ... ok
+test util::tests::test_feature_combination_iterator_mutual_ref - should panic ... ok
+test util::tests::test_get_file_main_name ... ok
+test wasm_stream::merge::tests::resolves_cross_module_function_import ... ok
+test wasm_stream::own_memory_abi::tests::detects_host_own_memory_mode_export ... ok
+test wasm_stream::own_memory_abi::tests::exposes_host_own_memory_size_export_names ... ok
+test wasm_stream::own_memory_abi::tests::formats_and_parses_memory_director_exports ... ok
+test wasm_stream::own_memory_abi::tests::formats_and_parses_own_memory_import_names ... ok
+test wasm_stream::own_memory_abi::tests::parses_memory_copy_exports ... ok
+test wasm_stream::own_memory_abi::tests::parses_target_own_memory_size_exports ... ok
+test wasm_stream::passes::abi_connect::tests::pre_vfs_leaves_wasi_import_without_self_export ... ok
+test wasm_stream::passes::abi_connect::tests::pre_vfs_rewrites_non_recursive_wasi_import_to_host_wasi ... ok
+test wasm_stream::merge::tests::deduplicates_identical_external_function_imports ... ok
+test wasm_stream::passes::abi_connect::tests::pre_vfs_rewrites_wasi_import_with_self_export ... ok
+test util::tests::test_feature_combination_iterator_complex_valid ... ok
+test wasm_stream::passes::atomic_patch::tests::detector_enabled_wait32_import_includes_thread_id_param ... ok
+test wasm_stream::passes::atomic_patch::tests::detector_enabled_atomic_rmw_and_cmpxchg_validate ... ok
+test wasm_stream::passes::deadlock_thread_id_tests::deadlock_thread_id_pass_injects_global_and_rebinds_thread_start_export ... ok
+test wasm_stream::passes::atomic_patch::tests::detector_enabled_atomic_store_imports_write_observer ... ok
+test wasm_stream::passes::deadlock_thread_id_tests::deadlock_thread_id_pass_wraps_special_func_renamed_exports ... ok
+test wasm_stream::passes::export_stack::tests::generated_vfs_handoff_module_validates ... ok
+test wasm_stream::passes::export_stack::tests::target_pass_skips_without_stack_size ... ok
+test wasm_stream::passes::export_stack::tests::target_pass_generated_module_validates ... ok
+test wasm_stream::passes::export_stack::tests::vfs_pass_detects_macro_cfg_size ... ok
+test wasm_stream::passes::export_stack::tests::vfs_pass_skips_without_stack_size ... ok
+test wasm_stream::passes::export_stack_arena::tests::arena_pages_computation ... ok
+test wasm_stream::passes::export_stack_arena::tests::arena_pass_no_op_without_slots ... ok
+test wasm_stream::passes::export_stack_arena::tests::arena_pass_memory_expanded ... ok
+test wasm_stream::passes::export_stack_multi_memory_target::tests::wrapper_pass_skips_without_exports ... ok
+test wasm_stream::passes::export_stack_arena::tests::arena_pass_validates ... ok
+test wasm_stream::passes::fn_in_starts::tests::test_dummy_export_names ... ok
+test wasm_stream::passes::fn_in_starts::tests::test_emit_start_body_order ... ok
+test wasm_stream::passes::export_stack_multi_memory_target::tests::wrapper_pass_validates ... ok
+test wasm_stream::passes::fn_in_starts::tests::test_fn_in_starts_new ... ok
+test wasm_stream::passes::multi_memory_lowering::tests::own_memory_physical_reserve_does_not_update_self_logical_size ... ok
+test wasm_stream::passes::multi_memory_lowering::tests::own_memory_target_director_uses_physical_offset_after_import_removal ... ok
+test wasm_stream::passes::multi_memory_lowering::tests::own_memory_target_grow_routes_through_logical_grow ... ok
+test wasm_stream::passes::post_combine::tests::drops_pipeline_exports_but_keeps_late_link_exports ... ok
+test wasm_stream::passes::export_stack::tests::target_pass_handles_memory_growth_edge_cases ... ok
+test wasm_stream::passes::post_combine::tests::detector_helper_imports_are_intentional_when_unresolved ... ok
+test wasm_stream::passes::post_combine::tests::emits_synthesized_start_section_and_export ... ok
+test wasm_stream::passes::post_combine::tests::filters_invalid_and_duplicate_custom_sections ... ok
+test wasm_stream::passes::post_combine::tests::implements_poll_wait_as_timeout_without_threads ... ok
+test wasm_stream::passes::post_combine::tests::non_threaded_build_does_not_emit_start_section ... ok
+test wasm_stream::passes::post_combine::tests::implements_poll_wait_with_atomic_wait_for_threads ... ok
+test wasm_stream::passes::post_combine::tests::replay_verified_ci_lowering ... ignored, requires verified large CI input and bounded memory
+test wasm_stream::passes::post_combine::tests::preserves_tag_section_referenced_by_exception_handlers ... ok
+test wasm_stream::passes::post_combine::tests::reset_body_restores_target_own_memory_logical_size ... ok
+test wasm_stream::passes::post_combine::tests::reset_data_segments_are_scoped_to_the_target_memory ... ok
+test wasm_stream::passes::post_combine::tests::synthesized_start_uses_flesh_target_start_export ... ok
+test wasm_stream::passes::post_combine::tests::target_defined_bulk_memory_ops_are_scoped_to_target_memory ... ok
+test wasm_stream::passes::post_combine::tests::target_defined_generic_thread_spawn_wrapper_call_resolves_to_target_hook ... ok
+test wasm_stream::passes::post_combine::tests::target_thread_spawn_import_resolves_to_target_specific_hook ... ok
+test wasm_stream::passes::post_combine::tests::target_wasi_thread_start_import_resolves_to_target_export ... ok
+test wasm_stream::passes::post_combine::tests::repeated_host_wrappers_emit_identical_bytes ... ok
+test wasm_stream::passes::post_combine::tests::reset_body_calls_atomic_reset_target ... ok
+test wasm_stream::passes::post_combine::tests::unresolved_detector_notify_stub_returns_zero ... ok
+test wasm_stream::passes::post_combine::tests::vfs_thread_spawn_wrapper_uses_real_thread_spawn ... ok
+test wasm_stream::passes::preserve_reset_data::tests::no_drops_is_byte_identical ... ok
+test wasm_stream::passes::pre_vfs_memory_refuge::tests::test_refuge_memory_non_shared ... ok
+test wasm_stream::passes::pre_vfs_memory_refuge::tests::test_refuge_memory_shared_and_renamed ... ok
+test wasm_stream::passes::preserve_reset_data::tests::target_pipeline_retains_data_before_optimization ... ok
+test wasm_stream::passes::preserve_reset_data::tests::removes_drops_in_every_function_and_preserves_other_bytes ... ok
+test wasm_stream::passes::shared_global::tests::lowering_helpers_decode_size_and_grow_ranges ... ok
+test wasm_stream::passes::special_func::tests::synthesized_main_void_calls_start ... ok
+test wasm_stream::passes::shared_global::tests::lowering_helpers_reject_malformed_metadata ... ok
+test compile::max_compatible_eh_tests::try_table_uses_o3_while_forced_o4_reproduces_binaryen_limitation ... ok
+test wasm_stream::passes::preserve_reset_data::tests::optimized_reset_retains_zero_segments ... ok
+
+test result: ok. 87 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 6.52s
+

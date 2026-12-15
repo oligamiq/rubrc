@@ -1,0 +1,41 @@
+Check page/src/semantic_provider_gate_test.ts
+Check page/src/rust_analyzer_readiness_test.ts
+Check page/src/rust_lsp_startup_test.ts
+running 2 tests from ./page/src/semantic_provider_gate_test.ts
+semantic provider gate defers requests until opened ... ok (1ms)
+semantic provider gate drops cancelled and disposed requests ... ok (744µs)
+running 21 tests from ./page/src/rust_analyzer_readiness_test.ts
+crate graph recognizes exact RA node labels only ... ok (12ms)
+crate graph polling requires main, core, alloc, and std in the full graph ... ok (2ms)
+crate graph retries only ContentModified request failures ... ok (926µs)
+crate graph progress numbers attempts and filters required labels in stable order ... ok (787µs)
+ContentModified emits incomplete crate graph progress before retry ... ok (2ms)
+stalled crate graph request is cancelled and polling recovers ... ok (7ms)
+crate graph progress observer failures cannot interrupt readiness ... ok (382µs)
+ordinary crate graph failures do not emit progress ... ok (382µs)
+semantic readiness rejects pre-graph diagnostics and converts the full range ... ok (570µs)
+document changes clear diagnostics and invalidate an in-flight hint ... ok (408µs)
+an edit partway through a sleep restarts the complete quiet window ... ok (277µs)
+out-of-order stale diagnostics cannot erase the latest version ... ok (265µs)
+ContentModified retries after another quiet window ... ok (263µs)
+non-ContentModified hint failures fail semantic readiness ... ok (341µs)
+crate graph polling has a deterministic phase timeout ... ok (494µs)
+a never-settling crate graph request is bounded by abort ... ok (696µs)
+a never-settling crate graph request times out ... ok (10ms)
+a crate graph response settling after its deadline still fails ... ok (304µs)
+a sleep settling after its deadline still fails ... ok (178µs)
+abort and dispose promptly interrupt pending sleeps ... ok (433µs)
+abort interrupts a never-settling inlay-hint request ... ok (297µs)
+running 9 tests from ./page/src/rust_lsp_startup_test.ts
+startup snapshots the current model into VFS before starting the client ... ok (17ms)
+client startup timeout preserves the startup phase ... ok (4ms)
+startup timeout bounds stalled pre-population without cancelling client ... ok (4ms)
+abort bounds stalled pre-population without cancelling client ... ok (3ms)
+abort observes pre-population settlement before rejecting ... ok (2ms)
+client startup failure preserves the original error ... ok (205µs)
+VFS pre-population failure prevents client startup ... ok (186µs)
+abort cancels start, waits for settlement, and preserves its reason ... ok (363µs)
+timeout cancellation is bounded and observes a late rejection ... ok (6ms)
+
+ok | 32 passed | 0 failed (1s)
+

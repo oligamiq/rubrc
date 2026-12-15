@@ -1,0 +1,80 @@
+[
+  {
+    "output": "/home/runner/work/rubrc/rubrc/rubrc/crates/vfs/lsp_opt.wasm.tmp",
+    "status": 0,
+    "key": "528ad693e389d625524320ffc8ab6fde06d0dba353144c2242861ffe1d756b36",
+    "hit": true,
+    "inputSha": "d72ce25f6869942d35a9cfc7ff3aaa8d5472bb617a4ab951852535d9fb79293d",
+    "elapsedMs": 158
+  },
+  {
+    "output": "/home/runner/work/rubrc/rubrc/rubrc/target/wasm32-wasip1-threads/release/vfs.adjusted.opt.wasm",
+    "status": 0,
+    "key": "4b678c9d742fd5bdc8479e85533470058746e7072801098938f2208d452a9f9b",
+    "hit": true,
+    "inputSha": "e9fcbb5e40f07baaa91c96bae594aa02676074f4a322dfea454e422cfecf22b0",
+    "elapsedMs": 34
+  },
+  {
+    "output": "crates/vfs/llvm_opt.adjusted.opt.wasm",
+    "status": 0,
+    "key": "a8ec2ef0f974736da36e3cf98aa63890fdc6b7b67d3ea0d534f1f6e3a0344c79",
+    "hit": true,
+    "inputSha": "4a7f1c8f97cd71c63758f117bf66ca3800baff939008cf513de0da0ca186154a",
+    "elapsedMs": 320
+  },
+  {
+    "output": "crates/vfs/rustc_opt.adjusted.opt.wasm",
+    "status": 0,
+    "key": "22b6875c09ce34553b81fd38dd880939495cc0ba44beae31fa55364a96d095e2",
+    "hit": true,
+    "inputSha": "7c62d7c14a1a195eed7213f8adee7399226c40ebd607704dcd19651249bd7e03",
+    "elapsedMs": 359
+  },
+  {
+    "output": "crates/vfs/lsp_opt.adjusted.opt.wasm",
+    "status": 0,
+    "key": "7eab00d46300edb06260acf840b0ab697495d95ece9b3184cc37347842682a7a",
+    "hit": true,
+    "inputSha": "f6f57e504fabfd3eed058ba639df2c28f76f1ac0e3da40ea0c98016eb77025c4",
+    "elapsedMs": 158
+  },
+  {
+    "output": "crates/vfs/cargo_opt.adjusted.opt.wasm",
+    "status": 0,
+    "key": "155d5b97a24a8f829462bb422ad20197d827ef51662a203cd69dc6add9f62d20",
+    "hit": true,
+    "inputSha": "a3d74382f7fe4fae90c318cfff974abf871fb5cc96e55cde3345aabfe613d657",
+    "elapsedMs": 95
+  },
+  {
+    "output": "/home/runner/work/rubrc/rubrc/rubrc/target/wasm32-wasip1-threads/release/vfs-shell.adjusted.opt.wasm",
+    "status": 0,
+    "key": "44f274da9892cbab09e38faf7b637d13a488bacd2b8c411f9531183ee52f7496",
+    "hit": true,
+    "inputSha": "a698d7cc95d97ff935ecbad9efe6587b67b29ca941aa0c0aca1525e1594e846c",
+    "elapsedMs": 38
+  },
+  {
+    "output": "./dist/merged.opt.wasm",
+    "status": 0,
+    "key": "ecd515f327bdeb6e0cd2e0631672a6b8e2bc6533159f0ce19b0ff95e1d34a2df",
+    "hit": true,
+    "inputSha": "9fe786c81a5e9943381d214bb5bfe4c5a559be77b87af19e86a2950d2683c6e2",
+    "elapsedMs": 820
+  },
+  {
+    "output": "./dist/merged.opt.lowered.opt.wasm",
+    "status": 0,
+    "key": "26f9a0cc674936fb60e14e02c3f07c1bdd5674fd76e0ebac34e60c8ca85ce1b7",
+    "hit": false,
+    "inputSha": "0cc0febd6452ab491482a496c8dbf744ad46deee30c21199eacc6c65da23d6ba",
+    "elapsedMs": 4780271
+  },
+  {
+    "output": "./dist/vfs.core.opt.wasm",
+    "status": 75,
+    "key": "b67a35cb1ab3633f5fcfca9e5cfd6ff42acaf2e5531a56336a9a3ca8eef5d750",
+    "elapsedMs": 451
+  }
+]

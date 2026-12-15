@@ -1,0 +1,30 @@
+[
+  {
+    "visit": "cold",
+    "originalMs": [
+      33777.936014,
+      32645.452446
+    ],
+    "fastMs": [
+      33933.417971999996,
+      35075.841381
+    ],
+    "originalMedianMs": 33211.69423,
+    "fastMedianMs": 34504.6296765,
+    "fastToOriginal": 1.038930126164178
+  },
+  {
+    "visit": "reload",
+    "originalMs": [
+      32439.085215,
+      31802.500449
+    ],
+    "fastMs": [
+      34030.515457999994,
+      34955.16143300001
+    ],
+    "originalMedianMs": 32120.792832,
+    "fastMedianMs": 34492.838445500005,
+    "fastToOriginal": 1.0738476670207493
+  }
+]

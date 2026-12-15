@@ -1,0 +1,159 @@
+name: Final private candidate same-condition Cargo comparison
+on:
+  workflow_call:
+    inputs:
+      preview_run:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      RUBRC_DIAGNOSTIC_MEMORY_GUARD: '1'
+    steps:
+      - name: Checkout exact comparison harness
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --depth=1 origin "$SOURCE_SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+          mkdir -p rubrc/ci-logs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.2'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.2'
+      - name: Bind requested preview to successful producer build
+        working-directory: rubrc
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_RUN: ${{ inputs.preview_run }}
+        run: |
+          set -euo pipefail
+          [[ "$PREVIEW_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/oligamiq/rubrc/actions/runs/$PREVIEW_RUN" > ci-logs/producer-run.json
+          attempt=$(node -e 'const r=require("./ci-logs/producer-run.json");if(!Number.isSafeInteger(r.run_attempt)||r.run_attempt<1)process.exit(1);process.stdout.write(String(r.run_attempt))')
+          gh api "repos/oligamiq/rubrc/actions/runs/$PREVIEW_RUN/attempts/$attempt/jobs?per_page=100" > ci-logs/producer-jobs.json
+          node --input-type=module <<'JS'
+          import {readFileSync,appendFileSync,writeFileSync} from 'node:fs';
+          import {auditCargoProducer} from './scripts/ci/audit_cargo_producer.mjs';
+          const run=JSON.parse(readFileSync('ci-logs/producer-run.json'));
+          const jobs=JSON.parse(readFileSync('ci-logs/producer-jobs.json')).jobs;
+          const result=auditCargoProducer(run,jobs,process.env.PREVIEW_RUN);
+          writeFileSync('ci-logs/producer-audit.json',JSON.stringify(result,null,2)+'\n');
+          appendFileSync(process.env.GITHUB_ENV,`CANDIDATE_SOURCE_SHA=${result.sourceSha}\nCANDIDATE_IMPL_INDEX_CACHE=${result.implIndexCache}\nCANDIDATE_LANG_OWNER_CACHE=${result.langOwnerCache}\n`);
+          JS
+      - uses: actions/download-artifact@v4
+        with:
+          name: lock-preview-batching-on
+          run-id: ${{ inputs.preview_run }}
+          github-token: ${{ github.token }}
+          path: rubrc/preview-archive
+      - uses: actions/download-artifact@v4
+        if: env.CANDIDATE_IMPL_INDEX_CACHE == 'true'
+        with:
+          name: lock-build-batching-on-finish
+          run-id: ${{ inputs.preview_run }}
+          github-token: ${{ github.token }}
+          path: rubrc/producer-finish-evidence
+      - uses: actions/download-artifact@v4
+        if: env.CANDIDATE_IMPL_INDEX_CACHE == 'true'
+        with:
+          name: lock-build-batching-on-component
+          run-id: ${{ inputs.preview_run }}
+          github-token: ${{ github.token }}
+          path: rubrc/producer-component-evidence
+      - name: Require exact component to finish continuation before comparison
+        if: env.CANDIDATE_IMPL_INDEX_CACHE == 'true'
+        working-directory: rubrc
+        run: |
+          set -euo pipefail
+          node scripts/ci/audit_finish_continuation.mjs producer-finish-evidence producer-component-evidence/checkpoint-audit.json "$CANDIDATE_SOURCE_SHA" ci-logs/producer-finish-continuation.json
+      - name: Require native-verified index patch on new candidate producer
+        if: env.CANDIDATE_IMPL_INDEX_CACHE == 'true'
+        working-directory: rubrc
+        run: |
+          set -euo pipefail
+          node scripts/ci/audit_impl_index_patch.mjs producer-finish-evidence > ci-logs/producer-index-patch-audit.json
+          node scripts/ci/audit_wvl_order_patch.mjs producer-finish-evidence > ci-logs/producer-wvl-order-audit.json
+          test "$(cut -d ' ' -f1 producer-finish-evidence/impl-index-candidate.sha256)" = 08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e
+      - name: Require language-owner identity across final producer phases
+        if: env.CANDIDATE_LANG_OWNER_CACHE == 'true'
+        working-directory: rubrc
+        run: node scripts/ci/audit_lang_owner_patch.mjs producer-finish-evidence producer-component-evidence > ci-logs/producer-owner-patch-audit.json
+      - name: Verify candidate archive and exact public snapshot
+        working-directory: rubrc
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, pathlib, tarfile
+          root=pathlib.Path('preview-archive')
+          expected=(root/'preview-sha256.txt').read_text().split()[0]
+          archive=root/'preview.tar.gz'
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()==expected
+          pathlib.Path('candidate').mkdir()
+          with tarfile.open(archive) as f: f.extractall('candidate',filter='data')
+          PY
+          python3 scripts/ci/verify_preview_archive.py preview-archive/preview.tar.gz candidate ci-logs/candidate-identity.json
+          node scripts/ci/audit_candidate_metadata.mjs candidate "$CANDIDATE_SOURCE_SHA" ci-logs/candidate-metadata-audit.json
+          node scripts/ci/restore_published_snapshot.mjs docs/results/release-gates-20261203/public-snapshot.json public ci-logs/public-identity.json
+          bun install --frozen-lockfile
+          bunx puppeteer browsers install chrome
+      - uses: actions/download-artifact@v4
+        if: env.CANDIDATE_IMPL_INDEX_CACHE == 'true'
+        with:
+          name: checkpoint-startup-measurements
+          run-id: ${{ inputs.preview_run }}
+          github-token: ${{ github.token }}
+          path: rubrc/producer-startup-evidence
+      - name: Bind actual startup witnesses to the Cargo candidate archive
+        if: env.CANDIDATE_IMPL_INDEX_CACHE == 'true'
+        working-directory: rubrc
+        run: |
+          set -euo pipefail
+          node scripts/ci/audit_startup_archive_binding.mjs producer-startup-evidence/downloaded-preview-sha256.txt preview-archive/preview-sha256.txt producer-startup-evidence/startup/result.json ci-logs/candidate-startup-binding.json
+      - name: Compare public and candidate serially with identical preparation
+        working-directory: rubrc
+        run: |
+          set -euo pipefail
+          node scripts/ci/measure_published_cargo_pair.mjs public candidate ci-logs/cargo-abba
+          node scripts/ci/summarize_published_cargo_pair.mjs ci-logs/cargo-abba
+      - name: Verify candidate initial unchanged edit and edited unchanged sequence
+        working-directory: rubrc
+        env:
+          RUBRC_UI_CARGO_RUNS: '4'
+        run: |
+          set -euo pipefail
+          node scripts/ci/measure_public_ui_cargo.mjs candidate ci-logs/candidate-four-run
+          node scripts/ci/audit_public_ui_cargo.mjs ci-logs/candidate-four-run/result.json ci-logs/candidate-four-run/audit.json
+      - name: Cross-check public resources, serial timing, workload and UI barriers
+        if: env.CANDIDATE_LANG_OWNER_CACHE == 'true'
+        working-directory: rubrc
+        run: node scripts/ci/audit_cargo_conditions.mjs ci-logs ci-logs/comparison-conditions.json
+      - name: Recheck actual owner startup and new diagnostic publication after Cargo
+        if: env.CANDIDATE_LANG_OWNER_CACHE == 'true'
+        working-directory: rubrc
+        env:
+          RUBRC_STARTUP_FRESH_EVIDENCE: '1'
+        run: |
+          set -euo pipefail
+          # Keep the replay after ABBA so neither arm receives a candidate-only warmup.
+          python3 scripts/ci/verify_preview_archive.py preview-archive/preview.tar.gz candidate ci-logs/recheck-identity.json
+          cmp ci-logs/candidate-identity.json ci-logs/recheck-identity.json
+          node scripts/ci/measure_startup_diagnostic.mjs candidate ci-logs/startup-recheck
+          node scripts/ci/audit_fresh_startup.mjs ci-logs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-candidate-cargo-${{ github.run_id }}
+          path: rubrc/ci-logs
+          retention-days: 30

@@ -1,0 +1,7 @@
+memory-lock-build YAML and bash -n OK
+startup-checkpoint-build YAML and bash -n OK
+stdlib-cache-ci YAML and bash -n OK
+final-candidate-cargo YAML and bash -n OK
+PASS: owner mode isolated, both switches propagated over all phases
+
+PASS: exact patch preparation commands, unchanged real index, continuity check with duplicate fixture

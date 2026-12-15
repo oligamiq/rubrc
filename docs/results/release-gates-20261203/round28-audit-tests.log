@@ -1,0 +1,16 @@
+✔ prefix audit cannot turn failed edits into full acceptance (9.007489ms)
+✔ accept complete four-run UI evidence (0.433707ms)
+✔ reject stale marker, wrong prompt, altered source, extra compilation and missing run (2.159001ms)
+✔ only actual interactions below bound pass, release stays false (2.060027ms)
+✔ ready flag under30s does not excuse late diagnostic interaction (0.236285ms)
+✔ reject incomplete, fake or inconsistent functional evidence (6.751693ms)
+✔ ABBA descriptive medians never imply release acceptance (1.770882ms)
+✔ reject missing visits, altered arm order and invalid observations (8.643686ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 155.942055

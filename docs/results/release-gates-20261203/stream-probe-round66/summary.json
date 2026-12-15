@@ -1,0 +1,447 @@
+{
+  "identity": {
+    "source": "8c1c928987efa9709100630b13c8bf6ff1c94de6",
+    "identity": [
+      {
+        "mode": "off",
+        "memory": {
+          "module": "env",
+          "name": "memory",
+          "initial": 9203,
+          "maximum": 65536,
+          "shared": true
+        },
+        "adapterSha": "1c054b321970ade528428adfa23ece00d7bfac46d78820a9b63d80078f18fdf4",
+        "coreSha": "68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0",
+        "rustSrcSha": "e45ae09dbea52aaceb426547dd95f18da94067a4a61be2ded0173e75ea1e9202",
+        "cacheManifestSha": "336bc71c1c6eb3857fbe2e7dcb7179a37b98bd555ffe0ab385c7b45bb3de84ad",
+        "cacheParts": [
+          {
+            "file": "std-9d34031202fc2ad3474c0616743c8584a5cdf7c3787d3a32ad30f64fb89f1412.salsa.part-000",
+            "sha256": "3d5579188dd35b1ea44f1bdc412301246d94d057ccf1352f4e2e14edebfc326d"
+          },
+          {
+            "file": "std-9d34031202fc2ad3474c0616743c8584a5cdf7c3787d3a32ad30f64fb89f1412.salsa.part-001",
+            "sha256": "ac434b56545e0135ad26b822a5cc107a26d424e2dde1d6020c12cdd40338019a"
+          }
+        ]
+      },
+      {
+        "mode": "on",
+        "memory": {
+          "module": "env",
+          "name": "memory",
+          "initial": 9203,
+          "maximum": 65536,
+          "shared": true
+        },
+        "adapterSha": "1c054b321970ade528428adfa23ece00d7bfac46d78820a9b63d80078f18fdf4",
+        "coreSha": "68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0",
+        "rustSrcSha": "e45ae09dbea52aaceb426547dd95f18da94067a4a61be2ded0173e75ea1e9202",
+        "cacheManifestSha": "336bc71c1c6eb3857fbe2e7dcb7179a37b98bd555ffe0ab385c7b45bb3de84ad",
+        "cacheParts": [
+          {
+            "file": "std-9d34031202fc2ad3474c0616743c8584a5cdf7c3787d3a32ad30f64fb89f1412.salsa.part-000",
+            "sha256": "3d5579188dd35b1ea44f1bdc412301246d94d057ccf1352f4e2e14edebfc326d"
+          },
+          {
+            "file": "std-9d34031202fc2ad3474c0616743c8584a5cdf7c3787d3a32ad30f64fb89f1412.salsa.part-001",
+            "sha256": "ac434b56545e0135ad26b822a5cc107a26d424e2dde1d6020c12cdd40338019a"
+          }
+        ]
+      }
+    ],
+    "boundedCoreBrotli": true,
+    "flag": "VITE_RUBRC_SYSROOT_BASE64",
+    "scope": "same source/dependencies/core/cache; frontend-only flag pair"
+  },
+  "workers": [
+    {
+      "mode": "off",
+      "file": "thread_spawn-BDPLNGMH.js",
+      "sha256": "67cae8ea8e3b12c8c703081a9fecdf633e28b692e104c5bbbb549adc4f38a131",
+      "request": "sysrootReadArchiveChunk:(e,t)=>{let n=Jt(t,!1)"
+    },
+    {
+      "mode": "on",
+      "file": "thread_spawn-CGA_LpRp.js",
+      "sha256": "779ea7f4e6a0e8ec046ce3c5e1dc4821d79b2c2037f83fe43527099cad044b9d",
+      "request": "sysrootReadArchiveChunk:(e,t)=>{let n=Jt(t,!0)"
+    },
+    {
+      "mode": "off",
+      "file": "util_cmd-GzkCjYJ0.js",
+      "sha256": "0d7a7df3cf0ff5848ef5e753ca1ab7f054394504413a2137611d509d56821e68",
+      "request": "sysrootReadArchiveChunk:(e,t)=>{let n=Jt(t,!1)"
+    },
+    {
+      "mode": "on",
+      "file": "util_cmd-DP5sPGL7.js",
+      "sha256": "1130fd71f9d66bdb550a717f9522105084081e934f4600ad69c18e72c5eb5525",
+      "request": "sysrootReadArchiveChunk:(e,t)=>{let n=Jt(t,!0)"
+    }
+  ],
+  "sessions": [
+    {
+      "arm": "1-off",
+      "mode": "off",
+      "browser": "Chrome/150.0.7871.24",
+      "startedAt": "2026-12-12T15:45:09.348Z",
+      "finishedAt": "2026-12-12T15:46:39.548Z",
+      "visits": [
+        {
+          "visit": "cold",
+          "installMs": 5147.140000000596,
+          "readyGapMs": 4367.3349609375,
+          "readyMs": 40073.475972,
+          "endToEndMs": 43202.502544999996,
+          "overBudget": true
+        },
+        {
+          "visit": "reload",
+          "installMs": 5995.07500000298,
+          "readyGapMs": 4417.455078125,
+          "readyMs": 42623.532476,
+          "endToEndMs": 45432.68515500001,
+          "overBudget": true
+        }
+      ],
+      "gate": {
+        "status": "over-budget",
+        "limitMs": 30000,
+        "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+        "releaseAcceptance": false,
+        "visits": [
+          {
+            "visit": "cold",
+            "readyMs": 40073.475972,
+            "completionMs": 1058.334342000002,
+            "diagnosticMs": 849.5953139999983,
+            "endToEndMs": 43202.502544999996,
+            "withinLimit": false
+          },
+          {
+            "visit": "reload",
+            "readyMs": 42623.532476,
+            "completionMs": 1234.3904429999966,
+            "diagnosticMs": 733.0262439999933,
+            "endToEndMs": 45432.68515500001,
+            "withinLimit": false
+          }
+        ]
+      },
+      "witnesses": [
+        {
+          "visit": "cold",
+          "versions": [
+            28,
+            72
+          ],
+          "publications": [
+            10,
+            21
+          ],
+          "messages": [
+            "Syntax Error: expected SEMICOLON",
+            "expected u32, found &'static str"
+          ]
+        },
+        {
+          "visit": "reload",
+          "versions": [
+            28,
+            72
+          ],
+          "publications": [
+            12,
+            26
+          ],
+          "messages": [
+            "Syntax Error: expected SEMICOLON",
+            "expected u32, found &'static str"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "2-on",
+      "mode": "on",
+      "browser": "Chrome/150.0.7871.24",
+      "startedAt": "2026-12-12T15:46:39.822Z",
+      "finishedAt": "2026-12-12T15:48:10.016Z",
+      "visits": [
+        {
+          "visit": "cold",
+          "installMs": 5450.589999999851,
+          "readyGapMs": 4417.31494140625,
+          "readyMs": 40488.75419,
+          "endToEndMs": 45311.096585,
+          "overBudget": true
+        },
+        {
+          "visit": "reload",
+          "installMs": 6095.765000000596,
+          "readyGapMs": 4571.510009765625,
+          "readyMs": 40878.10930199999,
+          "endToEndMs": 44281.301505999996,
+          "overBudget": true
+        }
+      ],
+      "gate": {
+        "status": "over-budget",
+        "limitMs": 30000,
+        "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+        "releaseAcceptance": false,
+        "visits": [
+          {
+            "visit": "cold",
+            "readyMs": 40488.75419,
+            "completionMs": 2648.897210000003,
+            "diagnosticMs": 894.9070380000048,
+            "endToEndMs": 45311.096585,
+            "withinLimit": false
+          },
+          {
+            "visit": "reload",
+            "readyMs": 40878.10930199999,
+            "completionMs": 1449.4807230000006,
+            "diagnosticMs": 936.2183300000033,
+            "endToEndMs": 44281.301505999996,
+            "withinLimit": false
+          }
+        ]
+      },
+      "witnesses": [
+        {
+          "visit": "cold",
+          "versions": [
+            28,
+            72
+          ],
+          "publications": [
+            16,
+            27
+          ],
+          "messages": [
+            "Syntax Error: expected SEMICOLON",
+            "expected u32, found &'static str"
+          ]
+        },
+        {
+          "visit": "reload",
+          "versions": [
+            28,
+            72
+          ],
+          "publications": [
+            8,
+            21
+          ],
+          "messages": [
+            "Syntax Error: expected SEMICOLON",
+            "expected u32, found &'static str"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "3-on",
+      "mode": "on",
+      "browser": "Chrome/150.0.7871.24",
+      "startedAt": "2026-12-12T15:48:10.594Z",
+      "finishedAt": "2026-12-12T15:49:54.363Z",
+      "visits": [
+        {
+          "visit": "cold",
+          "installMs": 3794.644999999553,
+          "readyGapMs": 3262.64501953125,
+          "readyMs": 47075.790544,
+          "endToEndMs": 51705.911868,
+          "overBudget": true
+        },
+        {
+          "visit": "reload",
+          "installMs": 7346.689999997616,
+          "readyGapMs": 5405.795166015625,
+          "readyMs": 47817.30717700001,
+          "endToEndMs": 51246.506257,
+          "overBudget": true
+        }
+      ],
+      "gate": {
+        "status": "over-budget",
+        "limitMs": 30000,
+        "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+        "releaseAcceptance": false,
+        "visits": [
+          {
+            "visit": "cold",
+            "readyMs": 47075.790544,
+            "completionMs": 1880.2321850000008,
+            "diagnosticMs": 909.1179819999961,
+            "endToEndMs": 51705.911868,
+            "withinLimit": false
+          },
+          {
+            "visit": "reload",
+            "readyMs": 47817.30717700001,
+            "completionMs": 979.4461589999992,
+            "diagnosticMs": 824.0869490000041,
+            "endToEndMs": 51246.506257,
+            "withinLimit": false
+          }
+        ]
+      },
+      "witnesses": [
+        {
+          "visit": "cold",
+          "versions": [
+            28,
+            72
+          ],
+          "publications": [
+            12,
+            26
+          ],
+          "messages": [
+            "Syntax Error: expected SEMICOLON",
+            "expected u32, found &'static str"
+          ]
+        },
+        {
+          "visit": "reload",
+          "versions": [
+            28,
+            72
+          ],
+          "publications": [
+            7,
+            23
+          ],
+          "messages": [
+            "expected u32, found &'static str"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "4-off",
+      "mode": "off",
+      "browser": "Chrome/150.0.7871.24",
+      "startedAt": "2026-12-12T15:49:54.827Z",
+      "finishedAt": "2026-12-12T15:51:56.469Z",
+      "visits": [
+        {
+          "visit": "cold",
+          "installMs": 8043.585000000894,
+          "readyGapMs": 6848.135009765625,
+          "readyMs": 58835.26161,
+          "endToEndMs": 64325.255826,
+          "overBudget": true
+        },
+        {
+          "visit": "reload",
+          "installMs": 7347.115000002086,
+          "readyGapMs": 5585.344970703125,
+          "readyMs": 52002.541151000005,
+          "endToEndMs": 56260.907811000005,
+          "overBudget": true
+        }
+      ],
+      "gate": {
+        "status": "over-budget",
+        "limitMs": 30000,
+        "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+        "releaseAcceptance": false,
+        "visits": [
+          {
+            "visit": "cold",
+            "readyMs": 58835.26161,
+            "completionMs": 1999.6815760000027,
+            "diagnosticMs": 1344.6246309999988,
+            "endToEndMs": 64325.255826,
+            "withinLimit": false
+          },
+          {
+            "visit": "reload",
+            "readyMs": 52002.541151000005,
+            "completionMs": 1997.7891640000016,
+            "diagnosticMs": 1233.3672179999994,
+            "endToEndMs": 56260.907811000005,
+            "withinLimit": false
+          }
+        ]
+      },
+      "witnesses": [
+        {
+          "visit": "cold",
+          "versions": [
+            28,
+            72
+          ],
+          "publications": [
+            13,
+            25
+          ],
+          "messages": [
+            "Syntax Error: expected SEMICOLON",
+            "expected u32, found &'static str"
+          ]
+        },
+        {
+          "visit": "reload",
+          "versions": [
+            28,
+            72
+          ],
+          "publications": [
+            12,
+            23
+          ],
+          "messages": [
+            "expected u32, found &'static str"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cold": {
+      "endToEndMs": {
+        "off": 53763.8791855,
+        "on": 48508.5042265,
+        "deltaMs": -5255.374959000001
+      },
+      "readyGapMs": {
+        "off": 5607.7349853515625,
+        "on": 3839.97998046875,
+        "deltaMs": -1767.7550048828125
+      },
+      "installMs": {
+        "off": 6595.362500000745,
+        "on": 4622.617499999702,
+        "deltaMs": -1972.745000001043
+      }
+    },
+    "reload": {
+      "endToEndMs": {
+        "off": 50846.796483000006,
+        "on": 47763.903881499995,
+        "deltaMs": -3082.8926015000106
+      },
+      "readyGapMs": {
+        "off": 5001.4000244140625,
+        "on": 4988.652587890625,
+        "deltaMs": -12.7474365234375
+      },
+      "installMs": {
+        "off": 6671.095000002533,
+        "on": 6721.227499999106,
+        "deltaMs": 50.13249999657273
+      }
+    }
+  },
+  "overBudget": 8,
+  "releaseAcceptance": false,
+  "scope": "Local previous-core source build only. Two observations per mode and visit. Sampled phase and ready-mark gaps are not exclusive transfer durations. Does not replace failed bundled probe."
+}

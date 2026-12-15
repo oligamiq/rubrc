@@ -1,0 +1,9 @@
+# Minimal WVL gate passes19; fresh candidate build launched
+
+2026-12-04 JST. CI47176783154SUCCESS19post_combine testsincl32repeatbytes/validate/remappedcalls;independentauditwvl-determinism-47176783154. Actualapplied.patchSHAfccd199b...fccb9matchespinnedexpected. SyntheticgateNOTactualcandidatephasecontinuity.
+
+Addedstartuparchivebindingaudit+tests:startuprecordeddownloadSHA==CargoarchiveSHAthenexistingstrictauditStartupGate(actualstdcompletion+error/coldreload/uninstrumented). over-budgetretainedasseparatestatus,notexcusedbymatchingarchive;incompletefunctionalwitnessrejects. NewindexCargoalsorequiresWVLpatchaudit. 8combinedtestsPASSround103-binding-tests.log/YAMLPASS. Priorfailedrunpreserved.
+
+Fresh4phaseWasmCI47177831619head571125a3ACTIVEonlywatchbash-0519e71a75314f02;branchperf/impl-index-startup-candidate-20261204. SAMEanalyzerverifiedpatch08d36d83...067e+ONLYminimalWVLsortpatch(base77f45543);defaultoff/no extra block/globalbatching. No optimizerartifactsrestoredfromfailedrun. Requireexactphaseinputcontinuitybeforeacceptingpreview. Allotherjobscollected.
+
+Goal30sunmet42.81/41.60(currentoldcandidate). NewcandidateactualstartupandpublicCargoABBA+4runpending. No deploy/defaultchange.

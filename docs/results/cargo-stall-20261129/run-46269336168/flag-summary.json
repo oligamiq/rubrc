@@ -1,0 +1,442 @@
+[
+  {
+    "target": 23,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func184966",
+      "$func187003"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 0
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 1048576
+    },
+    "state": {
+      "base": 569507840,
+      "tls": 1048576,
+      "stack": 977808,
+      "readLock": 0,
+      "thread": 26241424,
+      "tlsWords": [
+        26241424,
+        1,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0
+      ],
+      "threadWords": [
+        3,
+        1,
+        1,
+        0,
+        0,
+        26079480,
+        0,
+        4294967295,
+        26079464,
+        26079464,
+        48,
+        115
+      ],
+      "parkAddress": 595749292,
+      "parkState": 4294967295,
+      "stackWords": [
+        48,
+        26241728,
+        0,
+        26241424,
+        808464432,
+        79374864,
+        26695648,
+        26686752,
+        1952544889,
+        1819373434,
+        1735746145,
+        913388390,
+        2,
+        0,
+        0,
+        0,
+        22,
+        0,
+        26536576,
+        0,
+        0,
+        2,
+        808464432,
+        808464432,
+        808464432,
+        808464432,
+        0,
+        0,
+        1000000000,
+        0,
+        0,
+        0
+      ],
+      "scope": "non-atomic diagnostic snapshot; exact retained-core offsets, not a generic ABI"
+    }
+  },
+  {
+    "target": 24,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func222138",
+      "$func222237"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 0
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 0
+    },
+    "state": null
+  },
+  {
+    "target": 25,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221649",
+      "$func221667"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 1
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 1048576
+    },
+    "state": null
+  },
+  {
+    "target": 26,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func210994",
+      "$func218011"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 0
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 0
+    },
+    "state": null
+  },
+  {
+    "target": 27,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func191971",
+      "$func191970"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 0
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 0
+    },
+    "state": null
+  },
+  {
+    "target": 28,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func216972",
+      "$func188897"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 0
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 0
+    },
+    "state": null
+  },
+  {
+    "target": 29,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func216972",
+      "$func188897"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 0
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 0
+    },
+    "state": null
+  },
+  {
+    "target": 30,
+    "top": [
+      "$func308",
+      "$__wasip1_vfs_lsp_opt_fd_read",
+      "$func222261"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 0
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 0
+    },
+    "state": null
+  },
+  {
+    "target": 31,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func222311",
+      "$func222314"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 0
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 0
+    },
+    "state": null
+  },
+  {
+    "target": 32,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221649",
+      "$func221667"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 1
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 1048576
+    },
+    "state": null
+  },
+  {
+    "target": 33,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221649",
+      "$func221667"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 0
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 0
+    },
+    "state": null
+  },
+  {
+    "target": 34,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221649",
+      "$func221667"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 0
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 0
+    },
+    "state": null
+  },
+  {
+    "target": 35,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221485",
+      "$func221521"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 1
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 1048576
+    },
+    "state": null
+  },
+  {
+    "target": 36,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221485",
+      "$func221529"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 1
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 1048576
+    },
+    "state": null
+  },
+  {
+    "target": 37,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221681",
+      "$func191526"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 0
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 0
+    },
+    "state": null
+  },
+  {
+    "target": 38,
+    "top": [
+      "$func252",
+      "$func352",
+      "$func1180"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 1
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 26678664
+    },
+    "state": null
+  },
+  {
+    "target": 39,
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func184888",
+      "$func184858"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 0
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 26602360
+    },
+    "state": {
+      "base": 569507840,
+      "tls": 26602360,
+      "stack": 26602288,
+      "readLock": 0,
+      "thread": 80663344,
+      "tlsWords": [
+        80663344,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "threadWords": [
+        2,
+        1,
+        2,
+        0,
+        2,
+        0,
+        112,
+        0,
+        4770,
+        26079464,
+        48,
+        275
+      ],
+      "parkAddress": 650171212,
+      "parkState": 0,
+      "stackWords": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        80676216,
+        0,
+        80676208,
+        80720848,
+        2051300,
+        26261232,
+        26602336,
+        26602360,
+        68777,
+        79539408,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "scope": "non-atomic diagnostic snapshot; exact retained-core offsets, not a generic ABI"
+    }
+  },
+  {
+    "target": 40,
+    "top": [
+      "$func252",
+      "$func352",
+      "$func1180"
+    ],
+    "rustcFlag": {
+      "type": "i32",
+      "value": 0
+    },
+    "rustcTLS": {
+      "type": "i32",
+      "value": 0
+    },
+    "state": null
+  }
+]

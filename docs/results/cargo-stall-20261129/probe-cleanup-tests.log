@@ -1,0 +1,11 @@
+✔ captures worker stack and disables debugger even when evaluate fails (2.247653ms)
+✔ records memory without replacing imports and scans bounded contexts (208.115225ms)
+✔ instantiation failure propagates and search count is capped (48.966969ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 335.21432

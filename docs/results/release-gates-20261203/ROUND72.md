@@ -1,0 +1,7 @@
+# Block entry real-input reduction2.68%; threaded safety gate launched
+
+2026-12-03 JST. CI47078047881SUCCESScollected. Actualinputacquires4478605→4358625(-119980/-2.67896%)withoriginalglobal+Blockbridges. Same11272598scalarcoverage,varianttwooutputsSHAa187b227fc3648172850aa8ccbaeb75f6c02cec2453c8d2019f0d24d7be262be,validator/repeatabilityPASS. IndependentcounterreauditPASSround72-block-reaudit.log. NOTruntimegain/no30sforecast/no fullproductbuildyet.
+
+Updatedphysicalrelocationguestfixture:Block+originalglobalbetweenadjacentsentinelloads,soactualnewpathrunsduring32physicalrelocations. Saveblock-entry-relocation-gate.patchbase74998ca2. Hostedworkflowblock-relocation-gate.yml copiesrequiredWVLmemory-lockgatewithpinnednightly2026-09-13/Binaryen131/wasm-tools1.252/Deno2.9.7/Bun1.4.2 andchecksumtools. ExactWVL77f45543+sortfix+experimentpatchonlyinCIcopy;fullpatchlog. Nativeprotocolbothfeatures,optimizedresetdata,15boundary/executiontests,EHceiling;batchingoff/on eachphysicalrelocation/threadpool/atomicwaitreset. Omittedunrelatedknownnonthreadeddiagnosticnotrequiredgate. 100minjob,2compilejobs,core1. NoWVLpin/default/deploychange.
+
+CI47079631367head61541240isolatedperf/block-relocation-gate-20261203;ONLYactivewatchbash-103730af2a0a4839. Patch--check/YAMLembeddedbash-n/source-diffcheckPASS. Allotherjobscollected. Needgateactualpassbeforepromotion,2.68%staticdoesnotjustifyclaim30s. Goal42.81/41.60s/currentCargoComplete.

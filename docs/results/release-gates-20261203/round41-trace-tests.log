@@ -1,0 +1,12 @@
+✔ record request/response and versions without source or diagnostic bodies (1.086938ms)
+✔ bound capture and isolate observer failures (0.333299ms)
+✔ pair client IDs independently from server requests and retain cancellation limits (2.106592ms)
+✔ reject dropped, incomplete, duplicate and nonmonotonic traces (7.180441ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 530.899761

@@ -1,0 +1,7 @@
+{
+  "cleanPatchUnchanged": true,
+  "cleanPatchSha256": "12b5fe54b93a4f785b82052c16b7712434c66897abcde1949942ff2bccb85674",
+  "smallTestsPassed": 5,
+  "realInlayFailed": true,
+  "releaseAcceptance": false
+}

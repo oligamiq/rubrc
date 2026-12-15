@@ -1,0 +1,104 @@
+2026-12-11T16:21:55.145015009Z  WARN notify error: No path was found.
+
+thread 'Worker0' (7630) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/salsa-0.26.2/src/interned.rs:777:9:
+Data for `TypeAliasId(Id(7d2a))` was not interned in the latest revision for its durability.
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: <salsa::interned::IngredientImpl<hir_def::TypeAliasId>>::data
+   3: <hir_ty::next_solver::interner::DbInterner as ra_ap_rustc_type_ir::interner::Interner>::trait_ref_and_own_args_for_alias
+   4: <ra_ap_rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<hir_ty::next_solver::solver::SolverContext, hir_ty::next_solver::interner::DbInterner>>::compute_normalizes_to_goal
+   5: <hir_ty::next_solver::infer::InferCtxt>::enter_forall::<ra_ap_rustc_type_ir::predicate_kind::PredicateKind<hir_ty::next_solver::interner::DbInterner>, core::result::Result<ra_ap_rustc_type_ir::canonical::Canonical<hir_ty::next_solver::interner::DbInterner, ra_ap_rustc_type_ir::solve::Response<hir_ty::next_solver::interner::DbInterner>>, ra_ap_rustc_type_ir::solve::NoSolution>, <ra_ap_rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<hir_ty::next_solver::solver::SolverContext, hir_ty::next_solver::interner::DbInterner>>::enter_forall<ra_ap_rustc_type_ir::predicate_kind::PredicateKind<hir_ty::next_solver::interner::DbInterner>, core::result::Result<ra_ap_rustc_type_ir::canonical::Canonical<hir_ty::next_solver::interner::DbInterner, ra_ap_rustc_type_ir::solve::Response<hir_ty::next_solver::interner::DbInterner>>, ra_ap_rustc_type_ir::solve::NoSolution>, <ra_ap_rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<hir_ty::next_solver::solver::SolverContext, hir_ty::next_solver::interner::DbInterner>>::compute_goal::{closure#0}>::{closure#0}>
+   6: <ra_ap_rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<hir_ty::next_solver::solver::SolverContext, hir_ty::next_solver::interner::DbInterner>>::enter_canonical::<ra_ap_rustc_type_ir::canonical::Canonical<hir_ty::next_solver::interner::DbInterner, ra_ap_rustc_type_ir::solve::Response<hir_ty::next_solver::interner::DbInterner>>, <ra_ap_rustc_next_trait_solver::solve::search_graph::SearchGraphDelegate<hir_ty::next_solver::solver::SolverContext> as ra_ap_rustc_type_ir::search_graph::Delegate>::compute_goal::{closure#0}::{closure#0}>
+   7: <ra_ap_rustc_type_ir::search_graph::SearchGraph<ra_ap_rustc_next_trait_solver::solve::search_graph::SearchGraphDelegate<hir_ty::next_solver::solver::SolverContext>, hir_ty::next_solver::interner::DbInterner>>::evaluate_goal_in_task
+   8: <ra_ap_rustc_type_ir::search_graph::SearchGraph<ra_ap_rustc_next_trait_solver::solve::search_graph::SearchGraphDelegate<hir_ty::next_solver::solver::SolverContext>, hir_ty::next_solver::interner::DbInterner>>::evaluate_goal
+   9: <ra_ap_rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<hir_ty::next_solver::solver::SolverContext, hir_ty::next_solver::interner::DbInterner>>::evaluate_goal_raw
+  10: <ra_ap_rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<hir_ty::next_solver::solver::SolverContext, hir_ty::next_solver::interner::DbInterner>>::evaluate_added_goals_step
+  11: <ra_ap_rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<hir_ty::next_solver::solver::SolverContext, hir_ty::next_solver::interner::DbInterner>>::try_evaluate_added_goals
+  12: <ra_ap_rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<hir_ty::next_solver::solver::SolverContext, hir_ty::next_solver::interner::DbInterner>>::compute_alias_relate_goal
+  13: <hir_ty::next_solver::infer::InferCtxt>::enter_forall::<ra_ap_rustc_type_ir::predicate_kind::PredicateKind<hir_ty::next_solver::interner::DbInterner>, core::result::Result<ra_ap_rustc_type_ir::canonical::Canonical<hir_ty::next_solver::interner::DbInterner, ra_ap_rustc_type_ir::solve::Response<hir_ty::next_solver::interner::DbInterner>>, ra_ap_rustc_type_ir::solve::NoSolution>, <ra_ap_rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<hir_ty::next_solver::solver::SolverContext, hir_ty::next_solver::interner::DbInterner>>::enter_forall<ra_ap_rustc_type_ir::predicate_kind::PredicateKind<hir_ty::next_solver::interner::DbInterner>, core::result::Result<ra_ap_rustc_type_ir::canonical::Canonical<hir_ty::next_solver::interner::DbInterner, ra_ap_rustc_type_ir::solve::Response<hir_ty::next_solver::interner::DbInterner>>, ra_ap_rustc_type_ir::solve::NoSolution>, <ra_ap_rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<hir_ty::next_solver::solver::SolverContext, hir_ty::next_solver::interner::DbInterner>>::compute_goal::{closure#0}>::{closure#0}>
+  14: <ra_ap_rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<hir_ty::next_solver::solver::SolverContext, hir_ty::next_solver::interner::DbInterner>>::enter_canonical::<ra_ap_rustc_type_ir::canonical::Canonical<hir_ty::next_solver::interner::DbInterner, ra_ap_rustc_type_ir::solve::Response<hir_ty::next_solver::interner::DbInterner>>, <ra_ap_rustc_next_trait_solver::solve::search_graph::SearchGraphDelegate<hir_ty::next_solver::solver::SolverContext> as ra_ap_rustc_type_ir::search_graph::Delegate>::compute_goal::{closure#0}::{closure#0}>
+  15: <ra_ap_rustc_type_ir::search_graph::SearchGraph<ra_ap_rustc_next_trait_solver::solve::search_graph::SearchGraphDelegate<hir_ty::next_solver::solver::SolverContext>, hir_ty::next_solver::interner::DbInterner>>::evaluate_goal_in_task
+  16: <ra_ap_rustc_type_ir::search_graph::SearchGraph<ra_ap_rustc_next_trait_solver::solve::search_graph::SearchGraphDelegate<hir_ty::next_solver::solver::SolverContext>, hir_ty::next_solver::interner::DbInterner>>::evaluate_goal
+  17: <ra_ap_rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<hir_ty::next_solver::solver::SolverContext, hir_ty::next_solver::interner::DbInterner>>::evaluate_goal_raw
+  18: <ra_ap_rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<hir_ty::next_solver::solver::SolverContext, hir_ty::next_solver::interner::DbInterner>>::evaluate_goal
+  19: <ra_ap_rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<hir_ty::next_solver::solver::SolverContext, hir_ty::next_solver::interner::DbInterner>>::enter_root::<core::result::Result<ra_ap_rustc_next_trait_solver::solve::GoalEvaluation<hir_ty::next_solver::interner::DbInterner>, ra_ap_rustc_type_ir::solve::NoSolution>, <hir_ty::next_solver::solver::SolverContext as ra_ap_rustc_next_trait_solver::solve::eval_ctxt::SolverDelegateEvalExt>::evaluate_root_goal::{closure#0}::{closure#0}>
+  20: <hir_ty::next_solver::solver::SolverContext as ra_ap_rustc_next_trait_solver::solve::eval_ctxt::SolverDelegateEvalExt>::evaluate_root_goal
+  21: <hir_ty::next_solver::fulfill::FulfillmentCtxt>::try_evaluate_obligations
+  22: <hir_ty::next_solver::infer::at::At>::structurally_normalize_term
+  23: <hir_ty::next_solver::infer::at::At>::structurally_normalize_ty
+  24: hir_ty::autoderef::structurally_normalize_ty
+  25: <hir_ty::autoderef::GeneralAutoderef<hir_ty::autoderef::DefaultAutoderefCtx, usize>>::overloaded_deref_ty
+  26: <hir_ty::autoderef::GeneralAutoderef<hir_ty::autoderef::DefaultAutoderefCtx, usize> as core::iter::traits::iterator::Iterator>::next
+  27: <core::iter::adapters::map::Map<&mut hir_ty::autoderef::GeneralAutoderef<hir_ty::autoderef::DefaultAutoderefCtx, usize>, <hir_ty::method_resolution::MethodResolutionContext>::method_autoderef_steps::{closure#0}::{closure#3}> as core::iter::traits::iterator::Iterator>::next
+  28: <smallvec::SmallVec<[hir_ty::method_resolution::probe::CandidateStep; 3]> as core::iter::traits::collect::Extend<hir_ty::method_resolution::probe::CandidateStep>>::extend::<core::iter::adapters::map::Map<&mut hir_ty::autoderef::GeneralAutoderef<hir_ty::autoderef::DefaultAutoderefCtx, usize>, <hir_ty::method_resolution::MethodResolutionContext>::method_autoderef_steps::{closure#0}::{closure#3}>>
+  29: <hir_ty::next_solver::infer::InferCtxt>::probe::<hir_ty::method_resolution::probe::MethodAutoderefStepsResult, <hir_ty::method_resolution::MethodResolutionContext>::method_autoderef_steps::{closure#0}>
+  30: <hir_ty::method_resolution::MethodResolutionContext>::probe_for_name
+  31: <hir_ty::infer::InferenceContext>::lookup_method_including_private
+  32: <hir_ty::infer::InferenceContext>::infer_expr_inner
+  33: <hir_ty::infer::InferenceContext>::infer_expr_inner
+  34: <hir_ty::infer::InferenceContext>::infer_return
+  35: <hir_ty::infer::InferenceContext>::infer_closure
+  36: <hir_ty::infer::InferenceContext>::infer_expr_inner
+  37: <hir_ty::infer::InferenceContext>::check_call_arguments
+  38: <hir_ty::infer::InferenceContext>::check_method_call
+  39: <hir_ty::infer::InferenceContext>::infer_expr_inner
+  40: <hir_ty::infer::InferenceContext>::infer_expr_inner
+  41: <hir_ty::infer::InferenceContext>::infer_expr_inner
+  42: <hir_ty::infer::InferenceContext>::infer_block
+  43: <hir_ty::infer::InferenceContext>::infer_expr_inner
+  44: <hir_ty::infer::InferenceContext>::infer_return
+  45: hir_ty::infer::infer_query_with_inspect
+  46: <salsa::function::IngredientImpl<<hir_ty::infer::InferenceResult>::for_body::_::for_body__Configuration_>>::execute_maybe_iterate
+  47: <salsa::function::IngredientImpl<<hir_ty::infer::InferenceResult>::for_body::_::for_body__Configuration_>>::execute
+  48: <salsa::function::IngredientImpl<<hir_ty::infer::InferenceResult>::for_body::_::for_body__Configuration_>>::fetch_cold
+  49: <std::thread::local::LocalKey<salsa::attach::Attached>>::with::<salsa::attach::attach<&hir_ty::infer::InferenceResult, dyn hir_ty::db::HirDatabase, <hir_ty::infer::InferenceResult>::for_body::for_body_::{closure#0}>::{closure#0}, &hir_ty::infer::InferenceResult>
+  50: <hir_ty::infer::InferenceResult>::for_body
+  51: <hir::semantics::SemanticsImpl>::analyze_impl
+  52: <hir::semantics::SemanticsImpl>::type_of_binding_in_pat
+  53: ide::inlay_hints::bind_pat::hints
+  54: ide::inlay_hints::hints
+  55: ide::inlay_hints::inlay_hints
+  56: <salsa::cancelled::Cancelled>::catch::<<ide::Analysis>::with_db<<ide::Analysis>::inlay_hints::{closure#0}, alloc::vec::Vec<ide::inlay_hints::InlayHint>>::{closure#0}::{closure#0}, alloc::vec::Vec<ide::inlay_hints::InlayHint>>
+  57: <std::thread::local::LocalKey<hir_ty::next_solver::interner::tls_db::Attached>>::with::<hir_ty::next_solver::interner::tls_db::attach_db_allow_change<core::result::Result<alloc::vec::Vec<ide::inlay_hints::InlayHint>, salsa::cancelled::Cancelled>, <ide::Analysis>::with_db<<ide::Analysis>::inlay_hints::{closure#0}, alloc::vec::Vec<ide::inlay_hints::InlayHint>>::{closure#0}>::{closure#0}, core::result::Result<alloc::vec::Vec<ide::inlay_hints::InlayHint>, salsa::cancelled::Cancelled>>
+  58: <ide::Analysis>::inlay_hints
+  59: rust_analyzer::handlers::request::handle_inlay_hints
+  60: <<stdx::thread::pool::Pool>::spawn<<rust_analyzer::task_pool::TaskPool<rust_analyzer::main_loop::Task>>::spawn<<rust_analyzer::handlers::dispatch::RequestDispatcher>::on_with_thread_intent<false, false, lsp_types::request::InlayHintRequest>::{closure#0}>::{closure#0}>::{closure#0} as core::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+  61: <alloc::boxed::Box<dyn core::ops::function::FnOnce<(), Output = ()> + core::panic::unwind_safe::UnwindSafe + core::marker::Send> as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+query stacktrace:
+   0: InferenceResult::for_body_(Id(1f000)) -> (R18, Durability::LOW)
+             at crates/hir-ty/src/infer.rs:988
+
+additional context:
+   0: 
+version: 0.0.0 (07e8d30 2026-10-08)
+request: textDocument/inlayHint InlayHintParams {
+    work_done_progress_params: WorkDoneProgressParams {
+        work_done_token: None,
+    },
+    text_document: TextDocumentIdentifier {
+        uri: Url {
+            scheme: "file",
+            cannot_be_a_base: false,
+            username: "",
+            password: None,
+            host: None,
+            port: None,
+            path: "/home/runner/work/rubrc/rubrc/evidence/workload/src/main.rs",
+            query: None,
+            fragment: None,
+        },
+    },
+    range: Range {
+        start: Position {
+            line: 0,
+            character: 0,
+        },
+        end: Position {
+            line: 14,
+            character: 0,
+        },
+    },
+}
+

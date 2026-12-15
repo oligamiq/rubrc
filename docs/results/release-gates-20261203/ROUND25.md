@@ -1,0 +1,9 @@
+# One-thread probe rejected; full source preview identity verified
+
+2026-12-03 JST. Single-thread diagnostic bash-b275db8ffdf14dbd completed exit0, collected. Subsequent same-host original two-thread control bash-87bb45aa22bb49c1 completed exit0, collected. Both use Chrome150.0.7871.24/HC4/1280x900, real completion/type-error diagnostics, no browser workloads overlapped. Command: node scripts/ci/measure_startup_diagnostic.mjs <respective root> <respective output>. Exact inputs documented ROUND24 and __analyzer_threads_diagnostic.json.
+
+One-thread cold/reload end-to-end86.344/59.035s; original2thread75.690/64.397s. Both strict startup audits over-budget, no browser errors. Semantic phase shrinks to0.95/1.18s with1thread, but project-activation becomes39.80/39.24s vs11.96/8.45s for2threads. Thus NOT eliminating semantic work; it shifts earlier. Reloadactivation+semantic40.42s(1) vs37.15s(2). Do not adopt1thread basedonshorterphaselabel. No production/defaultcodechange. Sequentialsinglepair,notbalancedbenchmark; differenthostfromCI45s, no crosshostspeedclaim. Rawresult/screenshots/audits+analyzer-thread-comparison.json retained.
+
+Added verify_preview_archive.py+3tests. Read-only compares everytarregularfile size/SHA, rejectsunsafe/duplicatepaths/links andextraextractedfiles. Originalcandidate231filesverifiedagainstproducerarchive3fe09abe8c58bf06cae9c84fb4cf3ad021c7be4f40830b37b98212540cb8cdf4. This supplementspriorcore-onlyidentity: source-candidate-full-identity.json. TestsPASSround25-identity-tests.log. Diagnosticcopycannotinheritreleaseidentity.
+
+Onlyactivejobcheckpointwatchbash-3779f68ed4704256run46986660946; lastobservedseedstillbuilding~21min. Nextcollectnotificationandcheckpointartifacts. No new30sevidence,goalactive,publicCargoABBAdevcomparison+stale-sourceproofdone. Do not repeat1threadexperimentoradddefaultknobwithoutbenefit.

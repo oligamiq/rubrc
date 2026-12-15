@@ -1,0 +1,10 @@
+{
+  "now": "2026-12-12T13:28:05.816Z",
+  "url": "https://rubrc.pages.dev/",
+  "status": 200,
+  "bytes": 3867,
+  "expected": "60567272e916a8ed893bcccf4f0b23e9bbe015d79ce50a9540dd4d35cbaa950c",
+  "digest": "60567272e916a8ed893bcccf4f0b23e9bbe015d79ce50a9540dd4d35cbaa950c",
+  "entryUnchanged": true,
+  "scope": "entry only; all resources must still be checked before Cargo"
+}

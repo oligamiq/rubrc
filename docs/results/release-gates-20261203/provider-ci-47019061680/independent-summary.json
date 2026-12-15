@@ -1,0 +1,210 @@
+{
+  "status": "audited",
+  "scope": "guarded single-intervention frontend ABBA diagnostic, two visits per arm per navigation type; not source-built release acceptance",
+  "releaseAcceptance": false,
+  "browser": "Chrome/150.0.7871.24",
+  "runs": [
+    {
+      "arm": "original",
+      "audit": {
+        "status": "over-budget",
+        "limitMs": 30000,
+        "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+        "releaseAcceptance": false,
+        "visits": [
+          {
+            "visit": "cold",
+            "readyMs": 45302.246714,
+            "completionMs": 1055.0361110000013,
+            "diagnosticMs": 826.8249910000013,
+            "endToEndMs": 48330.135776,
+            "withinLimit": false
+          },
+          {
+            "visit": "reload",
+            "readyMs": 44365.39091799999,
+            "completionMs": 1118.4494469999918,
+            "diagnosticMs": 415.90978899999755,
+            "endToEndMs": 46754.181727,
+            "withinLimit": false
+          }
+        ]
+      },
+      "visits": [
+        {
+          "visit": "cold",
+          "endToEndMs": 48330.135776,
+          "activationMs": 13554.73999999999,
+          "semanticMs": 19848.390000000014,
+          "activationAndSemanticMs": 33403.130000000005
+        },
+        {
+          "visit": "reload",
+          "endToEndMs": 46754.181727,
+          "activationMs": 8264.315000000002,
+          "semanticMs": 24291.994999999995,
+          "activationAndSemanticMs": 32556.309999999998
+        }
+      ]
+    },
+    {
+      "arm": "fast",
+      "audit": {
+        "status": "over-budget",
+        "limitMs": 30000,
+        "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+        "releaseAcceptance": false,
+        "visits": [
+          {
+            "visit": "cold",
+            "readyMs": 46497.813166,
+            "completionMs": 719.5371539999978,
+            "diagnosticMs": 997.7095799999952,
+            "endToEndMs": 48636.246752,
+            "withinLimit": false
+          },
+          {
+            "visit": "reload",
+            "readyMs": 44620.142184000004,
+            "completionMs": 1345.6376550000132,
+            "diagnosticMs": 735.1138500000088,
+            "endToEndMs": 47428.918882000005,
+            "withinLimit": false
+          }
+        ]
+      },
+      "visits": [
+        {
+          "visit": "cold",
+          "endToEndMs": 48636.246752,
+          "activationMs": 8419.86499999999,
+          "semanticMs": 26180.139999999956,
+          "activationAndSemanticMs": 34600.00499999995
+        },
+        {
+          "visit": "reload",
+          "endToEndMs": 47428.918882000005,
+          "activationMs": 8415.48999999999,
+          "semanticMs": 24046.420000000042,
+          "activationAndSemanticMs": 32461.910000000033
+        }
+      ]
+    },
+    {
+      "arm": "fast",
+      "audit": {
+        "status": "over-budget",
+        "limitMs": 30000,
+        "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+        "releaseAcceptance": false,
+        "visits": [
+          {
+            "visit": "cold",
+            "readyMs": 45031.373204999996,
+            "completionMs": 680.5466339999984,
+            "diagnosticMs": 311.9389270000029,
+            "endToEndMs": 46469.626194,
+            "withinLimit": false
+          },
+          {
+            "visit": "reload",
+            "readyMs": 46790.784556000006,
+            "completionMs": 600.3423269999912,
+            "diagnosticMs": 985.5375930000009,
+            "endToEndMs": 48720.158563,
+            "withinLimit": false
+          }
+        ]
+      },
+      "visits": [
+        {
+          "visit": "cold",
+          "endToEndMs": 46469.626194,
+          "activationMs": 8000.875,
+          "semanticMs": 25549.65499999997,
+          "activationAndSemanticMs": 33550.52999999997
+        },
+        {
+          "visit": "reload",
+          "endToEndMs": 48720.158563,
+          "activationMs": 8912.970000000088,
+          "semanticMs": 26486.769999999902,
+          "activationAndSemanticMs": 35399.73999999999
+        }
+      ]
+    },
+    {
+      "arm": "original",
+      "audit": {
+        "status": "over-budget",
+        "limitMs": 30000,
+        "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+        "releaseAcceptance": false,
+        "visits": [
+          {
+            "visit": "cold",
+            "readyMs": 44957.470318,
+            "completionMs": 1625.3292379999984,
+            "diagnosticMs": 873.3503520000013,
+            "endToEndMs": 48016.869829999996,
+            "withinLimit": false
+          },
+          {
+            "visit": "reload",
+            "readyMs": 44339.748681,
+            "completionMs": 1290.171749999994,
+            "diagnosticMs": 340.2968339999934,
+            "endToEndMs": 46846.02077,
+            "withinLimit": false
+          }
+        ]
+      },
+      "visits": [
+        {
+          "visit": "cold",
+          "endToEndMs": 48016.869829999996,
+          "activationMs": 9101.969999999972,
+          "semanticMs": 23766.665000000037,
+          "activationAndSemanticMs": 32868.63500000001
+        },
+        {
+          "visit": "reload",
+          "endToEndMs": 46846.02077,
+          "activationMs": 8250.31500000006,
+          "semanticMs": 23902.609999999986,
+          "activationAndSemanticMs": 32152.925000000047
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "visit": "cold",
+      "originalMs": [
+        48330.135776,
+        48016.869829999996
+      ],
+      "fastMs": [
+        48636.246752,
+        46469.626194
+      ],
+      "originalMedianMs": 48173.502802999996,
+      "fastMedianMs": 47552.936472999994,
+      "fastToOriginal": 0.9871180982512786
+    },
+    {
+      "visit": "reload",
+      "originalMs": [
+        46754.181727,
+        46846.02077
+      ],
+      "fastMs": [
+        47428.918882000005,
+        48720.158563
+      ],
+      "originalMedianMs": 46800.1012485,
+      "fastMedianMs": 48074.5387225,
+      "fastToOriginal": 1.027231511043811
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+✔ accept exact successful old and explicit index candidates (2.349672ms)
+✔ owner candidate requires both the existing index and owner gates (1.565883ms)
+✔ reject stale successful attempt or cross-run job (2.187153ms)
+✔ reject wrong run repo ambiguous unknown or failed producer (0.997872ms)
+✔ CLI verifies bytes, marks trace-only mode and rejects corrupted cache without report (267.161641ms)
+✔ accept exact ten-output prefix and component continuation (6.840918ms)
+✔ reject prefix replacement, missing continuation, changed source and failed finish (5.417423ms)
+✔ same exact patch across phases accepted (1.773461ms)
+✔ reject changed, tampered, diagnostic or wrong-base patch (1.953337ms)
+✔ accept pinned owner delta and clean patch across phases (2.904123ms)
+✔ reject alternate or stale proposals even with matching self-reported hashes (13.144581ms)
+✔ bind same archive while keeping startup outcome separate (2.176083ms)
+✔ reject mixed artifacts and invalid witnesses (2.218735ms)
+✔ exact committed fix and identical previous phase accepted (1.52875ms)
+✔ modified patch, different base or false digest rejected (1.690747ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 444.795089

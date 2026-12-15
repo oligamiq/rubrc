@@ -1,0 +1,11 @@
+{
+  "phase": "component",
+  "status": 1,
+  "checkpoint": {
+    "schemaVersion": 1,
+    "phase": "component",
+    "misses": 1,
+    "budget": 1,
+    "nextKey": "b67a35cb1ab3633f5fcfca9e5cfd6ff42acaf2e5531a56336a9a3ca8eef5d750"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "arm": "1-off",
+      "browser": "Chrome/150.0.7871.24",
+      "startedAt": "2026-12-12T13:33:57.560Z",
+      "finishedAt": "2026-12-12T13:35:09.627Z",
+      "status": "complete",
+      "minMemAvailableKiB": 7512356,
+      "observedReadyMarkIntervalsMs": [
+        3711.235107421875,
+        3661.68505859375
+      ],
+      "completedVisits": [
+        {
+          "visit": "cold",
+          "readyMs": 32492.397758,
+          "endToEndMs": 35825.200864
+        },
+        {
+          "visit": "reload",
+          "readyMs": 32558.444421,
+          "endToEndMs": 35248.154495999996
+        }
+      ],
+      "loaded": 2,
+      "merged": 2
+    },
+    {
+      "arm": "2-on",
+      "browser": "Chrome/150.0.7871.24",
+      "startedAt": "2026-12-12T13:35:09.988Z",
+      "finishedAt": "2026-12-12T13:40:43.490Z",
+      "status": "fail",
+      "error": "TimeoutError: Waiting failed: 300000ms exceeded",
+      "minMemAvailableKiB": 7223568,
+      "observedReadyMarkIntervalsMs": [
+        903.574951171875,
+        2809.239990234375
+      ],
+      "completedVisits": [
+        {
+          "visit": "cold",
+          "readyMs": 29892.181186,
+          "endToEndMs": 32669.722712
+        }
+      ],
+      "loaded": 2,
+      "merged": 2
+    }
+  ],
+  "status": "incomplete-rejected",
+  "releaseAcceptance": false,
+  "scope": "Intervals between guest-ready observations only, not exclusive host-call CPU or successful paired timing. First enabled reload timed out; no retry or imputation."
+}

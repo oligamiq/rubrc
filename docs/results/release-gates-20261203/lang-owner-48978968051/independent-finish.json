@@ -1,0 +1,81 @@
+{
+  "status": "verified-original-checkpoint-zip",
+  "digest": "sha256:d912f1b02dbf2a3e60d43dda56112ba17ba4ce9e598cff3b8e259487247e4958",
+  "artifactId": 16633529531,
+  "outputs": [
+    {
+      "key": "09c72e111cacd3a3b465f8de7f17e3cf5aa27aa8ea57c49fe383daa84b92d1fa",
+      "bytes": 34146000,
+      "sha256": "729a6a0c0e1ef5d34e72a9713eaffa1faa3b45fcb58138e878043b670995d903",
+      "crc32": 783453966
+    },
+    {
+      "key": "2a147ca147b579e23445ec47d53b43cd32b59c7e04631981c69a3cf77945ba15",
+      "bytes": 953132,
+      "sha256": "53fee50adf97adef7d8f55d86a061a03f39bba9cf80a651b04b5b8b3e81e197b",
+      "crc32": 3626897866
+    },
+    {
+      "key": "885111503ecce893e85613af91af91ad3f0e0d4e33f95bc64fe130b53253a85f",
+      "bytes": 92309364,
+      "sha256": "4e81718b7008a9906bb1d2ef05af0709c7ab59776944612eb31c4a8109d2acad",
+      "crc32": 1810531980
+    },
+    {
+      "key": "62d965e6390bb6a6c7e5ab56ba022b2e474216ddc7fd9c0f9904f3a8aec4e451",
+      "bytes": 102718142,
+      "sha256": "7c7d112efec1a41ef71340ad070d233d72669ae3dbe04fb2fd6ba06f141bc61f",
+      "crc32": 692536367
+    },
+    {
+      "key": "981260076e3b417eaaa254b659ad9c58e4ceff8f69747d3d1462e43e195d6dde",
+      "bytes": 36984191,
+      "sha256": "1928f03f893bdb072f851e0f4f1939d0943c876f005e27170d171f518a325621",
+      "crc32": 3014612843
+    },
+    {
+      "key": "3e0ee86e558e477853a9cbec9a24595cc84e88cdda483b0c0dd00af6fc9b1529",
+      "bytes": 19573150,
+      "sha256": "86a50b8f2e25073678b353fad00e41b34322f7b882636b02af7eb1ce70d58fe4",
+      "crc32": 3792073615
+    },
+    {
+      "key": "fcb3664f5aa5b6f074b4e17ea3cf10c7300b75c64d6bd955e06a1f2224aedfbd",
+      "bytes": 1848758,
+      "sha256": "d76216fc26a0a38da77ee105b5d4583b180bad7d719f134563aeabdb375e90db",
+      "crc32": 4233648800
+    },
+    {
+      "key": "140a87a1dfe3bb88de87acc3d2b02a61be1aced1e65c2b7dcbf02a7da5f5c59a",
+      "bytes": 262858190,
+      "sha256": "4dc9e1cbab8fec0963a9c091e023e2354d5625de4eafa661a28ed8425cc7855e",
+      "crc32": 1922234561
+    },
+    {
+      "key": "78e3680bfa2f175e16cc798af92c98057d226ded8c3e5921e31134cfb142c150",
+      "bytes": 500192482,
+      "sha256": "71843daa2781fc092dd8ebb40d7a19413096433c8c0227602c78329864f3aff6",
+      "crc32": 2963872812
+    },
+    {
+      "key": "347ec3abb697933de80263f6e562f622a6eaef82107a9356822933ebb90471c1",
+      "bytes": 499532036,
+      "sha256": "7c09b99c6d0e9f92334af5434e8c2b2152ffc3dd0a15cfb9d0ce841c19cbce11",
+      "crc32": 738082737
+    },
+    {
+      "key": "2d688a1df0b24a570652700d5fcbe7573dcb21617dcb1a13bab7d8dbfbf5bd3a",
+      "bytes": 499528019,
+      "sha256": "2813ba97ab129d23a556c4034674737fdab2b64e7a22bba3e59b9b0176a236c1",
+      "crc32": 2228531973
+    },
+    {
+      "key": "2db0b1fb21fabcee841329d1c8980d0ba49e290efcc813ae10e6312e7a201fb1",
+      "bytes": 499527356,
+      "sha256": "b5b0b5c9a16e85ee3c06c83233e62ced9799e5aa3c3efd2b0bf5e490335ffa61",
+      "crc32": 1137683113
+    }
+  ],
+  "packagedCoreMatches": true,
+  "scope": "Original ZIP read directly; does not certify the first local extraction."
+}

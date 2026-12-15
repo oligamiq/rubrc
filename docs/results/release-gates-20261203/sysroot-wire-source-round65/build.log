@@ -1,0 +1,282 @@
+You or a plugin you are using have set `optimizeDeps.esbuildOptions` but this option is now deprecated. Vite now uses Rolldown to optimize the dependencies. Please use `optimizeDeps.rolldownOptions` instead.
+vite v8.1.3 building client environment for production...
+[2Ktransforming...[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugin `vite:css`. See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[plugin rolldown:vite-resolve] Module "node:worker_threads" has been externalized for browser compatibility, imported by "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-source-d9f6bc21/page/src/worker_process/vfs_bindings/common.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-source-d9f6bc21/page/src/worker_process/vfs_bindings/vfs.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:worker_threads" has been externalized for browser compatibility, imported by "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-source-d9f6bc21/page/src/worker_process/vfs_bindings/common.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:worker_threads" has been externalized for browser compatibility, imported by "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-source-d9f6bc21/page/src/worker_process/vfs_bindings/common.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-source-d9f6bc21/page/src/worker_process/vfs_bindings/vfs.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugin `vite:asset`. See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - vite:asset-import-meta-url (44%)
+  - vite:worker (40%)
+  - vite:asset (15%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ 2674 modules transformed.
+
+(!) outDir /mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-pair-d9f6bc21/off is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+../../wire-pair-d9f6bc21/off/assets/__vite-browser-external-BRyEmtFe.js                                                   0.10 kB
+../../wire-pair-d9f6bc21/off/assets/index-CuHR1fnY.html                                                                   0.14 kB │ gzip:      0.14 kB
+../../wire-pair-d9f6bc21/off/assets/fake-DXkbmQ09.html                                                                    0.18 kB │ gzip:      0.16 kB
+../../wire-pair-d9f6bc21/off/assets/rolldown-runtime-Bh1tDfsg.js                                                          0.56 kB
+../../wire-pair-d9f6bc21/off/assets/thread_spawn-DvDz8KXQ.ts                                                              1.27 kB
+../../wire-pair-d9f6bc21/off/index.html                                                                                   4.09 kB │ gzip:      1.01 kB
+../../wire-pair-d9f6bc21/off/assets/dark_modern-Cwz-zAtv.json                                                             4.67 kB │ gzip:      1.15 kB
+../../wire-pair-d9f6bc21/off/assets/http_import-OG2Rx21-.ts                                                               4.67 kB
+../../wire-pair-d9f6bc21/off/assets/webWorkerExtensionHostIframe-HMCkMutH.html                                            5.28 kB │ gzip:      2.09 kB
+../../wire-pair-d9f6bc21/off/assets/light_modern-2Q9DJYhB.json                                                            5.47 kB │ gzip:      1.34 kB
+../../wire-pair-d9f6bc21/off/assets/dark_vs-BL-mUvcK.json                                                                 6.14 kB │ gzip:      1.58 kB
+../../wire-pair-d9f6bc21/off/assets/light_vs-DwwM7VRG.json                                                                7.01 kB │ gzip:      1.81 kB
+../../wire-pair-d9f6bc21/off/assets/hc_black-BX9MT4w9.json                                                                7.08 kB │ gzip:      1.74 kB
+../../wire-pair-d9f6bc21/off/assets/child_process_import-DneoOoJ5.ts                                                      7.74 kB
+../../wire-pair-d9f6bc21/off/assets/hc_light-Bzw0ew6e.json                                                                8.75 kB │ gzip:      1.79 kB
+../../wire-pair-d9f6bc21/off/assets/inst-7PnhBd9R.ts                                                                     10.11 kB
+../../wire-pair-d9f6bc21/off/assets/service-worker-VQd3YMwb.js                                                           15.27 kB
+../../wire-pair-d9f6bc21/off/assets/bun-Cx4XcfhW.lock                                                                    17.00 kB
+../../wire-pair-d9f6bc21/off/assets/rust.tmLanguage-d-ycsaBR.json                                                        17.68 kB │ gzip:      3.57 kB
+../../wire-pair-d9f6bc21/off/assets/lifecycle_worker-CZPLsQru.js                                                         24.04 kB
+../../wire-pair-d9f6bc21/off/assets/worker_background_worker-rC4lQbhG.js                                                 30.42 kB
+../../wire-pair-d9f6bc21/off/assets/index-DcLbqHcr.html                                                                  39.86 kB │ gzip:     10.77 kB
+../../wire-pair-d9f6bc21/off/assets/child_process_worker-BQCsmsJK.js                                                    108.94 kB
+../../wire-pair-d9f6bc21/off/assets/codicon-DtgKx_Ep.ttf                                                                124.07 kB
+../../wire-pair-d9f6bc21/off/assets/brotli_dec_wasm_bg-Dn-Szc7i.wasm                                                    206.24 kB │ gzip:     98.32 kB
+../../wire-pair-d9f6bc21/off/assets/worker-DaAnB4HI.js                                                                  257.67 kB
+../../wire-pair-d9f6bc21/off/assets/thread_spawn-BDPLNGMH.js                                                            276.63 kB
+../../wire-pair-d9f6bc21/off/assets/iconv-lite-umd-hBS6apjB.js                                                          297.01 kB
+../../wire-pair-d9f6bc21/off/assets/util_cmd-CdEKCI3U.js                                                                310.27 kB
+../../wire-pair-d9f6bc21/off/assets/jschardet-Bg8m-sse.js                                                               333.44 kB
+../../wire-pair-d9f6bc21/off/assets/editor.worker-SaMjm6gF.js                                                           366.89 kB
+../../wire-pair-d9f6bc21/off/assets/onig-Du5pRr7Y.wasm                                                                  466.61 kB │ gzip:    159.69 kB
+../../wire-pair-d9f6bc21/off/assets/extensionHost.worker-CnyROnP7.js                                                  1,735.98 kB
+../../wire-pair-d9f6bc21/off/assets/vfs.core-68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0.wasm  499,427.62 kB │ gzip: 99,006.62 kB
+../../wire-pair-d9f6bc21/off/assets/fileCommands-BWjklncq.css                                                             0.05 kB │ gzip:      0.06 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-monarch-service-override-Dtg_reQa.css                                   0.95 kB │ gzip:      0.31 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-textmate-service-override-2aWsC1O6.css                                  1.09 kB │ gzip:      0.45 kB
+../../wire-pair-d9f6bc21/off/assets/editor-BGTtSXdO.css                                                                   4.41 kB │ gzip:      1.30 kB
+../../wire-pair-d9f6bc21/off/assets/editorResolverService-CCPTekUU.css                                                   10.78 kB │ gzip:      2.16 kB
+../../wire-pair-d9f6bc21/off/assets/standaloneCodeEditor-D-i9Sw5U.css                                                    11.18 kB │ gzip:      2.38 kB
+../../wire-pair-d9f6bc21/off/assets/index-CVYKdIRC.css                                                                   27.22 kB │ gzip:      5.87 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-workbench-service-override-sNn3pm3Q.css                                29.59 kB │ gzip:      4.11 kB
+../../wire-pair-d9f6bc21/off/assets/services-Dn3QhQI5.css                                                                31.90 kB │ gzip:      5.13 kB
+../../wire-pair-d9f6bc21/off/assets/standaloneServices-Bm0gmUL-.css                                                      48.10 kB │ gzip:      7.44 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-extensions-service-override-BXk-Pgkw.css                               80.94 kB │ gzip:     12.48 kB
+../../wire-pair-d9f6bc21/off/assets/views-DASHwbog.css                                                                  116.46 kB │ gzip:     14.33 kB
+../../wire-pair-d9f6bc21/off/assets/shared_object_channel-Besa5Qq9.js                                                     0.04 kB │ gzip:      0.06 kB
+../../wire-pair-d9f6bc21/off/assets/workspace_sync-b127Ejcu.js                                                            0.08 kB │ gzip:      0.09 kB
+../../wire-pair-d9f6bc21/off/assets/shared_object_channel-DOTcypqq.js                                                     0.09 kB │ gzip:      0.10 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-theme-defaults-default-extension-Mz_76Ihk.js                            0.10 kB │ gzip:      0.10 kB
+../../wire-pair-d9f6bc21/off/assets/workbenchThemeService.service-DMmrhKho.js                                             0.11 kB │ gzip:      0.11 kB
+../../wire-pair-d9f6bc21/off/assets/_commonjsHelpers-DMmVv2OA.js                                                          0.11 kB │ gzip:      0.12 kB
+../../wire-pair-d9f6bc21/off/assets/uri-DaJqKvjy.js                                                                       0.11 kB │ gzip:      0.11 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-extensions-service-override-BSlWyvBE.js                                 0.14 kB │ gzip:      0.13 kB
+../../wire-pair-d9f6bc21/off/assets/_.contribution-B46wcGKQ.js                                                            0.18 kB │ gzip:      0.15 kB
+../../wire-pair-d9f6bc21/off/assets/webWorkerDescriptor-IpM6EHym.js                                                       0.22 kB │ gzip:      0.16 kB
+../../wire-pair-d9f6bc21/off/assets/hostColorSchemeService.service-CzzBR16T.js                                            0.23 kB │ gzip:      0.18 kB
+../../wire-pair-d9f6bc21/off/assets/extensionManagement.service-CykLDsT9.js                                               0.35 kB │ gzip:      0.23 kB
+../../wire-pair-d9f6bc21/off/assets/semanticTokensConfig-WVVCiJPs.js                                                      0.39 kB │ gzip:      0.29 kB
+../../wire-pair-d9f6bc21/off/assets/tools-D1XU4tYJ.js                                                                     0.63 kB │ gzip:      0.39 kB
+../../wire-pair-d9f6bc21/off/assets/platformObservableUtils-loEwAqIH.js                                                   0.68 kB │ gzip:      0.43 kB
+../../wire-pair-d9f6bc21/off/assets/fetch_with_optional_cache-CRHOc2GQ.js                                                 0.71 kB │ gzip:      0.38 kB
+../../wire-pair-d9f6bc21/off/assets/jsonErrorMessages-cFRMviLC.js                                                         0.78 kB │ gzip:      0.36 kB
+../../wire-pair-d9f6bc21/off/assets/rolldown-runtime-CNC7AqOf.js                                                          0.87 kB │ gzip:      0.50 kB
+../../wire-pair-d9f6bc21/off/assets/webview-CC0efXto.js                                                                   0.93 kB │ gzip:      0.55 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-files-service-override-De1b3VnB.js                                      0.99 kB │ gzip:      0.45 kB
+../../wire-pair-d9f6bc21/off/assets/fetch_binary_stream-CRQWu7CQ.js                                                       1.30 kB │ gzip:      0.72 kB
+../../wire-pair-d9f6bc21/off/assets/stdlib_cache-CdpFFXzX.js                                                              1.35 kB │ gzip:      0.72 kB
+../../wire-pair-d9f6bc21/off/assets/editorBrowser-Co8yhe9X.js                                                             1.56 kB │ gzip:      0.67 kB
+../../wire-pair-d9f6bc21/off/assets/lsp_protocol-Dieg4Pgx.js                                                              1.76 kB │ gzip:      0.85 kB
+../../wire-pair-d9f6bc21/off/assets/environmentService.service-DLVD5f1r.js                                                1.93 kB │ gzip:      1.00 kB
+../../wire-pair-d9f6bc21/off/assets/languageConfiguration-D6AqCm_2.js                                                     2.14 kB │ gzip:      0.83 kB
+../../wire-pair-d9f6bc21/off/assets/languageStatusService.service-Cb_B7lbt.js                                             3.30 kB │ gzip:      1.33 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-editor-service-override-BLUU7RRq.js                                     3.52 kB │ gzip:      1.09 kB
+../../wire-pair-d9f6bc21/off/assets/files-DPx2ybQI.js                                                                     5.18 kB │ gzip:      1.82 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-monarch-service-override-rLl9_QlO.js                                    5.82 kB │ gzip:      2.17 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-CvRgfbvY.js                                                                    6.39 kB │ gzip:      2.13 kB
+../../wire-pair-d9f6bc21/off/assets/languageService-BaNEV_yJ.js                                                           6.61 kB │ gzip:      2.48 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-views-service-override-C4PA77Z4.js                                      9.74 kB │ gzip:      3.70 kB
+../../wire-pair-d9f6bc21/off/assets/brotli_stream-BxYd8Fp2.js                                                             9.75 kB │ gzip:      3.30 kB
+../../wire-pair-d9f6bc21/off/assets/dist-CwQE33M2.js                                                                     10.27 kB │ gzip:      3.71 kB
+../../wire-pair-d9f6bc21/off/assets/tokenClassificationRegistry-C1goSnHW.js                                              11.18 kB │ gzip:      3.49 kB
+../../wire-pair-d9f6bc21/off/assets/main2-CWVd-Hyp.js                                                                    11.29 kB │ gzip:      4.23 kB
+../../wire-pair-d9f6bc21/off/assets/editor-D1-R5mL0.js                                                                   13.26 kB │ gzip:      3.60 kB
+../../wire-pair-d9f6bc21/off/assets/workspace_sync-BwfNlM32.js                                                           15.68 kB │ gzip:      4.70 kB
+../../wire-pair-d9f6bc21/off/assets/layout.contribution.linux-Di2FF-CG.js                                                17.05 kB │ gzip:      2.91 kB
+../../wire-pair-d9f6bc21/off/assets/extensionFeatures-CRLzLVov.js                                                        18.19 kB │ gzip:      5.37 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-languages-service-override-B-z8Z9A3.js                                 19.99 kB │ gzip:      4.89 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-theme-defaults-default-extension-DumlT_Ee.js                           26.35 kB │ gzip:      6.46 kB
+../../wire-pair-d9f6bc21/off/assets/extensionsApiProposals-D-wtRAG2.js                                                   32.83 kB │ gzip:      5.91 kB
+../../wire-pair-d9f6bc21/off/assets/uri-DpF30WeT.js                                                                      37.96 kB │ gzip:     11.97 kB
+../../wire-pair-d9f6bc21/off/assets/layout.contribution.darwin-CoH1BZtz.js                                               42.33 kB │ gzip:      5.15 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-textmate-service-override-COSrdVTJ.js                                  45.56 kB │ gzip:     13.60 kB
+../../wire-pair-d9f6bc21/off/assets/filesConfigurationService-CXTLeBrM.js                                                50.48 kB │ gzip:     14.72 kB
+../../wire-pair-d9f6bc21/off/assets/main-DpTlDNPA.js                                                                     60.73 kB │ gzip:     17.19 kB
+../../wire-pair-d9f6bc21/off/assets/extensions-Cdb5LkA2.js                                                               62.92 kB │ gzip:     19.07 kB
+../../wire-pair-d9f6bc21/off/assets/layout.contribution.win-moiNStil.js                                                  68.15 kB │ gzip:      5.75 kB
+../../wire-pair-d9f6bc21/off/assets/fileCommands._save-m2RBgZHl.js                                                       70.31 kB │ gzip:     19.26 kB
+../../wire-pair-d9f6bc21/off/assets/standaloneCodeEditor-V2xk6KrB.js                                                     73.47 kB │ gzip:     20.14 kB
+../../wire-pair-d9f6bc21/off/assets/editor.api-D266HvSF.js                                                               77.76 kB │ gzip:     25.89 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-theme-service-override-7cnHHnoB.js                                    111.55 kB │ gzip:     29.30 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-files-service-override-jTJsV7Lt.js                                    155.76 kB │ gzip:     43.15 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-workbench-service-override-C7vCI-t9.js                                174.72 kB │ gzip:     44.68 kB
+../../wire-pair-d9f6bc21/off/assets/iconv-lite-umd-uunE7Q6S.js                                                          296.93 kB │ gzip:    179.84 kB
+../../wire-pair-d9f6bc21/off/assets/jschardet-thyxaTPq.js                                                               333.43 kB │ gzip:    120.11 kB
+../../wire-pair-d9f6bc21/off/assets/editorResolverService-BS_vrCew.js                                                   892.45 kB │ gzip:    215.24 kB
+../../wire-pair-d9f6bc21/off/assets/services-DMBaC8UY.js                                                                962.38 kB │ gzip:    253.04 kB
+../../wire-pair-d9f6bc21/off/assets/views-BEDNXyHX.js                                                                 1,069.33 kB │ gzip:    278.99 kB
+../../wire-pair-d9f6bc21/off/assets/index-CtjtWIsr.js                                                                 1,599.52 kB │ gzip:    401.30 kB
+../../wire-pair-d9f6bc21/off/assets/standaloneServices-Cjm5ivqq.js                                                    1,889.47 kB │ gzip:    507.40 kB
+../../wire-pair-d9f6bc21/off/assets/monaco-vscode-extensions-service-override-CU1vSLgO.js                             2,249.06 kB │ gzip:    597.61 kB
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugin `solid`. See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 33.66s
+You or a plugin you are using have set `optimizeDeps.esbuildOptions` but this option is now deprecated. Vite now uses Rolldown to optimize the dependencies. Please use `optimizeDeps.rolldownOptions` instead.
+vite v8.1.3 building client environment for production...
+[2Ktransforming...[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[plugin rolldown:vite-resolve] Module "node:worker_threads" has been externalized for browser compatibility, imported by "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-source-d9f6bc21/page/src/worker_process/vfs_bindings/common.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:worker_threads" has been externalized for browser compatibility, imported by "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-source-d9f6bc21/page/src/worker_process/vfs_bindings/common.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:worker_threads" has been externalized for browser compatibility, imported by "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-source-d9f6bc21/page/src/worker_process/vfs_bindings/common.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-source-d9f6bc21/page/src/worker_process/vfs_bindings/vfs.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-source-d9f6bc21/page/src/worker_process/vfs_bindings/vfs.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugin `vite:asset-import-meta-url`. See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ 2674 modules transformed.
+
+(!) outDir /mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-pair-d9f6bc21/on is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+../../wire-pair-d9f6bc21/on/assets/__vite-browser-external-BRyEmtFe.js                                                   0.10 kB
+../../wire-pair-d9f6bc21/on/assets/index-CuHR1fnY.html                                                                   0.14 kB │ gzip:      0.14 kB
+../../wire-pair-d9f6bc21/on/assets/fake-DXkbmQ09.html                                                                    0.18 kB │ gzip:      0.16 kB
+../../wire-pair-d9f6bc21/on/assets/rolldown-runtime-Bh1tDfsg.js                                                          0.56 kB
+../../wire-pair-d9f6bc21/on/assets/thread_spawn-DvDz8KXQ.ts                                                              1.27 kB
+../../wire-pair-d9f6bc21/on/index.html                                                                                   4.09 kB │ gzip:      1.01 kB
+../../wire-pair-d9f6bc21/on/assets/dark_modern-Cwz-zAtv.json                                                             4.67 kB │ gzip:      1.15 kB
+../../wire-pair-d9f6bc21/on/assets/http_import-OG2Rx21-.ts                                                               4.67 kB
+../../wire-pair-d9f6bc21/on/assets/webWorkerExtensionHostIframe-HMCkMutH.html                                            5.28 kB │ gzip:      2.09 kB
+../../wire-pair-d9f6bc21/on/assets/light_modern-2Q9DJYhB.json                                                            5.47 kB │ gzip:      1.34 kB
+../../wire-pair-d9f6bc21/on/assets/dark_vs-BL-mUvcK.json                                                                 6.14 kB │ gzip:      1.58 kB
+../../wire-pair-d9f6bc21/on/assets/light_vs-DwwM7VRG.json                                                                7.01 kB │ gzip:      1.81 kB
+../../wire-pair-d9f6bc21/on/assets/hc_black-BX9MT4w9.json                                                                7.08 kB │ gzip:      1.74 kB
+../../wire-pair-d9f6bc21/on/assets/child_process_import-DneoOoJ5.ts                                                      7.74 kB
+../../wire-pair-d9f6bc21/on/assets/hc_light-Bzw0ew6e.json                                                                8.75 kB │ gzip:      1.79 kB
+../../wire-pair-d9f6bc21/on/assets/inst-7PnhBd9R.ts                                                                     10.11 kB
+../../wire-pair-d9f6bc21/on/assets/service-worker-VQd3YMwb.js                                                           15.27 kB
+../../wire-pair-d9f6bc21/on/assets/bun-Cx4XcfhW.lock                                                                    17.00 kB
+../../wire-pair-d9f6bc21/on/assets/rust.tmLanguage-d-ycsaBR.json                                                        17.68 kB │ gzip:      3.57 kB
+../../wire-pair-d9f6bc21/on/assets/lifecycle_worker-CZPLsQru.js                                                         24.04 kB
+../../wire-pair-d9f6bc21/on/assets/worker_background_worker-rC4lQbhG.js                                                 30.42 kB
+../../wire-pair-d9f6bc21/on/assets/index-DcLbqHcr.html                                                                  39.86 kB │ gzip:     10.77 kB
+../../wire-pair-d9f6bc21/on/assets/child_process_worker-BQCsmsJK.js                                                    108.94 kB
+../../wire-pair-d9f6bc21/on/assets/codicon-DtgKx_Ep.ttf                                                                124.07 kB
+../../wire-pair-d9f6bc21/on/assets/brotli_dec_wasm_bg-Dn-Szc7i.wasm                                                    206.24 kB │ gzip:     98.32 kB
+../../wire-pair-d9f6bc21/on/assets/worker-DaAnB4HI.js                                                                  257.67 kB
+../../wire-pair-d9f6bc21/on/assets/thread_spawn-CGA_LpRp.js                                                            276.63 kB
+../../wire-pair-d9f6bc21/on/assets/iconv-lite-umd-hBS6apjB.js                                                          297.01 kB
+../../wire-pair-d9f6bc21/on/assets/util_cmd-DIRL1txl.js                                                                310.27 kB
+../../wire-pair-d9f6bc21/on/assets/jschardet-Bg8m-sse.js                                                               333.44 kB
+../../wire-pair-d9f6bc21/on/assets/editor.worker-SaMjm6gF.js                                                           366.89 kB
+../../wire-pair-d9f6bc21/on/assets/onig-Du5pRr7Y.wasm                                                                  466.61 kB │ gzip:    159.69 kB
+../../wire-pair-d9f6bc21/on/assets/extensionHost.worker-CnyROnP7.js                                                  1,735.98 kB
+../../wire-pair-d9f6bc21/on/assets/vfs.core-68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0.wasm  499,427.62 kB │ gzip: 99,006.87 kB
+../../wire-pair-d9f6bc21/on/assets/fileCommands-BWjklncq.css                                                             0.05 kB │ gzip:      0.06 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-monarch-service-override-Dtg_reQa.css                                   0.95 kB │ gzip:      0.31 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-textmate-service-override-2aWsC1O6.css                                  1.09 kB │ gzip:      0.45 kB
+../../wire-pair-d9f6bc21/on/assets/editor-BGTtSXdO.css                                                                   4.41 kB │ gzip:      1.30 kB
+../../wire-pair-d9f6bc21/on/assets/editorResolverService-CCPTekUU.css                                                   10.78 kB │ gzip:      2.16 kB
+../../wire-pair-d9f6bc21/on/assets/standaloneCodeEditor-D-i9Sw5U.css                                                    11.18 kB │ gzip:      2.38 kB
+../../wire-pair-d9f6bc21/on/assets/index-CVYKdIRC.css                                                                   27.22 kB │ gzip:      5.87 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-workbench-service-override-sNn3pm3Q.css                                29.59 kB │ gzip:      4.11 kB
+../../wire-pair-d9f6bc21/on/assets/services-Dn3QhQI5.css                                                                31.90 kB │ gzip:      5.13 kB
+../../wire-pair-d9f6bc21/on/assets/standaloneServices-Bm0gmUL-.css                                                      48.10 kB │ gzip:      7.44 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-extensions-service-override-BXk-Pgkw.css                               80.94 kB │ gzip:     12.48 kB
+../../wire-pair-d9f6bc21/on/assets/views-DASHwbog.css                                                                  116.46 kB │ gzip:     14.33 kB
+../../wire-pair-d9f6bc21/on/assets/shared_object_channel-Besa5Qq9.js                                                     0.04 kB │ gzip:      0.06 kB
+../../wire-pair-d9f6bc21/on/assets/workspace_sync-b127Ejcu.js                                                            0.08 kB │ gzip:      0.09 kB
+../../wire-pair-d9f6bc21/on/assets/shared_object_channel-DOTcypqq.js                                                     0.09 kB │ gzip:      0.10 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-theme-defaults-default-extension-Mz_76Ihk.js                            0.10 kB │ gzip:      0.10 kB
+../../wire-pair-d9f6bc21/on/assets/workbenchThemeService.service-DMmrhKho.js                                             0.11 kB │ gzip:      0.11 kB
+../../wire-pair-d9f6bc21/on/assets/_commonjsHelpers-DMmVv2OA.js                                                          0.11 kB │ gzip:      0.12 kB
+../../wire-pair-d9f6bc21/on/assets/uri-DaJqKvjy.js                                                                       0.11 kB │ gzip:      0.11 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-extensions-service-override-BSlWyvBE.js                                 0.14 kB │ gzip:      0.13 kB
+../../wire-pair-d9f6bc21/on/assets/_.contribution-B46wcGKQ.js                                                            0.18 kB │ gzip:      0.15 kB
+../../wire-pair-d9f6bc21/on/assets/webWorkerDescriptor-IpM6EHym.js                                                       0.22 kB │ gzip:      0.16 kB
+../../wire-pair-d9f6bc21/on/assets/hostColorSchemeService.service-CzzBR16T.js                                            0.23 kB │ gzip:      0.18 kB
+../../wire-pair-d9f6bc21/on/assets/extensionManagement.service-CykLDsT9.js                                               0.35 kB │ gzip:      0.23 kB
+../../wire-pair-d9f6bc21/on/assets/semanticTokensConfig-WVVCiJPs.js                                                      0.39 kB │ gzip:      0.29 kB
+../../wire-pair-d9f6bc21/on/assets/tools-D1XU4tYJ.js                                                                     0.63 kB │ gzip:      0.39 kB
+../../wire-pair-d9f6bc21/on/assets/platformObservableUtils-loEwAqIH.js                                                   0.68 kB │ gzip:      0.43 kB
+../../wire-pair-d9f6bc21/on/assets/fetch_with_optional_cache-CRHOc2GQ.js                                                 0.71 kB │ gzip:      0.38 kB
+../../wire-pair-d9f6bc21/on/assets/jsonErrorMessages-cFRMviLC.js                                                         0.78 kB │ gzip:      0.36 kB
+../../wire-pair-d9f6bc21/on/assets/rolldown-runtime-CNC7AqOf.js                                                          0.87 kB │ gzip:      0.50 kB
+../../wire-pair-d9f6bc21/on/assets/webview-CC0efXto.js                                                                   0.93 kB │ gzip:      0.55 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-files-service-override-De1b3VnB.js                                      0.99 kB │ gzip:      0.45 kB
+../../wire-pair-d9f6bc21/on/assets/fetch_binary_stream-CRQWu7CQ.js                                                       1.30 kB │ gzip:      0.72 kB
+../../wire-pair-d9f6bc21/on/assets/stdlib_cache-CdpFFXzX.js                                                              1.35 kB │ gzip:      0.72 kB
+../../wire-pair-d9f6bc21/on/assets/editorBrowser-Co8yhe9X.js                                                             1.56 kB │ gzip:      0.67 kB
+../../wire-pair-d9f6bc21/on/assets/lsp_protocol-Dieg4Pgx.js                                                              1.76 kB │ gzip:      0.85 kB
+../../wire-pair-d9f6bc21/on/assets/environmentService.service-DLVD5f1r.js                                                1.93 kB │ gzip:      1.00 kB
+../../wire-pair-d9f6bc21/on/assets/languageConfiguration-D6AqCm_2.js                                                     2.14 kB │ gzip:      0.83 kB
+../../wire-pair-d9f6bc21/on/assets/languageStatusService.service-Cb_B7lbt.js                                             3.30 kB │ gzip:      1.33 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-editor-service-override-BLUU7RRq.js                                     3.52 kB │ gzip:      1.09 kB
+../../wire-pair-d9f6bc21/on/assets/files-DPx2ybQI.js                                                                     5.18 kB │ gzip:      1.82 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-monarch-service-override-rLl9_QlO.js                                    5.82 kB │ gzip:      2.17 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-CvRgfbvY.js                                                                    6.39 kB │ gzip:      2.13 kB
+../../wire-pair-d9f6bc21/on/assets/languageService-BaNEV_yJ.js                                                           6.61 kB │ gzip:      2.48 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-views-service-override-C4PA77Z4.js                                      9.74 kB │ gzip:      3.70 kB
+../../wire-pair-d9f6bc21/on/assets/brotli_stream-BxYd8Fp2.js                                                             9.75 kB │ gzip:      3.30 kB
+../../wire-pair-d9f6bc21/on/assets/dist-CwQE33M2.js                                                                     10.27 kB │ gzip:      3.71 kB
+../../wire-pair-d9f6bc21/on/assets/tokenClassificationRegistry-C1goSnHW.js                                              11.18 kB │ gzip:      3.49 kB
+../../wire-pair-d9f6bc21/on/assets/main2-CWVd-Hyp.js                                                                    11.29 kB │ gzip:      4.23 kB
+../../wire-pair-d9f6bc21/on/assets/editor-D1-R5mL0.js                                                                   13.26 kB │ gzip:      3.60 kB
+../../wire-pair-d9f6bc21/on/assets/workspace_sync-BwfNlM32.js                                                           15.68 kB │ gzip:      4.70 kB
+../../wire-pair-d9f6bc21/on/assets/layout.contribution.linux-Di2FF-CG.js                                                17.05 kB │ gzip:      2.91 kB
+../../wire-pair-d9f6bc21/on/assets/extensionFeatures-CRLzLVov.js                                                        18.19 kB │ gzip:      5.37 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-languages-service-override-B-z8Z9A3.js                                 19.99 kB │ gzip:      4.89 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-theme-defaults-default-extension-DumlT_Ee.js                           26.35 kB │ gzip:      6.46 kB
+../../wire-pair-d9f6bc21/on/assets/extensionsApiProposals-D-wtRAG2.js                                                   32.83 kB │ gzip:      5.91 kB
+../../wire-pair-d9f6bc21/on/assets/uri-DpF30WeT.js                                                                      37.96 kB │ gzip:     11.97 kB
+../../wire-pair-d9f6bc21/on/assets/layout.contribution.darwin-CoH1BZtz.js                                               42.33 kB │ gzip:      5.15 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-textmate-service-override-COSrdVTJ.js                                  45.56 kB │ gzip:     13.60 kB
+../../wire-pair-d9f6bc21/on/assets/filesConfigurationService-CXTLeBrM.js                                                50.48 kB │ gzip:     14.72 kB
+../../wire-pair-d9f6bc21/on/assets/main-DpTlDNPA.js                                                                     60.73 kB │ gzip:     17.19 kB
+../../wire-pair-d9f6bc21/on/assets/extensions-Cdb5LkA2.js                                                               62.92 kB │ gzip:     19.07 kB
+../../wire-pair-d9f6bc21/on/assets/layout.contribution.win-moiNStil.js                                                  68.15 kB │ gzip:      5.75 kB
+../../wire-pair-d9f6bc21/on/assets/fileCommands._save-m2RBgZHl.js                                                       70.31 kB │ gzip:     19.26 kB
+../../wire-pair-d9f6bc21/on/assets/standaloneCodeEditor-V2xk6KrB.js                                                     73.47 kB │ gzip:     20.14 kB
+../../wire-pair-d9f6bc21/on/assets/editor.api-D266HvSF.js                                                               77.76 kB │ gzip:     25.89 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-theme-service-override-7cnHHnoB.js                                    111.55 kB │ gzip:     29.30 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-files-service-override-jTJsV7Lt.js                                    155.76 kB │ gzip:     43.15 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-workbench-service-override-C7vCI-t9.js                                174.72 kB │ gzip:     44.68 kB
+../../wire-pair-d9f6bc21/on/assets/iconv-lite-umd-uunE7Q6S.js                                                          296.93 kB │ gzip:    179.84 kB
+../../wire-pair-d9f6bc21/on/assets/jschardet-thyxaTPq.js                                                               333.43 kB │ gzip:    120.11 kB
+../../wire-pair-d9f6bc21/on/assets/editorResolverService-BS_vrCew.js                                                   892.45 kB │ gzip:    215.24 kB
+../../wire-pair-d9f6bc21/on/assets/services-DMBaC8UY.js                                                                962.38 kB │ gzip:    253.04 kB
+../../wire-pair-d9f6bc21/on/assets/views-BEDNXyHX.js                                                                 1,069.33 kB │ gzip:    278.99 kB
+../../wire-pair-d9f6bc21/on/assets/index-D3YMyuuP.js                                                                 1,599.52 kB │ gzip:    401.29 kB
+../../wire-pair-d9f6bc21/on/assets/standaloneServices-Cjm5ivqq.js                                                    1,889.47 kB │ gzip:    507.40 kB
+../../wire-pair-d9f6bc21/on/assets/monaco-vscode-extensions-service-override-CU1vSLgO.js                             2,249.06 kB │ gzip:    597.61 kB
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugin `solid`. See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 11.97s

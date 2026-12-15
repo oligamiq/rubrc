@@ -1,0 +1,92 @@
+name: Exact optimized candidate semantic CPU diagnostic
+on:
+  workflow_call:
+    inputs:
+      protocol_trace:
+        type: boolean
+        default: false
+      preview_run:
+        type: string
+        default: '46986660946'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      RUBRC_DIAGNOSTIC_MEMORY_GUARD: '1'
+    steps:
+      - name: Checkout exact harness without legacy submodule cleanup
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --depth=1 origin "$SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+          mkdir -p rubrc/ci-logs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.2'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.2'
+      - uses: actions/download-artifact@v4
+        with:
+          name: lock-preview-batching-on
+          run-id: ${{ inputs.preview_run }}
+          github-token: ${{ github.token }}
+          path: rubrc/archive
+      - name: Verify exact completed optimized archive
+        working-directory: rubrc
+        run: |
+          set -euo pipefail
+          case '${{ inputs.preview_run }}' in
+            46986660946)
+              archive_sha=8d4e2ed65f8ba9a072fdbe1741fa618c38bae7d5c4badca0e5f8a4b998947725
+              source_sha=ddd0be33af6d92edc8b8a4b4d3d68912138788a5 ;;
+            47177831619)
+              archive_sha=ed71c26c93fb71342bf2417ab51b12d37ed72b92da93f5bab2ff6e8426da1b0a
+              source_sha=571125a3b4e32d815b134424a4ac7435ac9b6386 ;;
+            *) echo 'Unknown diagnostic producer' >&2; exit 1 ;;
+          esac
+          printf '%s  %s\n' "$archive_sha" archive/preview.tar.gz | sha256sum --check -
+          python3 - <<'PY'
+          import tarfile,pathlib
+          pathlib.Path('candidate').mkdir()
+          with tarfile.open('archive/preview.tar.gz') as f: f.extractall('candidate',filter='data')
+          PY
+          python3 scripts/ci/verify_preview_archive.py archive/preview.tar.gz candidate ci-logs/identity.json
+          node scripts/ci/audit_candidate_metadata.mjs candidate "$source_sha" ci-logs/metadata.json
+          bun install --frozen-lockfile
+          bunx puppeteer browsers install chrome
+      - name: Capture uninstrumented actual cold and reload interactions
+        working-directory: rubrc
+        run: node scripts/ci/measure_startup_diagnostic.mjs candidate ci-logs/startup
+      - name: Profile semantic phase in separate browser without timing acceptance
+        if: ${{ !inputs.protocol_trace }}
+        working-directory: rubrc
+        run: node scripts/ci/profile_semantic_startup.mjs candidate ci-logs/profile
+      - name: Capture exact candidate bounded protocol metadata
+        if: inputs.protocol_trace
+        working-directory: rubrc
+        env:
+          RUBRC_PROTOCOL_TRACE_CAPTURE: '1'
+        run: |
+          set -euo pipefail
+          [[ '${{ inputs.preview_run }}' == '47177831619' ]]
+          node --test scripts/ci/startup_protocol_trace_test.mjs
+          node scripts/ci/prepare_protocol_trace_diagnostic.mjs candidate traced index-candidate
+          node --check traced/assets/index-BL5Yd9ff.js
+          cp traced/__protocol_trace_diagnostic.json ci-logs/intervention.json
+          node scripts/ci/measure_startup_diagnostic.mjs traced ci-logs/protocol-trace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: optimized-semantic-profile-${{ github.run_id }}
+          path: rubrc/ci-logs
+          retention-days: 30

@@ -1,0 +1,64 @@
+Check page/src/deferred_document_sync_test.ts
+Check page/src/document_activation_gate_test.ts
+Check page/src/rust_document_sync_test.ts
+Check page/src/rust_lsp_client_test.ts
+running 7 tests from ./page/src/deferred_document_sync_test.ts
+graceful disposal settles pending open and close without forwarding ... ok (3ms)
+close queued during gate follows initial open on release ... ok (928µs)
+edits after open enqueue preserve captured event versions and order ... ok (17ms)
+deferred open includes edits while waiting and suppresses covered changes ... ok (297µs)
+edit during strict mirror retries before open with matching latest version ... ok (333µs)
+deferred strict write failure rejects and never sends open ... ok (274µs)
+abort rejects pending open and edits without sending either ... ok (274µs)
+running 4 tests from ./page/src/document_activation_gate_test.ts
+document gate waits, releases all and opens idempotently ... ok (1ms)
+aborted waiter is not released and does not cancel another ... ok (1ms)
+dispose rejects pending and future waits and cannot reopen ... ok (231µs)
+disposing open gate rejects future operations ... ok (121µs)
+running 20 tests from ./page/src/rust_document_sync_test.ts
+didOpen completion follows the VFS write and LSP continuation ... ok (1ms)
+didOpen completion rejects with the original continuation error ... ok (384µs)
+strict initial didOpen rejects on VFS failure without forwarding ... ok (237µs)
+disposal rejects a pending didOpen waiter ... ok (543µs)
+disposal waits for an in-flight didOpen continuation ... ok (19ms)
+abort discards pending writes without waiting for an in-flight didOpen ... ok (584µs)
+didChange forwards immediately and debounces only VFS ... ok (335µs)
+didChange reports every document version before forwarding ... ok (559µs)
+an edit during didOpen cannot overtake the open notification ... ok (463µs)
+flush writes a pending debounce before the run callback ... ok (251µs)
+flush waits for an in-flight write before the run callback ... ok (167µs)
+flush drains an edit queued during an in-flight write ... ok (173µs)
+failed workspace flush suppresses the run callback ... ok (201µs)
+a later successful write clears the workspace flush failure ... ok (198µs)
+a later flush retries a failed snapshot without another edit ... ok (193µs)
+different Rust file URIs retain independent snapshots ... ok (199µs)
+didClose flushes VFS before standard close ... ok (185µs)
+didClose waiter resolves only after the standard close completes ... ok (149µs)
+non-Rust and non-file models bypass VFS mirroring ... ok (101µs)
+ordinary sync logs VFS failures without suppressing LSP and recovers ... ok (365µs)
+Uncaught error from ./page/src/rust_lsp_client_test.ts FAILED
+
+ ERRORS 
+
+./page/src/rust_lsp_client_test.ts (uncaught error)
+error: (in promise) NotCapable: Requires env access to "XDG_RUNTIME_DIR", run again with the --allow-env flag
+    at Object.getEnv [as get] (ext:deno_os/30_os.js:1:1291)
+    at denoEnvGet (ext:deno_node/_process/process.ts:1:1219)
+    at Object.get (ext:deno_node/_process/process.ts:1:1360)
+    at Object.<anonymous> (file:///home/oligami/projects/rubrc/node_modules/vscode-jsonrpc/lib/node/main.js:152:36)
+    at Module._compile (node:module:5:1422)
+    at loadMaybeCjs (node:module:5:1904)
+    at Object.Module._extensions..js (node:module:5:1570)
+    at Module.load (node:module:4:1568)
+    at Module._load (node:module:1:24918)
+    at Module.require (node:module:4:1989)
+This error was not caught from a test and caused the test runner to fail on the referenced module.
+It most likely originated from a dangling promise, event/timeout handler or top-level code.
+
+ FAILURES 
+
+./page/src/rust_lsp_client_test.ts (uncaught error)
+
+FAILED | 31 passed | 1 failed (2s)
+
+error: Test failed

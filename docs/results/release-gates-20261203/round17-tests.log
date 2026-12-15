@@ -1,0 +1,12 @@
+✔ prefix audit cannot turn failed edits into full acceptance (8.921403ms)
+✔ accept complete four-run UI evidence (0.39996ms)
+✔ reject stale marker, wrong prompt, altered source, extra compilation and missing run (1.809231ms)
+✔ public source roundtrip uses paste copy and rejects altered text (2.95685ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.587778

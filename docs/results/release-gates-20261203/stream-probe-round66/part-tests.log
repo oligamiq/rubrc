@@ -1,0 +1,10 @@
+Check page/src/worker_process/parallel_part_download_test.ts
+running 5 tests from ./page/src/worker_process/parallel_part_download_test.ts
+all part bodies download concurrently while part 0 streams immediately ... ok (32ms)
+parallel part stream validates each declared size ... ok (3ms)
+downloaded parts are reused from the part cache ... ok (1ms)
+production loader decompresses while streaming into compileStreaming ... ok (4ms)
+part cache commit does not block the compressed stream ... ok (602µs)
+
+ok | 5 passed | 0 failed (48ms)
+

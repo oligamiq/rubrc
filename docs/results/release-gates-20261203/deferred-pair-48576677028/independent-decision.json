@@ -1,0 +1,38 @@
+{
+  "status": "verified-pair-identity-and-startup-audits",
+  "decision": "do-not-promote-deferred-open",
+  "releaseAcceptance": false,
+  "rows": [
+    {
+      "visit": "cold",
+      "offMs": [
+        33777.936014,
+        32645.452446
+      ],
+      "onMs": [
+        33933.417971999996,
+        35075.841381
+      ],
+      "offMedianMs": 33211.69423,
+      "onMedianMs": 34504.6296765,
+      "deltaMs": 1292.9354464999997,
+      "regressionPct": 3.8930126164177903
+    },
+    {
+      "visit": "reload",
+      "offMs": [
+        32439.085215,
+        31802.500449
+      ],
+      "onMs": [
+        34030.515457999994,
+        34955.16143300001
+      ],
+      "offMedianMs": 32120.792832,
+      "onMedianMs": 34492.838445500005,
+      "deltaMs": 2372.045613500006,
+      "regressionPct": 7.38476670207493
+    }
+  ],
+  "scope": "two visits per arm per navigation type; descriptive ABBA, no attribution to individual request CPU"
+}

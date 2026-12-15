@@ -1,0 +1,5 @@
+# Bind Cargo producer job to exact retry attempt
+
+2026-12-04, recovery goal round2. Existing producer audit bound run/repository/source and successful finish name but did not compare job.run_attempt/run_id/head_sha. Added strict checks and report.runAttempt; comparison workflow downloads jobs from explicit attempts/{run_attempt}/jobs derived from saved run response rather than implicit latest jobs. Prevents old successful job evidence being accepted for another attempt. Real Github API fields used; historical offline minimal fixtures updated, old raw evidence not rewritten.
+
+6testsPASS producer+finishcontinuation incl staleattempt/missingattempt/foreignrun/source rejection, retry-producer-tests.log. YAML parse/diffcheckPASS. This does not alone bind archive upload to attempt; final trace producer proofs, same-source cache continuity and actual archive/startup SHA checks remain necessary. No live run status poll or additional retry; active candidate source571125a3 unchanged. Onlywatchbash-c3e3afb601634ae5. Goalstartup30s/newCargo stillpending.

@@ -1,0 +1,536 @@
+{
+  "nativeGate": "pass",
+  "releaseAcceptance": false,
+  "patches": {
+    "production.patch": "08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e",
+    "lang-item-candidate.patch": "73db09c3d472c572667ef5c1d53f92f79be47d06249be6156b2f8b9ba9387e3e",
+    "diagnostic.patch": "7868abfc99603909bcc3116cfe89033be958eefc5c3ca54a7f509a811501ad94"
+  },
+  "toolchain": [
+    "07e8d30e340e504655ebace245a8df17f7f91fbf",
+    "rustc 1.100.0-nightly (809936eac 2026-09-12)",
+    "binary: rustc",
+    "commit-hash: 809936eac66c547a5127ce1da805f0d3a6789b98",
+    "commit-date: 2026-09-12",
+    "host: x86_64-unknown-linux-gnu",
+    "release: 1.100.0-nightly",
+    "LLVM version: 23.1.1",
+    "cargo 1.100.0-nightly (7941be6fb 2026-09-11)"
+  ],
+  "phases": {
+    "passed": true,
+    "graphAuditLine": 151,
+    "openLine": 152,
+    "shutdownLine": 163,
+    "releaseAcceptance": false,
+    "scope": "transcript phase order only; not shutdown worker quiescence or CPU attribution"
+  },
+  "inlayCount": 9,
+  "completion": [
+    "Drain",
+    "ExtractIf",
+    "IntoIter",
+    "PeekMut",
+    "Splice",
+    "Vec(alias list, vector)"
+  ],
+  "freshDiagnostic": {
+    "jsonrpc": "2.0",
+    "method": "textDocument/publishDiagnostics",
+    "params": {
+      "uri": "file:///home/runner/work/rubrc/rubrc/evidence/workload/src/main.rs",
+      "diagnostics": [
+        {
+          "range": {
+            "start": {
+              "line": 0,
+              "character": 29
+            },
+            "end": {
+              "line": 0,
+              "character": 36
+            }
+          },
+          "severity": 1,
+          "code": "E0308",
+          "codeDescription": {
+            "href": "https://doc.rust-lang.org/stable/error_codes/E0308.html"
+          },
+          "source": "rust-analyzer",
+          "message": "expected i32, found &'static str"
+        }
+      ],
+      "version": 3
+    }
+  },
+  "cache": {
+    "jsonrpc": "2.0",
+    "method": "rust-analyzer/stdlibCacheStatus",
+    "params": {
+      "type": 3,
+      "message": "[stdlib-cache] audit: std_crates=20, recomputed_defmaps=0, probe_ms=1, recomputed=[], changed_inputs=[], recomputed_item_trees=0, item_tree_cache_enabled=false"
+    }
+  },
+  "comparison": {
+    "scope": "observed post-graph query execution counts; absent recorded names treated as zero within the observed window; not CPU/time savings or per-crate attribution",
+    "releaseAcceptance": false,
+    "sourceSha256": "c9b1504c7d9b4fd1bf9485c2981d0f2955883d03c7495a2b16bffd0fd3979624",
+    "rows": [
+      {
+        "name": "AttrFlags::docs_",
+        "before": 10,
+        "after": 10,
+        "delta": 0
+      },
+      {
+        "name": "AttrFlags::query_",
+        "before": 22845,
+        "after": 2811,
+        "delta": -20034
+      },
+      {
+        "name": "AttrFlags::repr_assume_has_",
+        "before": 5,
+        "after": 5,
+        "delta": 0
+      },
+      {
+        "name": "Body::of_",
+        "before": 7,
+        "after": 7,
+        "delta": 0
+      },
+      {
+        "name": "Body::with_source_map_",
+        "before": 7,
+        "after": 7,
+        "delta": 0
+      },
+      {
+        "name": "ConstSignature::of_",
+        "before": 1,
+        "after": 1,
+        "delta": 0
+      },
+      {
+        "name": "ConstSignature::with_source_map_",
+        "before": 1,
+        "after": 1,
+        "delta": 0
+      },
+      {
+        "name": "DeclarativeMacroExpander::expander_",
+        "before": 52,
+        "after": 13,
+        "delta": -39
+      },
+      {
+        "name": "EnumSignature::of_",
+        "before": 4,
+        "after": 4,
+        "delta": 0
+      },
+      {
+        "name": "EnumSignature::with_source_map_",
+        "before": 4,
+        "after": 4,
+        "delta": 0
+      },
+      {
+        "name": "EnumVariants::of_",
+        "before": 126,
+        "after": 61,
+        "delta": -65
+      },
+      {
+        "name": "ExprScopes::body_expr_scopes_",
+        "before": 3,
+        "after": 3,
+        "delta": 0
+      },
+      {
+        "name": "FunctionSignature::of_",
+        "before": 18,
+        "after": 18,
+        "delta": 0
+      },
+      {
+        "name": "FunctionSignature::with_source_map_",
+        "before": 20,
+        "after": 20,
+        "delta": 0
+      },
+      {
+        "name": "GenericPredicates::query_with_diagnostics_",
+        "before": 60,
+        "after": 60,
+        "delta": 0
+      },
+      {
+        "name": "ImplItems::of_",
+        "before": 1140,
+        "after": 32,
+        "delta": -1108
+      },
+      {
+        "name": "ImplSignature::of_",
+        "before": 19,
+        "after": 19,
+        "delta": 0
+      },
+      {
+        "name": "ImplSignature::with_source_map_",
+        "before": 19,
+        "after": 19,
+        "delta": 0
+      },
+      {
+        "name": "ImplTraits::return_type_impl_traits_",
+        "before": 1,
+        "after": 1,
+        "delta": 0
+      },
+      {
+        "name": "ImportMap::of_",
+        "before": 1,
+        "after": 1,
+        "delta": 0
+      },
+      {
+        "name": "InferenceResult::for_body_",
+        "before": 3,
+        "after": 3,
+        "delta": 0
+      },
+      {
+        "name": "StructSignature::of_",
+        "before": 28,
+        "after": 28,
+        "delta": 0
+      },
+      {
+        "name": "StructSignature::with_source_map_",
+        "before": 28,
+        "after": 28,
+        "delta": 0
+      },
+      {
+        "name": "TraitImpls::for_crate_",
+        "before": 1,
+        "after": 1,
+        "delta": 0
+      },
+      {
+        "name": "TraitImpls::for_crate_and_deps_",
+        "before": 1,
+        "after": 1,
+        "delta": 0
+      },
+      {
+        "name": "TraitItems::query_with_diagnostics_",
+        "before": 353,
+        "after": 212,
+        "delta": -141
+      },
+      {
+        "name": "TraitSignature::of_",
+        "before": 45,
+        "after": 45,
+        "delta": 0
+      },
+      {
+        "name": "TraitSignature::with_source_map_",
+        "before": 45,
+        "after": 45,
+        "delta": 0
+      },
+      {
+        "name": "TypeAliasSignature::of_",
+        "before": 10,
+        "after": 10,
+        "delta": 0
+      },
+      {
+        "name": "TypeAliasSignature::with_source_map_",
+        "before": 10,
+        "after": 10,
+        "delta": 0
+      },
+      {
+        "name": "UnstableFeatures::query_",
+        "before": 1,
+        "after": 1,
+        "delta": 0
+      },
+      {
+        "name": "VariantFields::field_visibilities_",
+        "before": 5,
+        "after": 5,
+        "delta": 0
+      },
+      {
+        "name": "VariantFields::of_",
+        "before": 30,
+        "after": 30,
+        "delta": 0
+      },
+      {
+        "name": "VariantFields::with_source_map_",
+        "before": 30,
+        "after": 30,
+        "delta": 0
+      },
+      {
+        "name": "assoc_visibility_shim",
+        "before": 13,
+        "after": 13,
+        "delta": 0
+      },
+      {
+        "name": "ast_id_map",
+        "before": 911,
+        "after": 326,
+        "delta": -585
+      },
+      {
+        "name": "block_def_map",
+        "before": 3,
+        "after": 3,
+        "delta": 0
+      },
+      {
+        "name": "block_item_tree_query",
+        "before": 3,
+        "after": 3,
+        "delta": 0
+      },
+      {
+        "name": "body_upvars_mentioned",
+        "before": 3,
+        "after": 3,
+        "delta": 0
+      },
+      {
+        "name": "borrowck_query",
+        "before": 3,
+        "after": 3,
+        "delta": 0
+      },
+      {
+        "name": "callable_item_signature_with_diagnostics",
+        "before": 16,
+        "after": 16,
+        "delta": 0
+      },
+      {
+        "name": "const_param_types_with_diagnostics",
+        "before": 2,
+        "after": 2,
+        "delta": 0
+      },
+      {
+        "name": "crate_lang_items",
+        "before": 17,
+        "after": 17,
+        "delta": 0
+      },
+      {
+        "name": "crate_local_def_map",
+        "before": 1,
+        "after": 1,
+        "delta": 0
+      },
+      {
+        "name": "crate_supports_no_std_shim",
+        "before": 1,
+        "after": 1,
+        "delta": 0
+      },
+      {
+        "name": "crates_containing_incoherent_inherent_impls",
+        "before": 1,
+        "after": 1,
+        "delta": 0
+      },
+      {
+        "name": "doc_aliases",
+        "before": 1,
+        "after": 1,
+        "delta": 0
+      },
+      {
+        "name": "field_types_with_diagnostics",
+        "before": 30,
+        "after": 30,
+        "delta": 0
+      },
+      {
+        "name": "file_item_tree_query",
+        "before": 4,
+        "after": 4,
+        "delta": 0
+      },
+      {
+        "name": "generic_defaults_with_diagnostics",
+        "before": 3,
+        "after": 3,
+        "delta": 0
+      },
+      {
+        "name": "impl_self_ty_with_diagnostics",
+        "before": 19,
+        "after": 19,
+        "delta": 0
+      },
+      {
+        "name": "impl_trait_with_diagnostics",
+        "before": 12,
+        "after": 12,
+        "delta": 0
+      },
+      {
+        "name": "include_macro_invoc_shim",
+        "before": 1,
+        "after": 1,
+        "delta": 0
+      },
+      {
+        "name": "lang_item",
+        "before": 218,
+        "after": 196,
+        "delta": -22
+      },
+      {
+        "name": "lang_items",
+        "before": 17,
+        "after": 17,
+        "delta": 0
+      },
+      {
+        "name": "layout_of_ty_shim",
+        "before": 1,
+        "after": 1,
+        "delta": 0
+      },
+      {
+        "name": "line_index",
+        "before": 7,
+        "after": 7,
+        "delta": 0
+      },
+      {
+        "name": "macro_arg",
+        "before": 297,
+        "after": 95,
+        "delta": -202
+      },
+      {
+        "name": "macro_def_shim",
+        "before": 11,
+        "after": 4,
+        "delta": -7
+      },
+      {
+        "name": "mir_body_for_closure_query",
+        "before": 2,
+        "after": 2,
+        "delta": 0
+      },
+      {
+        "name": "mir_body_query",
+        "before": 3,
+        "after": 3,
+        "delta": 0
+      },
+      {
+        "name": "parse",
+        "before": 620,
+        "after": 233,
+        "delta": -387
+      },
+      {
+        "name": "parse_errors",
+        "before": 3,
+        "after": 3,
+        "delta": 0
+      },
+      {
+        "name": "parse_macro_expansion",
+        "before": 297,
+        "after": 95,
+        "delta": -202
+      },
+      {
+        "name": "predicates",
+        "before": 7,
+        "after": 7,
+        "delta": 0
+      },
+      {
+        "name": "real_span_map",
+        "before": 427,
+        "after": 132,
+        "delta": -295
+      },
+      {
+        "name": "representability",
+        "before": 11,
+        "after": 11,
+        "delta": 0
+      },
+      {
+        "name": "resolve_type_param_assoc_type_shorthand",
+        "before": 6,
+        "after": 6,
+        "delta": 0
+      },
+      {
+        "name": "source_root_crates",
+        "before": 1,
+        "after": 1,
+        "delta": 0
+      },
+      {
+        "name": "supertraits_info",
+        "before": 5,
+        "after": 5,
+        "delta": 0
+      },
+      {
+        "name": "target_data_layout_query",
+        "before": 2,
+        "after": 2,
+        "delta": 0
+      },
+      {
+        "name": "trait_environment_query",
+        "before": 1,
+        "after": 1,
+        "delta": 0
+      },
+      {
+        "name": "type_for_type_alias_with_diagnostics",
+        "before": 6,
+        "after": 6,
+        "delta": 0
+      },
+      {
+        "name": "unstable_feature",
+        "before": 2,
+        "after": 2,
+        "delta": 0
+      },
+      {
+        "name": "variances_of_query",
+        "before": 9,
+        "after": 9,
+        "delta": 0
+      }
+    ],
+    "limitations": [
+      "background work and shutdown cutoff may vary",
+      "source/toolchain/patch identities require independent audit",
+      "browser startup and Cargo gates still required"
+    ]
+  }
+}

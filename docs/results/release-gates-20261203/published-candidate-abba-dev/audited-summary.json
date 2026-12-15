@@ -1,0 +1,187 @@
+{
+  "scope": "two visits per product in serial ABBA; descriptive medians, not statistical assurance",
+  "rows": [
+    {
+      "kind": "initial",
+      "publishedMs": [
+        7463.210462000003,
+        7663.556775999998
+      ],
+      "candidateMs": [
+        4306.582181999998,
+        4254.208582000007
+      ],
+      "publishedMedianMs": 7563.383619,
+      "candidateMedianMs": 4280.395382000002,
+      "candidateToPublished": 0.5659365698769011,
+      "observedMedianNonRegression": true
+    },
+    {
+      "kind": "unchanged",
+      "publishedMs": [
+        1475.0459349999946,
+        2282.336789000001
+      ],
+      "candidateMs": [
+        617.8622609999875,
+        544.8651539999992
+      ],
+      "publishedMedianMs": 1878.6913619999978,
+      "candidateMedianMs": 581.3637074999933,
+      "candidateToPublished": 0.30945141882224403,
+      "observedMedianNonRegression": true
+    }
+  ],
+  "releaseAcceptance": false,
+  "editCorrectnessIncluded": false,
+  "environment": {
+    "browser": "Chrome/150.0.7871.24",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "hardwareConcurrencyHint": 4,
+    "promptPolicy": "^/[^\\r\\n]* \\$(?: \\[vfs-shell-debug\\] prompt:return tid=ThreadId\\(\\d+\\))?$"
+  },
+  "harnessFiles": [
+    {
+      "name": "measure_public_ui_cargo.mjs",
+      "sha256": "2204c20c081b2ba2566bd5207e009c3125cfc63a9eda18bf9147c3de62073c6f"
+    },
+    {
+      "name": "editor_ui_source.mjs",
+      "sha256": "937f9b92a9c82f6e851165e963f4f9135597b8fcb9ff42e52afb7767c0895860"
+    },
+    {
+      "name": "measure_cargo_interactions.mjs",
+      "sha256": "5fe0b3b20d5f208ae78f9c83800d2ca84e22e281dde702536ea2101ff92ab739"
+    }
+  ],
+  "visits": [
+    {
+      "arm": "published",
+      "audit": {
+        "status": "prefix-pass",
+        "auditedScope": "initial-and-unchanged",
+        "fullSequenceAccepted": false,
+        "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+        "excludedRuns": [],
+        "rows": [
+          {
+            "kind": "initial",
+            "elapsedMs": 7463.210462000003,
+            "witnessMs": 7446.629999995232,
+            "compiling": true,
+            "sourceSha256": "6a7476f3c778ae77c57bf9b37dc377a874425d69e1ec1b580e5bf14144fef357"
+          },
+          {
+            "kind": "unchanged",
+            "elapsedMs": 1475.0459349999946,
+            "witnessMs": 1456.9950000047684,
+            "compiling": false,
+            "sourceSha256": "6a7476f3c778ae77c57bf9b37dc377a874425d69e1ec1b580e5bf14144fef357"
+          }
+        ]
+      },
+      "origin": "http://127.0.0.1:42757/",
+      "root": "/home/oligami/projects/rubrc/target/release-gates-20261203/public",
+      "externalHttpResources": [
+        "https://oligamiq.github.io/rust_wasm/v0.2.0/wasm32-wasip1.tar.br"
+      ]
+    },
+    {
+      "arm": "candidate",
+      "audit": {
+        "status": "prefix-pass",
+        "auditedScope": "initial-and-unchanged",
+        "fullSequenceAccepted": false,
+        "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+        "excludedRuns": [],
+        "rows": [
+          {
+            "kind": "initial",
+            "elapsedMs": 4306.582181999998,
+            "witnessMs": 4291.699999928474,
+            "compiling": true,
+            "sourceSha256": "ef31f9179e4453f23329cf6b1f1908caf0ae67f5dfa37d3fe4715e7d9f1af2c1"
+          },
+          {
+            "kind": "unchanged",
+            "elapsedMs": 617.8622609999875,
+            "witnessMs": 598.2549999952316,
+            "compiling": false,
+            "sourceSha256": "ef31f9179e4453f23329cf6b1f1908caf0ae67f5dfa37d3fe4715e7d9f1af2c1"
+          }
+        ]
+      },
+      "origin": "http://127.0.0.1:45779/",
+      "root": "/home/oligami/projects/rubrc/target/release-gates-20261203/source-candidate-46938130534",
+      "externalHttpResources": [
+        "https://oligamiq.github.io/rust_wasm/v0.2.1/wasm32-wasip1.tar.br"
+      ]
+    },
+    {
+      "arm": "candidate",
+      "audit": {
+        "status": "prefix-pass",
+        "auditedScope": "initial-and-unchanged",
+        "fullSequenceAccepted": false,
+        "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+        "excludedRuns": [],
+        "rows": [
+          {
+            "kind": "initial",
+            "elapsedMs": 4254.208582000007,
+            "witnessMs": 4238.745000004768,
+            "compiling": true,
+            "sourceSha256": "32fe8efdc0b788d36226945631dc82224062ea1cf305b163052f46ce62e5ee01"
+          },
+          {
+            "kind": "unchanged",
+            "elapsedMs": 544.8651539999992,
+            "witnessMs": 524.9350000619888,
+            "compiling": false,
+            "sourceSha256": "32fe8efdc0b788d36226945631dc82224062ea1cf305b163052f46ce62e5ee01"
+          }
+        ]
+      },
+      "origin": "http://127.0.0.1:43355/",
+      "root": "/home/oligami/projects/rubrc/target/release-gates-20261203/source-candidate-46938130534",
+      "externalHttpResources": [
+        "https://oligamiq.github.io/rust_wasm/v0.2.1/wasm32-wasip1.tar.br"
+      ]
+    },
+    {
+      "arm": "published",
+      "audit": {
+        "status": "prefix-pass",
+        "auditedScope": "initial-and-unchanged",
+        "fullSequenceAccepted": false,
+        "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+        "excludedRuns": [],
+        "rows": [
+          {
+            "kind": "initial",
+            "elapsedMs": 7663.556775999998,
+            "witnessMs": 7645.0199999809265,
+            "compiling": true,
+            "sourceSha256": "eb775bee824ab6a334bd80049f332eeb26f0052391a05db1f34ed8d8213cfc82"
+          },
+          {
+            "kind": "unchanged",
+            "elapsedMs": 2282.336789000001,
+            "witnessMs": 2258.6200000047684,
+            "compiling": false,
+            "sourceSha256": "eb775bee824ab6a334bd80049f332eeb26f0052391a05db1f34ed8d8213cfc82"
+          }
+        ]
+      },
+      "origin": "http://127.0.0.1:37825/",
+      "root": "/home/oligami/projects/rubrc/target/release-gates-20261203/public",
+      "externalHttpResources": [
+        "https://oligamiq.github.io/rust_wasm/v0.2.0/wasm32-wasip1.tar.br"
+      ]
+    }
+  ],
+  "sourceShape": "fn main() {\n    let mut total = 0_u64;\n    for value in 1_u64..=100 {\n        total = total.checked_add(value.checked_mul(value).unwrap()).unwrap();\n    }\n    assert_eq!(total, 338350);\n    println!(\"CARGO_<TOKEN>_BASE_338350\");\n}\n"
+}

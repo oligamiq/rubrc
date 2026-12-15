@@ -1,0 +1,138 @@
+{
+  "scope": "static emitted lock-region counts, NOT frequency, speedup or safety proof",
+  "functions": [
+    {
+      "function": 245177,
+      "regionCount": 698,
+      "accessesPerRegion": {
+        "7": 11,
+        "1": 365,
+        "2": 214,
+        "3": 52,
+        "8": 6,
+        "10": 2,
+        "4": 19,
+        "0": 6,
+        "5": 11,
+        "11": 1,
+        "6": 6,
+        "12": 2,
+        "32": 1,
+        "22": 1,
+        "21": 1
+      },
+      "otherCalls": 394,
+      "callsWithinRegions": []
+    },
+    {
+      "function": 250656,
+      "regionCount": 142,
+      "accessesPerRegion": {
+        "7": 4,
+        "24": 1,
+        "1": 90,
+        "0": 5,
+        "2": 21,
+        "16": 3,
+        "3": 6,
+        "5": 5,
+        "4": 3,
+        "11": 1,
+        "6": 1,
+        "12": 1,
+        "13": 1
+      },
+      "otherCalls": 122,
+      "callsWithinRegions": []
+    },
+    {
+      "function": 255107,
+      "regionCount": 6,
+      "accessesPerRegion": {
+        "2": 4,
+        "1": 2
+      },
+      "otherCalls": 3,
+      "callsWithinRegions": []
+    },
+    {
+      "function": 255110,
+      "regionCount": 11,
+      "accessesPerRegion": {
+        "1": 5,
+        "2": 2,
+        "12": 1,
+        "17": 1,
+        "10": 1,
+        "11": 1
+      },
+      "otherCalls": 11,
+      "callsWithinRegions": []
+    },
+    {
+      "function": 256273,
+      "regionCount": 77,
+      "accessesPerRegion": {
+        "2": 17,
+        "1": 39,
+        "4": 7,
+        "3": 7,
+        "0": 3,
+        "5": 3,
+        "6": 1
+      },
+      "otherCalls": 16,
+      "callsWithinRegions": []
+    },
+    {
+      "function": 256817,
+      "regionCount": 132,
+      "accessesPerRegion": {
+        "1": 92,
+        "3": 4,
+        "2": 11,
+        "8": 8,
+        "4": 6,
+        "10": 1,
+        "6": 1,
+        "14": 1,
+        "12": 3,
+        "13": 2,
+        "15": 2,
+        "5": 1
+      },
+      "otherCalls": 75,
+      "callsWithinRegions": []
+    },
+    {
+      "function": 256939,
+      "regionCount": 321,
+      "accessesPerRegion": {
+        "2": 39,
+        "1": 261,
+        "3": 10,
+        "4": 10,
+        "7": 1
+      },
+      "otherCalls": 43,
+      "callsWithinRegions": []
+    },
+    {
+      "function": 257843,
+      "regionCount": 225,
+      "accessesPerRegion": {
+        "1": 147,
+        "6": 8,
+        "7": 1,
+        "8": 3,
+        "2": 36,
+        "3": 14,
+        "4": 10,
+        "5": 5,
+        "15": 1
+      },
+      "otherCalls": 13,
+      "callsWithinRegions": []
+    }
+  ]
+}

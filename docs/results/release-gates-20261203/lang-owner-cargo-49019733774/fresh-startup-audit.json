@@ -1,0 +1,86 @@
+{
+  "status": "verified-fresh-startup",
+  "archiveSha256": "4a54eb9bc062da2d069b66ea773d0c549e6f1fb47f83835bd0f0131f63c2856b",
+  "producer": {
+    "status": "pass",
+    "limitMs": 30000,
+    "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+    "releaseAcceptance": false,
+    "visits": [
+      {
+        "visit": "cold",
+        "readyMs": 22305.571347,
+        "completionMs": 796.3492479999986,
+        "diagnosticMs": 314.6320510000005,
+        "endToEndMs": 23816.048929,
+        "withinLimit": true
+      },
+      {
+        "visit": "reload",
+        "readyMs": 24058.803342999996,
+        "completionMs": 1323.414131999998,
+        "diagnosticMs": 387.13712600000144,
+        "endToEndMs": 26264.882378,
+        "withinLimit": true
+      }
+    ]
+  },
+  "replay": {
+    "status": "pass",
+    "limitMs": 30000,
+    "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+    "releaseAcceptance": false,
+    "visits": [
+      {
+        "visit": "cold",
+        "readyMs": 17896.046333000002,
+        "completionMs": 1066.510763000002,
+        "diagnosticMs": 944.1038780000017,
+        "endToEndMs": 20298.702013000002,
+        "withinLimit": true
+      },
+      {
+        "visit": "reload",
+        "readyMs": 19618.505145,
+        "completionMs": 1091.9059340000022,
+        "diagnosticMs": 527.386682999997,
+        "endToEndMs": 21846.329176000003,
+        "withinLimit": true
+      }
+    ]
+  },
+  "witnesses": [
+    {
+      "visit": "cold",
+      "versions": [
+        28,
+        72
+      ],
+      "publications": [
+        11,
+        26
+      ],
+      "messages": [
+        "Syntax Error: expected SEMICOLON",
+        "expected u32, found &'static str"
+      ]
+    },
+    {
+      "visit": "reload",
+      "versions": [
+        28,
+        72
+      ],
+      "publications": [
+        13,
+        26
+      ],
+      "messages": [
+        "Syntax Error: expected SEMICOLON",
+        "expected u32, found &'static str"
+      ]
+    }
+  ],
+  "releaseAcceptance": false,
+  "scope": "Model edit, new publication and new visible marker; model version is not the LSP publication version. Retain all visits including over-budget results."
+}

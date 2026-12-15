@@ -1,0 +1,1742 @@
+$ deno run --no-lock -A scripts/build_rust_analyzer.ts
+warning: unused workspace dependency `proc-macro-srv-cli`
+  --> Cargo.toml:75:1
+   |
+75 | proc-macro-srv-cli = { path = "./crates/proc-macro-srv-cli", version = "0.0.0" }
+   | ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `proc-macro-srv-cli`
+warning: workspace (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> lib/ungrammar/ungrammar2json/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+12 ~ ungrammar = { path = "../", version = "1.1.0" }
+13 + [lints]
+14 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+12 ~ ungrammar = { path = "../", version = "1.1.0" }
+13 + [lints]
+   |
+warning: `ungrammar2json` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/proc-macro-srv/proc-macro-test/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ cargo_metadata = "0.23.0"
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ cargo_metadata = "0.23.0"
+14 + [lints]
+   |
+warning: `proc-macro-test` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/query-group-macro/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+24 ~ salsa-macros.workspace = true
+25 + [lints]
+26 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+24 ~ salsa-macros.workspace = true
+25 + [lints]
+   |
+warning: `query-group-macro` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/macros/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+19 ~ synstructure = "0.13.0"
+20 + [lints]
+21 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+19 ~ synstructure = "0.13.0"
+20 + [lints]
+   |
+warning: `macros` (manifest) generated 1 warning
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded cargo-platform v0.3.1
+  Downloaded notify-types v2.0.0
+  Downloaded inotify-sys v0.1.5
+  Downloaded crossbeam-queue v0.3.12
+  Downloaded autocfg v1.5.0
+  Downloaded boxcar v0.2.14
+  Downloaded cov-mark v2.1.0
+  Downloaded form_urlencoded v1.2.2
+  Downloaded hash32 v0.2.1
+  Downloaded num_cpus v1.17.0
+  Downloaded percent-encoding v2.3.2
+  Downloaded memoffset v0.9.1
+  Downloaded nohash-hasher v0.2.0
+  Downloaded protobuf-support v3.7.2
+  Downloaded rustc-hash v1.1.0
+  Downloaded cfg-if v1.0.3
+  Downloaded idna_adapter v1.2.1
+  Downloaded jod-thread v1.0.0
+  Downloaded rustc-hash v2.1.1
+  Downloaded arrayvec v0.7.6
+  Downloaded camino v1.2.2
+  Downloaded num-conv v0.2.0
+  Downloaded line-index v0.1.2
+  Downloaded inventory v0.3.24
+  Downloaded la-arena v0.3.1
+  Downloaded powerfmt v0.2.0
+  Downloaded itoa v1.0.15
+  Downloaded ra-ap-rustc_ast_ir v0.165.0
+  Downloaded ra-ap-rustc_lexer v0.165.0
+  Downloaded drop_bomb v0.1.5
+  Downloaded home v0.5.12
+  Downloaded potential_utf v0.1.3
+  Downloaded countme v3.0.1
+  Downloaded dot v0.1.4
+  Downloaded either v1.15.0
+  Downloaded find-msvc-tools v0.1.2
+  Downloaded fixedbitset v0.5.7
+  Downloaded cargo_metadata v0.23.0
+  Downloaded erased-serde v0.4.10
+  Downloaded dashmap v6.1.0
+  Downloaded foldhash v0.1.5
+  Downloaded displaydoc v0.2.5
+  Downloaded hashlink v0.10.0
+  Downloaded num_threads v0.1.7
+  Downloaded bitflags v2.9.4
+  Downloaded dissimilar v1.0.10
+  Downloaded inotify v0.11.0
+  Downloaded lsp-server v0.7.9
+  Downloaded pin-project-lite v0.2.16
+  Downloaded crossbeam-epoch v0.9.18
+  Downloaded ena v0.14.3
+  Downloaded anyhow v1.0.100
+  Downloaded allocator-api2 v0.2.21
+  Downloaded quote v1.0.40
+  Downloaded ra-ap-rustc_index_macros v0.165.0
+  Downloaded perf-event v0.4.8
+  Downloaded pulldown-cmark-to-cmark v10.0.4
+  Downloaded ra-ap-rustc_index v0.165.0
+  Downloaded deranged v0.5.3
+  Downloaded oorandom v11.1.5
+  Downloaded notify v8.2.0
+  Downloaded nu-ansi-term v0.50.3
+  Downloaded litemap v0.8.0
+  Downloaded rmp v0.8.15
+  Downloaded rmp-serde v1.3.1
+  Downloaded once_cell v1.21.3
+  Downloaded lock_api v0.4.13
+  Downloaded perf-event-open-sys v4.0.0
+  Downloaded derive-where v1.6.1
+  Downloaded icu_properties v2.0.1
+  Downloaded intrusive-collections v0.9.7
+  Downloaded parking_lot v0.12.4
+  Downloaded borsh v1.5.7
+  Downloaded proc-macro2 v1.0.101
+  Downloaded icu_normalizer v2.0.0
+  Downloaded icu_normalizer_data v2.0.0
+  Downloaded log v0.4.28
+  Downloaded rowan v0.15.18
+  Downloaded icu_provider v2.0.0
+  Downloaded lsp-types v0.95.0
+  Downloaded ra-ap-rustc_abi v0.165.0
+  Downloaded cc v1.2.38
+  Downloaded heapless v0.7.17
+  Downloaded memchr v2.7.6
+  Downloaded icu_collections v2.0.0
+  Downloaded icu_locale_core v2.0.0
+  Downloaded indexmap v2.11.4
+  Downloaded mio v1.1.0
+  Downloaded serde_repr v0.1.20
+  Downloaded stable_deref_trait v1.2.0
+  Downloaded rustc-literal-escaper v0.0.7
+  Downloaded crossbeam-channel v0.5.15
+  Downloaded pulldown-cmark v0.9.6
+  Downloaded typed-arena v2.0.2
+  Downloaded idna v1.1.0
+  Downloaded hashbrown v0.16.0
+  Downloaded hashbrown v0.17.0
+  Downloaded icu_properties_data v2.0.1
+  Downloaded itertools v0.14.0
+  Downloaded zerofrom v0.1.6
+  Downloaded same-file v1.0.6
+  Downloaded typeid v1.0.3
+  Downloaded portable-atomic v1.11.1
+  Downloaded process-wrap v8.2.1
+  Downloaded protobuf v3.7.2
+  Downloaded nix v0.30.1
+  Downloaded utf8_iter v1.0.4
+  Downloaded xflags v0.3.2
+  Downloaded petgraph v0.8.2
+  Downloaded serde_bytes v0.11.19
+  Downloaded libc v0.2.175
+  Downloaded yoke-derive v0.8.0
+  Downloaded fst v0.4.7
+  Downloaded text-size v1.1.1
+  Downloaded tenthash v1.1.0
+  Downloaded zerofrom-derive v0.1.6
+  Downloaded serde_spanned v1.0.3
+  Downloaded time-core v0.1.8
+  Downloaded rustc-stable-hash v0.1.2
+  Downloaded salsa-macro-rules v0.26.2
+  Downloaded time-macros v0.2.27
+  Downloaded toml_datetime v0.7.3
+  Downloaded unicase v2.8.1
+  Downloaded synstructure v0.13.2
+  Downloaded tinystr v0.8.1
+  Downloaded semver v1.0.27
+  Downloaded thread_local v1.1.9
+  Downloaded tracing-log v0.2.0
+  Downloaded zerovec-derive v0.11.1
+  Downloaded spin v0.9.8
+  Downloaded walkdir v2.5.0
+  Downloaded rustc-literal-escaper v0.0.4
+  Downloaded tracing-tree v0.4.0
+  Downloaded xflags-macros v0.3.2
+  Downloaded smol_str v0.3.2
+  Downloaded thiserror v2.0.16
+  Downloaded thiserror-impl v2.0.16
+  Downloaded writeable v0.6.1
+  Downloaded yoke v0.8.0
+  Downloaded triomphe v0.1.14
+  Downloaded smallvec v1.15.1
+  Downloaded thin-vec v0.2.16
+  Downloaded toml_writer v1.0.4
+  Downloaded tracing-attributes v0.1.30
+  Downloaded unicode-properties v0.1.4
+  Downloaded salsa-macros v0.26.2
+  Downloaded sharded-slab v0.1.7
+  Downloaded tracing-core v0.1.34
+  Downloaded ryu v1.0.20
+  Downloaded toml v0.9.8
+  Downloaded scip v0.7.1
+  Downloaded zerotrie v0.2.2
+  Downloaded ra-ap-rustc_type_ir v0.165.0
+  Downloaded tracing v0.1.41
+  Downloaded rustc_apfloat v0.2.3+llvm-462a31f5a5ab
+  Downloaded url v2.5.7
+  Downloaded toml_parser v1.0.4
+  Downloaded rayon v1.11.0
+  Downloaded zerovec v0.11.4
+  Downloaded serde_json v1.0.145
+  Downloaded winnow v0.7.13
+  Downloaded tracing-subscriber v0.3.20
+  Downloaded syn v2.0.106
+  Downloaded syn v3.0.6
+  Downloaded time v0.3.47
+  Downloaded ra-ap-rustc_type_ir_macros v0.165.0
+  Downloaded ra-ap-rustc_parse_format v0.165.0
+  Downloaded ra-ap-rustc_next_trait_solver v0.165.0
+  Downloaded ra-ap-rustc_pattern_analysis v0.165.0
+  Downloaded ra-ap-rustc_hashes v0.165.0
+  Downloaded salsa v0.26.2
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded rustc-literal-escaper v0.0.8
+  Downloaded addr2line v0.27.1
+  Downloaded rustc-demangle v0.1.28
+  Downloaded getopts v0.2.24
+  Downloaded gimli v0.34.0
+   Compiling compiler_builtins v0.1.160 (/home/runner/.rustup/toolchains/nightly-2026-09-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/home/runner/.rustup/toolchains/nightly-2026-09-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling libc v0.2.189
+   Compiling object v0.39.1
+   Compiling std v0.0.0 (/home/runner/.rustup/toolchains/nightly-2026-09-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std)
+   Compiling proc-macro2 v1.0.101
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.40
+   Compiling serde_core v1.0.229
+   Compiling syn v2.0.106
+   Compiling syn v3.0.6
+   Compiling serde v1.0.229
+   Compiling serde_derive v1.0.229
+   Compiling synstructure v0.13.2
+   Compiling autocfg v1.5.0
+   Compiling crossbeam-utils v0.8.21
+   Compiling tracing-attributes v0.1.30
+   Compiling camino v1.2.2
+   Compiling rustc-std-workspace-core v1.99.0 (/home/runner/.rustup/toolchains/nightly-2026-09-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (/home/runner/.rustup/toolchains/nightly-2026-09-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling unwind v0.0.0 (/home/runner/.rustup/toolchains/nightly-2026-09-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/unwind)
+   Compiling adler2 v2.0.1
+   Compiling memchr v2.8.3
+   Compiling rustc-demangle v0.1.28
+   Compiling cfg-if v1.0.4
+   Compiling rustc-literal-escaper v0.0.8
+   Compiling lock_api v0.4.13
+   Compiling memoffset v0.9.1
+   Compiling rayon-core v1.13.0
+   Compiling parking_lot_core v0.9.11 (/home/runner/work/rubrc/rubrc/rust-analyzer/dummy_parking_lot_core)
+   Compiling typeid v1.0.3
+   Compiling rustversion v1.0.22
+   Compiling fst v0.4.7
+   Compiling rustc-std-workspace-alloc v1.99.0 (/home/runner/.rustup/toolchains/nightly-2026-09-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-alloc)
+   Compiling gimli v0.34.0
+   Compiling std_detect v0.1.5 (/home/runner/.rustup/toolchains/nightly-2026-09-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std_detect)
+   Compiling miniz_oxide v0.9.1
+   Compiling addr2line v0.27.1
+   Compiling hashbrown v0.17.1
+   Compiling wasip1 v1.0.0
+   Compiling panic_abort v0.0.0 (/home/runner/.rustup/toolchains/nightly-2026-09-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_abort)
+   Compiling panic_unwind v0.0.0 (/home/runner/.rustup/toolchains/nightly-2026-09-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_unwind)
+   Compiling erased-serde v0.4.10
+   Compiling portable-atomic v1.11.1
+   Compiling salsa-macros v0.26.2
+   Compiling zerofrom-derive v0.1.6
+   Compiling proc_macro v0.0.0 (/home/runner/.rustup/toolchains/nightly-2026-09-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/proc_macro)
+   Compiling serde_json v1.0.145
+   Compiling yoke-derive v0.8.0
+   Compiling once_cell v1.21.3
+   Compiling tracing-core v0.1.34
+   Compiling equivalent v1.0.2
+   Compiling smallvec v1.15.1
+   Compiling hashbrown v0.16.0
+   Compiling pin-project-lite v0.2.16
+   Compiling tracing v0.1.41
+   Compiling memchr v2.7.6
+   Compiling indexmap v2.11.4
+   Compiling either v1.15.0
+   Compiling cfg-if v1.0.3
+   Compiling rustc-hash v2.1.1
+   Compiling crossbeam-epoch v0.9.18
+   Compiling crossbeam-channel v0.5.15
+   Compiling crossbeam-deque v0.8.6
+   Compiling itertools v0.14.0
+   Compiling scopeguard v1.2.0
+   Compiling jod-thread v1.0.0
+   Compiling allocator-api2 v0.2.21
+   Compiling stdx v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/stdx)
+warning: unstable feature specified for `-Ctarget-feature`: `exception-handling`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+  = note: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+  = note: for more information, see issue #162235 <https://github.com/rust-lang/rust/issues/162235>
+
+warning: `parking_lot_core` (lib) generated 1 warning (1 duplicate)
+   Compiling text-size v1.1.1
+   Compiling hashbrown v0.14.5
+   Compiling unicode-properties v0.1.4
+warning: `stdx` (lib) generated 1 warning
+   Compiling winnow v0.7.13
+   Compiling foldhash v0.1.5
+   Compiling hashbrown v0.15.5
+   Compiling ra-ap-rustc_lexer v0.165.0
+   Compiling rayon v1.11.0
+   Compiling paths v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/paths)
+warning: `paths` (lib) generated 1 warning (1 duplicate)
+   Compiling thin-vec v0.2.16
+   Compiling nohash-hasher v0.2.0
+   Compiling arrayvec v0.7.6
+   Compiling triomphe v0.1.14
+   Compiling edition v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/edition)
+warning: `edition` (lib) generated 1 warning (1 duplicate)
+   Compiling rustc-hash v1.1.0
+   Compiling rustc-literal-escaper v0.0.4
+   Compiling countme v3.0.1
+   Compiling drop_bomb v0.1.5
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.0
+   Compiling vfs v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/vfs)
+   Compiling parser v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/parser)
+warning: `vfs` (lib) generated 1 warning (1 duplicate)
+   Compiling rowan v0.15.18
+warning: `parser` (lib) generated 1 warning (1 duplicate)
+   Compiling hashlink v0.10.0
+   Compiling intrusive-collections v0.9.7
+   Compiling parking_lot v0.12.4
+   Compiling crossbeam-queue v0.3.12
+   Compiling inventory v0.3.24
+   Compiling salsa-macro-rules v0.26.2
+   Compiling smol_str v0.3.2
+   Compiling boxcar v0.2.14
+   Compiling syntax v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/syntax)
+   Compiling salsa v0.26.2
+   Compiling dashmap v6.1.0
+   Compiling bitflags v2.9.4
+   Compiling la-arena v0.3.1
+   Compiling span v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/span)
+warning: `span` (lib) generated 1 warning (1 duplicate)
+   Compiling intern v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/intern)
+warning: `syntax` (lib) generated 1 warning (1 duplicate)
+   Compiling itoa v1.0.15
+   Compiling stable_deref_trait v1.2.0
+   Compiling log v0.4.28
+   Compiling semver v1.0.27
+   Compiling tt v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/tt)
+warning: `tt` (lib) generated 1 warning (1 duplicate)
+   Compiling zerofrom v0.1.6
+   Compiling ryu v1.0.20
+   Compiling ra-ap-rustc_index_macros v0.165.0
+   Compiling ra-ap-rustc_index v0.165.0
+   Compiling yoke v0.8.0
+   Compiling cfg v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/cfg)
+warning: `cfg` (lib) generated 1 warning (1 duplicate)
+   Compiling rustc-stable-hash v0.1.2
+   Compiling query-group-macro v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/query-group-macro)
+   Compiling base-db v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/base-db)
+warning: `intern` (lib) generated 1 warning (1 duplicate)
+   Compiling ra-ap-rustc_hashes v0.165.0
+   Compiling syntax-bridge v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/syntax-bridge)
+warning: `syntax-bridge` (lib) generated 1 warning (1 duplicate)
+   Compiling cov-mark v2.1.0
+   Compiling powerfmt v0.2.0
+   Compiling zerovec-derive v0.11.1
+   Compiling rustc_apfloat v0.2.3+llvm-462a31f5a5ab
+   Compiling zerovec v0.11.4
+   Compiling deranged v0.5.3
+   Compiling mbe v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/mbe)
+warning: `base-db` (lib) generated 1 warning (1 duplicate)
+   Compiling ra-ap-rustc_abi v0.165.0
+warning: `mbe` (lib) generated 1 warning (1 duplicate)
+   Compiling num-conv v0.2.0
+   Compiling lazy_static v1.5.0
+   Compiling time-core v0.1.8
+   Compiling displaydoc v0.2.5
+   Compiling time v0.3.47
+   Compiling sharded-slab v0.1.7
+   Compiling hir-expand v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir-expand)
+   Compiling tracing-log v0.2.0
+   Compiling ena v0.14.3
+   Compiling thread_local v1.1.9
+   Compiling ra-ap-rustc_ast_ir v0.165.0
+   Compiling rustc-literal-escaper v0.0.7
+   Compiling num-traits v0.2.19
+   Compiling ra-ap-rustc_type_ir_macros v0.165.0
+   Compiling derive-where v1.6.1
+   Compiling ra-ap-rustc_type_ir v0.165.0
+   Compiling ra-ap-rustc_parse_format v0.165.0
+   Compiling tracing-subscriber v0.3.20
+   Compiling nu-ansi-term v0.50.3
+   Compiling fixedbitset v0.5.7
+   Compiling petgraph v0.8.2
+   Compiling tracing-tree v0.4.0
+   Compiling hir-def v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir-def)
+warning: `hir-expand` (lib) generated 1 warning (1 duplicate)
+   Compiling ra-ap-rustc_next_trait_solver v0.165.0
+   Compiling ra-ap-rustc_pattern_analysis v0.165.0
+   Compiling tinystr v0.8.1
+   Compiling oorandom v11.1.5
+   Compiling litemap v0.8.0
+   Compiling typed-arena v2.0.2
+   Compiling writeable v0.6.1
+   Compiling profile v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/profile)
+warning: `profile` (lib) generated 1 warning (1 duplicate)
+   Compiling dissimilar v1.0.10
+   Compiling macros v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/macros)
+   Compiling hir-ty v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir-ty)
+warning: unused import: `Ty`
+ --> crates/hir-ty/src/mir/lower/as_place.rs:4:44
+  |
+4 | use rustc_type_ir::inherent::{Region as _, Ty as _};
+  |                                            ^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `hir-def` (lib) generated 1 warning (1 duplicate)
+   Compiling test-utils v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/test-utils)
+warning: `test-utils` (lib) generated 1 warning (1 duplicate)
+   Compiling icu_locale_core v2.0.0
+   Compiling rmp v0.8.15
+   Compiling zerotrie v0.2.2
+   Compiling potential_utf v0.1.3
+   Compiling find-msvc-tools v0.1.2
+   Compiling shlex v1.3.0
+   Compiling icu_normalizer_data v2.0.0
+   Compiling icu_properties_data v2.0.1
+   Compiling thiserror v2.0.16
+   Compiling cc v1.2.38
+   Compiling icu_collections v2.0.0
+   Compiling icu_provider v2.0.0
+   Compiling rmp-serde v1.3.1
+   Compiling test-fixture v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/test-fixture)
+warning: `test-fixture` (lib) generated 1 warning (1 duplicate)
+   Compiling hir v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir)
+warning: `hir` (lib) generated 1 warning (1 duplicate)
+   Compiling line-index v0.1.2
+   Compiling serde_bytes v0.11.19
+   Compiling thiserror-impl v2.0.16
+   Compiling rustc_version v0.4.1
+   Compiling ide-db v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-db)
+warning: `hir-ty` (lib) generated 2 warnings (1 duplicate)
+   Compiling blake3 v1.8.7
+   Compiling libc v0.2.175
+   Compiling icu_properties v2.0.1
+   Compiling icu_normalizer v2.0.0
+   Compiling heapless v0.7.17
+   Compiling byteorder v1.5.0
+   Compiling thiserror v1.0.69
+   Compiling hash32 v0.2.1
+   Compiling idna_adapter v1.2.1
+   Compiling utf8_iter v1.0.4
+   Compiling percent-encoding v2.3.2
+   Compiling same-file v1.0.6
+   Compiling thiserror-impl v1.0.69
+   Compiling anyhow v1.0.100
+   Compiling pulldown-cmark v0.9.6
+   Compiling walkdir v2.5.0
+   Compiling form_urlencoded v1.2.2
+   Compiling idna v1.1.0
+   Compiling cobs v0.3.0
+   Compiling toolchain v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/toolchain)
+warning: `toolchain` (lib) generated 1 warning (1 duplicate)
+   Compiling toml_parser v1.0.4
+   Compiling cargo-platform v0.3.1
+   Compiling toml_datetime v0.7.3
+   Compiling serde_spanned v1.0.3
+   Compiling unicase v2.8.1
+   Compiling toml_writer v1.0.4
+   Compiling notify-types v2.0.0
+   Compiling protobuf v3.7.2
+   Compiling constant_time_eq v0.4.2
+   Compiling cpufeatures v0.3.1
+   Compiling notify v8.2.0
+   Compiling toml v0.9.8
+   Compiling cargo_metadata v0.23.0
+   Compiling postcard v1.1.3
+   Compiling url v2.5.7
+   Compiling protobuf-support v3.7.2
+   Compiling option-ext v0.2.0
+   Compiling temp-dir v0.1.16 (/home/runner/work/rubrc/rubrc/rust-analyzer/dummy_temp_dir)
+warning: `temp-dir` (lib) generated 1 warning (1 duplicate)
+   Compiling project-model v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/project-model)
+warning: unused import: `stdx::process::spawn_with_streaming_output`
+  --> crates/project-model/src/cargo_workspace.rs:14:5
+   |
+14 | use stdx::process::spawn_with_streaming_output;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Context`
+  --> crates/project-model/src/lib.rs:64:14
+   |
+64 | use anyhow::{Context, bail, format_err};
+   |              ^^^^^^^
+
+warning: variable does not need to be mutable
+   --> crates/project-model/src/cargo_workspace.rs:787:17
+    |
+787 |             let mut errored = false;
+    |                 ----^^^^^^^
+    |                 |
+    |                 help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `errored`
+   --> crates/project-model/src/cargo_workspace.rs:787:17
+    |
+787 |             let mut errored = false;
+    |                 ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_errored`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `ide-db` (lib) generated 1 warning (1 duplicate)
+   Compiling dirs-sys v0.5.0
+   Compiling proc-macro-api v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/proc-macro-api)
+warning: `project-model` (lib) generated 5 warnings (1 duplicate) (run `cargo fix --lib -p project-model` to apply 4 suggestions)
+   Compiling pulldown-cmark-to-cmark v10.0.4
+   Compiling vfs-notify v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/vfs-notify)
+warning: `vfs-notify` (lib) generated 1 warning (1 duplicate)
+   Compiling rust-analyzer v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/rust-analyzer)
+   Compiling ide-ssr v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-ssr)
+warning: `proc-macro-api` (lib) generated 1 warning (1 duplicate)
+   Compiling ide-diagnostics v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-diagnostics)
+warning: `ide-ssr` (lib) generated 1 warning (1 duplicate)
+   Compiling ide-completion v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-completion)
+warning: `ide-diagnostics` (lib) generated 1 warning (1 duplicate)
+   Compiling ide-assists v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-assists)
+warning: `ide-completion` (lib) generated 1 warning (1 duplicate)
+   Compiling bitflags v1.3.2
+   Compiling dot v0.1.4
+   Compiling serde_repr v0.1.20
+   Compiling xflags-macros v0.3.2
+   Compiling xflags v0.3.2
+   Compiling lsp-types v0.95.0
+   Compiling ide v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide)
+warning: `ide-assists` (lib) generated 1 warning (1 duplicate)
+   Compiling load-cargo v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/load-cargo)
+warning: `ide` (lib) generated 1 warning (1 duplicate)
+   Compiling scip v0.7.1
+warning: `load-cargo` (lib) generated 1 warning (1 duplicate)
+   Compiling dirs v6.0.0
+   Compiling num_cpus v1.17.0
+   Compiling lsp-server v0.7.9
+   Compiling process-wrap v8.2.1
+   Compiling tenthash v1.1.0
+   Compiling base64 v0.22.1
+warning: unused imports: `ChildStderr` and `ChildStdout`
+  --> crates/rust-analyzer/src/command.rs:10:15
+   |
+10 |     process::{ChildStderr, ChildStdout, Command, Stdio},
+   |               ^^^^^^^^^^^  ^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `stdx::process::streaming_output`
+  --> crates/rust-analyzer/src/command.rs:17:5
+   |
+17 | use stdx::process::streaming_output;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: variable does not need to be mutable
+   --> crates/rust-analyzer/src/command.rs:181:25
+    |
+181 |                     let mut actor = CommandActor::<T>::new(parser, sender, stdout, stderr);
+    |                         ----^^^^^
+    |                         |
+    |                         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `rust-analyzer` (lib) generated 4 warnings (1 duplicate) (run `cargo fix --lib -p rust-analyzer` to apply 3 suggestions)
+warning: `rust-analyzer` (bin "rust-analyzer") generated 1 warning (1 duplicate)
+    Finished `release` profile [optimized] target(s) in 8m 41s
+[2026-12-03T01:52:15Z INFO  wasi_virt_layer_cli::commands::prebuild] Using package: vfs
+[2026-12-03T01:52:15Z INFO  wasi_virt_layer_cli::generator] Targeting module: llvm_opt
+[2026-12-03T01:52:15Z INFO  wasi_virt_layer_cli::generator] Targeting module: rustc_opt
+[2026-12-03T01:52:15Z INFO  wasi_virt_layer_cli::generator] Targeting module: lsp_opt
+[2026-12-03T01:52:15Z INFO  wasi_virt_layer_cli::generator] Targeting module: cargo_opt
+[2026-12-03T01:52:15Z INFO  wasi_virt_layer_cli::generator] Targeting module: vfs_shell
+[2026-12-03T01:52:15Z INFO  wasi_virt_layer_cli::generator] VFS module: vfs
+[1m[33mwarning[0m[1m: binary `rustc_mock_crate` should have a kebab-case name[0m
+  [1m[94m|[0m
+[1m[94m1[0m [1m[94m|[0m /home/runner/work/rubrc/rubrc/rubrc/target/.../rustc_mock_crate
+  [1m[94m|[0m                                                [1m[33m^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `cargo::non_kebab_case_bins` is set to `warn` by default
+[1m[96mhelp[0m: to change the binary name to `rustc-mock-crate`, convert `package.name`
+ [1m[94m--> [0mcrates/rustc_mock_crate/Cargo.toml:2:8
+  [1m[94m|[0m
+[1m[94m2[0m [91m- [0mname = [91m"rustc_mock_crate"[0m
+[1m[94m2[0m [92m+ [0mname = [92m"rustc-mock-crate"[0m
+  [1m[94m|[0m
+[1m[96mhelp[0m: to change the binary name to `rustc-mock-crate`, specify `bin.name`
+ [1m[94m--> [0mcrates/rustc_mock_crate/Cargo.toml:6:16
+  [1m[94m|[0m
+[1m[94m6[0m [92m~ [0m[dependencies]
+[1m[94m7[0m [92m+ [[bin]][0m
+[1m[94m8[0m [92m+ name = "rustc-mock-crate"[0m
+[1m[94m9[0m [92m+ path = "src/main.rs"[0m
+  [1m[94m|[0m
+[1m[33mwarning[0m: `rustc_mock_crate` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: binary `rustc_opt` should have a kebab-case name[0m
+  [1m[94m|[0m
+[1m[94m1[0m [1m[94m|[0m /home/runner/work/rubrc/rubrc/rubrc/target/.../rustc_opt
+  [1m[94m|[0m                                                [1m[33m^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `cargo::non_kebab_case_bins` is set to `warn` by default
+[1m[96mhelp[0m: to change the binary name to `rustc-opt`, convert `package.name`
+ [1m[94m--> [0mcrates/rustc_opt/Cargo.toml:2:8
+  [1m[94m|[0m
+[1m[94m2[0m [91m- [0mname = [91m"rustc_opt"[0m
+[1m[94m2[0m [92m+ [0mname = [92m"rustc-opt"[0m
+  [1m[94m|[0m
+[1m[96mhelp[0m: to change the binary name to `rustc-opt`, specify `bin.name`
+ [1m[94m--> [0mcrates/rustc_opt/Cargo.toml:6:16
+  [1m[94m|[0m
+[1m[94m6[0m [92m~ [0m[dependencies]
+[1m[94m7[0m [92m+ [[bin]][0m
+[1m[94m8[0m [92m+ name = "rustc-opt"[0m
+[1m[94m9[0m [92m+ path = "src/main.rs"[0m
+  [1m[94m|[0m
+[1m[33mwarning[0m: `rustc_opt` (manifest) generated 1 warning
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m proc-macro2 v1.0.107
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m quote v1.0.47
+[2A[2K[1B[2K[1B[2A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m proc-macro2 v1.0.107
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m quote v1.0.47
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m unicode-ident v1.0.24
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m quote v1.0.47
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m unicode-ident v1.0.24
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m serde_core v1.0.229
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m unicode-ident v1.0.24
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m serde_core v1.0.229
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m zmij v1.0.23
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m serde_core v1.0.229
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m zmij v1.0.23
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m foldhash v0.2.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m zmij v1.0.23
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m foldhash v0.2.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m hashbrown v0.17.1
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m hashbrown v0.17.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m serde_json v1.0.151
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m equivalent v1.0.2
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m serde_json v1.0.151
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m equivalent v1.0.2
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m semver v1.0.28
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m equivalent v1.0.2
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m semver v1.0.28
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m bitflags v2.13.2
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m semver v1.0.28
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m bitflags v2.13.2
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m cfg-if v1.0.4
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m cfg-if v1.0.4
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m indexmap v2.14.2
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m anyhow v1.0.104
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m indexmap v2.14.2
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m anyhow v1.0.104
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m serde v1.0.229
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m anyhow v1.0.104
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m serde v1.0.229
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasmparser v0.247.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m serde v1.0.229
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasmparser v0.247.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m syn v2.0.119
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasmparser v0.247.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m syn v2.0.119
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m syn v3.0.5
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m syn v2.0.119
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m syn v3.0.5
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m memchr v2.8.3
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m memchr v2.8.3
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m prettyplease v0.2.37
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m scopeguard v1.2.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m prettyplease v0.2.37
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m scopeguard v1.2.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m itoa v1.0.18
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m scopeguard v1.2.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m itoa v1.0.18
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m lock_api v0.4.14
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m itoa v1.0.18
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m lock_api v0.4.14
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m serde_derive v1.0.229
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m lock_api v0.4.14
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m serde_derive v1.0.229
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m leb128fmt v0.1.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m serde_derive v1.0.229
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m leb128fmt v0.1.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m smallvec v1.16.1
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m leb128fmt v0.1.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m smallvec v1.16.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m parking_lot_core v0.9.12
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m parking_lot_core v0.9.12
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m unicode-xid v0.2.6
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m log v0.4.34
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m unicode-xid v0.2.6
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m log v0.4.34
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m id-arena v2.3.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m log v0.4.34
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m id-arena v2.3.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasm-encoder v0.247.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m id-arena v2.3.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasm-encoder v0.247.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-parser v0.247.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasm-encoder v0.247.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-parser v0.247.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m crossbeam-utils v0.8.23
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m crossbeam-utils v0.8.23
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m crc-catalog v2.5.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m crc v3.4.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m crc-catalog v2.5.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m crc v3.4.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasm-metadata v0.247.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m crc v3.4.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasm-metadata v0.247.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m paste v1.0.15
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasm-metadata v0.247.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m paste v1.0.15
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m crc32fast v1.5.2
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m paste v1.0.15
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m crc32fast v1.5.2
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m find-msvc-tools v0.1.12
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m crc32fast v1.5.2
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m find-msvc-tools v0.1.12
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m byteorder v1.5.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m byteorder v1.5.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-bindgen-rust v0.57.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m shlex v2.0.1
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-bindgen-rust v0.57.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m shlex v2.0.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m heck v0.5.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m shlex v2.0.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m heck v0.5.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m unicode-segmentation v1.13.3
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m heck v0.5.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m unicode-segmentation v1.13.3
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m convert_case v0.11.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m unicode-segmentation v1.13.3
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m convert_case v0.11.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-bindgen-core v0.57.1
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m convert_case v0.11.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-bindgen-core v0.57.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-component v0.247.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-bindgen-core v0.57.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-component v0.247.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m cc v1.4.6
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-component v0.247.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m cc v1.4.6
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-bindgen v0.54.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m cc v1.4.6
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-bindgen v0.54.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m simd-adler32 v0.3.10
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-bindgen v0.54.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m simd-adler32 v0.3.10
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-bindgen-rust-macro v0.57.1
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-bindgen-rust-macro v0.57.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m adler2 v2.0.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m smallbox v0.8.8
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m adler2 v2.0.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m smallbox v0.8.8
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m miniz_oxide v0.9.1
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m miniz_oxide v0.9.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m blake3 v1.8.7
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m const_struct_derive v0.6.6
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m blake3 v1.8.7
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m const_struct_derive v0.6.6
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m spin v0.9.9
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m spin v0.9.9
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m twox-hash v2.1.4
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m hashbrown v0.15.5
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m twox-hash v2.1.4
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m hashbrown v0.15.5
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-bindgen v0.57.1
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m hashbrown v0.15.5
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-bindgen v0.57.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m dashmap v7.0.0-rc2
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wit-bindgen v0.57.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m dashmap v7.0.0-rc2
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m ruzstd v0.8.3
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m dashmap v7.0.0-rc2
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m ruzstd v0.8.3
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m const_struct v0.6.6
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m ruzstd v0.8.3
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m const_struct v0.6.6
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m flume v0.12.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m const_struct v0.6.6
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m flume v0.12.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m flate2 v1.1.10
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m flume v0.12.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m flate2 v1.1.10
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m lzma-rs v0.3.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m lzma-rs v0.3.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m fxhash v0.2.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m parking_lot v0.12.5
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m fxhash v0.2.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m parking_lot v0.12.5
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m smallstr v0.3.1
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m parking_lot v0.12.5
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m smallstr v0.3.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m am-lzo1x v0.1.2
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m smallstr v0.3.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m am-lzo1x v0.1.2
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m vfs v0.1.0 (/home/runner/work/rubrc/rubrc/rubrc/crates/vfs)
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m am-lzo1x v0.1.2
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m vfs v0.1.0 (/home/runner/work/rubrc/rubrc/rubrc/crates/vfs)
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m lz4_flex v0.11.6
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m vfs v0.1.0 (/home/runner/work/rubrc/rubrc/rubrc/crates/vfs)
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m lz4_flex v0.11.6
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasip1 v1.0.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasip1 v1.0.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m const_for v0.1.6
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m constant_time_eq v0.4.2
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m constant_time_eq v0.4.2
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m arrayvec v0.7.8
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m hashbrown v0.14.5
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m arrayvec v0.7.8
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m hashbrown v0.14.5
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m am-fs-core v0.2.3
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m hashbrown v0.14.5
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m am-fs-core v0.2.3
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m once_cell v1.21.4
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m am-fs-core v0.2.3
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m once_cell v1.21.4
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m dashmap v6.2.1
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m once_cell v1.21.4
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m dashmap v6.2.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m am-fs-squashfs v0.1.3 (/home/runner/work/rubrc/rubrc/rubrc/vendor/am-fs-squashfs)
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m dashmap v6.2.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m am-fs-squashfs v0.1.3 (/home/runner/work/rubrc/rubrc/rubrc/vendor/am-fs-squashfs)
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasi_virt_layer v0.10.0 (/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer)
+[3A[2K[1B[2K[1B[2K[1B[3A[1m[33mwarning[0m[1m: unused import: `wasip1`[0m
+  [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:15:5
+   [1m[94m|[0m
+[1m[94m15[0m [1m[94m|[0m use wasip1;
+   [1m[94m|[0m     [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused import: `alloc::vec::Vec`[0m
+  [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:17:5
+   [1m[94m|[0m
+[1m[94m17[0m [1m[94m|[0m use alloc::vec::Vec;
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^[0m
+
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m dashmap v6.2.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m am-fs-squashfs v0.1.3 (/home/runner/work/rubrc/rubrc/rubrc/vendor/am-fs-squashfs)
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasi_virt_layer v0.10.0 (/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer)
+[3A[2K[1B[2K[1B[2K[1B[3A[1m[33mwarning[0m[1m: method `add_queue_with` is never used[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/thread.rs:560:8
+    [1m[94m|[0m
+[1m[94m468[0m [1m[94m|[0m [1m[94m/[0m impl<ThreadAccessor: ThreadAccess, Generator: ThreadIdGenerator>
+[1m[94m469[0m [1m[94m|[0m [1m[94m|[0m     VirtualThreadPool<ThreadAccessor, Generator>
+    [1m[94m|[0m [1m[94m|________________________________________________-[0m [1m[94mmethod in this implementation[0m
+[1m[94m...[0m
+[1m[94m560[0m [1m[94m|[0m       fn add_queue_with<T>(
+    [1m[94m|[0m          [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: static variable `__wasip1_vfs_vfs_external_memory_manager_ALT_GLOBAL_VAR` should have an upper case name[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/memory.rs:13:32
+    [1m[94m|[0m
+[1m[94m 13[0m [1m[94m|[0m                     static mut [<__wasip1_vfs_ $name _ALT_GLOBAL_VAR>]: i32 = 0;
+    [1m[94m|[0m                                [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+   [1m[94m::: [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_global.rs:153:1
+    [1m[94m|[0m
+[1m[94m153[0m [1m[94m|[0m crate::gen_alt_global!(vfs_external_memory_manager);
+    [1m[94m|[0m [1m[94m---------------------------------------------------[0m [1m[94min this macro invocation[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(non_upper_case_globals)]` (part of `#[warn(nonstandard_style)]`) on by default
+    [1m[94m= [0m[1mnote[0m: this warning originates in the macro `crate::gen_alt_global` (in Nightly builds, run with -Z macro-backtrace for more info)
+[1m[96mhelp[0m: convert the identifier to upper case
+    [1m[94m|[0m
+[1m[94m 13[0m [91m- [0m                    static mut [91m[<__wasip1_vfs_ $name _ALT_GLOBAL_VAR>][0m: i32 = 0;
+[1m[94m 13[0m [92m+ [0m                    static mut [92m__WASIP1_VFS_VFS_EXTERNAL_MEMORY_MANAGER_ALT_GLOBAL_VAR[0m: i32 = 0;
+    [1m[94m|[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a module[0m
+  [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:24:1
+   [1m[94m|[0m
+[1m[94m24[0m [1m[94m|[0m pub mod stdio;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+[1m[92mnote[0m: the lint level is defined here
+  [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/lib.rs:1:9
+   [1m[94m|[0m
+[1m[94m 1[0m [1m[94m|[0m #![warn(missing_docs)]
+   [1m[94m|[0m         [1m[92m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a trait[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:416:1
+    [1m[94m|[0m
+[1m[94m416[0m [1m[94m|[0m pub trait DynamicLFS: Wasip1LFSBase {
+    [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:417:5
+    [1m[94m|[0m
+[1m[94m417[0m [1m[94m|[0m     fn pre_open_inodes(&self) -> impl IntoIterator<Item = (Self::Inode, impl DerefToStrCustom)>;
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a trait[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:422:1
+    [1m[94m|[0m
+[1m[94m422[0m [1m[94m|[0m pub trait DerefToStrCustom {
+    [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:423:5
+    [1m[94m|[0m
+[1m[94m423[0m [1m[94m|[0m     fn deref_to_str<'a>(&'a self) -> &'a str;
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m dashmap v6.2.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m am-fs-squashfs v0.1.3 (/home/runner/work/rubrc/rubrc/rubrc/vendor/am-fs-squashfs)
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasi_virt_layer v0.10.0 (/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer)
+[3A[2K[1B[2K[1B[2K[1B[3A[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:528:5
+    [1m[94m|[0m
+[1m[94m528[0m [1m[94m|[0m     fn pre_open_inodes(&self, f: &mut dyn for<'a> FnMut(&'a dyn Wasip1DynCompatibleLFSSlice));
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:530:5
+    [1m[94m|[0m
+[1m[94m530[0m [1m[94m|[0m [1m[33m/[0m     fn fd_write_raw_dyn_compatible(
+[1m[94m531[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m532[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m533[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m534[0m [1m[94m|[0m [1m[33m|[0m         data: *const u8,
+[1m[94m535[0m [1m[94m|[0m [1m[33m|[0m         data_len: usize,
+[1m[94m536[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<Size, wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|_____________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:538:5
+    [1m[94m|[0m
+[1m[94m538[0m [1m[94m|[0m [1m[33m/[0m     fn fd_write_stdout_raw_dyn_compatible(
+[1m[94m539[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m540[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m541[0m [1m[94m|[0m [1m[33m|[0m         data: *const u8,
+[1m[94m542[0m [1m[94m|[0m [1m[33m|[0m         data_len: usize,
+[1m[94m543[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<Size, wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|_____________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:545:5
+    [1m[94m|[0m
+[1m[94m545[0m [1m[94m|[0m [1m[33m/[0m     fn fd_write_stderr_raw_dyn_compatible(
+[1m[94m546[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m547[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m548[0m [1m[94m|[0m [1m[33m|[0m         data: *const u8,
+[1m[94m549[0m [1m[94m|[0m [1m[33m|[0m         data_len: usize,
+[1m[94m550[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<Size, wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|_____________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:552:5
+    [1m[94m|[0m
+[1m[94m552[0m [1m[94m|[0m [1m[33m/[0m     fn fd_readdir_raw_dyn_compatible(
+[1m[94m553[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m554[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m555[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m558[0m [1m[94m|[0m [1m[33m|[0m         cookie: Dircookie,
+[1m[94m559[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<(Size, Dircookie), wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|__________________________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:561:5
+    [1m[94m|[0m
+[1m[94m561[0m [1m[94m|[0m [1m[33m/[0m     fn path_filestat_get_raw_dyn_compatible(
+[1m[94m562[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m563[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m564[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m567[0m [1m[94m|[0m [1m[33m|[0m         path_len: usize,
+[1m[94m568[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<FilestatWithoutDevice, wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|______________________________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:570:5
+    [1m[94m|[0m
+[1m[94m570[0m [1m[94m|[0m [1m[33m/[0m     fn fd_prestat_get_raw_dyn_compatible(
+[1m[94m571[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m572[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m573[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m574[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<wasip1::Prestat, wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|________________________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:576:5
+    [1m[94m|[0m
+[1m[94m576[0m [1m[94m|[0m [1m[33m/[0m     fn fd_prestat_dir_name_raw_dyn_compatible(
+[1m[94m577[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m578[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m579[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m580[0m [1m[94m|[0m [1m[33m|[0m         dir_path_ptr: *mut u8,
+[1m[94m581[0m [1m[94m|[0m [1m[33m|[0m         dir_path_len: usize,
+[1m[94m582[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<(), wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|___________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:584:5
+    [1m[94m|[0m
+[1m[94m584[0m [1m[94m|[0m [1m[33m/[0m     fn fd_filestat_get_raw_dyn_compatible(
+[1m[94m585[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m586[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m587[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m588[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<FilestatWithoutDevice, wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|______________________________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:590:5
+    [1m[94m|[0m
+[1m[94m590[0m [1m[94m|[0m [1m[33m/[0m     fn fd_pread_raw_dyn_compatible(
+[1m[94m591[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m592[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m593[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m596[0m [1m[94m|[0m [1m[33m|[0m         offset: usize,
+[1m[94m597[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<Size, wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|_____________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:599:5
+    [1m[94m|[0m
+[1m[94m599[0m [1m[94m|[0m [1m[33m/[0m     fn fd_read_stdin_raw_dyn_compatible(
+[1m[94m600[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m601[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m602[0m [1m[94m|[0m [1m[33m|[0m         buf: *mut u8,
+[1m[94m603[0m [1m[94m|[0m [1m[33m|[0m         buf_len: usize,
+[1m[94m604[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<Size, wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|_____________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:606:5
+    [1m[94m|[0m
+[1m[94m606[0m [1m[94m|[0m [1m[33m/[0m     fn path_open_raw_dyn_compatible(
+[1m[94m607[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m608[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m609[0m [1m[94m|[0m [1m[33m|[0m         dir_ino: &dyn InodeIdCommon,
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m616[0m [1m[94m|[0m [1m[33m|[0m         fd_flags: wasip1::Fdflags,
+[1m[94m617[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<B, wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|__________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:619:5
+    [1m[94m|[0m
+[1m[94m619[0m [1m[94m|[0m [1m[33m/[0m     fn path_readlink_raw_dyn_compatible(
+[1m[94m620[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m621[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m622[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m626[0m [1m[94m|[0m [1m[33m|[0m         buf_len: usize,
+[1m[94m627[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<Size, wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|_____________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:629:5
+    [1m[94m|[0m
+[1m[94m629[0m [1m[94m|[0m [1m[33m/[0m     fn path_create_directory_raw_dyn_compatible(
+[1m[94m630[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m631[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m632[0m [1m[94m|[0m [1m[33m|[0m         dir_inode: &dyn InodeIdCommon,
+[1m[94m633[0m [1m[94m|[0m [1m[33m|[0m         path_ptr: *const u8,
+[1m[94m634[0m [1m[94m|[0m [1m[33m|[0m         path_len: usize,
+[1m[94m635[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<(), wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|___________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:637:5
+    [1m[94m|[0m
+[1m[94m637[0m [1m[94m|[0m [1m[33m/[0m     fn path_link_raw_dyn_compatible(
+[1m[94m638[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m639[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m640[0m [1m[94m|[0m [1m[33m|[0m         old_dir_inode: &dyn InodeIdCommon,
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m646[0m [1m[94m|[0m [1m[33m|[0m         new_path_len: usize,
+[1m[94m647[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<(), wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|___________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:649:5
+    [1m[94m|[0m
+[1m[94m649[0m [1m[94m|[0m [1m[33m/[0m     fn path_remove_directory_raw_dyn_compatible(
+[1m[94m650[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m651[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m652[0m [1m[94m|[0m [1m[33m|[0m         dir_inode: &dyn InodeIdCommon,
+[1m[94m653[0m [1m[94m|[0m [1m[33m|[0m         path_ptr: *const u8,
+[1m[94m654[0m [1m[94m|[0m [1m[33m|[0m         path_len: usize,
+[1m[94m655[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<(), wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|___________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:657:5
+    [1m[94m|[0m
+[1m[94m657[0m [1m[94m|[0m [1m[33m/[0m     fn path_rename_raw_dyn_compatible(
+[1m[94m658[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m659[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m660[0m [1m[94m|[0m [1m[33m|[0m         old_dir_inode: &dyn InodeIdCommon,
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m665[0m [1m[94m|[0m [1m[33m|[0m         new_path_len: usize,
+[1m[94m666[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<(), wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|___________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:668:5
+    [1m[94m|[0m
+[1m[94m668[0m [1m[94m|[0m [1m[33m/[0m     fn path_unlink_file_raw_dyn_compatible(
+[1m[94m669[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m670[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m671[0m [1m[94m|[0m [1m[33m|[0m         dir_inode: &dyn InodeIdCommon,
+[1m[94m672[0m [1m[94m|[0m [1m[33m|[0m         path_ptr: *const u8,
+[1m[94m673[0m [1m[94m|[0m [1m[33m|[0m         path_len: usize,
+[1m[94m674[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<(), wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|___________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:676:5
+    [1m[94m|[0m
+[1m[94m676[0m [1m[94m|[0m [1m[33m/[0m     fn fd_pwrite_raw_dyn_compatible(
+[1m[94m677[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m678[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m679[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m682[0m [1m[94m|[0m [1m[33m|[0m         offset: usize,
+[1m[94m683[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<Size, wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|_____________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:685:5
+    [1m[94m|[0m
+[1m[94m685[0m [1m[94m|[0m [1m[33m/[0m     fn fd_advise_raw_dyn_compatible(
+[1m[94m686[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m687[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m688[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m691[0m [1m[94m|[0m [1m[33m|[0m         advice: wasip1::Advice,
+[1m[94m692[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<(), wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|___________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:694:5
+    [1m[94m|[0m
+[1m[94m694[0m [1m[94m|[0m [1m[33m/[0m     fn fd_allocate_raw_dyn_compatible(
+[1m[94m695[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m696[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m697[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m698[0m [1m[94m|[0m [1m[33m|[0m         offset: u64,
+[1m[94m699[0m [1m[94m|[0m [1m[33m|[0m         len: u64,
+[1m[94m700[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<(), wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|___________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:702:5
+    [1m[94m|[0m
+[1m[94m702[0m [1m[94m|[0m [1m[33m/[0m     fn fd_datasync_raw_dyn_compatible(
+[1m[94m703[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m704[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m705[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m706[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<(), wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|___________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:708:5
+    [1m[94m|[0m
+[1m[94m708[0m [1m[94m|[0m [1m[33m/[0m     fn fd_sync_raw_dyn_compatible(
+[1m[94m709[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m710[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m711[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m712[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<(), wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|___________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:714:5
+    [1m[94m|[0m
+[1m[94m714[0m [1m[94m|[0m [1m[33m/[0m     fn fd_filestat_set_size_raw_dyn_compatible(
+[1m[94m715[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m716[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m717[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m718[0m [1m[94m|[0m [1m[33m|[0m         size: u64,
+[1m[94m719[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<(), wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|___________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:721:5
+    [1m[94m|[0m
+[1m[94m721[0m [1m[94m|[0m [1m[33m/[0m     fn fd_filestat_set_times_raw_dyn_compatible(
+[1m[94m722[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m723[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m724[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m727[0m [1m[94m|[0m [1m[33m|[0m         fst_flags: wasip1::Fstflags,
+[1m[94m728[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<(), wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|___________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:730:5
+    [1m[94m|[0m
+[1m[94m730[0m [1m[94m|[0m [1m[33m/[0m     fn path_filestat_set_times_raw_dyn_compatible(
+[1m[94m731[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m732[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m733[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m739[0m [1m[94m|[0m [1m[33m|[0m         fst_flags: wasip1::Fstflags,
+[1m[94m740[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<(), wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|___________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/file/mod.rs:742:5
+    [1m[94m|[0m
+[1m[94m742[0m [1m[94m|[0m [1m[33m/[0m     fn path_symlink_raw_dyn_compatible(
+[1m[94m743[0m [1m[94m|[0m [1m[33m|[0m         &self,
+[1m[94m744[0m [1m[94m|[0m [1m[33m|[0m         access: &dyn WasmAccessDynCompatibleRaw,
+[1m[94m745[0m [1m[94m|[0m [1m[33m|[0m         inode: &dyn InodeIdCommon,
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m749[0m [1m[94m|[0m [1m[33m|[0m         new_path_len: usize,
+[1m[94m750[0m [1m[94m|[0m [1m[33m|[0m     ) -> Result<(), wasip1::Errno>;
+    [1m[94m|[0m [1m[33m|___________________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a module[0m
+    [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/thread.rs:1456:1
+     [1m[94m|[0m
+[1m[94m1456[0m [1m[94m|[0m pub mod vfs_atomic {
+     [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+    [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/thread.rs:1487:9
+     [1m[94m|[0m
+[1m[94m1487[0m [1m[94m|[0m         pub fn __wvl_atomic_wait32_vfs(addr: *const u32, expected: u32, timeout: i64) -> i32;
+     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+    [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/thread.rs:1488:9
+     [1m[94m|[0m
+[1m[94m1488[0m [1m[94m|[0m         pub fn __wvl_atomic_notify_vfs(addr: *const u32, count: u32) -> i32;
+     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+    [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/thread.rs:1491:9
+     [1m[94m|[0m
+[1m[94m1491[0m [1m[94m|[0m         pub fn __wvl_atomic_cmpxchg32_vfs(addr: *mut u32, expected: u32, new: u32) -> u32;
+     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+    [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/thread.rs:1492:9
+     [1m[94m|[0m
+[1m[94m1492[0m [1m[94m|[0m         pub fn __wvl_atomic_store32_vfs(addr: *mut u32, val: u32);
+     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+    [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/thread.rs:1495:9
+     [1m[94m|[0m
+[1m[94m1495[0m [1m[94m|[0m         pub fn __wvl_atomic_load32_target(wasm_id: u32, addr: *const u32) -> u32;
+     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+    [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/thread.rs:1496:9
+     [1m[94m|[0m
+[1m[94m1496[0m [1m[94m|[0m         pub fn __wvl_atomic_load64_target(wasm_id: u32, addr: *const u64) -> u64;
+     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+    [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/thread.rs:1518:5
+     [1m[94m|[0m
+[1m[94m1518[0m [1m[94m|[0m [1m[33m/[0m     pub unsafe extern "C" fn __vfs_atomic_wait32(
+[1m[94m1519[0m [1m[94m|[0m [1m[33m|[0m         wasm_id: u32,
+[1m[94m1520[0m [1m[94m|[0m [1m[33m|[0m         relative_addr: u32,
+[1m[94m1521[0m [1m[94m|[0m [1m[33m|[0m         expected: u32,
+[1m[94m1522[0m [1m[94m|[0m [1m[33m|[0m         timeout: i64,
+[1m[94m1523[0m [1m[94m|[0m [1m[33m|[0m     ) -> i32 {
+     [1m[94m|[0m [1m[33m|____________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+    [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/thread.rs:1575:5
+     [1m[94m|[0m
+[1m[94m1575[0m [1m[94m|[0m [1m[33m/[0m     pub unsafe extern "C" fn __vfs_atomic_wait64(
+[1m[94m1576[0m [1m[94m|[0m [1m[33m|[0m         wasm_id: u32,
+[1m[94m1577[0m [1m[94m|[0m [1m[33m|[0m         relative_addr: u32,
+[1m[94m1578[0m [1m[94m|[0m [1m[33m|[0m         expected: u64,
+[1m[94m1579[0m [1m[94m|[0m [1m[33m|[0m         timeout: i64,
+[1m[94m1580[0m [1m[94m|[0m [1m[33m|[0m     ) -> i32 {
+     [1m[94m|[0m [1m[33m|____________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+    [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/wasi/thread.rs:1658:5
+     [1m[94m|[0m
+[1m[94m1658[0m [1m[94m|[0m [1m[33m/[0m     pub unsafe extern "C" fn __vfs_atomic_notify(
+[1m[94m1659[0m [1m[94m|[0m [1m[33m|[0m         wasm_id: u32,
+[1m[94m1660[0m [1m[94m|[0m [1m[33m|[0m         relative_addr: u32,
+[1m[94m1661[0m [1m[94m|[0m [1m[33m|[0m         count: u32,
+[1m[94m1662[0m [1m[94m|[0m [1m[33m|[0m     ) -> i32 {
+     [1m[94m|[0m [1m[33m|____________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+  [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:58:5
+   [1m[94m|[0m
+[1m[94m58[0m [1m[94m|[0m     pub fn build(self) -> SharedMemoryManager {
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:75:5
+   [1m[94m|[0m
+[1m[94m75[0m [1m[94m|[0m     pub lock_ptr: *const u8,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:76:5
+   [1m[94m|[0m
+[1m[94m76[0m [1m[94m|[0m     pub metadata_ptr: *const TargetMemoryMetadata,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:77:5
+   [1m[94m|[0m
+[1m[94m77[0m [1m[94m|[0m     pub target_count: usize,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:78:5
+   [1m[94m|[0m
+[1m[94m78[0m [1m[94m|[0m     pub register_target_ptr: fn(*const TargetMemoryMetadata, i32, i32, u32) -> i32,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:79:5
+   [1m[94m|[0m
+[1m[94m79[0m [1m[94m|[0m     pub grow_memory_ptr: fn(i32, u32) -> i32,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:80:5
+   [1m[94m|[0m
+[1m[94m80[0m [1m[94m|[0m     pub get_lock_ptr: fn(i32) -> *const u8,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for an associated type[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:109:5
+    [1m[94m|[0m
+[1m[94m109[0m [1m[94m|[0m     type Generated;
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:123:5
+    [1m[94m|[0m
+[1m[94m123[0m [1m[94m|[0m     pub once: AtomicBool,
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:124:5
+    [1m[94m|[0m
+[1m[94m124[0m [1m[94m|[0m     pub manager: core::cell::UnsafeCell<Option<SharedMemoryManager>>,
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for an associated function[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:131:5
+    [1m[94m|[0m
+[1m[94m131[0m [1m[94m|[0m     pub const fn new() -> Self {
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:139:5
+    [1m[94m|[0m
+[1m[94m139[0m [1m[94m|[0m     pub fn get(&self) -> Option<&SharedMemoryManager> {
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a method[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:143:5
+    [1m[94m|[0m
+[1m[94m143[0m [1m[94m|[0m     pub fn get_or_panic(&self) -> &SharedMemoryManager {
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:186:5
+    [1m[94m|[0m
+[1m[94m186[0m [1m[94m|[0m     pub managers: RwLock<SmallVec<[SharedMemoryManager; 4]>>,
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for an associated function[0m
+   [1m[94m--> [0m/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer/src/shared_memory.rs:196:5
+    [1m[94m|[0m
+[1m[94m196[0m [1m[94m|[0m     pub const fn new() -> Self {
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m dashmap v6.2.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m am-fs-squashfs v0.1.3 (/home/runner/work/rubrc/rubrc/rubrc/vendor/am-fs-squashfs)
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasi_virt_layer v0.10.0 (/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer)
+[3A[2K[1B[2K[1B[2K[1B[3A[1m[33mwarning[0m: vfs@0.1.0: VFS initial-heap experiment: 512 MiB
+[1m[33mwarning[0m: `wasi_virt_layer` (lib) generated 61 warnings (run `cargo fix --lib -p wasi_virt_layer` to apply 3 suggestions)
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m am-fs-squashfs v0.1.3 (/home/runner/work/rubrc/rubrc/rubrc/vendor/am-fs-squashfs)
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasi_virt_layer v0.10.0 (/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer)
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m base64 v0.22.1
+[3A[2K[1B[2K[1B[2K[1B[3A[1m[33mwarning[0m[1m: unused import: `StandardDynamicLFS`[0m
+ [1m[94m--> [0mcrates/vfs/src/rust_src_squashfs.rs:7:38
+  [1m[94m|[0m
+[1m[94m7[0m [1m[94m|[0m use wasi_virt_layer::file::{InodeId, StandardDynamicLFS};
+  [1m[94m|[0m                                      [1m[33m^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m am-fs-squashfs v0.1.3 (/home/runner/work/rubrc/rubrc/rubrc/vendor/am-fs-squashfs)
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasi_virt_layer v0.10.0 (/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer)
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m base64 v0.22.1
+[3A[2K[1B[2K[1B[2K[1B[3A[1m[33mwarning[0m[1m: field `append_write` is never read[0m
+    [1m[94m--> [0mcrates/vfs/src/lib.rs:1501:5
+     [1m[94m|[0m
+[1m[94m1495[0m [1m[94m|[0m pub struct CwdAwareFileSystem<F> {
+     [1m[94m|[0m            [1m[94m------------------[0m [1m[94mfield in this struct[0m
+[1m[94m...[0m
+[1m[94m1501[0m [1m[94m|[0m     append_write: parking_lot::Mutex<()>,
+     [1m[94m|[0m     [1m[33m^^^^^^^^^^^^[0m
+     [1m[94m|[0m
+     [1m[94m= [0m[1mnote[0m: `CwdAwareFileSystem` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+     [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: struct `ThreadPoolState` is never constructed[0m
+  [1m[94m--> [0mcrates/vfs/src/debug_state.rs:54:12
+   [1m[94m|[0m
+[1m[94m54[0m [1m[94m|[0m pub struct ThreadPoolState {
+   [1m[94m|[0m            [1m[33m^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: associated items `dropped_events`, `snapshot_line`, `snapshot_line_thread_pool_uninitialized`, and `optional_count` are never used[0m
+   [1m[94m--> [0mcrates/vfs/src/debug_state.rs:128:12
+    [1m[94m|[0m
+[1m[94m 84[0m [1m[94m|[0m impl DebugState {
+    [1m[94m|[0m [1m[94m---------------[0m [1m[94massociated items in this implementation[0m
+[1m[94m...[0m
+[1m[94m128[0m [1m[94m|[0m     pub fn dropped_events(&self) -> usize {
+    [1m[94m|[0m            [1m[33m^^^^^^^^^^^^^^[0m
+[1m[94m...[0m
+[1m[94m203[0m [1m[94m|[0m     pub fn snapshot_line(&self, thread_pool: ThreadPoolState) -> String {
+    [1m[94m|[0m            [1m[33m^^^^^^^^^^^^^[0m
+[1m[94m...[0m
+[1m[94m240[0m [1m[94m|[0m     pub fn snapshot_line_thread_pool_uninitialized(&self) -> String {
+    [1m[94m|[0m            [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[1m[94m...[0m
+[1m[94m318[0m [1m[94m|[0m     fn optional_count(count: Option<usize>) -> String {
+    [1m[94m|[0m        [1m[33m^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `check_limits` is never used[0m
+   [1m[94m--> [0mcrates/vfs/src/filesystem_sync.rs:180:4
+    [1m[94m|[0m
+[1m[94m180[0m [1m[94m|[0m fn check_limits(entries: usize, bytes: usize) -> Result<(), SyncError> {
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `reconcile_diff` is never used[0m
+   [1m[94m--> [0mcrates/vfs/src/filesystem_sync.rs:218:4
+    [1m[94m|[0m
+[1m[94m218[0m [1m[94m|[0m fn reconcile_diff(
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `reconcile_authoritative` is never used[0m
+   [1m[94m--> [0mcrates/vfs/src/filesystem_sync.rs:273:4
+    [1m[94m|[0m
+[1m[94m273[0m [1m[94m|[0m fn reconcile_authoritative(
+    [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: constant `RUST_SRC_MOUNT_PATH` is never used[0m
+ [1m[94m--> [0mcrates/vfs/src/rust_src_squashfs.rs:9:18
+  [1m[94m|[0m
+[1m[94m9[0m [1m[94m|[0m pub(crate) const RUST_SRC_MOUNT_PATH: &str = "/sysroot/lib/rustlib/src/rust/library";
+  [1m[94m|[0m                  [1m[33m^^^^^^^^^^^^^^^^^^^[0m
+
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m am-fs-squashfs v0.1.3 (/home/runner/work/rubrc/rubrc/rubrc/vendor/am-fs-squashfs)
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasi_virt_layer v0.10.0 (/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer)
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m base64 v0.22.1
+[3A[2K[1B[2K[1B[2K[1B[3A[1m[33mwarning[0m: `vfs` (lib) generated 8 warnings (run `cargo fix --lib -p vfs` to apply 1 suggestion)
+[1m[33mwarning[0m[1m: unused dependency `dashmap`[0m
+  [1m[94m--> [0mcrates/vfs/Cargo.toml:39:1
+   [1m[94m|[0m
+[1m[94m39[0m [1m[94m|[0m dashmap = "6.2.1"
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `cargo::unused_dependencies` is set to `warn` by default
+[1m[96mhelp[0m: consider removing the dependency on `dashmap`
+[1m[33mwarning[0m: `vfs` (manifest) generated 1 warning
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasi_virt_layer v0.10.0 (/home/runner/work/rubrc/rubrc/wasi_virt_layer/wasi_virt_layer)
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m base64 v0.22.1
+[38;2;0;0;0m[38;2;0;0;0m    Finished[38;2;0;0;0m `release` profile [optimized] target(s) in 32.47s
+[39mBuild succeeded!
+[1m[33mwarning[0m[1m: binary `rustc_mock_crate` should have a kebab-case name[0m
+  [1m[94m|[0m
+[1m[94m1[0m [1m[94m|[0m /home/runner/work/rubrc/rubrc/rubrc/target/.../rustc_mock_crate
+  [1m[94m|[0m                                                [1m[33m^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `cargo::non_kebab_case_bins` is set to `warn` by default
+[1m[96mhelp[0m: to change the binary name to `rustc-mock-crate`, convert `package.name`
+ [1m[94m--> [0mcrates/rustc_mock_crate/Cargo.toml:2:8
+  [1m[94m|[0m
+[1m[94m2[0m [91m- [0mname = [91m"rustc_mock_crate"[0m
+[1m[94m2[0m [92m+ [0mname = [92m"rustc-mock-crate"[0m
+  [1m[94m|[0m
+[1m[96mhelp[0m: to change the binary name to `rustc-mock-crate`, specify `bin.name`
+ [1m[94m--> [0mcrates/rustc_mock_crate/Cargo.toml:6:16
+  [1m[94m|[0m
+[1m[94m6[0m [92m~ [0m[dependencies]
+[1m[94m7[0m [92m+ [[bin]][0m
+[1m[94m8[0m [92m+ name = "rustc-mock-crate"[0m
+[1m[94m9[0m [92m+ path = "src/main.rs"[0m
+  [1m[94m|[0m
+[1m[33mwarning[0m: `rustc_mock_crate` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: binary `rustc_opt` should have a kebab-case name[0m
+  [1m[94m|[0m
+[1m[94m1[0m [1m[94m|[0m /home/runner/work/rubrc/rubrc/rubrc/target/.../rustc_opt
+  [1m[94m|[0m                                                [1m[33m^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `cargo::non_kebab_case_bins` is set to `warn` by default
+[1m[96mhelp[0m: to change the binary name to `rustc-opt`, convert `package.name`
+ [1m[94m--> [0mcrates/rustc_opt/Cargo.toml:2:8
+  [1m[94m|[0m
+[1m[94m2[0m [91m- [0mname = [91m"rustc_opt"[0m
+[1m[94m2[0m [92m+ [0mname = [92m"rustc-opt"[0m
+  [1m[94m|[0m
+[1m[96mhelp[0m: to change the binary name to `rustc-opt`, specify `bin.name`
+ [1m[94m--> [0mcrates/rustc_opt/Cargo.toml:6:16
+  [1m[94m|[0m
+[1m[94m6[0m [92m~ [0m[dependencies]
+[1m[94m7[0m [92m+ [[bin]][0m
+[1m[94m8[0m [92m+ name = "rustc-opt"[0m
+[1m[94m9[0m [92m+ path = "src/main.rs"[0m
+  [1m[94m|[0m
+[1m[33mwarning[0m: `rustc_opt` (manifest) generated 1 warning
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m utf8parse v0.2.2
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m autocfg v1.5.1
+[2A[2K[1B[2K[1B[2A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m utf8parse v0.2.2
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m autocfg v1.5.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m anstyle-parse v1.0.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m colorchoice v1.0.5
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m num-traits v0.2.19
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m is_terminal_polyfill v1.70.2
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m anstyle-query v1.1.5
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m anstyle v1.0.14
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m aho-corasick v1.1.5
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m anstyle v1.0.14
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m aho-corasick v1.1.5
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m anstream v1.0.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m aho-corasick v1.1.5
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m anstream v1.0.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m syn v3.0.5
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m anstream v1.0.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m syn v3.0.5
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m clap_lex v1.1.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m syn v3.0.5
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m clap_lex v1.1.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m regex-syntax v0.8.11
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m clap_lex v1.1.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m regex-syntax v0.8.11
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m strsim v0.11.1
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m regex-syntax v0.8.11
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m strsim v0.11.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m regex-automata v0.4.18
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m strsim v0.11.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m regex-automata v0.4.18
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m clap_builder v4.6.6
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m regex-automata v0.4.18
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m clap_builder v4.6.6
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m clap_derive v4.6.4
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m cfg-if v1.0.4
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m clap v4.6.6
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m regex v1.13.1
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m clap v4.6.6
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m regex v1.13.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m chrono v0.4.45
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m regex v1.13.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m chrono v0.4.45
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m colored v3.1.1
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m chrono v0.4.45
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m colored v3.1.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m parking_lot_core v0.9.12
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m colored v3.1.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m parking_lot_core v0.9.12
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m smallvec v1.16.1
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m parking_lot_core v0.9.12
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m smallvec v1.16.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasibox-core v1.0.17
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m smallvec v1.16.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasibox-core v1.0.17
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m syn v2.0.119
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasibox-core v1.0.17
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m syn v2.0.119
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m lock_api v0.4.14
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m syn v2.0.119
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m lock_api v0.4.14
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m sl-rust v1.0.17
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m lock_api v0.4.14
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m sl-rust v1.0.17
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m strum_macros v0.28.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m strum_macros v0.28.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m filetime v0.2.29
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasi v0.11.1+wasi-snapshot-preview1
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m filetime v0.2.29
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasi v0.11.1+wasi-snapshot-preview1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m unicode-segmentation v1.13.3
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasi v0.11.1+wasi-snapshot-preview1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m unicode-segmentation v1.13.3
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m unicode-width v0.2.2
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m unicode-width v0.2.2
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m shlex v1.3.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m lazy_static v1.5.0
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m colored v2.2.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m strum v0.28.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasi-shell v1.0.17
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m strum v0.28.0
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasi-shell v1.0.17
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m dashmap v6.2.1
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m wasi-shell v1.0.17
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m dashmap v6.2.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m tar v0.4.46
+[3A[2K[1B[2K[1B[2K[1B[3A[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m dashmap v6.2.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m tar v0.4.46
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m vfs-shell v0.1.0 (/home/runner/work/rubrc/rubrc/rubrc/crates/vfs-shell)
+[3A[2K[1B[2K[1B[2K[1B[3A[1m[33mwarning[0m[1m: constant `MAX_SYSROOT_ENTRY_NAME_LEN` is never used[0m
+ [1m[94m--> [0mcrates/vfs-shell/src/sysroot_extraction.rs:7:7
+  [1m[94m|[0m
+[1m[94m7[0m [1m[94m|[0m const MAX_SYSROOT_ENTRY_NAME_LEN: usize = 4096;
+  [1m[94m|[0m       [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: function `sysroot_entry_name_len` is never used[0m
+   [1m[94m--> [0mcrates/vfs-shell/src/sysroot_extraction.rs:110:15
+    [1m[94m|[0m
+[1m[94m110[0m [1m[94m|[0m pub(crate) fn sysroot_entry_name_len(name_len: i32) -> Result<usize, String> {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `write_sysroot_entry` is never used[0m
+   [1m[94m--> [0mcrates/vfs-shell/src/sysroot_extraction.rs:141:15
+    [1m[94m|[0m
+[1m[94m141[0m [1m[94m|[0m pub(crate) fn write_sysroot_entry(
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^^^^^^[0m
+
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m dashmap v6.2.1
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m tar v0.4.46
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m vfs-shell v0.1.0 (/home/runner/work/rubrc/rubrc/rubrc/crates/vfs-shell)
+[3A[2K[1B[2K[1B[2K[1B[3A[1m[33mwarning[0m: `vfs-shell` (bin "vfs-shell") generated 3 warnings
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m tar v0.4.46
+[38;2;0;0;0m[38;2;0;0;0m   Compiling[38;2;0;0;0m vfs-shell v0.1.0 (/home/runner/work/rubrc/rubrc/rubrc/crates/vfs-shell)
+[38;2;0;0;0m[38;2;0;0;0m    Finished[38;2;0;0;0m `release` profile [optimized] target(s) in 22.26s
+[39mBuild succeeded!
+Remove existing output directory...
+Adjusting VFS Wasm...
+[2026-12-03T01:53:11Z WARN  wasi_virt_layer_cli::wasm_stream::passes::pre_vfs_memory_refuge] Transpiling with threads is not supported yet.
+Optimizing Wasm...
+[wvl-speed-opt] {"accepted":true,"afterBytes":953132,"args":["--no-inline=__wvl_reactor_initialize","-O4","--enable-threads","--enable-bulk-memory","--enable-reference-types","--enable-simd","--enable-exception-handling","--enable-multivalue","--enable-multimemory","/tmp/.tmpmuacCu","--output","/home/runner/work/rubrc/rubrc/rubrc/target/wasm32-wasip1-threads/release/vfs.adjusted.opt.wasm"],"beforeBytes":1269593,"hasTryTable":false,"profile":"max-compatible"}
+Adjusting target Wasm...
+[2026-12-03T01:53:11Z WARN  wasi_virt_layer_cli::wasm_stream::passes::special_func] Target `llvm_opt` does not export `__main_void`; its generated `_main()` entrypoint will call `_start()`. Treat `_main()` as a command start, not as a reusable main function, and do not invoke it from a secondary WASI thread unless the target explicitly supports that execution context.
+Applying WrapUnreachable streaming pass for target: llvm_opt
+[2026-12-03T01:53:13Z WARN  wasi_virt_layer_cli::wasm_stream::passes::check] Target is not a Rust module. Missing .rustc or .cargo custom section.
+[2026-12-03T01:53:14Z WARN  wasi_virt_layer_cli::wasm_stream::passes::pre_vfs_memory_refuge] Transpiling with threads is not supported yet.
+Optimizing Wasm...
+[wvl-speed-opt] {"accepted":true,"afterBytes":92309364,"args":["-O4","--enable-threads","--enable-bulk-memory","--enable-reference-types","--enable-simd","--enable-exception-handling","--enable-multivalue","--enable-multimemory","crates/vfs/llvm_opt.adjusted.wasm","--output","crates/vfs/llvm_opt.adjusted.opt.wasm"],"beforeBytes":94135944,"hasTryTable":false,"profile":"max-compatible"}
+[2026-12-03T01:53:16Z WARN  wasi_virt_layer_cli::wasm_stream::passes::special_func] Target `rustc_opt` does not export `__main_void`; its generated `_main()` entrypoint will call `_start()`. Treat `_main()` as a command start, not as a reusable main function, and do not invoke it from a secondary WASI thread unless the target explicitly supports that execution context.
+Applying WrapUnreachable streaming pass for target: rustc_opt
+[2026-12-03T01:53:19Z WARN  wasi_virt_layer_cli::wasm_stream::passes::check] Target is not a Rust module. Missing .rustc or .cargo custom section.
+[2026-12-03T01:53:19Z WARN  wasi_virt_layer_cli::wasm_stream::passes::pre_vfs_memory_refuge] Transpiling with threads is not supported yet.
+Optimizing Wasm...
+[wvl-speed-opt] {"accepted":true,"afterBytes":102718142,"args":["-O4","--enable-threads","--enable-bulk-memory","--enable-reference-types","--enable-simd","--enable-exception-handling","--enable-multivalue","--enable-multimemory","crates/vfs/rustc_opt.adjusted.wasm","--output","crates/vfs/rustc_opt.adjusted.opt.wasm"],"beforeBytes":103537550,"hasTryTable":false,"profile":"max-compatible"}
+Applying WrapUnreachable streaming pass for target: lsp_opt
+[2026-12-03T01:53:22Z WARN  wasi_virt_layer_cli::wasm_stream::passes::check] Target is not a Rust module. Missing .rustc or .cargo custom section.
+[2026-12-03T01:53:22Z WARN  wasi_virt_layer_cli::wasm_stream::passes::pre_vfs_memory_refuge] Transpiling with threads is not supported yet.
+Optimizing Wasm...
+[wvl-speed-opt] {"accepted":true,"afterBytes":36822376,"args":["-O3","--enable-threads","--enable-bulk-memory","--enable-reference-types","--enable-simd","--enable-exception-handling","--enable-multivalue","--enable-multimemory","crates/vfs/lsp_opt.adjusted.wasm","--output","crates/vfs/lsp_opt.adjusted.opt.wasm"],"beforeBytes":38789835,"hasTryTable":true,"profile":"max-compatible"}
+Applying WrapUnreachable streaming pass for target: cargo_opt
+[2026-12-03T01:53:24Z WARN  wasi_virt_layer_cli::wasm_stream::passes::check] Target is not a Rust module. Missing .rustc or .cargo custom section.
+[2026-12-03T01:53:24Z WARN  wasi_virt_layer_cli::wasm_stream::passes::pre_vfs_memory_refuge] Transpiling with threads is not supported yet.
+Optimizing Wasm...
+[wvl-speed-opt] {"accepted":true,"afterBytes":19573150,"args":["-O3","--enable-threads","--enable-bulk-memory","--enable-reference-types","--enable-simd","--enable-exception-handling","--enable-multivalue","--enable-multimemory","crates/vfs/cargo_opt.adjusted.wasm","--output","crates/vfs/cargo_opt.adjusted.opt.wasm"],"beforeBytes":20189434,"hasTryTable":true,"profile":"max-compatible"}
+Applying WrapUnreachable streaming pass for target: vfs_shell
+[2026-12-03T01:53:24Z WARN  wasi_virt_layer_cli::wasm_stream::passes::check] Target is not a Rust module. Missing .rustc or .cargo custom section.
+[2026-12-03T01:53:24Z WARN  wasi_virt_layer_cli::wasm_stream::passes::pre_vfs_memory_refuge] Transpiling with threads is not supported yet.
+Optimizing Wasm...
+[wvl-speed-opt] {"accepted":true,"afterBytes":1848758,"args":["-O4","--enable-threads","--enable-bulk-memory","--enable-reference-types","--enable-simd","--enable-exception-handling","--enable-multivalue","--enable-multimemory","/home/runner/work/rubrc/rubrc/rubrc/target/wasm32-wasip1-threads/release/vfs-shell.adjusted.wasm","--output","/home/runner/work/rubrc/rubrc/rubrc/target/wasm32-wasip1-threads/release/vfs-shell.adjusted.opt.wasm"],"beforeBytes":2232120,"hasTryTable":false,"profile":"max-compatible"}
+Combining Wasm modules...
+Optimizing Wasm...
+[wvl-speed-opt] {"accepted":true,"afterBytes":262683860,"args":["--no-inline=__wvl_reactor_initialize","-O3","--enable-threads","--enable-bulk-memory","--enable-reference-types","--enable-simd","--enable-exception-handling","--enable-multivalue","--enable-multimemory","/tmp/.tmpJEA3Yi","--output","./dist/merged.opt.wasm"],"beforeBytes":263870915,"hasTryTable":true,"profile":"max-compatible"}
+Adjusting Merged Wasm (streaming pipeline)...
+Generating single memory Merged Wasm (streaming lowering)...
+SKIPPING IMPORT: env::__wasip1_vfs_own_memory_size_lsp_opt
+SKIPPING IMPORT: env::__wasip1_vfs_own_memory_grow_lsp_opt
+SKIPPING IMPORT: env::__wasip1_vfs_own_memory_size_rustc_opt
+SKIPPING IMPORT: env::__wasip1_vfs_own_memory_grow_rustc_opt
+SKIPPING IMPORT: env::__wasip1_vfs_own_memory_size_cargo_opt
+SKIPPING IMPORT: env::__wasip1_vfs_own_memory_grow_cargo_opt
+SKIPPING IMPORT: env::__wasip1_vfs_own_memory_grow___self
+SKIPPING IMPORT: env::__wasip1_vfs_own_memory_size___self
+SKIPPING IMPORT: env::__wasip1_vfs_own_memory_grow_llvm_opt
+SKIPPING IMPORT: env::__wasip1_vfs_own_memory_size_llvm_opt
+SKIPPING IMPORT: env::__wasip1_vfs_own_memory_grow_vfs_shell
+SKIPPING IMPORT: env::__wasip1_vfs_own_memory_size_vfs_shell
+[wvl-memory-lock-batching] {"acquires":4478605,"elidedAcquires":6793993,"enabled":true,"maxBatchOperators":64,"scalarAccesses":11272598}
+Optimizing Wasm...
+[wvl-speed-opt] {"accepted":true,"afterBytes":499824227,"args":["--no-inline=__wvl_reactor_initialize","-O3","--enable-threads","--enable-bulk-memory","--enable-reference-types","--enable-simd","--enable-exception-handling","--enable-multivalue","--enable-multimemory","/tmp/.tmpu44Eq4","--output","./dist/merged.opt.lowered.opt.wasm"],"beforeBytes":398495025,"hasTryTable":true,"profile":"max-compatible"}
+Translating Wasm to Component...
+[DEBUG COMPONENT_CTX] Appending context. threads=true, adjust_abi=false
+Translating Component to JS...
+[DEBUG COMPONENT_CTX] unhandled custom section: producers
+[DEBUG COMPONENT_CTX] unhandled custom section: target_features
+[DEBUG COMPONENT_CTX] unhandled custom section: component-name
+[DEBUG COMPONENT_CTX] unhandled custom section: producers
+[DEBUG COMPONENT_CTX] threads = true
+Optimizing Wasm...
+Error: 
+   0: [91mFailed to run component to files[0m
+   1: [91mFailed to optimize Wasm[0m
+   2: [91mwasm-opt failed: 
+      stdout: [0m
+
+Backtrace omitted. Run with RUST_BACKTRACE=1 environment variable to display it.
+Run with RUST_BACKTRACE=full to include source snippets.

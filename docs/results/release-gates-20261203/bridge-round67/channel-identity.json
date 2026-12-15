@@ -1,0 +1,22 @@
+{
+  "index": "assets/index-CQxRsJYX.js",
+  "before": "895b2e825438b2020f3c8f507af2fe13af7d88d795b6480b4a3827ce55c05cbf",
+  "after": "adfde0b210e62866da575df1c1b69911f07bfc4d78bb48c3a74fb1c92d7e020d",
+  "needle": "if(this.scanAndClaimReadySlots()){await eU();continue}",
+  "replacement": "if(this.scanAndClaimReadySlots()){\n await new Promise(resolve=>{\n   const {port1,port2}=new MessageChannel();\n   port1.onmessage=()=>{port1.close();port2.close();resolve()};\n   port2.postMessage(0);\n });continue}",
+  "workers": [
+    {
+      "mode": "on",
+      "name": "util_cmd-DP5sPGL7.js",
+      "before": "1130fd71f9d66bdb550a717f9522105084081e934f4600ad69c18e72c5eb5525",
+      "after": "c4cad24f3fb007f47f913ac1424eb4cc6035e5cfbcf7de91dff50c28422efe48"
+    },
+    {
+      "mode": "on",
+      "name": "thread_spawn-CGA_LpRp.js",
+      "before": "779ea7f4e6a0e8ec046ce3c5e1dc4821d79b2c2037f83fe43527099cad044b9d",
+      "after": "bb49104ff040ee470b6eb7ddd7f03cd3f5340ef00b58c8e69be0dcd2faa7a2b6"
+    }
+  ],
+  "releaseAcceptance": false
+}

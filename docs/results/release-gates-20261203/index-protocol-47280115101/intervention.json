@@ -1,0 +1,18 @@
+{
+  "source": "/home/runner/work/rubrc/rubrc/rubrc/candidate",
+  "file": "assets/index-BL5Yd9ff.js",
+  "beforeSha256": "6e3bd638aad2ffe105014b3445eec836daa1c50296851a7b0b217b3ad28fb024",
+  "afterSha256": "a7c5d6f0930a5382041ecb7e16d8857ed3910e1bdc62f3dc0b1c01cedfa14ad4",
+  "edits": [
+    [
+      "write(e){return this.closed?Promise.reject(Error(`LSP writer is disposed`)):this.sender.write(e)}",
+      "write(e){globalThis.__rubrcProtocolTrace.record(\"send\",e);return this.closed?Promise.reject(Error(`LSP writer is disposed`)):this.sender.write(e)}"
+    ],
+    [
+      "for(let n of this.decoder.push(t))wS(n,this.observeMessage,t=>e(t),e=>this.fireError(e))",
+      "for(let n of this.decoder.push(t)){globalThis.__rubrcProtocolTrace.record(\"receive\",n);wS(n,this.observeMessage,t=>e(t),e=>this.fireError(e))}"
+    ]
+  ],
+  "limit": 2000,
+  "scope": "instrumented request metadata only; diagnostic timings NOT acceptance; no message/config/readiness changes"
+}

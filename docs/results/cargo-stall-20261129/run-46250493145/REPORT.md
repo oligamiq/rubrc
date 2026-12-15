@@ -1,0 +1,5 @@
+# Wait reproduced, locals unavailable in optimized frame
+
+Run46250493145 at309f05dd,2026-11-29, failed initial Cargo observation as expected; artifacts include stall.json, raw result, scopes. Captured rustc wait chain identical to previous. Scope summary shows every rustc frame exposes only module scope, no local scope, so the new probe has NOT obtained waited address. Module globals are wasmvalue wrapper objects (i32), children not unwrapped to numeric values. Repeated listing function table adds overhead; diagnostic9m57s not benchmark.
+
+Next step should first validate CDP Wasm scope acquisition on tiny deterministic threaded fixture locally (enable-before-load vs optimized code; global wasmvalue value property), rather than repeat6minute full application runs with untested diagnostic assumptions. Then apply bounded verified approach to actual guest. Existing stack+binary constants sufficiently narrows problem to MPMC codegen channel. No production fix/acceptance claim. All jobs through this run collected; no active CI watcher.

@@ -4,9 +4,46 @@ on:
   push:
     branches: [ci/stdlib-cache-validation]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Validation, preview build, or replay measurements/profiling/optimization
+        type: choice
+        options: [validation, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic, cargo-lifecycle-build, coherent-batching-pair, release-startup-candidate, startup-checkpoint-build, graph-poll-diagnostic, protocol-trace-diagnostic, provider-gate-diagnostic, lowering-replay-diagnostic, final-candidate-cargo, optimized-semantic-profile, original-global-batching, block-entry-batching, block-relocation-gate, impl-index-cache-probe, inherent-persistence-probe, impl-index-sysroot-probe, impl-index-startup-candidate, wvl-determinism-gate, native-startup-query-profile, native-restored-request-audit, lang-item-cache-probe, lang-owner-startup-candidate]
+        default: validation
+      startup_optimized:
+        description: Private startup candidate production O3 experiment (no deployment)
+        type: boolean
+        default: false
+      cargo_thread_flag_patch:
+        description: Diagnostic-only exact-core stale thread flag experiment
+        type: boolean
+        default: false
+      cargo_thread_flag_trace:
+        description: Diagnostic-only record original rustc abnormal-exit instruction PC
+        type: boolean
+        default: false
+      preview_run:
+        description: Existing mobile-baseline run ID for replay/profiling/optimization (first attempt)
+        type: string
+      core_opt:
+        description: Bounded final VFS core optimization experiment
+        type: choice
+        options: [none, O1]
+        default: none
+      initial_vfs_heap:
+        description: Experimental VFS-only 512 MiB linker-provisioned heap (full builds only)
+        type: boolean
+        default: false
+      memory_lock_gate_run:
+        description: Successful WVL memory-lock gate run at the pinned experiment revision
+        type: string
+      memory_lock_checkpoint_run:
+        description: Optional completed experiment run with both component checkpoints; resume its exact source
+        type: string
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: stdlib-cache-${{ github.ref }}
@@ -19,6 +56,10 @@ env:
   CARGO_INCREMENTAL: "0"
   BINARYEN_CORES: "2"
   PUPPETEER_SKIP_DOWNLOAD: "true"
+  VFS_CORE_OPT_LEVEL: ${{ inputs.core_opt || 'none' }}
+  ACTUAL_VFS_CORE_OPT_LEVEL: none
+  CORE_OPT_FAILED: "0"
+  RUBRC_VFS_INITIAL_HEAP_BYTES: ${{ inputs.initial_vfs_heap && '536870912' || '' }}
 
 defaults:
   run:
@@ -26,8 +67,134 @@ defaults:
     working-directory: rubrc
 
 jobs:
+  lang-item-cache-probe:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'lang-item-cache-probe'
+    uses: ./.github/workflows/native-restored-request-audit.yml
+    with:
+      persist_lang_items: true
+  native-restored-request-audit:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'native-restored-request-audit'
+    uses: ./.github/workflows/native-restored-request-audit.yml
+  native-startup-query-profile:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'native-startup-query-profile'
+    uses: ./.github/workflows/native-startup-query-profile.yml
+  wvl-determinism-gate:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'wvl-determinism-gate'
+    uses: ./.github/workflows/wvl-determinism-gate.yml
+  lang-owner-startup-candidate:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'lang-owner-startup-candidate'
+    uses: ./.github/workflows/startup-checkpoint-build.yml
+    with:
+      impl_index_cache: true
+      lang_owner_cache: true
+  impl-index-startup-candidate:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'impl-index-startup-candidate'
+    uses: ./.github/workflows/startup-checkpoint-build.yml
+    with:
+      impl_index_cache: true
+  impl-index-sysroot-probe:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'impl-index-sysroot-probe'
+    uses: ./.github/workflows/impl-index-cache-probe.yml
+    with:
+      persist_inherent: true
+      full_sysroot: true
+  inherent-persistence-probe:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'inherent-persistence-probe'
+    uses: ./.github/workflows/impl-index-cache-probe.yml
+    with:
+      persist_inherent: true
+  impl-index-cache-probe:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'impl-index-cache-probe'
+    uses: ./.github/workflows/impl-index-cache-probe.yml
+  block-relocation-gate:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'block-relocation-gate'
+    uses: ./.github/workflows/block-relocation-gate.yml
+  block-entry-batching:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'block-entry-batching'
+    uses: ./.github/workflows/lowering-replay-diagnostic.yml
+    with:
+      block_entry: true
+  original-global-batching:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'original-global-batching'
+    uses: ./.github/workflows/lowering-replay-diagnostic.yml
+    with:
+      original_globals: true
+  optimized-semantic-profile:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'optimized-semantic-profile'
+    uses: ./.github/workflows/optimized-semantic-profile.yml
+    with:
+      preview_run: ${{ inputs.preview_run || '46986660946' }}
+  final-candidate-cargo:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'final-candidate-cargo'
+    uses: ./.github/workflows/final-candidate-cargo.yml
+    with:
+      preview_run: ${{ inputs.preview_run }}
+  lowering-replay-diagnostic:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'lowering-replay-diagnostic'
+    uses: ./.github/workflows/lowering-replay-diagnostic.yml
+  provider-gate-diagnostic:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'provider-gate-diagnostic'
+    uses: ./.github/workflows/graph-poll-diagnostic.yml
+    with:
+      provider_gate: true
+  index-protocol-trace-diagnostic:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'protocol-trace-diagnostic' && inputs.preview_run == '47177831619'
+    uses: ./.github/workflows/optimized-semantic-profile.yml
+    with:
+      protocol_trace: true
+      preview_run: ${{ inputs.preview_run }}
+  protocol-trace-diagnostic:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'protocol-trace-diagnostic' && inputs.preview_run != '47177831619'
+    uses: ./.github/workflows/graph-poll-diagnostic.yml
+    with:
+      protocol_trace: true
+  graph-poll-diagnostic:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'graph-poll-diagnostic'
+    uses: ./.github/workflows/graph-poll-diagnostic.yml
+  startup-checkpoint-build:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'startup-checkpoint-build'
+    uses: ./.github/workflows/startup-checkpoint-build.yml
+  release-startup-candidate:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'release-startup-candidate'
+    uses: ./.github/workflows/release-startup-candidate.yml
+    with:
+      optimized: ${{ inputs.startup_optimized }}
+  coherent-batching-pair:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'coherent-batching-pair'
+    uses: ./.github/workflows/coherent-batching-pair.yml
+    with:
+      gate_run: ${{ inputs.memory_lock_gate_run }}
+      preview_run: ${{ inputs.preview_run }}
+  cargo-lifecycle-build:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'cargo-lifecycle-build'
+    uses: ./.github/workflows/cargo-lifecycle-build.yml
+  cargo-stall-diagnostic:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'cargo-stall-diagnostic'
+    uses: ./.github/workflows/startup-frontend-comparison.yml
+    with:
+      diagnose_stall: true
+      patch_thread_flag: ${{ inputs.cargo_thread_flag_patch }}
+      trace_thread_flag: ${{ inputs.cargo_thread_flag_trace }}
+  deferred-document-comparison:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'frontend-init-comparison' && inputs.preview_run == '47177831619'
+    uses: ./.github/workflows/deferred-document-comparison.yml
+  frontend-init-comparison:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'frontend-init-comparison' && inputs.preview_run != '47177831619'
+    uses: ./.github/workflows/startup-frontend-comparison.yml
+  host-boundary-diagnostic:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'host-boundary-diagnostic'
+    uses: ./.github/workflows/startup-host-diagnostic.yml
+  cache-startup-diagnostic:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'cache-startup-diagnostic'
+    uses: ./.github/workflows/cache-startup-diagnostic.yml
+  memory-lock-comparison:
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'memory-lock-comparison'
+    uses: ./.github/workflows/memory-lock-comparison.yml
+    with:
+      gate_run: ${{ inputs.memory_lock_gate_run }}
+      checkpoint_run: ${{ inputs.memory_lock_checkpoint_run }}
   checks:
-    if: github.repository == 'oligamiq/rubrc'
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison' && inputs.mode != 'cargo-stall-diagnostic' && inputs.mode != 'cargo-lifecycle-build' && inputs.mode != 'coherent-batching-pair' && inputs.mode != 'release-startup-candidate' && inputs.mode != 'startup-checkpoint-build' && inputs.mode != 'graph-poll-diagnostic' && inputs.mode != 'protocol-trace-diagnostic' && inputs.mode != 'provider-gate-diagnostic' && inputs.mode != 'lowering-replay-diagnostic' && inputs.mode != 'final-candidate-cargo' && inputs.mode != 'optimized-semantic-profile' && inputs.mode != 'original-global-batching' && inputs.mode != 'block-entry-batching' && inputs.mode != 'block-relocation-gate' && inputs.mode != 'impl-index-cache-probe' && inputs.mode != 'inherent-persistence-probe' && inputs.mode != 'impl-index-sysroot-probe' && inputs.mode != 'impl-index-startup-candidate' && inputs.mode != 'wvl-determinism-gate' && inputs.mode != 'native-startup-query-profile' && inputs.mode != 'native-restored-request-audit' && inputs.mode != 'lang-item-cache-probe' && inputs.mode != 'lang-owner-startup-candidate'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -54,10 +221,102 @@ jobs:
           retention-days: 1
           if-no-files-found: ignore
 
+  mobile-replay:
+    if: github.repository == 'oligamiq/rubrc' && (inputs.mode == 'mobile-replay' || inputs.mode == 'startup-profile' || inputs.mode == 'optimizer-replay')
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ inputs.mode == 'optimizer-replay' && 150 || inputs.mode == 'startup-profile' && 70 || 45 }}
+    steps:
+      - name: Checkout measurement harness
+        working-directory: ${{ github.workspace }}
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          PREVIEW_RUN: ${{ inputs.preview_run }}
+        run: |
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$PREVIEW_RUN" =~ ^[1-9][0-9]{7,14}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --no-tags --depth=1 origin "$SOURCE_SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.1
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: rubrc-startup-preview
+          run-id: ${{ inputs.preview_run }}
+          github-token: ${{ github.token }}
+          path: preview
+      - uses: actions/download-artifact@v4
+        with:
+          name: stdlib-cache-wasm-browser-1
+          run-id: ${{ inputs.preview_run }}
+          github-token: ${{ github.token }}
+          path: preview-logs
+      - name: Verify and extract unchanged preview
+        run: |
+          read -r digest rest < ../preview-logs/preview-sha256.txt
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s  %s\n' "$digest" ../preview/rubrc-startup-preview.tar.gz | sha256sum --check -
+          mkdir -p page/dist ci-logs
+          tar -xzf ../preview/rubrc-startup-preview.tar.gz -C page/dist
+          bun install --frozen-lockfile
+          node --test scripts/startup_measurement_support_test.mjs scripts/stdlib_cache_browser_support_test.mjs scripts/startup_runtime_profile_support_test.mjs scripts/ci/restore_optimizer_input_test.mjs
+      - name: Restore byte-identical optimizer input
+        if: inputs.mode == 'optimizer-replay'
+        run: |
+          node scripts/ci/restore_optimizer_input.mjs page/dist ../preview-logs/artifact-sha256.txt dist/vfs.core.wasm | tee ci-logs/core-optimization-input.json
+          bash scripts/ci/stdlib_cache.sh optimizer-tools 2>&1 | tee ci-logs/tools.log
+      - name: Prepare replay optimizer memory
+        if: inputs.mode == 'optimizer-replay'
+        run: bash scripts/ci/optimizer_memory.sh prepare 2>&1 | tee ci-logs/optimization-environment.log
+      - name: Recheck optimization without rebuilding WASM
+        if: inputs.mode == 'optimizer-replay'
+        env:
+          VFS_CORE_OPT_LEVEL: O1
+        run: bash scripts/ci/stdlib_cache.sh optimize 2>&1 | tee ci-logs/optimization.log
+      - name: Preserve a successfully optimized core
+        if: inputs.mode == 'optimizer-replay' && env.ACTUAL_VFS_CORE_OPT_LEVEL == 'O1'
+        run: |
+          sha256sum dist/vfs.core.wasm | tee ci-logs/core-optimization-output.sha256
+          tar -czf "$RUNNER_TEMP/optimized-core.tar.gz" -C dist vfs.core.wasm
+          test "$(stat -c %s "$RUNNER_TEMP/optimized-core.tar.gz")" -lt 268435456
+          sha256sum "$RUNNER_TEMP/optimized-core.tar.gz" > ci-logs/optimized-core-archive.sha256
+      - uses: actions/upload-artifact@v4
+        if: inputs.mode == 'optimizer-replay' && env.ACTUAL_VFS_CORE_OPT_LEVEL == 'O1'
+        with:
+          name: optimized-core
+          path: ${{ runner.temp }}/optimized-core.tar.gz
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Report unsuccessful replay optimization
+        if: always() && inputs.mode == 'optimizer-replay' && env.CORE_OPT_FAILED == '1'
+        run: exit 1
+      - name: Release replay optimizer swap
+        if: always() && inputs.mode == 'optimizer-replay'
+        run: bash scripts/ci/optimizer_memory.sh cleanup
+      - name: Measure the same preview without rebuilding WASM
+        if: inputs.mode == 'mobile-replay'
+        run: bash scripts/ci/stdlib_cache.sh measure 2>&1 | tee ci-logs/measurement.log
+      - name: Profile CPU and memory on the hosted runner
+        if: inputs.mode == 'startup-profile'
+        run: bash scripts/ci/stdlib_cache.sh profile 2>&1 | tee ci-logs/runtime-profile.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ inputs.mode == 'optimizer-replay' && 'optimizer-replay' || inputs.mode == 'startup-profile' && 'startup-profile' || 'startup-replay' }}-${{ github.run_attempt }}
+          path: rubrc/ci-logs
+          retention-days: 1
+          if-no-files-found: ignore
+
   wasm-browser:
     needs: checks
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - name: Checkout validation source
         working-directory: ${{ github.workspace }}
@@ -74,14 +333,45 @@ jobs:
         run: |
           mkdir -p ci-logs
           bash scripts/ci/stdlib_cache.sh tools 2>&1 | tee ci-logs/tools.log
+      - name: Prepare optimizer memory headroom
+        if: inputs.core_opt == 'O1'
+        run: bash scripts/ci/optimizer_memory.sh prepare 2>&1 | tee ci-logs/optimization-environment.log
       - name: Build same-WASM cache and browser assets
+        id: build
         run: bash scripts/ci/stdlib_cache.sh build 2>&1 | tee ci-logs/build.log
+      - name: Package short-lived measurement preview
+        if: inputs.mode == 'mobile-baseline'
+        run: |
+          printf '{"sourceSha":"%s","analyzerSha":"%s","coreOptimizationRequested":"%s","coreOptimization":"%s","vfsMemoryTelemetry":1,"vfsInitialHeapBytes":%s}\n' "$GITHUB_SHA" "$(<.github/stdlib-cache-analyzer-revision)" "$VFS_CORE_OPT_LEVEL" "$ACTUAL_VFS_CORE_OPT_LEVEL" "${RUBRC_VFS_INITIAL_HEAP_BYTES:-0}" > page/dist/__rubrc_measurement_build.json
+          tar -czf "$RUNNER_TEMP/rubrc-startup-preview.tar.gz" -C page/dist .
+          size=$(stat -c %s "$RUNNER_TEMP/rubrc-startup-preview.tar.gz")
+          test "$size" -lt 268435456
+          sha256sum "$RUNNER_TEMP/rubrc-startup-preview.tar.gz" > ci-logs/preview-sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: inputs.mode == 'mobile-baseline' && steps.build.outcome == 'success'
+        with:
+          name: rubrc-startup-preview
+          path: ${{ runner.temp }}/rubrc-startup-preview.tar.gz
+          compression-level: 0
+          retention-days: 3
       - name: Matched browser trials
+        if: inputs.mode != 'mobile-baseline'
         run: bash scripts/ci/stdlib_cache.sh browser 2>&1 | tee ci-logs/browser.log
+      - name: Desktop normal and constrained startup measurements
+        if: inputs.mode == 'mobile-baseline'
+        run: bash scripts/ci/stdlib_cache.sh measure 2>&1 | tee ci-logs/measurement.log
+      - name: Report unsuccessful optimization experiment
+        if: always() && env.CORE_OPT_FAILED == '1'
+        run: |
+          echo "Requested optimization was not applied; any preview uses the original validated core."
+          exit 1
+      - name: Release optimizer swap
+        if: always() && inputs.core_opt == 'O1'
+        run: bash scripts/ci/optimizer_memory.sh cleanup
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: stdlib-cache-wasm-browser-${{ github.run_attempt }}
           path: rubrc/ci-logs
-          retention-days: 1
+          retention-days: ${{ inputs.mode == 'mobile-baseline' && 3 || 1 }}
           if-no-files-found: ignore

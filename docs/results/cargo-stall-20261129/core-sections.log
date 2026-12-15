@@ -1,0 +1,14 @@
+  types                                  |        0xb -     0x22f1 |      8934 bytes | 658 count
+  imports                                |     0x22f4 -     0x2e96 |      2978 bytes | 42 count
+  functions                              |     0x2e9a -    0x3e66f |    243669 bytes | 242282 count
+  tables                                 |    0x3e671 -    0x3e69c |        43 bytes | 6 count
+  tags                                   |    0x3e69e -    0x3e6a3 |         5 bytes | 2 count
+  globals                                |    0x3e6a5 -    0x3e71d |       120 bytes | 19 count
+  exports                                |    0x3e721 -    0x42a98 |     17271 bytes | 433 count
+  start                                  |    0x42a9a -    0x42a9d |         3 bytes | 1 count
+  elements                               |    0x42aa1 -    0xa6552 |    408241 bytes | 6 count
+  data count                             |    0xa6554 -    0xa6557 |         3 bytes | 1 count
+  code                                   |    0xa655d - 0x1a8231fd | 444058784 bytes | 242282 count
+  data                                   | 0x1a823202 - 0x1dc02eb1 |  54394031 bytes | 48315 count
+  custom "producers"                     | 0x1dc02ebe - 0x1dc02fa3 |       229 bytes | 1 count
+  custom "target_features"               | 0x1dc02fb6 - 0x1dc0307d |       199 bytes | 1 count

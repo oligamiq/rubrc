@@ -1,0 +1,7 @@
+# Coherent clock private rebuild
+
+2026-12-02JST parentacfc43b3. Testcandidate only, not adoption. Workflow switches explicitfeatures fromeditor-onlyworkspace-write-mtime to rustc-worker-entry-reset,mutable-file-clock. Default[] unchanged,pinnedWVLreadonly,baseline lockloweringoff,devassemblysameas46296735187. Samebuiltcorecache/preview,sourceSHAandtransportSHAretained. Knownnamespace/rights/directorymetadata limitations documentedopen-clock-integration-REPORT remain; fullconcurrencycorrectness NOTclaimed.
+
+Harness1280x12000 frombeforeload avoidsverboseDOMrollover; exactdebugpromptopt-in, retainedcoreoffsetreadsdisabled. Adds optional fourth edited-unchanged rerun (sameMonacomodelversion). requireCachedReruns rejectsfresh Compiling main v0.1.0 line onruns1/3; absenceNOTproofexitstatusorfingerprintcorrectness whenoutputlost, butstrictfreshmarker+returnedpromptassertionsstillrequired. Allsnapshotsretained. Afterall4pass runactualeditorcompletion+diagnosticinteractionsagain. Errorsnotsuppressed. Failsstop/preserveevidence.
+
+Beforelaunch Nodeharnesssuite passed incl4clicksandunexpectedrecompilefailurefixture; bashsyntax/YAMLparse/nodecheckpass. Native126apptests+20pinnedhelpertestsPASS in coherent-prebuild*. Logs durable. PriorSOURCEcandidateinitial/repeat/editPASSEDbutrepeatedcompile; newbuildmustshowcachedreuse beforeperformancecomparison. Preview7days/logs30days, no deploy. Earlierartifactmayexpire; newbuildusescommittedguests/analyzer source,notexpiredpreview.

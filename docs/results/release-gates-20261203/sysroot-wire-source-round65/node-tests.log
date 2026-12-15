@@ -1,0 +1,17 @@
+✔ keep original and repeat separate, enforce inclusive 30s on both visits (6.893533ms)
+✔ reject stale or unrelated publication, wrong archive, overlays and incomplete evidence (7.799152ms)
+✔ only actual interactions below bound pass, release stays false (2.070556ms)
+✔ instrumented traces never qualify as uninstrumented acceptance (2.009293ms)
+✔ reject visible or unrecorded startup overlay (1.066128ms)
+✔ ready flag under30s does not excuse late diagnostic interaction (0.400741ms)
+✔ reject incomplete, fake or inconsistent functional evidence (16.274279ms)
+✔ trace defaults remain unchanged and timing opt-out leaves test API independent (0.861067ms)
+✔ both high-volume trace call sites use shared explicit policy (6.812531ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 160.142213

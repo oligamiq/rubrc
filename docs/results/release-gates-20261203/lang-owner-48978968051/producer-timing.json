@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "limitMs": 30000,
+  "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+  "releaseAcceptance": false,
+  "visits": [
+    {
+      "visit": "cold",
+      "readyMs": 22305.571347,
+      "completionMs": 796.3492479999986,
+      "diagnosticMs": 314.6320510000005,
+      "endToEndMs": 23816.048929,
+      "withinLimit": true
+    },
+    {
+      "visit": "reload",
+      "readyMs": 24058.803342999996,
+      "completionMs": 1323.414131999998,
+      "diagnosticMs": 387.13712600000144,
+      "endToEndMs": 26264.882378,
+      "withinLimit": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "identityPassed": true,
+  "requestAuditPassed": false,
+  "releaseAcceptance": false,
+  "productionPatchSha256": "08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e",
+  "diagnosticPatchSha256": "ade12981f2943b19224f1d575464be455ca946f695db0fac0f14e65457a0beb6",
+  "sourceSha256": "c9b1504c7d9b4fd1bf9485c2981d0f2955883d03c7495a2b16bffd0fd3979624",
+  "statuses": [
+    "[stdlib-cache] loaded: format=MessagePack bytes=87637118 validation_ms=150 decode_ms=896 audit_enabled=true image_validation=false",
+    "[stdlib-cache] merge_prepared: moved_source_root_files=0",
+    "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=1"
+  ],
+  "observations": [
+    "native cache generation exit 0",
+    "cache loaded and merged",
+    "no user-crate audit or didOpen before timeout"
+  ],
+  "limitations": [
+    "binary/cache digests recorded by CI; actual binaries not retained, cannot independently rehash",
+    "native timing not browser acceptance"
+  ]
+}

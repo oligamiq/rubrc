@@ -1,0 +1,11 @@
+✔ public source roundtrip uses paste copy and rejects altered text (9.501926ms)
+✔ trace defaults remain unchanged and timing opt-out leaves test API independent (0.877422ms)
+✔ both high-volume trace call sites use shared explicit policy (9.262994ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 559.036932

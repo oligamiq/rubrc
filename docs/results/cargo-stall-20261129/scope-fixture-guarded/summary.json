@@ -1,0 +1,247 @@
+[
+  {
+    "early": false,
+    "wasmFrame": {
+      "name": "$run",
+      "scopes": [
+        {
+          "type": "module",
+          "values": [
+            {
+              "name": "instance",
+              "type": "object",
+              "className": "Instance",
+              "description": "Instance",
+              "children": []
+            },
+            {
+              "name": "module",
+              "type": "object",
+              "className": "Module",
+              "description": "Module",
+              "children": []
+            },
+            {
+              "name": "globals",
+              "type": "object",
+              "className": "Globals",
+              "description": "Globals",
+              "children": [
+                {
+                  "name": "$g",
+                  "type": "object",
+                  "subtype": "wasmvalue",
+                  "className": "Object",
+                  "description": "i32",
+                  "children": [
+                    {
+                      "name": "type",
+                      "type": "string",
+                      "value": "i32"
+                    },
+                    {
+                      "name": "value",
+                      "type": "number",
+                      "value": 123456,
+                      "description": "123456"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "evaluations": [
+      {
+        "expression": "typeof locals",
+        "result": {
+          "result": {
+            "type": "string",
+            "value": "object"
+          }
+        }
+      },
+      {
+        "expression": "JSON.stringify(locals)",
+        "result": {
+          "result": {
+            "type": "string",
+            "value": "{}"
+          }
+        }
+      },
+      {
+        "expression": "JSON.stringify(globals)",
+        "result": {
+          "result": {
+            "type": "string",
+            "value": "{\"$g\":{\"type\":\"i32\",\"value\":123456}}"
+          }
+        }
+      },
+      {
+        "expression": "globalThis.fixtureInstance.exports.sample_global.value",
+        "result": {
+          "result": {
+            "type": "number",
+            "value": 123456,
+            "description": "123456"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "early": true,
+    "wasmFrame": {
+      "name": "$run",
+      "scopes": [
+        {
+          "type": "wasm-expression-stack",
+          "values": [
+            {
+              "name": "stack",
+              "type": "object",
+              "className": "Stack",
+              "description": "Stack",
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "local",
+          "values": [
+            {
+              "name": "$addr",
+              "type": "object",
+              "subtype": "wasmvalue",
+              "className": "Object",
+              "description": "i32",
+              "children": [
+                {
+                  "name": "type",
+                  "type": "string",
+                  "value": "i32"
+                },
+                {
+                  "name": "value",
+                  "type": "number",
+                  "value": 256,
+                  "description": "256"
+                }
+              ]
+            },
+            {
+              "name": "$expected",
+              "type": "object",
+              "subtype": "wasmvalue",
+              "className": "Object",
+              "description": "i32",
+              "children": [
+                {
+                  "name": "type",
+                  "type": "string",
+                  "value": "i32"
+                },
+                {
+                  "name": "value",
+                  "type": "number",
+                  "value": 42,
+                  "description": "42"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "module",
+          "values": [
+            {
+              "name": "instance",
+              "type": "object",
+              "className": "Instance",
+              "description": "Instance",
+              "children": []
+            },
+            {
+              "name": "module",
+              "type": "object",
+              "className": "Module",
+              "description": "Module",
+              "children": []
+            },
+            {
+              "name": "globals",
+              "type": "object",
+              "className": "Globals",
+              "description": "Globals",
+              "children": [
+                {
+                  "name": "$g",
+                  "type": "object",
+                  "subtype": "wasmvalue",
+                  "className": "Object",
+                  "description": "i32",
+                  "children": [
+                    {
+                      "name": "type",
+                      "type": "string",
+                      "value": "i32"
+                    },
+                    {
+                      "name": "value",
+                      "type": "number",
+                      "value": 123456,
+                      "description": "123456"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "evaluations": [
+      {
+        "expression": "typeof locals",
+        "result": {
+          "result": {
+            "type": "string",
+            "value": "object"
+          }
+        }
+      },
+      {
+        "expression": "JSON.stringify(locals)",
+        "result": {
+          "result": {
+            "type": "string",
+            "value": "{\"$addr\":{\"type\":\"i32\",\"value\":256},\"$expected\":{\"type\":\"i32\",\"value\":42}}"
+          }
+        }
+      },
+      {
+        "expression": "JSON.stringify(globals)",
+        "result": {
+          "result": {
+            "type": "string",
+            "value": "{\"$g\":{\"type\":\"i32\",\"value\":123456}}"
+          }
+        }
+      },
+      {
+        "expression": "globalThis.fixtureInstance.exports.sample_global.value",
+        "result": {
+          "result": {
+            "type": "number",
+            "value": 123456,
+            "description": "123456"
+          }
+        }
+      }
+    ]
+  }
+]

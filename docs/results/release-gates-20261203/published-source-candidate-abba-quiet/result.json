@@ -1,0 +1,176 @@
+{
+  "scope": "same-host same-harness ABBA initial/unchanged whole-product comparison; edit correctness tested separately; product toolchain versions may differ",
+  "startedAt": "2026-12-02T23:22:46.598Z",
+  "environment": {
+    "platform": "linux",
+    "release": "7.0.0-44-generic",
+    "cpus": [
+      "Intel(R) Core(TM) i3-9100 CPU @ 3.60GHz",
+      "Intel(R) Core(TM) i3-9100 CPU @ 3.60GHz",
+      "Intel(R) Core(TM) i3-9100 CPU @ 3.60GHz",
+      "Intel(R) Core(TM) i3-9100 CPU @ 3.60GHz"
+    ],
+    "totalmem": 16523464704,
+    "node": "v24.22.2"
+  },
+  "arms": {
+    "published": "/home/oligami/projects/rubrc/target/release-gates-20261203/public",
+    "candidate": "/home/oligami/projects/rubrc/target/release-gates-20261203/source-candidate-46938130534"
+  },
+  "order": [
+    "published",
+    "candidate",
+    "candidate",
+    "published"
+  ],
+  "visits": [
+    {
+      "index": 0,
+      "arm": "published",
+      "dir": "/home/oligami/projects/rubrc/docs/results/release-gates-20261203/published-source-candidate-abba-quiet/1-published",
+      "code": 0,
+      "signal": null,
+      "audit": {
+        "status": "prefix-pass",
+        "auditedScope": "initial-and-unchanged",
+        "fullSequenceAccepted": false,
+        "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+        "excludedRuns": [],
+        "rows": [
+          {
+            "kind": "initial",
+            "elapsedMs": 7283.141272000001,
+            "witnessMs": 7263.014999985695,
+            "compiling": true,
+            "sourceSha256": "99454e856de0b42bd5733d8b6b82323621d509d9ea7387d39a900b8a8006245e"
+          },
+          {
+            "kind": "unchanged",
+            "elapsedMs": 979.1907590000046,
+            "witnessMs": 961.8600000143051,
+            "compiling": false,
+            "sourceSha256": "99454e856de0b42bd5733d8b6b82323621d509d9ea7387d39a900b8a8006245e"
+          }
+        ]
+      },
+      "browser": "Chrome/150.0.7871.24",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "hardwareConcurrencyHint": 4
+    },
+    {
+      "index": 1,
+      "arm": "candidate",
+      "dir": "/home/oligami/projects/rubrc/docs/results/release-gates-20261203/published-source-candidate-abba-quiet/2-candidate",
+      "code": 0,
+      "signal": null,
+      "audit": {
+        "status": "prefix-pass",
+        "auditedScope": "initial-and-unchanged",
+        "fullSequenceAccepted": false,
+        "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+        "excludedRuns": [],
+        "rows": [
+          {
+            "kind": "initial",
+            "elapsedMs": 7956.3087099999975,
+            "witnessMs": 7877.745000004768,
+            "compiling": true,
+            "sourceSha256": "1908c4783a40ccda7d6714632234d9abd1ed2fc59b93af67e62d00fbbe61c1af"
+          },
+          {
+            "kind": "unchanged",
+            "elapsedMs": 475.37494799999695,
+            "witnessMs": 457.6050000190735,
+            "compiling": false,
+            "sourceSha256": "1908c4783a40ccda7d6714632234d9abd1ed2fc59b93af67e62d00fbbe61c1af"
+          }
+        ]
+      },
+      "browser": "Chrome/150.0.7871.24",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "hardwareConcurrencyHint": 4
+    },
+    {
+      "index": 2,
+      "arm": "candidate",
+      "dir": "/home/oligami/projects/rubrc/docs/results/release-gates-20261203/published-source-candidate-abba-quiet/3-candidate",
+      "code": 0,
+      "signal": null,
+      "audit": {
+        "status": "prefix-pass",
+        "auditedScope": "initial-and-unchanged",
+        "fullSequenceAccepted": false,
+        "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+        "excludedRuns": [],
+        "rows": [
+          {
+            "kind": "initial",
+            "elapsedMs": 6880.305978999997,
+            "witnessMs": 6868.194999933243,
+            "compiling": true,
+            "sourceSha256": "5dc6a8c2310a66980506bb7976f1f5597cb6a138452652aefd4c44aebeb3ff2e"
+          },
+          {
+            "kind": "unchanged",
+            "elapsedMs": 1409.4987679999904,
+            "witnessMs": 1390.8599998950958,
+            "compiling": false,
+            "sourceSha256": "5dc6a8c2310a66980506bb7976f1f5597cb6a138452652aefd4c44aebeb3ff2e"
+          }
+        ]
+      },
+      "browser": "Chrome/150.0.7871.24",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "hardwareConcurrencyHint": 4
+    },
+    {
+      "index": 3,
+      "arm": "published",
+      "dir": "/home/oligami/projects/rubrc/docs/results/release-gates-20261203/published-source-candidate-abba-quiet/4-published",
+      "code": 0,
+      "signal": null,
+      "audit": {
+        "status": "prefix-pass",
+        "auditedScope": "initial-and-unchanged",
+        "fullSequenceAccepted": false,
+        "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+        "excludedRuns": [],
+        "rows": [
+          {
+            "kind": "initial",
+            "elapsedMs": 7694.733485999997,
+            "witnessMs": 7676.134999990463,
+            "compiling": true,
+            "sourceSha256": "b087eb29168a0f0dac9932150905cd5c2ebfb9ef3f2942580c01146aedef9141"
+          },
+          {
+            "kind": "unchanged",
+            "elapsedMs": 1209.9831199999899,
+            "witnessMs": 1193.0149999856949,
+            "compiling": false,
+            "sourceSha256": "b087eb29168a0f0dac9932150905cd5c2ebfb9ef3f2942580c01146aedef9141"
+          }
+        ]
+      },
+      "browser": "Chrome/150.0.7871.24",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "hardwareConcurrencyHint": 4
+    }
+  ],
+  "harnessSha256": "38e83af8baa41bf81f6039b6e0e26163accce5b3371c93ef2f539ec08bb2392e",
+  "status": "audited",
+  "under30sAcceptance": false,
+  "finishedAt": "2026-12-02T23:29:06.008Z"
+}

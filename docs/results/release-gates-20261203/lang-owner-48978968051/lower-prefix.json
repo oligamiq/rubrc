@@ -1,0 +1,13 @@
+{
+  "source": "789bbe6de5f0535e75837e6caba468c051d3e324",
+  "verifiedPrefix": 8,
+  "row": {
+    "key": "78e3680bfa2f175e16cc798af92c98057d226ded8c3e5921e31134cfb142c150",
+    "hit": false,
+    "stage": "wvl",
+    "elapsedMs": 5935511,
+    "outputSha256": "71843daa2781fc092dd8ebb40d7a19413096433c8c0227602c78329864f3aff6"
+  },
+  "nextKey": "347ec3abb697933de80263f6e562f622a6eaef82107a9356822933ebb90471c1",
+  "scope": "Downloaded CI log and report continuity only, not independent output bytes."
+}

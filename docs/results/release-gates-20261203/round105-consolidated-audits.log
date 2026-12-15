@@ -1,0 +1,28 @@
+✔ accept exact successful old and explicit index candidates (1.422399ms)
+✔ reject wrong run repo ambiguous unknown or failed producer (1.612257ms)
+✔ same exact patch across phases accepted (2.376594ms)
+✔ reject changed, tampered, diagnostic or wrong-base patch (1.75357ms)
+✔ prefix audit cannot turn failed edits into full acceptance (11.637136ms)
+✔ accept complete four-run UI evidence (0.496319ms)
+✔ reject invalid elapsed clocks and reordered snapshots (0.746392ms)
+✔ reject stale marker, wrong prompt, altered source, extra compilation and missing run (2.913543ms)
+✔ bind same archive while keeping startup outcome separate (2.250216ms)
+✔ reject mixed artifacts and invalid witnesses (2.610954ms)
+✔ only actual interactions below bound pass, release stays false (2.224678ms)
+✔ instrumented traces never qualify as uninstrumented acceptance (2.270696ms)
+✔ ready flag under30s does not excuse late diagnostic interaction (0.223607ms)
+✔ reject incomplete, fake or inconsistent functional evidence (5.405124ms)
+✔ exact committed fix and identical previous phase accepted (1.314605ms)
+✔ modified patch, different base or false digest rejected (1.649857ms)
+✔ ABBA descriptive medians never imply release acceptance (1.952343ms)
+✔ reject missing visits, altered arm order and invalid observations (9.159077ms)
+✔ real recorded phase timestamps become intervals, not summed durations (7.052846ms)
+✔ reject duplicate, out of order or invalid phase clocks (2.43217ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 282.547286

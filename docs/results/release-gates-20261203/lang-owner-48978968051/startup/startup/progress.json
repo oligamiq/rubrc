@@ -1,0 +1,969 @@
+{
+  "scope": "single frontend diagnostic, not published baseline acceptance",
+  "root": "/home/runner/work/rubrc/rubrc/rubrc/preview",
+  "startedAt": "2026-12-12T19:21:07.429Z",
+  "visits": [
+    {
+      "visit": "cold",
+      "readyMs": 22305.571347,
+      "endToEndMs": 23816.048929,
+      "state": {
+        "phase": "ready",
+        "history": [
+          "editor-visible",
+          "vfs-starting",
+          "sysroots-loading",
+          "analyzer-initializing",
+          "project-activating",
+          "semantic-warming",
+          "ready"
+        ],
+        "overlayVisible": false,
+        "crateGraphReady": true,
+        "diagnosticsVersion": 1,
+        "inlayHintVersion": 1,
+        "cargoCallsBeforeProjectActivation": 0,
+        "projectProgress": {
+          "attempt": 2,
+          "elapsedMs": 7763.869999999995,
+          "remainingMs": 292236.13,
+          "labels": [
+            "rubrc_main",
+            "core",
+            "alloc",
+            "std"
+          ],
+          "ready": true
+        }
+      },
+      "phases": [
+        {
+          "phase": "vfs-starting",
+          "ms": 657.4400000000023
+        },
+        {
+          "phase": "sysroots-loading",
+          "ms": 6392.169999999998
+        },
+        {
+          "phase": "analyzer-initializing",
+          "ms": 10540.785000000003
+        },
+        {
+          "phase": "project-activating",
+          "ms": 11040.820000000007
+        },
+        {
+          "phase": "semantic-warming",
+          "ms": 19090.790000000008
+        },
+        {
+          "phase": "ready",
+          "ms": 22302.77500000001
+        }
+      ],
+      "interaction": {
+        "completionMs": 796.3492479999986,
+        "completionCount": 12,
+        "completionSample": [
+          "alloc::",
+          "any::",
+          "arch::",
+          "array::",
+          "ascii::",
+          "assert!(…)macro_rules! assert",
+          "assert_eq!(…)macro_rules! assert_eq",
+          "assert_matches::",
+          "assert_ne!(…)macro_rules! assert_ne",
+          "async_iter::"
+        ],
+        "diagnosticMs": 314.6320510000005,
+        "diagnostics": [
+          "Syntax Error: expected SEMICOLON",
+          "expected u32, found &'static str"
+        ]
+      }
+    },
+    {
+      "visit": "reload",
+      "readyMs": 24058.803342999996,
+      "endToEndMs": 26264.882378,
+      "state": {
+        "phase": "ready",
+        "history": [
+          "editor-visible",
+          "vfs-starting",
+          "sysroots-loading",
+          "analyzer-initializing",
+          "project-activating",
+          "semantic-warming",
+          "ready"
+        ],
+        "overlayVisible": false,
+        "crateGraphReady": true,
+        "diagnosticsVersion": 1,
+        "inlayHintVersion": 1,
+        "cargoCallsBeforeProjectActivation": 0,
+        "projectProgress": {
+          "attempt": 2,
+          "elapsedMs": 7948.054999999993,
+          "remainingMs": 292051.94499999995,
+          "labels": [
+            "rubrc_main",
+            "core",
+            "alloc",
+            "std"
+          ],
+          "ready": true
+        }
+      },
+      "phases": [
+        {
+          "phase": "vfs-starting",
+          "ms": 516.5500000000029
+        },
+        {
+          "phase": "sysroots-loading",
+          "ms": 8340.61499999999
+        },
+        {
+          "phase": "analyzer-initializing",
+          "ms": 12137.199999999997
+        },
+        {
+          "phase": "project-activating",
+          "ms": 12637.369999999995
+        },
+        {
+          "phase": "semantic-warming",
+          "ms": 20645.304999999993
+        },
+        {
+          "phase": "ready",
+          "ms": 24037.5
+        }
+      ],
+      "interaction": {
+        "completionMs": 1323.414131999998,
+        "completionCount": 12,
+        "completionSample": [
+          "alloc::",
+          "any::",
+          "arch::",
+          "array::",
+          "ascii::",
+          "assert!(…)macro_rules! assert",
+          "assert_eq!(…)macro_rules! assert_eq",
+          "assert_matches::",
+          "assert_ne!(…)macro_rules! assert_ne",
+          "async_iter::"
+        ],
+        "diagnosticMs": 387.13712600000144,
+        "diagnostics": [
+          "expected u32, found &'static str"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "phases": [],
+  "console": [
+    {
+      "epochMs": 1797103270445,
+      "type": "log",
+      "text": "loading virtualized vfs component"
+    },
+    {
+      "epochMs": 1797103274918,
+      "type": "log",
+      "text": "vfs component instantiated [object Object]"
+    },
+    {
+      "epochMs": 1797103274960,
+      "type": "debug",
+      "text": "thread_spawn worker 1 start"
+    },
+    {
+      "epochMs": 1797103274961,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 1 arg 3224248"
+    },
+    {
+      "epochMs": 1797103274996,
+      "type": "debug",
+      "text": "thread_spawn worker 2 start"
+    },
+    {
+      "epochMs": 1797103274996,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 2 arg 5322312"
+    },
+    {
+      "epochMs": 1797103274997,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103274998,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103274998,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275031,
+      "type": "debug",
+      "text": "thread_spawn worker 3 start"
+    },
+    {
+      "epochMs": 1797103275031,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 3 arg 7420296"
+    },
+    {
+      "epochMs": 1797103275092,
+      "type": "debug",
+      "text": "thread_spawn worker 4 start"
+    },
+    {
+      "epochMs": 1797103275092,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 4 arg 9518152"
+    },
+    {
+      "epochMs": 1797103275117,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275119,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103275122,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103275122,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275122,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275122,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275122,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103275122,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103275182,
+      "type": "debug",
+      "text": "thread_spawn worker 5 start"
+    },
+    {
+      "epochMs": 1797103275182,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 5 arg 11616008"
+    },
+    {
+      "epochMs": 1797103275241,
+      "type": "debug",
+      "text": "thread_spawn worker 6 start"
+    },
+    {
+      "epochMs": 1797103275241,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 6 arg 13713864"
+    },
+    {
+      "epochMs": 1797103275301,
+      "type": "debug",
+      "text": "thread_spawn worker 7 start"
+    },
+    {
+      "epochMs": 1797103275301,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 7 arg 15811720"
+    },
+    {
+      "epochMs": 1797103275303,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103275304,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275362,
+      "type": "debug",
+      "text": "thread_spawn worker 8 start"
+    },
+    {
+      "epochMs": 1797103275362,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 8 arg 17909576"
+    },
+    {
+      "epochMs": 1797103275366,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275366,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275366,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275371,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275371,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275371,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275372,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275374,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275375,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275377,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275378,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275386,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103275386,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275386,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275387,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103275388,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275388,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275388,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103275389,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103275389,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103275390,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275390,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275391,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275392,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275392,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275393,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103275394,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103275399,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103275400,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103275406,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103275408,
+      "type": "log",
+      "text": "[WASI main] done."
+    },
+    {
+      "epochMs": 1797103277104,
+      "type": "log",
+      "text": "Sysroot fetch start [object Object]"
+    },
+    {
+      "epochMs": 1797103277107,
+      "type": "log",
+      "text": "sysrootArchiveGetMeta returned [object Object]"
+    },
+    {
+      "epochMs": 1797103277494,
+      "type": "log",
+      "text": "Sysroot fetch start [object Object]"
+    },
+    {
+      "epochMs": 1797103277500,
+      "type": "log",
+      "text": "sysrootArchiveGetMeta returned [object Object]"
+    },
+    {
+      "epochMs": 1797103277522,
+      "type": "info",
+      "text": "[startup-sysroot] {\"kind\":\"rust-src\",\"epochMs\":1797103277521.76}"
+    },
+    {
+      "epochMs": 1797103280233,
+      "type": "info",
+      "text": "[startup-sysroot] {\"kind\":\"target-sysroot\",\"epochMs\":1797103280233.145}"
+    },
+    {
+      "epochMs": 1797103280302,
+      "type": "debug",
+      "text": "thread_spawn worker 9 start"
+    },
+    {
+      "epochMs": 1797103280302,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 9 arg 145669736"
+    },
+    {
+      "epochMs": 1797103280786,
+      "type": "debug",
+      "text": "thread_spawn worker 10 start"
+    },
+    {
+      "epochMs": 1797103280786,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 10 arg 147767256"
+    },
+    {
+      "epochMs": 1797103280815,
+      "type": "debug",
+      "text": "thread_spawn worker 11 start"
+    },
+    {
+      "epochMs": 1797103280815,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 11 arg 149864776"
+    },
+    {
+      "epochMs": 1797103280845,
+      "type": "debug",
+      "text": "thread_spawn worker 12 start"
+    },
+    {
+      "epochMs": 1797103280845,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 12 arg 151962296"
+    },
+    {
+      "epochMs": 1797103280874,
+      "type": "debug",
+      "text": "thread_spawn worker 13 start"
+    },
+    {
+      "epochMs": 1797103280874,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 13 arg 154059816"
+    },
+    {
+      "epochMs": 1797103282887,
+      "type": "info",
+      "text": "[stdlib-cache] loaded: format=MessagePack bytes=35100850 validation_ms=142 decode_ms=1777 audit_enabled=false image_validation=true"
+    },
+    {
+      "epochMs": 1797103283329,
+      "type": "debug",
+      "text": "thread_spawn worker 14 start"
+    },
+    {
+      "epochMs": 1797103283329,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 14 arg 156157336"
+    },
+    {
+      "epochMs": 1797103283395,
+      "type": "debug",
+      "text": "thread_spawn worker 15 start"
+    },
+    {
+      "epochMs": 1797103283396,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 15 arg 158254856"
+    },
+    {
+      "epochMs": 1797103283463,
+      "type": "debug",
+      "text": "thread_spawn worker 16 start"
+    },
+    {
+      "epochMs": 1797103283463,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 16 arg 160352376"
+    },
+    {
+      "epochMs": 1797103284906,
+      "type": "info",
+      "text": "[stdlib-cache] merge_prepared: moved_source_root_files=0"
+    },
+    {
+      "epochMs": 1797103285116,
+      "type": "info",
+      "text": "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=8"
+    },
+    {
+      "epochMs": 1797103285351,
+      "type": "debug",
+      "text": "thread_spawn worker 17 start"
+    },
+    {
+      "epochMs": 1797103285354,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 17 arg 162712056"
+    },
+    {
+      "epochMs": 1797103294151,
+      "type": "log",
+      "text": "loading virtualized vfs component"
+    },
+    {
+      "epochMs": 1797103299101,
+      "type": "log",
+      "text": "vfs component instantiated [object Object]"
+    },
+    {
+      "epochMs": 1797103299139,
+      "type": "debug",
+      "text": "thread_spawn worker 1 start"
+    },
+    {
+      "epochMs": 1797103299140,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 1 arg 3224248"
+    },
+    {
+      "epochMs": 1797103299180,
+      "type": "debug",
+      "text": "thread_spawn worker 2 start"
+    },
+    {
+      "epochMs": 1797103299180,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 2 arg 5322312"
+    },
+    {
+      "epochMs": 1797103299213,
+      "type": "debug",
+      "text": "thread_spawn worker 3 start"
+    },
+    {
+      "epochMs": 1797103299214,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 3 arg 7420296"
+    },
+    {
+      "epochMs": 1797103299287,
+      "type": "debug",
+      "text": "thread_spawn worker 4 start"
+    },
+    {
+      "epochMs": 1797103299287,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 4 arg 9518152"
+    },
+    {
+      "epochMs": 1797103299316,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103299318,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103299318,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103299318,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103299318,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103299386,
+      "type": "debug",
+      "text": "thread_spawn worker 5 start"
+    },
+    {
+      "epochMs": 1797103299388,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 5 arg 11616008"
+    },
+    {
+      "epochMs": 1797103301236,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103301236,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103301237,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103301277,
+      "type": "debug",
+      "text": "thread_spawn worker 6 start"
+    },
+    {
+      "epochMs": 1797103301277,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 6 arg 13713864"
+    },
+    {
+      "epochMs": 1797103301279,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103301280,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103301318,
+      "type": "debug",
+      "text": "thread_spawn worker 7 start"
+    },
+    {
+      "epochMs": 1797103301318,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 7 arg 15811720"
+    },
+    {
+      "epochMs": 1797103301319,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103301320,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103301356,
+      "type": "debug",
+      "text": "thread_spawn worker 8 start"
+    },
+    {
+      "epochMs": 1797103301356,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 8 arg 17909576"
+    },
+    {
+      "epochMs": 1797103301358,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103301363,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103301372,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103301375,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103301375,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103301375,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103301376,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103301376,
+      "type": "log",
+      "text": "[WASI main] done."
+    },
+    {
+      "epochMs": 1797103302786,
+      "type": "log",
+      "text": "Sysroot fetch start [object Object]"
+    },
+    {
+      "epochMs": 1797103302789,
+      "type": "log",
+      "text": "sysrootArchiveGetMeta returned [object Object]"
+    },
+    {
+      "epochMs": 1797103303093,
+      "type": "log",
+      "text": "Sysroot fetch start [object Object]"
+    },
+    {
+      "epochMs": 1797103303098,
+      "type": "log",
+      "text": "sysrootArchiveGetMeta returned [object Object]"
+    },
+    {
+      "epochMs": 1797103303117,
+      "type": "info",
+      "text": "[startup-sysroot] {\"kind\":\"rust-src\",\"epochMs\":1797103303116.885}"
+    },
+    {
+      "epochMs": 1797103305677,
+      "type": "info",
+      "text": "[startup-sysroot] {\"kind\":\"target-sysroot\",\"epochMs\":1797103305676.49}"
+    },
+    {
+      "epochMs": 1797103305733,
+      "type": "debug",
+      "text": "thread_spawn worker 9 start"
+    },
+    {
+      "epochMs": 1797103305733,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 9 arg 145668664"
+    },
+    {
+      "epochMs": 1797103306227,
+      "type": "debug",
+      "text": "thread_spawn worker 10 start"
+    },
+    {
+      "epochMs": 1797103306227,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 10 arg 147766184"
+    },
+    {
+      "epochMs": 1797103306258,
+      "type": "debug",
+      "text": "thread_spawn worker 11 start"
+    },
+    {
+      "epochMs": 1797103306258,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 11 arg 149863704"
+    },
+    {
+      "epochMs": 1797103306287,
+      "type": "debug",
+      "text": "thread_spawn worker 12 start"
+    },
+    {
+      "epochMs": 1797103306287,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 12 arg 151961224"
+    },
+    {
+      "epochMs": 1797103306319,
+      "type": "debug",
+      "text": "thread_spawn worker 13 start"
+    },
+    {
+      "epochMs": 1797103306319,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 13 arg 154058744"
+    },
+    {
+      "epochMs": 1797103308331,
+      "type": "info",
+      "text": "[stdlib-cache] loaded: format=MessagePack bytes=35100850 validation_ms=143 decode_ms=1776 audit_enabled=false image_validation=true"
+    },
+    {
+      "epochMs": 1797103309012,
+      "type": "debug",
+      "text": "thread_spawn worker 14 start"
+    },
+    {
+      "epochMs": 1797103309015,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 14 arg 156156264"
+    },
+    {
+      "epochMs": 1797103309115,
+      "type": "debug",
+      "text": "thread_spawn worker 15 start"
+    },
+    {
+      "epochMs": 1797103309118,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 15 arg 158253784"
+    },
+    {
+      "epochMs": 1797103309178,
+      "type": "debug",
+      "text": "thread_spawn worker 16 start"
+    },
+    {
+      "epochMs": 1797103309178,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 16 arg 160351304"
+    },
+    {
+      "epochMs": 1797103309824,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103310029,
+      "type": "info",
+      "text": "[stdlib-cache] merge_prepared: moved_source_root_files=0"
+    },
+    {
+      "epochMs": 1797103310933,
+      "type": "info",
+      "text": "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=8"
+    },
+    {
+      "epochMs": 1797103311227,
+      "type": "debug",
+      "text": "thread_spawn worker 17 start"
+    },
+    {
+      "epochMs": 1797103311227,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 17 arg 162710984"
+    },
+    {
+      "epochMs": 1797103318280,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103318282,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797103318284,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797103318292,
+      "type": "error",
+      "text": "overly long loop turn took 217.49ms (event handling took 105µs): Notification { method: \"textDocument/didChange\" }"
+    }
+  ],
+  "memoryGuard": false,
+  "browser": "Chrome/150.0.7871.24"
+}

@@ -1,0 +1,37 @@
+{
+  "sourceSha256": "68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0",
+  "importedFunctions": 41,
+  "functions": [
+    {
+      "index": 263,
+      "originalBodyStart": 839657,
+      "originalBodyEnd": 840734,
+      "sliceBodyStart": 274202
+    },
+    {
+      "index": 317,
+      "originalBodyStart": 952869,
+      "originalBodyEnd": 954893,
+      "sliceBodyStart": 275493
+    },
+    {
+      "index": 541,
+      "originalBodyStart": 1083755,
+      "originalBodyEnd": 1083833,
+      "sliceBodyStart": 278410
+    },
+    {
+      "index": 654,
+      "originalBodyStart": 1129460,
+      "originalBodyEnd": 1129826,
+      "sliceBodyStart": 278938
+    },
+    {
+      "index": 1224,
+      "originalBodyStart": 1507156,
+      "originalBodyEnd": 1507713,
+      "sliceBodyStart": 281582
+    }
+  ],
+  "warning": "NON-EXECUTABLE diagnostic slice; original indices, changed offsets"
+}

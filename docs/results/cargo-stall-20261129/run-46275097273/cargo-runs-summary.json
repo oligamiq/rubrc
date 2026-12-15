@@ -1,0 +1,234 @@
+[
+  {
+    "index": 0,
+    "name": "initial-compile",
+    "marker": "CARGO_1d8bc182ac68_BASE_338350",
+    "sourceSha256": "51628d13411efa6b03b08e5207bc6b9882872646356be7642a6ffd5209484f7e",
+    "status": "pass-observed-interaction",
+    "exitCode": null,
+    "modelVersion": 74,
+    "historyOffset": 8,
+    "prompt": "/ $",
+    "domTimestampOrigin": "observer installation before public button click",
+    "captureError": null,
+    "runtime": {
+      "generation": "721c4cec-e962-497c-afd7-ae36d44b7223",
+      "phase": "ready",
+      "operation": "idle",
+      "queuedTargets": [],
+      "selectedTarget": "wasm32-wasip1",
+      "completedTargets": [
+        "wasm32-wasip1"
+      ],
+      "reloadRequired": false,
+      "utilityWorkers": 1,
+      "lifecycleWorkers": 1,
+      "farmCallbacks": 1
+    },
+    "history": [
+      {
+        "generation": "721c4cec-e962-497c-afd7-ae36d44b7223",
+        "phase": "ready",
+        "operation": "run",
+        "queuedTargets": [],
+        "selectedTarget": "wasm32-wasip1",
+        "completedTargets": [
+          "wasm32-wasip1"
+        ],
+        "reloadRequired": false,
+        "utilityWorkers": 1,
+        "lifecycleWorkers": 1,
+        "farmCallbacks": 1
+      },
+      {
+        "generation": "721c4cec-e962-497c-afd7-ae36d44b7223",
+        "phase": "ready",
+        "operation": "idle",
+        "queuedTargets": [],
+        "selectedTarget": "wasm32-wasip1",
+        "completedTargets": [
+          "wasm32-wasip1"
+        ],
+        "reloadRequired": false,
+        "utilityWorkers": 1,
+        "lifecycleWorkers": 1,
+        "farmCallbacks": 1
+      }
+    ],
+    "sourceUnchanged": true,
+    "samePage": true,
+    "sameTarget": true,
+    "baselineCount": 0,
+    "markerAtMs": 2798.3300000000163,
+    "commandDoneAtMs": 2954.7449999999953,
+    "terminalFailure": null,
+    "assertions": {
+      "freshTerminalMarker": true,
+      "shellPromptAfterMarker": true,
+      "runtimeRunThenIdle": true,
+      "runtimeReadyAndIdle": true,
+      "sameGeneration": true,
+      "noObservedNonzeroExit": true,
+      "exitCodeObserved": false,
+      "exitCodeZero": false
+    },
+    "interactionPassed": true,
+    "releaseGatePassed": false,
+    "elapsedMs": 3006.176179000002
+  },
+  {
+    "index": 1,
+    "name": "unchanged-rerun",
+    "marker": "CARGO_1d8bc182ac68_BASE_338350",
+    "sourceSha256": "51628d13411efa6b03b08e5207bc6b9882872646356be7642a6ffd5209484f7e",
+    "status": "pass-observed-interaction",
+    "exitCode": null,
+    "modelVersion": 74,
+    "historyOffset": 10,
+    "prompt": "/ $",
+    "domTimestampOrigin": "observer installation before public button click",
+    "captureError": null,
+    "runtime": {
+      "generation": "721c4cec-e962-497c-afd7-ae36d44b7223",
+      "phase": "ready",
+      "operation": "idle",
+      "queuedTargets": [],
+      "selectedTarget": "wasm32-wasip1",
+      "completedTargets": [
+        "wasm32-wasip1"
+      ],
+      "reloadRequired": false,
+      "utilityWorkers": 1,
+      "lifecycleWorkers": 1,
+      "farmCallbacks": 1
+    },
+    "history": [
+      {
+        "generation": "721c4cec-e962-497c-afd7-ae36d44b7223",
+        "phase": "ready",
+        "operation": "run",
+        "queuedTargets": [],
+        "selectedTarget": "wasm32-wasip1",
+        "completedTargets": [
+          "wasm32-wasip1"
+        ],
+        "reloadRequired": false,
+        "utilityWorkers": 1,
+        "lifecycleWorkers": 1,
+        "farmCallbacks": 1
+      },
+      {
+        "generation": "721c4cec-e962-497c-afd7-ae36d44b7223",
+        "phase": "ready",
+        "operation": "idle",
+        "queuedTargets": [],
+        "selectedTarget": "wasm32-wasip1",
+        "completedTargets": [
+          "wasm32-wasip1"
+        ],
+        "reloadRequired": false,
+        "utilityWorkers": 1,
+        "lifecycleWorkers": 1,
+        "farmCallbacks": 1
+      }
+    ],
+    "sourceUnchanged": true,
+    "samePage": true,
+    "sameTarget": true,
+    "baselineCount": 1,
+    "markerAtMs": 1139.929999999993,
+    "commandDoneAtMs": 1186.4750000000058,
+    "terminalFailure": null,
+    "assertions": {
+      "freshTerminalMarker": true,
+      "shellPromptAfterMarker": true,
+      "runtimeRunThenIdle": true,
+      "runtimeReadyAndIdle": true,
+      "sameGeneration": true,
+      "noObservedNonzeroExit": true,
+      "exitCodeObserved": false,
+      "exitCodeZero": false
+    },
+    "interactionPassed": true,
+    "releaseGatePassed": false,
+    "elapsedMs": 1244.7762930000026
+  },
+  {
+    "index": 2,
+    "name": "edit-rebuild",
+    "marker": "CARGO_1d8bc182ac68_EDIT_348551",
+    "sourceSha256": "c73f480eccb3d34fe1117fabd19885c82f04b8652ce68f5a93b0257beb612477",
+    "status": "fail",
+    "exitCode": null,
+    "modelVersion": 75,
+    "historyOffset": 12,
+    "prompt": "/ $",
+    "domTimestampOrigin": "observer installation before public button click",
+    "captureError": null,
+    "runtime": {
+      "generation": "721c4cec-e962-497c-afd7-ae36d44b7223",
+      "phase": "ready",
+      "operation": "idle",
+      "queuedTargets": [],
+      "selectedTarget": "wasm32-wasip1",
+      "completedTargets": [
+        "wasm32-wasip1"
+      ],
+      "reloadRequired": false,
+      "utilityWorkers": 1,
+      "lifecycleWorkers": 1,
+      "farmCallbacks": 1
+    },
+    "history": [
+      {
+        "generation": "721c4cec-e962-497c-afd7-ae36d44b7223",
+        "phase": "ready",
+        "operation": "run",
+        "queuedTargets": [],
+        "selectedTarget": "wasm32-wasip1",
+        "completedTargets": [
+          "wasm32-wasip1"
+        ],
+        "reloadRequired": false,
+        "utilityWorkers": 1,
+        "lifecycleWorkers": 1,
+        "farmCallbacks": 1
+      },
+      {
+        "generation": "721c4cec-e962-497c-afd7-ae36d44b7223",
+        "phase": "ready",
+        "operation": "idle",
+        "queuedTargets": [],
+        "selectedTarget": "wasm32-wasip1",
+        "completedTargets": [
+          "wasm32-wasip1"
+        ],
+        "reloadRequired": false,
+        "utilityWorkers": 1,
+        "lifecycleWorkers": 1,
+        "farmCallbacks": 1
+      }
+    ],
+    "sourceUnchanged": true,
+    "samePage": true,
+    "sameTarget": true,
+    "baselineCount": 0,
+    "markerAtMs": null,
+    "commandDoneAtMs": null,
+    "terminalFailure": null,
+    "assertions": {
+      "freshTerminalMarker": false,
+      "shellPromptAfterMarker": false,
+      "runtimeRunThenIdle": true,
+      "runtimeReadyAndIdle": true,
+      "sameGeneration": true,
+      "noObservedNonzeroExit": true,
+      "exitCodeObserved": false,
+      "exitCodeZero": false
+    },
+    "interactionPassed": false,
+    "releaseGatePassed": false,
+    "elapsedMs": 180001.490306,
+    "error": "Error: edit-rebuild timed out waiting for fresh terminal marker + returned prompt + runtime run/idle"
+  }
+]

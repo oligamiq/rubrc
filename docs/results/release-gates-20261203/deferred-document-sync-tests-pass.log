@@ -1,0 +1,37 @@
+Check page/src/deferred_document_sync_test.ts
+Check page/src/document_activation_gate_test.ts
+Check page/src/rust_document_sync_test.ts
+running 4 tests from ./page/src/deferred_document_sync_test.ts
+deferred open includes edits while waiting and suppresses covered changes ... ok (1ms)
+edit during strict mirror retries before open with matching latest version ... ok (953µs)
+deferred strict write failure rejects and never sends open ... ok (1ms)
+dispose rejects pending open and edits without sending either ... ok (801µs)
+running 4 tests from ./page/src/document_activation_gate_test.ts
+document gate waits, releases all and opens idempotently ... ok (1ms)
+aborted waiter is not released and does not cancel another ... ok (1ms)
+dispose rejects pending and future waits and cannot reopen ... ok (219µs)
+disposing open gate rejects future operations ... ok (175µs)
+running 20 tests from ./page/src/rust_document_sync_test.ts
+didOpen completion follows the VFS write and LSP continuation ... ok (1ms)
+didOpen completion rejects with the original continuation error ... ok (372µs)
+strict initial didOpen rejects on VFS failure without forwarding ... ok (214µs)
+disposal rejects a pending didOpen waiter ... ok (867µs)
+disposal waits for an in-flight didOpen continuation ... ok (25ms)
+abort discards pending writes without waiting for an in-flight didOpen ... ok (488µs)
+didChange forwards immediately and debounces only VFS ... ok (345µs)
+didChange reports every document version before forwarding ... ok (453µs)
+an edit during didOpen cannot overtake the open notification ... ok (340µs)
+flush writes a pending debounce before the run callback ... ok (310µs)
+flush waits for an in-flight write before the run callback ... ok (165µs)
+flush drains an edit queued during an in-flight write ... ok (165µs)
+failed workspace flush suppresses the run callback ... ok (208µs)
+a later successful write clears the workspace flush failure ... ok (216µs)
+a later flush retries a failed snapshot without another edit ... ok (154µs)
+different Rust file URIs retain independent snapshots ... ok (195µs)
+didClose flushes VFS before standard close ... ok (169µs)
+didClose waiter resolves only after the standard close completes ... ok (129µs)
+non-Rust and non-file models bypass VFS mirroring ... ok (98µs)
+ordinary sync logs VFS failures without suppressing LSP and recovers ... ok (287µs)
+
+ok | 28 passed | 0 failed (751ms)
+

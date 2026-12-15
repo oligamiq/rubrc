@@ -1,0 +1,12 @@
+Check page/src/deferred_document_sync_test.ts
+Check page/src/document_activation_gate_test.ts
+Check page/src/rust_document_sync_test.ts
+TS2554 [ERROR]: Expected 0 arguments, but got 1.
+  const reason=new Error('disposed');sync.dispose(reason);assert(await open===reason);assert(await change===reason);gate.open();assert(!sent);
+                                                  ~~~~~~
+    at file:///home/oligami/projects/rubrc/page/src/deferred_document_sync_test.ts:37:51
+
+error: Type checking failed.
+
+  [33minfo:[39m The program failed type-checking, but it still might work correctly.
+  [36mhint:[39m Re-run with [4m--no-check[24m to skip type-checking.

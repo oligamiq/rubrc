@@ -1,0 +1,11 @@
+--- a/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs
++++ b/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs
+@@ -581,6 +581,8 @@
+             &self.target_names,
+         )
+         .wrap_err("Failed to translate Wasm to Component")?;
++        // HashMap traversal must not choose emitted function indices.
++        dropped_func_original_indices.sort_unstable();
+         // Newly injected functions (memory_copy, etc) go at the end
+         for orig_idx in &dropped_func_original_indices {
+             func_map.insert(*orig_idx, current_new_idx);

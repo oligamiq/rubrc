@@ -1,0 +1,21 @@
+{
+  "profile": {
+    "name": "strong-compatible-v1",
+    "rust": {
+      "optLevel": 3,
+      "lto": "fat",
+      "codegenUnits": 1
+    },
+    "analyzerWasm": "O3",
+    "wvlStages": "O4-with-O3-for-try-table",
+    "finalCore": "O3",
+    "exceptionCeiling": "Binaryen-131-Flatten-does-not-support-TryTable",
+    "wvlSizeRollback": false,
+    "shellDebugLog": false,
+    "prebuiltGuests": "fixed-inputs-reoptimized-at-compatible-ceiling",
+    "unsafeOptimizationAssumptions": false
+  },
+  "optimizer": "/home/runner/work/_temp/stdlib-cache-tools/binaryen/bin/wasm-opt",
+  "version": "wasm-opt version 131 (version_131)",
+  "cli": "/home/runner/work/rubrc/rubrc/wasi_virt_layer/target/release/wasi_virt_layer"
+}

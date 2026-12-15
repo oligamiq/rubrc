@@ -1,0 +1,10 @@
+{
+  "status": "verified-native-expanded-key-prototype",
+  "tests": 9,
+  "scalarWireRoundtrips": 34,
+  "bothIndexReuse": true,
+  "bothEditInvalidation": true,
+  "snapshotBytes": 1404,
+  "releaseAcceptance": false,
+  "scope": "native synthetic fixtures, not real sysroot or browser timing"
+}

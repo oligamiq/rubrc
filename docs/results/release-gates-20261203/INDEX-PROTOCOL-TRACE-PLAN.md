@@ -1,0 +1,7 @@
+# Exact candidate protocol diagnostic dispatched
+
+Recoveryround32. CI47280115101headbd785d3e728df14b33d12f9678d4987d4b0ca2b7 onisolatedperf/index-protocol-trace-20261204; onlywatchbash-63301523ab554ef7. Usesverified47177831619 archive/sourceallowlist. Original uninstrumentedcold/reloadthenisolatedtracedcopy; tracingNOTacceptancetiming. Metadataonly2000rowlimit, no sourceorresponsebody; readiness/config/core/cacheunchanged.
+
+Inspected currentbundleassets/index-BL5Yd9ff.js SHA6e3bd638aad2ffe105014b3445eec836daa1c50296851a7b0b217b3ad28fb024. Exactsend/receiveanchorstringsidenticaltolegacy. prepare_protocol_trace_diagnostic.mjs optionalexplicitindex-candidatevariant hashchecks+singlematchrequires. Olddefaultunchanged. Localcopy target/release-gates-20261203/index-protocol-trace-round32 verified all234originalfiles onlydeclaredbundlechanged, syntax/tests/YAML/bash/diffPASS. No localbrowserlaunched/no activecandidate mutation.
+
+Oncompletiondownloadoptimized-semantic-profile-47280115101;checkinterventionSHA and protocoltraceerrors/droppedrows;pairrequest/responsetimings byID separatelycold/reload; inspect diagnostics vs inlayhint vs semantic tokens aroundsemanticwarm. DoNOTclaimCPUsymbolmappingfromseparateprofile alone. Startup30s stillunmet,currentCargo complete47%initialgain/18%unchangedregression.

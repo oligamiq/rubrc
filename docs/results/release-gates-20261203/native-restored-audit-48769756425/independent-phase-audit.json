@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "graphAuditLine": 151,
+  "openLine": 152,
+  "shutdownLine": 163,
+  "releaseAcceptance": false,
+  "scope": "transcript phase order only; not shutdown worker quiescence or CPU attribution"
+}

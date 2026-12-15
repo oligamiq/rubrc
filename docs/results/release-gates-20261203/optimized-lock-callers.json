@@ -1,0 +1,1130 @@
+{
+  "scope": "leaf lock sample attribution to immediate caller; NOT dynamic call counts, CPU usage, or removable wall time",
+  "totalSampleWeightUs": 22087011,
+  "lockSampleWeightUs": 5192548,
+  "lockFraction": 0.23509509729496672,
+  "callers": [
+    {
+      "frame": {
+        "functionName": "wasm-function[198370]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 338037371
+      },
+      "sampleWeightUs": 482909,
+      "samples": 47
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[221738]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 398976559
+      },
+      "sampleWeightUs": 354683,
+      "samples": 8
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[222329]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 400024244
+      },
+      "sampleWeightUs": 286706,
+      "samples": 28
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[191866]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 327300045
+      },
+      "sampleWeightUs": 231550,
+      "samples": 23
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[191858]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 327289862
+      },
+      "sampleWeightUs": 222180,
+      "samples": 22
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[204455]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 349399998
+      },
+      "sampleWeightUs": 221461,
+      "samples": 22
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[204283]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 348331532
+      },
+      "sampleWeightUs": 204040,
+      "samples": 20
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217024]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 386810966
+      },
+      "sampleWeightUs": 201347,
+      "samples": 19
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[218033]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 389244321
+      },
+      "sampleWeightUs": 192846,
+      "samples": 19
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[191865]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 327299212
+      },
+      "sampleWeightUs": 161038,
+      "samples": 16
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217137]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387009423
+      },
+      "sampleWeightUs": 140965,
+      "samples": 14
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[221836]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 399169829
+      },
+      "sampleWeightUs": 140849,
+      "samples": 14
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[221737]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 398975098
+      },
+      "sampleWeightUs": 130883,
+      "samples": 13
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[189015]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 323453178
+      },
+      "sampleWeightUs": 120720,
+      "samples": 11
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[204278]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 348302772
+      },
+      "sampleWeightUs": 111153,
+      "samples": 9
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[216726]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 385598438
+      },
+      "sampleWeightUs": 110680,
+      "samples": 11
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[221833]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 399164026
+      },
+      "sampleWeightUs": 92307,
+      "samples": 9
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[221832]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 399160373
+      },
+      "sampleWeightUs": 91235,
+      "samples": 9
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[192392]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 328722671
+      },
+      "sampleWeightUs": 61079,
+      "samples": 6
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[191869]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 327307087
+      },
+      "sampleWeightUs": 60451,
+      "samples": 6
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217027]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 386816605
+      },
+      "sampleWeightUs": 60409,
+      "samples": 6
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[188691]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 320974953
+      },
+      "sampleWeightUs": 60391,
+      "samples": 6
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[192359]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 328634825
+      },
+      "sampleWeightUs": 51161,
+      "samples": 5
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[218027]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 389238094
+      },
+      "sampleWeightUs": 51156,
+      "samples": 5
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[189076]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 323742757
+      },
+      "sampleWeightUs": 50389,
+      "samples": 4
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[204293]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 348347054
+      },
+      "sampleWeightUs": 50358,
+      "samples": 4
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[218032]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 389242062
+      },
+      "sampleWeightUs": 50334,
+      "samples": 5
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[192993]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 330381846
+      },
+      "sampleWeightUs": 50309,
+      "samples": 5
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217208]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387273605
+      },
+      "sampleWeightUs": 40293,
+      "samples": 4
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217023]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 386798147
+      },
+      "sampleWeightUs": 40265,
+      "samples": 4
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217193]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387239723
+      },
+      "sampleWeightUs": 40260,
+      "samples": 4
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[218031]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 389240119
+      },
+      "sampleWeightUs": 30944,
+      "samples": 3
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[204391]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 349236659
+      },
+      "sampleWeightUs": 30554,
+      "samples": 3
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[192303]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 328532606
+      },
+      "sampleWeightUs": 30249,
+      "samples": 3
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[213886]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 378305333
+      },
+      "sampleWeightUs": 30230,
+      "samples": 3
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217252]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387457687
+      },
+      "sampleWeightUs": 30225,
+      "samples": 3
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[222331]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 400029709
+      },
+      "sampleWeightUs": 30191,
+      "samples": 3
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[205062]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 350673475
+      },
+      "sampleWeightUs": 30188,
+      "samples": 3
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[191870]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 327307796
+      },
+      "sampleWeightUs": 20223,
+      "samples": 2
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[198279]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 337877495
+      },
+      "sampleWeightUs": 20166,
+      "samples": 2
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217258]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387465649
+      },
+      "sampleWeightUs": 20153,
+      "samples": 2
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[192416]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 328830992
+      },
+      "sampleWeightUs": 20149,
+      "samples": 2
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[204406]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 349295762
+      },
+      "sampleWeightUs": 20143,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[222100]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 399432904
+      },
+      "sampleWeightUs": 20136,
+      "samples": 2
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[191857]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 327288305
+      },
+      "sampleWeightUs": 20129,
+      "samples": 2
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[192933]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 330269885
+      },
+      "sampleWeightUs": 20129,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[189528]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 324560770
+      },
+      "sampleWeightUs": 20127,
+      "samples": 2
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217214]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387291850
+      },
+      "sampleWeightUs": 20123,
+      "samples": 2
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217195]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387246230
+      },
+      "sampleWeightUs": 20119,
+      "samples": 2
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[190433]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 325426233
+      },
+      "sampleWeightUs": 20116,
+      "samples": 2
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[204271]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 348218268
+      },
+      "sampleWeightUs": 20114,
+      "samples": 2
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[211636]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 368199260
+      },
+      "sampleWeightUs": 20113,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[192344]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 328611181
+      },
+      "sampleWeightUs": 20105,
+      "samples": 2
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217994]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 389177024
+      },
+      "sampleWeightUs": 19122,
+      "samples": 2
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[198284]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 337887945
+      },
+      "sampleWeightUs": 18802,
+      "samples": 2
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[192896]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 330180914
+      },
+      "sampleWeightUs": 11639,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[191407]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 326378004
+      },
+      "sampleWeightUs": 10381,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[188932]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 322565279
+      },
+      "sampleWeightUs": 10234,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[188747]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 320999474
+      },
+      "sampleWeightUs": 10233,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217259]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387466180
+      },
+      "sampleWeightUs": 10191,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[191280]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 326218522
+      },
+      "sampleWeightUs": 10135,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217988]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 389170968
+      },
+      "sampleWeightUs": 10117,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[198167]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 337706163
+      },
+      "sampleWeightUs": 10086,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[198278]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 337876441
+      },
+      "sampleWeightUs": 10085,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[204181]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 347952878
+      },
+      "sampleWeightUs": 10084,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[190357]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 325350218
+      },
+      "sampleWeightUs": 10082,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217186]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387220215
+      },
+      "sampleWeightUs": 10081,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217249]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387432690
+      },
+      "sampleWeightUs": 10080,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217141]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387012222
+      },
+      "sampleWeightUs": 10079,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217243]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387394907
+      },
+      "sampleWeightUs": 10078,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[207693]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 358717097
+      },
+      "sampleWeightUs": 10076,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[204403]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 349290110
+      },
+      "sampleWeightUs": 10073,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[191868]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 327306435
+      },
+      "sampleWeightUs": 10072,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[192330]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 328606315
+      },
+      "sampleWeightUs": 10070,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[204404]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 349292102
+      },
+      "sampleWeightUs": 10070,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217159]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387117820
+      },
+      "sampleWeightUs": 10069,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[222327]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 400006383
+      },
+      "sampleWeightUs": 10068,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[199141]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 340189749
+      },
+      "sampleWeightUs": 10067,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[192091]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 327578385
+      },
+      "sampleWeightUs": 10067,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[204265]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 348145595
+      },
+      "sampleWeightUs": 10067,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[198658]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 338632340
+      },
+      "sampleWeightUs": 10066,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[192003]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 327437399
+      },
+      "sampleWeightUs": 10066,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217059]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 386858897
+      },
+      "sampleWeightUs": 10066,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[205047]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 350610673
+      },
+      "sampleWeightUs": 10065,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[189073]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 323738505
+      },
+      "sampleWeightUs": 10065,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217165]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387160322
+      },
+      "sampleWeightUs": 10065,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217190]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387235641
+      },
+      "sampleWeightUs": 10064,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[192382]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 328693970
+      },
+      "sampleWeightUs": 10064,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[192108]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 327594664
+      },
+      "sampleWeightUs": 10064,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[192399]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 328769649
+      },
+      "sampleWeightUs": 10063,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[200490]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 342505435
+      },
+      "sampleWeightUs": 10063,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[213884]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 378298973
+      },
+      "sampleWeightUs": 10060,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[204425]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 349345391
+      },
+      "sampleWeightUs": 10060,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[191864]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 327298452
+      },
+      "sampleWeightUs": 10059,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[192312]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 328543415
+      },
+      "sampleWeightUs": 10059,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217157]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387111801
+      },
+      "sampleWeightUs": 10059,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[192613]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 329309160
+      },
+      "sampleWeightUs": 10059,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[198037]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 337099368
+      },
+      "sampleWeightUs": 10059,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[198954]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 339649068
+      },
+      "sampleWeightUs": 10058,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217039]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 386826732
+      },
+      "sampleWeightUs": 10053,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[198293]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 337901330
+      },
+      "sampleWeightUs": 10041,
+      "samples": 1
+    },
+    {
+      "frame": {
+        "functionName": "wasm-function[217224]",
+        "scriptId": "5",
+        "url": "wasm://wasm/7701971e",
+        "lineNumber": 0,
+        "columnNumber": 387318832
+      },
+      "sampleWeightUs": 10029,
+      "samples": 1
+    }
+  ]
+}

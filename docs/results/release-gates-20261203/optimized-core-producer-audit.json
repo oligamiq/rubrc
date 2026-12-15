@@ -1,0 +1,61 @@
+{
+  "status": "verified-browser-transport-producer-digest",
+  "sha256": "e43574cca67f42dc1d174ac3fd4e7b3055a915b4fef15ee6d55fdeeaec287508",
+  "decodedSize": 499148231,
+  "phases": [
+    {
+      "visit": "cold",
+      "intervals": [
+        {
+          "phase": "vfs-starting",
+          "durationMs": 4988.065000000002
+        },
+        {
+          "phase": "sysroots-loading",
+          "durationMs": 3838.8000000000175
+        },
+        {
+          "phase": "analyzer-initializing",
+          "durationMs": 501.76499999998487
+        },
+        {
+          "phase": "project-activating",
+          "durationMs": 8248.285000000003
+        },
+        {
+          "phase": "semantic-warming",
+          "durationMs": 21199.839999999997
+        }
+      ],
+      "endToEndMs": 42049.700895
+    },
+    {
+      "visit": "reload",
+      "intervals": [
+        {
+          "phase": "vfs-starting",
+          "durationMs": 5170.209999999992
+        },
+        {
+          "phase": "sysroots-loading",
+          "durationMs": 3296.9500000000116
+        },
+        {
+          "phase": "analyzer-initializing",
+          "durationMs": 499.9549999999872
+        },
+        {
+          "phase": "project-activating",
+          "durationMs": 7651.095000000001
+        },
+        {
+          "phase": "semantic-warming",
+          "durationMs": 20919.070000000007
+        }
+      ],
+      "endToEndMs": 41051.196148999996
+    }
+  ],
+  "releaseAcceptance": false,
+  "limitation": "archive and transport byte identity only; cold diagnostic witness failed and both visits over 30s"
+}

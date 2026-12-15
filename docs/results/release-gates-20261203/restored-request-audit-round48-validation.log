@@ -1,0 +1,4 @@
+100a4d779f257150ffd24aef6d04ce7b4e09f62c13dbf65b9951b1532f8bcdd5 crates/rust-analyzer/src/semantic_cache.rs
+2a7d9b985372554b7164ca96d26826b3966042d4ce5583cca5ea7fe2e8060333 crates/rust-analyzer/src/reload.rs
+8e7633f5d227291b544f69353d49a1f6b12a27ceef1d43d3f3bbc52446cb300b crates/rust-analyzer/src/main_loop.rs
+PASS: exact source anchors; second application fails without partial writes. Not Rust compilation.

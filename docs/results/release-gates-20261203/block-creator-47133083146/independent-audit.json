@@ -1,0 +1,8 @@
+{
+  "status": "verified-native-block-creator-persistence-regression",
+  "tests": 12,
+  "unchangedNestedRevertAssertionPassed": true,
+  "indexExecutionsAfterNestedRestoreRevision": 0,
+  "releaseAcceptance": false,
+  "scope": "native fixtures only; block persistence and initialization tested together, not individually isolated"
+}

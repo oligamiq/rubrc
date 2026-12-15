@@ -1,0 +1,7 @@
+# Lower build succeeded; protocol trace explains request ordering
+
+2026-12-03 JST. ProtocolCI47001734803success/watchbash-569a184ecae84ff1collected. Downloadbash-ce6d491a9ceb4029exit0collected,artifactprotocol-ci-47001734803. Testedpureprotocolsummary4testsPASS;matchedclientrequestsseparatefromserverIDs,trackcancelrequestnotcompletedcancel,keepunmatched/outstanding. Pre-ready-onlysummaryshowsnoedits/cancelsandonlyoneofeachrefresh;wholecapture72didChanges/67refreshesaremeasurementedits,notstartup. OrdinarycodeAction/inlayatsemanticgatestart~18sresponses;explicitfreshdiagnosticfollowupprobe~0.3s. PROTOCOL-TRACE-RESULT.mdfulltimeline/limits. Do notinferduplicatedCPUorweakenfreshness/reopen.
+
+OptimizerlowercompletedSUCCESS;component/buildinprogress(checkpoint-round41-status.json). Downloadlowerlogs+cacheACTIVEbash-d740f10b72c54fe0 to checkpoint-lower-evidence andtarget/.../checkpoint-lower-46986660946. Aftercompletionrun audit_optimizer_checkpoint.mjs LOGS CACHE ddd0be33af6d92edc8b8a4b4d3d68912138788a5 lower 1 docs/results/release-gates-20261203/checkpoint-lower-audit.json docs/results/release-gates-20261203/checkpoint-seed-audit.json . Requires8hits+1freshnextkey3fae654d... . No finalartifact/startuptimingyet.
+
+Activejobs2: optimizerwatchbash-3779f68ed4704256 andlowerdownloadbash-d740f10b72c54fe0. Goal30sunmet,Cargocurrentdevdone. Optionalnextdiagnosticproviderdeferralneedslifecycle/deadlockreviewbeforechange.

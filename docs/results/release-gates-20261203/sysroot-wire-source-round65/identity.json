@@ -1,0 +1,55 @@
+{
+  "source": "d9f6bc21d73dc29c0c7f5b708b0243a46175ac57",
+  "identity": [
+    {
+      "mode": "off",
+      "memory": {
+        "module": "env",
+        "name": "memory",
+        "initial": 9203,
+        "maximum": 65536,
+        "shared": true
+      },
+      "adapterSha": "1c054b321970ade528428adfa23ece00d7bfac46d78820a9b63d80078f18fdf4",
+      "coreSha": "68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0",
+      "rustSrcSha": "e45ae09dbea52aaceb426547dd95f18da94067a4a61be2ded0173e75ea1e9202",
+      "cacheManifestSha": "336bc71c1c6eb3857fbe2e7dcb7179a37b98bd555ffe0ab385c7b45bb3de84ad",
+      "cacheParts": [
+        {
+          "file": "std-9d34031202fc2ad3474c0616743c8584a5cdf7c3787d3a32ad30f64fb89f1412.salsa.part-000",
+          "sha256": "3d5579188dd35b1ea44f1bdc412301246d94d057ccf1352f4e2e14edebfc326d"
+        },
+        {
+          "file": "std-9d34031202fc2ad3474c0616743c8584a5cdf7c3787d3a32ad30f64fb89f1412.salsa.part-001",
+          "sha256": "ac434b56545e0135ad26b822a5cc107a26d424e2dde1d6020c12cdd40338019a"
+        }
+      ]
+    },
+    {
+      "mode": "on",
+      "memory": {
+        "module": "env",
+        "name": "memory",
+        "initial": 9203,
+        "maximum": 65536,
+        "shared": true
+      },
+      "adapterSha": "1c054b321970ade528428adfa23ece00d7bfac46d78820a9b63d80078f18fdf4",
+      "coreSha": "68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0",
+      "rustSrcSha": "e45ae09dbea52aaceb426547dd95f18da94067a4a61be2ded0173e75ea1e9202",
+      "cacheManifestSha": "336bc71c1c6eb3857fbe2e7dcb7179a37b98bd555ffe0ab385c7b45bb3de84ad",
+      "cacheParts": [
+        {
+          "file": "std-9d34031202fc2ad3474c0616743c8584a5cdf7c3787d3a32ad30f64fb89f1412.salsa.part-000",
+          "sha256": "3d5579188dd35b1ea44f1bdc412301246d94d057ccf1352f4e2e14edebfc326d"
+        },
+        {
+          "file": "std-9d34031202fc2ad3474c0616743c8584a5cdf7c3787d3a32ad30f64fb89f1412.salsa.part-001",
+          "sha256": "ac434b56545e0135ad26b822a5cc107a26d424e2dde1d6020c12cdd40338019a"
+        }
+      ]
+    }
+  ],
+  "flag": "VITE_RUBRC_SYSROOT_BASE64",
+  "scope": "same source/dependencies/core/cache; frontend-only flag pair"
+}

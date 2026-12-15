@@ -1,0 +1,11 @@
+# Read-only loader transport verifier
+
+2026-12-02 JST, parent55784e92, whileCI46874643155 buildsimmutablef42fc161.
+
+Added scripts/ci/verify_core_transport.mjs: read manifest and orderedBrotliparts withoutmodification/regeneration; validatepartnames/duplicates/sizes/total, streamdecode/hash, assertdecodedsize, optionallycomparerawcoreSHA+size. Preventsrepeatingearliertestofrawbytesnotactuallyloadedbybrowser. No claimSHAaloneprovesruntimeuse:pairwithactualpageartifact/sourceidentity. ReproCLI: node scripts/ci/verify_core_transport.mjs <manifest> [raw-core].
+
+Unitcommand node --test scripts/ci/verify_core_transport_test.mjs PASS; coversorderedmultipart, changedrawbytes,decodedsize,unsafe/duplicatenames,compressedtotal,partsize. Log transport-verifier-tests.log. TestsusefreshOS-tempfixtureswithoutdeletion; durableimplementation/logsinsource.
+
+Realretainedfixturecommand node scripts/ci/verify_core_transport.mjs target/cargo-lifecycle-46296735187/pair/off/assets/vfs.core-49bc33c27106c59fa42459e1ba936a666eca1dd15d735056e4dfa5f1afbf60aa.wasm.br.json. Resulttransport-verifier-retained-core.json:5parts102897624compressedbytes→469322805decoded, SHA49bc33c27106c59fa42459e1ba936a666eca1dd15d735056e4dfa5f1afbf60aa matchespriorindependentverification. ThisisOLDEReditor-onlycandidate,NOTnewcoherentbuildresult.
+
+NewCIatlastwatch9min: nativePASS,mergedbuildinprogress;watch bash-b6d9de1aa77142b7 remainsactive. No newCIqueued/no deployment/defaultchange. Nextcollectpreview+evidencethenrunreadonlyverifieronnewmanifest; correlate4Cargorunsandrecompileflag/posteditor. NoexpectednewcoreSHAguessed.

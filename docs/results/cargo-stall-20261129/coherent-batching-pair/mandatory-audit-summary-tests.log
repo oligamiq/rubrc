@@ -1,0 +1,12 @@
+✔ retained raw captures reproduce observations and reject tampering (64.681093ms)
+✔ CLI summary path requires raw capture audit, not just pass flags (85.885317ms)
+✔ summarizes completed ABBA without certifying release (0.808731ms)
+✔ rejects incomplete, mismatched or invalid observation evidence (3.919657ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 222.847238
