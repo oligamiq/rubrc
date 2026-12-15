@@ -26,6 +26,11 @@
 - **報告**：今回の中央値は初回 **42.95% 短縮**、無変更 **35.90% 悪化**。各製品 2 回で sysroot も異なる。初回だけを示したり、特定の最適化の効果と断定したりしない。端末の観測はプロセス終了コードの取得ではない。
 - **統合**：版更新ではルート・`lib`・`page` の manifest と npm lock の自パッケージ欄、ルート lock の workspace 欄を揃える。依存の同名バージョンを一括置換しない。マージ前に `origin/main` と比較し、[メモリロック検証](../.github/workflows/memory-lock-verification.yml)の全 main 向け PR・main push・merge group・手動実行とチェック名を維持する。生成済み Wasm や手元の実験結果を一括でステージしない。
 
+## 統合テストが失敗したら
+
+- `startup overlay must be absent` で実際の値が `undefined` の場合、未記録と非表示を区別する。今回は[比較テストの正常系データ](../scripts/ci/summarize_graph_poll_pair_test.mjs)が古かった。合成データにだけ `overlayVisible: false` を明示した。実測ログを補完したり、[判定側](../scripts/ci/audit_startup_gate.mjs)で欠損を許可したりしない。異常系だけだと、想定外の理由で例外が出てもテストが通る。正常系と一緒に `node --test scripts/ci/{audit_startup_gate,summarize_graph_poll_pair}_test.mjs` を実行する。
+- 新規チェックアウトで [Monaco の開発サーバーテスト](../scripts/monaco_worker_dev_server_test.mjs)が `ENOENT: ...rust-src.sha256` で止まったら、`node --test` はページの `predev` を実行しない点を確認する。ルートで `bun run rust-src:prepare-dev-asset` を先に実行するか、検証済みの `.sqfs` と対応する SHA-256 ファイルをセットで用意してから `node --test scripts/monaco_worker_dev_server_test.mjs` を実行する。空ファイルで代用しない。
+
 ## 保存済みの記録を再検証する（CI の再起動は不要）
 
 リポジトリ直下で Bash と Node.js 24 を使用する。最後の `cmp` が無出力で終了コード 0 なら、[保存結果](results/release-gates-20261203/lang-owner-result.json)とバイト単位で一致する。これは過去の集計の再現であり、新しいビルドの性能試験や元 ZIP の再検査ではない。

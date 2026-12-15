@@ -5,7 +5,7 @@ const fixture=()=>['original','fast','fast','original'].map((arm,i)=>({
  root:`/fixture/${arm}`,status:'complete',errors:[],browser:'Chrome/test',memoryGuard:true,memorySamples:[{MemAvailable:7000000}],
  startedAt:new Date(100000+i*100000).toISOString(),finishedAt:new Date(190000+i*100000).toISOString(),
  visits:['cold','reload'].map(visit=>({visit,readyMs:20000,endToEndMs:arm==='fast'?25000:35000,
- state:{phase:'ready',crateGraphReady:true,diagnosticsVersion:1,inlayHintVersion:1},
+ state:{phase:'ready',overlayVisible:false,crateGraphReady:true,diagnosticsVersion:1,inlayHintVersion:1},
  interaction:{completionCount:1,completionSample:['alloc::'],diagnostics:['expected u32, found str'],completionMs:1000,diagnosticMs:1000},
  phases:[{phase:'project-activating',ms:10000},{phase:'semantic-warming',ms:15000},{phase:'ready',ms:20000}]}))
 }));
