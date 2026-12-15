@@ -2,7 +2,7 @@
 
 Rubrc runs a WebAssembly-hosted Rust toolchain directly inside a browser worker.
 
-> **Note:** This project is under active pre-release development (v2.0). Some package metadata may still report older versions. It is a work in progress and is not yet ready for general production use. See `RELEASE.md` and the issue tracker for the current status.
+> **Pre-release:** Rubrc v2.0.0-beta.1 is under active development and is not yet ready for general production use. See the [release notes](RELEASE.md) for changes and performance measurements.
 
 **Live Demo:** [Rubrc](https://rubrc.pages.dev/) (v1 is available at [Rubrc v1](https://rubrc.pages.dev/v1/))
 
