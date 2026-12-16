@@ -1,0 +1,16 @@
+✔ bind same archive while keeping startup outcome separate (6.153909ms)
+✔ reject mixed artifacts and invalid witnesses (4.357122ms)
+✔ only actual interactions below bound pass, release stays false (2.078023ms)
+✔ instrumented traces never qualify as uninstrumented acceptance (2.108047ms)
+✔ ready flag under30s does not excuse late diagnostic interaction (0.210817ms)
+✔ reject incomplete, fake or inconsistent functional evidence (7.691507ms)
+✔ exact committed fix and identical previous phase accepted (4.735305ms)
+✔ modified patch, different base or false digest rejected (4.79814ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 156.280295

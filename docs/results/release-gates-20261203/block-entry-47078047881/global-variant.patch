@@ -1,0 +1,318 @@
+diff --git a/wasi_virt_layer-cli/src/wasm_stream/passes/memory_lock_batching.rs b/wasi_virt_layer-cli/src/wasm_stream/passes/memory_lock_batching.rs
+index 948fdc2..e6c6612 100644
+--- a/wasi_virt_layer-cli/src/wasm_stream/passes/memory_lock_batching.rs
++++ b/wasi_virt_layer-cli/src/wasm_stream/passes/memory_lock_batching.rs
+@@ -2,8 +2,9 @@
+ //!
+ //! Only scalar guest loads/stores and explicitly nontrapping, local computation
+ //! may share a lock. Everything unknown is a boundary, including host-memory
+-//! accesses, atomics, bulk operations, globals (which a later pass can turn into
+-//! calls), calls, control flow, and trapping numeric conversions/division.
++//! accesses, atomics, bulk operations, relocation globals (which a later pass
++//! can turn into calls), calls, control flow, and trapping numeric conversions.
++//! Original native globals are allowed only with a verified original count.
+ //!
+ //! A guest access can still trap, just as with the per-access lowering. This
+ //! optimization does not introduce trap recovery: Wasm runtime traps cannot be
+@@ -47,13 +48,26 @@ pub fn is_batchable_access(op: &Operator<'_>) -> bool {
+     }
+ }
+ 
++/// Original module globals remain native globals in SharedGlobalStreamPass.
++/// Only newly appended relocation globals can become helper calls. Keep those
++/// as barriers, while allowing nontrapping original get/set within the bound.
++pub fn is_safe_original_global(op: &Operator<'_>, original_global_count: u32) -> bool {
++    matches!(op,
++        Operator::GlobalGet { global_index } | Operator::GlobalSet { global_index }
++            if *global_index < original_global_count)
++}
++
+ /// Operations safe to bridge between accesses without a new wait/trap/escape.
+ /// Deliberately an allowlist: newly supported Wasm proposals remain barriers.
+ pub fn is_safe_bridge(op: &Operator<'_>) -> bool {
+     use Operator::*;
+     matches!(
+         op,
+-        Nop | Drop
++        // Block entry has one fallthrough predecessor and cannot be entered
++        // by a branch. Every End/branch/return still flushes before it, so no
++        // merge can inherit a lock from only one predecessor. Loop/If/TryTable
++        // remain barriers; the original operator budget still counts Block.
++        Block { .. } | Nop | Drop
+             | Select
+             | TypedSelect { .. }
+             | LocalGet { .. }
+diff --git a/wasi_virt_layer-cli/src/wasm_stream/passes/multi_memory_lowering.rs b/wasi_virt_layer-cli/src/wasm_stream/passes/multi_memory_lowering.rs
+index 088c339..f375ab0 100644
+--- a/wasi_virt_layer-cli/src/wasm_stream/passes/multi_memory_lowering.rs
++++ b/wasi_virt_layer-cli/src/wasm_stream/passes/multi_memory_lowering.rs
+@@ -1,4 +1,4 @@
+-use super::memory_lock_batching::{MAX_BATCH_OPERATORS, is_batchable_access, is_safe_bridge};
++use super::memory_lock_batching::{MAX_BATCH_OPERATORS, is_batchable_access, is_safe_bridge, is_safe_original_global};
+ use crate::wasm_stream::own_memory_abi;
+ use std::sync::atomic::{AtomicU64, Ordering};
+ use crate::wasm_stream::pipeline::{StreamPass, par_process_code_section};
+@@ -880,7 +880,8 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
+                             // dispatch: several lowering arms continue the loop.
+                             if batch_active
+                                 && (batch_operators >= MAX_BATCH_OPERATORS
+-                                    || !(batch_access || is_safe_bridge(&op)))
++                                    || !(batch_access || is_safe_bridge(&op)
++                                        || is_safe_original_global(&op, orig_global_count)))
+                             {
+                                 // () -> () preserves even a live multi-value stack.
+                                 func.instruction(&Instruction::Call(lock_release_fn.unwrap()));
+diff --git a/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs b/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs
+index 1ea18d5..9e73498 100644
+--- a/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs
++++ b/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs
+@@ -581,6 +581,8 @@ impl StreamPass for PostCombineStreamPass {
+             &self.target_names,
+         )
+         .wrap_err("Failed to translate Wasm to Component")?;
++        // HashMap traversal must not choose emitted function indices.
++        dropped_func_original_indices.sort_unstable();
+         // Newly injected functions (memory_copy, etc) go at the end
+         for orig_idx in &dropped_func_original_indices {
+             func_map.insert(*orig_idx, current_new_idx);
+@@ -1566,6 +1568,101 @@ mod tests {
+         TagSection, TagType, TypeSection,
+     };
+ 
++    // Included only by the isolated ignored replay test, never production lowering.
++    fn write_batching_barrier_census(input: &[u8], path: &str) -> eyre::Result<()> {
++        use crate::wasm_stream::passes::memory_lock_batching::{is_batchable_access,is_safe_bridge,MAX_BATCH_OPERATORS};
++        use std::collections::BTreeMap;
++        let mut barriers = BTreeMap::<String,u64>::new();
++        let mut acquires = 0_u64;
++        let mut accesses = 0_u64;
++        let mut functions = Vec::new();
++        for payload in wasmparser::Parser::new(0).parse_all(input) {
++            if let wasmparser::Payload::CodeSectionEntry(body) = payload? {
++                let mut held=false;let mut length=0;let mut local_access=0;let mut local_acquires=0;
++                for op in body.get_operators_reader()? {
++                    let op=op?;let access=is_batchable_access(&op);
++                    if held && (length>=MAX_BATCH_OPERATORS || !(access||is_safe_bridge(&op))) {
++                        let category=if length>=MAX_BATCH_OPERATORS {"budget64".to_string()} else {format!("{op:?}").split([' ', '{']).next().unwrap().to_string()};
++                        *barriers.entry(category).or_default()+=1;held=false;length=0;
++                    }
++                    if held {length+=1;}
++                    if access {accesses+=1;local_access+=1;if !held {acquires+=1;local_acquires+=1;held=true;length=1;}}
++                }
++                functions.push(serde_json::json!({"definedOrdinal":functions.len(),"accesses":local_access,"acquires":local_acquires}));
++            }
++        }
++        functions.sort_by_key(|v|std::cmp::Reverse(v["acquires"].as_u64().unwrap()));
++        functions.truncate(40);
++        let report=serde_json::json!({"scope":"read-only baseline classifier on post-combine input; static counts, not dynamic cost; verify counts against actual lowering","acquires":acquires,"accesses":accesses,"barriers":barriers,"topFunctions":functions});
++        std::fs::write(path,serde_json::to_vec_pretty(&report)?)?;Ok(())
++    }
++
++    /// Manual single-pass replay of a verified merged CI module; never runs by default.
++    #[test]
++    #[ignore = "requires verified large CI input and bounded memory"]
++    fn replay_verified_ci_lowering() -> eyre::Result<()> {
++        let context: serde_json::Value = serde_json::from_slice(&std::fs::read(std::env::var("WVL_REPLAY_CONTEXT")?)?)?;
++        let names: Vec<String> = serde_json::from_value(context["targetNames"].clone())?;
++        let counts: Vec<u32> = serde_json::from_value(context["counts"].clone())?;
++        let input = std::fs::read(context["merged"]["path"].as_str().unwrap())?;
++        let mut pipeline = crate::wasm_stream::pipeline::Pipeline::new();
++        let mut post = PostCombineStreamPass::new("vfs".into(), names.clone(), counts, true);
++        let input = post.run(&input)?;
++        if let Ok(path) = std::env::var("WVL_BATCH_CENSUS") { write_batching_barrier_census(&input, &path)?; }
++        pipeline.add_pass(Box::new(crate::wasm_stream::passes::multi_memory_lowering::MultiMemoryLoweringStreamPass::new(true, true, names.clone(), true).with_memory_lock_batching(true)));
++        pipeline.add_pass(Box::new(crate::wasm_stream::passes::shared_global::SharedGlobalStreamPass::new(true, true, names)));
++        let output = pipeline.run(&input)?;
++        wasmparser::Validator::new_with_features(wasmparser::WasmFeatures::all()).validate_all(&output)?;
++        let (protected, _) = crate::wasm_stream::passes::reactor_opt::optimizer_input(&output)?.expect("reactor marker required");
++        std::fs::write(std::env::var("WVL_REPLAY_OUTPUT")?, protected)?;
++        Ok(())
++    }
++
++    /// Repeated host wrapper imports must get stable synthesized function indices.
++    #[test]
++    fn repeated_host_wrappers_emit_identical_bytes() -> eyre::Result<()> {
++        let mut module = Module::new();
++        let mut types = TypeSection::new();
++        types.ty().function([wasm_encoder::ValType::I32], [wasm_encoder::ValType::I32]);
++        module.section(&types);
++        let mut imports = ImportSection::new();
++        for _ in 0..6 {
++            imports.import("env", "__wasip1_vfs_wasi_thread_spawn_wrapper", wasm_encoder::EntityType::Function(0));
++        }
++        imports.import("wasip1-vfs:host/virtual-file-system-wasip1-threads-import", "[static]wasip1-threads.thread-spawn-import", wasm_encoder::EntityType::Function(0));
++        module.section(&imports);
++        let mut functions = FunctionSection::new();
++        functions.function(0);
++        module.section(&functions);
++        let mut exports = ExportSection::new();
++        exports.export("caller", ExportKind::Func, 7);
++        module.section(&exports);
++        let mut code = CodeSection::new();
++        let mut caller = Function::new([]);
++        caller.instruction(&Instruction::LocalGet(0));
++        for index in 0..6 { caller.instruction(&Instruction::Call(index)); }
++        caller.instruction(&Instruction::End);
++        code.function(&caller);
++        module.section(&code);
++        let input = module.finish();
++        wasmparser::Validator::new_with_features(wasmparser::WasmFeatures::all()).validate_all(&input)?;
++        let mut previous = None;
++        for iteration in 0..32 {
++            let mut pass = PostCombineStreamPass::new("vfs".into(), vec![], vec![1], true);
++            let output = pass.run(&input)?;
++            wasmparser::Validator::new_with_features(wasmparser::WasmFeatures::all()).validate_all(&output)?;
++            let calls: Vec<u32> = function_ops(&output, "caller")?.into_iter().filter_map(|op| {
++                if let wasmparser::Operator::Call { function_index } = op { Some(function_index) } else { None }
++            }).collect();
++            assert_eq!(calls, vec![2, 3, 4, 5, 6, 7], "caller must retain original wrapper order after index remapping");
++            if let Some(expected) = &previous {
++                assert!(expected == &output, "post-combine bytes differ at iteration {iteration}");
++            }
++            previous = Some(output);
++        }
++        Ok(())
++    }
++
+     #[test]
+     fn emits_synthesized_start_section_and_export() -> eyre::Result<()> {
+         let input = module_with_flesh_vfs_start();
+diff --git a/wasi_virt_layer-cli/tests/test_memory_lock_batching.rs b/wasi_virt_layer-cli/tests/test_memory_lock_batching.rs
+index 618533c..fc6d514 100644
+--- a/wasi_virt_layer-cli/tests/test_memory_lock_batching.rs
++++ b/wasi_virt_layer-cli/tests/test_memory_lock_batching.rs
+@@ -44,6 +44,15 @@ fn fixture_with_missing_export(
+                (param i32 i32) (result i32) local.get 0)"
+         ));
+     }
++    // Test-only shared-offset helpers model the fixed initial memory layout.
++    for (target, offset) in [("guest", 65536), ("other", 131072)] {
++        for suffix in ["global_alt_get", "global_alt_get_no_wait"] {
++            wat.push_str(&format!("(func (export \"__wasip1_vfs_{target}_memory_grow_{suffix}\") (result i32) i32.const {offset})"));
++        }
++        for suffix in ["global_alt_set_with_lock", "global_alt_set", "global_alt_init_once"] {
++            wat.push_str(&format!("(func (export \"__wasip1_vfs_{target}_memory_grow_{suffix}\") (param i32))"));
++        }
++    }
+     for name in [
+         ACQUIRE,
+         RELEASE,
+@@ -148,8 +157,7 @@ fn pairs(wasm: &[u8]) -> eyre::Result<usize> {
+                 assert!(held, "release without acquisition");
+                 held = false;
+             }
+-            Operator::Block { .. }
+-            | Operator::Loop { .. }
++            Operator::Loop { .. }
+             | Operator::If { .. }
+             | Operator::Else
+             | Operator::End
+@@ -209,7 +217,9 @@ fn deno_preserves_nonzero_data_and_live_multivalue_results() -> eyre::Result<()>
+     let input = fixture(
+         "(result i64 i32 f32 f64 i64)",
+         "i32.const 0 i32.const 305419896 i32.store 1
+-         i32.const 0 i32.const 7 i32.store 2
++         block (result i64 i32 f32 f64 i64)
++         i32.const 0 global.set $g
++         global.get $g i32.const 7 i32.store 2
+          i32.const 8 i64.const -9 i64.store 2
+          i32.const 16 f32.const 1.5 f32.store 1
+          i32.const 24 f64.const 2.5 f64.store 2
+@@ -217,12 +227,24 @@ fn deno_preserves_nonzero_data_and_live_multivalue_results() -> eyre::Result<()>
+          i32.const 0 i32.load 1 i32.const 0 i32.load 2 i32.add
+          i32.const 16 f32.load 1
+          i32.const 24 f64.load 2
+-         i32.const 8 i64.load 2",
++         i32.const 8 i64.load 2 end",
+     )?;
++    let shared = |bytes: Vec<u8>| -> eyre::Result<Vec<u8>> {
++        use wasi_virt_layer_cli::wasm_stream::passes::shared_global::SharedGlobalStreamPass;
++        let output = SharedGlobalStreamPass::new(true, true, vec!["guest".into(), "other".into()]).run(&bytes)?;
++        validate(&output)?;
++        Ok(output)
++    };
+     let baseline = lower(&input, false)?;
+     let candidate = lower(&input, true)?;
+     assert_eq!(pairs(&baseline)?, 10);
+     assert_eq!(pairs(&candidate)?, 1);
++    let baseline = shared(baseline)?;
++    let candidate = shared(candidate)?;
++    let ops = run_ops(&candidate)?;
++    assert!(ops.iter().any(|op| matches!(op, Operator::GlobalSet { global_index: 0 })));
++    assert!(ops.iter().any(|op| matches!(op, Operator::GlobalGet { global_index: 0 })));
++    assert!(!ops.iter().any(|op| matches!(op, Operator::GlobalGet { global_index } if *global_index > 0)));
+ 
+     let directory = tempfile::tempdir()?;
+     let baseline_path = directory.path().join("baseline.wasm");
+@@ -346,8 +368,6 @@ fn non_memory_boundaries_flush_before_the_original_opcode() -> eyre::Result<()>
+         "i32.const 1 i32.const 0 i32.div_s drop",
+         "i32.const 1 i32.const 0 i32.rem_u drop",
+         "f64.const nan i32.trunc_f64_s drop",
+-        "global.get $g drop",
+-        "i32.const 1 global.set $g",
+         "i32.const 1 throw $exception",
+     ] {
+         let input = fixture("", &format!("{LOAD} {boundary} {LOAD}"))?;
+@@ -357,6 +377,40 @@ fn non_memory_boundaries_flush_before_the_original_opcode() -> eyre::Result<()>
+     Ok(())
+ }
+ 
++#[test]
++fn block_entry_bridges_but_all_exits_and_merges_flush() -> eyre::Result<()> {
++    for body in [
++        format!("{LOAD} block {LOAD} end {LOAD}"),
++        format!("{LOAD} block block {LOAD} end end {LOAD}"),
++        format!("{LOAD} i32.const 7 block (param i32) (result i32) {LOAD} end drop {LOAD}"),
++    ] {
++        assert_eq!(pairs(&lower(&fixture("", &body)?, true)?)?, 2);
++    }
++    for exit in ["br 0", "i32.const 0 br_if 0", "i32.const 1 br_if 0", "i32.const 0 br_table 0", "return"] {
++        let body = format!("{LOAD} block {LOAD} {exit} {LOAD} end {LOAD}");
++        assert_eq!(pairs(&lower(&fixture("", &body)?, true)?)?, 3, "{exit}");
++    }
++    let body = format!("{LOAD} block {} {LOAD} end", "nop ".repeat(64));
++    assert_eq!(pairs(&lower(&fixture("", &body)?, true)?)?, 2, "block must not bypass budget");
++    Ok(())
++}
++
++#[test]
++fn original_globals_bridge_but_relocation_globals_remain_boundaries() -> eyre::Result<()> {
++    use wasi_virt_layer_cli::wasm_stream::passes::memory_lock_batching::is_safe_original_global;
++    for bridge in ["global.get $g drop", "i32.const 1 global.set $g"] {
++        let input = fixture("", &format!("{LOAD} {bridge} {LOAD}"))?;
++        assert_eq!(pairs(&lower(&input, false)?)?, 2);
++        assert_eq!(pairs(&lower(&input, true)?)?, 1);
++    }
++    for index in [0, 1, 2, u32::MAX] {
++        assert_eq!(is_safe_original_global(&Operator::GlobalGet { global_index: index }, 1), index == 0);
++        assert_eq!(is_safe_original_global(&Operator::GlobalSet { global_index: index }, 1), index == 0);
++    }
++    assert!(!is_safe_original_global(&Operator::Call { function_index: 0 }, 1));
++    Ok(())
++}
++
+ #[test]
+ fn memzero_size_and_grow_do_not_extend_a_batch() -> eyre::Result<()> {
+     for boundary in [
+diff --git a/wasi_virt_layer-cli/tests/test_memory_lock_relocation.rs b/wasi_virt_layer-cli/tests/test_memory_lock_relocation.rs
+index d93f76d..4007e80 100644
+--- a/wasi_virt_layer-cli/tests/test_memory_lock_relocation.rs
++++ b/wasi_virt_layer-cli/tests/test_memory_lock_relocation.rs
+@@ -9,6 +9,7 @@ use utils::*;
+ const TARGET: &str = r#"
+ (module
+   (memory (export "memory") 1 16)
++  (global $second (mut i32) (i32.const 1028))
+   (data (i32.const 1024) "\78\56\34\12\87\a9\cb\ed")
+   (func (export "_start"))
+   ;; VFS pool routes include this ABI even though this guest spawns no threads.
+@@ -18,7 +19,8 @@ const TARGET: &str = r#"
+       ;; Adjacent accesses must actually exercise the batched lowering, unlike
+       ;; an if/branch after every individual load. Only one guest reader writes.
+       (local.set $a (i32.load (i32.const 1024)))
+-      (local.set $b (i32.load (i32.const 1028)))
++      (global.set $second (i32.const 1028))
++      (local.set $b (i32.load (global.get $second)))
+       (if (i32.ne (local.get $a) (i32.const 0x12345678))
+         (then unreachable))
+       (if (i32.ne (local.get $b) (i32.const 0xedcba987))

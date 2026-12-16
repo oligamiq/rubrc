@@ -1,0 +1,1 @@
+Native host diagnostic, same-binary cache; post-graph WillExecute counts include background work. No CPU or browser startup acceptance.

@@ -1,0 +1,7 @@
+# Final byte verification passes; new candidate public Cargo dispatched
+
+2026-12-04 14:11JST recoveryround25. Downloadbash-1c934f390777434aexit0collected. audit_finish_continuation.mjs FINISH COMPONENT SOURCE REPORT CACHE independentlyrehashes12outputs;outputBytesVerifiedtrue. Exact10prefix+fresh11thPASS. ArchiveSHAed71c26c93fb71342bf2417ab51b12d37ed72b92da93f5bab2ff6e8426da1b0a;safeextract+verify_preview_archive.py234filesPASS;metadata/source/evidencePASS;verify_core_transport.mjs splitBrotliPASScore68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0. StartuphashbindingPASSsamearchive, startupOVERBUDGET45.07/42.40 unchanged.
+
+Created separate fresh branchperf/index-cargo-attempt2-20261204 onlyafteremptyexistingrun/refcheck. Dispatched stdlib-cache-ci modefinal-candidate-cargo preview_run47177831619. CI47271816806head a7013c37fd1fca41419506810f83abc1d523795d inprogress. PublicABBA+candidate4runs identicalpreparation; producerattemptgate included. Onlyactivewatchbash-3a37da5586994d05;allotherjobscollected. No duplicatebuild/deploy/defaultchange.
+
+Evidence in deterministic-finish-47177831619-attempt2 independent-byte-continuation/preview-audit/metadata-audit/core-transport/startup-binding JSONs. Previewroot target/release-gates-20261203/deterministic-candidate-47177831619-attempt2. Goalstartup30s remainsunmet;Cargoresultpending. Next optimize remaining18ssemanticwarming/~9sactivation with actualprofile, not assumptions.

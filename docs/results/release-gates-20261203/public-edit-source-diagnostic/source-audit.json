@@ -1,0 +1,12 @@
+{
+  "status": "confirmed-stale-output-with-edited-vfs-source",
+  "sourceSha256": "1a0482b9f997da4a335aa47788d16a21e22c4ec2a4e737f3563c238a947e49ac",
+  "expectedMarker": "CARGO_92527181cdd9_EDIT_348551",
+  "observedOldMarker": "CARGO_92527181cdd9_BASE_338350",
+  "sourceReadMethod": "ordinary shell cat /src/main.rs followed by nonce echo",
+  "limitations": [
+    "Readback after failure, not synchronized VFS acknowledgment at compile click.",
+    "Confirms edited file persisted by readback and stale executable output; does not independently prove mtime root cause.",
+    "180s is witness timeout, not execution duration."
+  ]
+}

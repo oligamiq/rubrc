@@ -1,0 +1,14 @@
+✔ exact-core stderr probe preserves wrapped deque and rejects invalid layout (1102.846226ms)
+✔ exact-core diagnostic resolves bounded TLS park state without writing (1.111755ms)
+✔ captures worker stack and disables debugger even when evaluate fails (1.125494ms)
+✔ records memory without replacing imports and scans bounded contexts (11.005483ms)
+✔ instantiation failure propagates and search count is capped (83.042561ms)
+✔ actual production transport decodes to selected bytes with bounded parts (291.130889ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1265.239223

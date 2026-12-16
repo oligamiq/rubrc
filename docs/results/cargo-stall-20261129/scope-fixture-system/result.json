@@ -1,0 +1,90 @@
+{
+  "status": "fail",
+  "modes": [
+    {
+      "early": false,
+      "frames": [
+        {
+          "name": "$run",
+          "scopes": [
+            {
+              "type": "module",
+              "values": [
+                {
+                  "name": "instance",
+                  "type": "object",
+                  "className": "Instance",
+                  "description": "Instance",
+                  "children": []
+                },
+                {
+                  "name": "module",
+                  "type": "object",
+                  "className": "Module",
+                  "description": "Module",
+                  "children": []
+                },
+                {
+                  "name": "globals",
+                  "type": "object",
+                  "className": "Globals",
+                  "description": "Globals",
+                  "children": [
+                    {
+                      "name": "$g",
+                      "type": "object",
+                      "subtype": "wasmvalue",
+                      "className": "Object",
+                      "description": "i32",
+                      "children": [
+                        {
+                          "name": "type",
+                          "type": "string",
+                          "value": "i32"
+                        },
+                        {
+                          "name": "value",
+                          "type": "number",
+                          "value": 123456,
+                          "description": "123456"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "onmessage",
+          "scopes": [
+            {
+              "type": "local",
+              "values": [
+                {
+                  "name": "memory",
+                  "type": "object",
+                  "subtype": "webassemblymemory",
+                  "className": "Memory",
+                  "description": "Memory(1)",
+                  "children": []
+                },
+                {
+                  "name": "instance",
+                  "type": "object",
+                  "className": "Instance",
+                  "description": "Instance",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evaluations": []
+    }
+  ],
+  "browser": "Chrome/157.0.8103.78",
+  "error": "ProtocolError: Protocol error (Runtime.getProperties): Value with given id is not an object"
+}

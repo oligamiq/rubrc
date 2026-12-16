@@ -1,0 +1,9 @@
+Check page/src/sysroot_wire_test.ts
+running 4 tests from ./page/src/sysroot_wire_test.ts
+negotiated wire preserves exact subviews through synchronous JSON ... ok (58ms)
+default off, older host, unknown encoding and unsupported lengths keep legacy wire ... ok (25ms)
+reject truncated, oversized, invalid and unsolicited encoded replies before memory write ... ok (1ms)
+one cursor advance per encoded read, final progress exactly once, overread rejected ... ok (7ms)
+
+ok | 4 passed | 0 failed (108ms)
+

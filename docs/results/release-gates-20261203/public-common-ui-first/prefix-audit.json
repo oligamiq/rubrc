@@ -1,0 +1,29 @@
+{
+  "status": "prefix-pass",
+  "auditedScope": "initial-and-unchanged",
+  "fullSequenceAccepted": false,
+  "scope": "public UI witness audit only; no private generation/VFS ack or structured success exit",
+  "excludedRuns": [
+    {
+      "kind": "edited",
+      "status": "failed",
+      "error": "TimeoutError: Waiting failed: 180000ms exceeded"
+    }
+  ],
+  "rows": [
+    {
+      "kind": "initial",
+      "elapsedMs": 6980.899911,
+      "witnessMs": 6962.429999947548,
+      "compiling": true,
+      "sourceSha256": "f68066c04b18d0f3ca782935c7d87f877cd197c8cd9278353f7ab8bacd53a571"
+    },
+    {
+      "kind": "unchanged",
+      "elapsedMs": 1434.1196930000006,
+      "witnessMs": 1416.3949999809265,
+      "compiling": false,
+      "sourceSha256": "f68066c04b18d0f3ca782935c7d87f877cd197c8cd9278353f7ab8bacd53a571"
+    }
+  ]
+}

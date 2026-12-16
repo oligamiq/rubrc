@@ -1,0 +1,13 @@
+✔ bind stopped input identity to exact key and invocation (2.359985ms)
+✔ reject tampered stop input, arguments and context (3.532104ms)
+✔ accept seed and exact restored lower continuation (1.554557ms)
+✔ reject incomplete prefix, repeated keys, wrong continuation and altered outputs (2.579965ms)
+✔ reject unknown phase and wrong miss budget (0.321469ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.729378

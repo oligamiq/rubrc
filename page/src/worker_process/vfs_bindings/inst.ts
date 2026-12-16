@@ -4,6 +4,8 @@ import {
   type SysrootArchiveMetaResponse,
   validateExactSysrootChunk,
 } from "../../sysroot_protocol.ts";
+import { enableMeasurementTrace } from "../../measurement_trace_policy.ts";
+import { decodeSysrootChunk, sysrootReadArgs } from "../../sysroot_wire.ts";
 import { traceVfsHostCall } from "../../vfs_debug_trace.ts";
 import { createChildProcessImports } from "./child_process_import.ts";
 import { createHttpImports } from "./http_import.ts";
@@ -63,8 +65,9 @@ export const custom_instantiate = async (
   call_unknown_fn: (idx: number, unknown: unknown) => unknown = (idx, unknown) => {
     console.warn("call_unknown_fn is not set", idx, unknown);
   },
+  onCoreExports?: (exports: WebAssembly.Exports) => void,
 ): Promise<VfsInstance> => {
-  const debugTraceEnabled = import.meta.env?.VITE_RUBRC_LSP_TEST === "1";
+  const debugTraceEnabled = enableMeasurementTrace(import.meta.env?.VITE_RUBRC_LSP_TEST, import.meta.env?.VITE_RUBRC_MEASUREMENT_TRACE);
   let hostCallId = 0;
   const tracedCallUnknownFn = (idx: number, unknown: unknown): unknown => {
     const name =
@@ -163,12 +166,13 @@ export const custom_instantiate = async (
             return status;
           },
           sysrootReadArchiveChunk: (data_ptr: number, chunk_len: number): void => {
+            const args = sysrootReadArgs(chunk_len, import.meta.env?.VITE_RUBRC_SYSROOT_BASE64 === "1");
             const res = tracedCallUnknownFn(0, {
               name: "sysrootReadArchiveChunk",
-              args: { chunk_len },
+              args,
             }) as { chunk: unknown };
             const chunk_bytes = validateExactSysrootChunk(
-              _toUint8Array(res?.chunk),
+              decodeSysrootChunk(res?.chunk, args, _toUint8Array),
               chunk_len,
             );
             const view8 = new Uint8Array(memory.memory.buffer);
@@ -246,6 +250,9 @@ export const custom_instantiate = async (
 	const coreExports = coreInstance.exports as WebAssembly.Exports & {
 		memory: WebAssembly.Memory;
 	};
+  // This observer runs after native instantiation has returned, not from a
+  // Rust-to-JS host callback. Diagnostic callers only retain the export handles.
+  onCoreExports?.(coreExports);
 
 	const fake = {
 		exports: {

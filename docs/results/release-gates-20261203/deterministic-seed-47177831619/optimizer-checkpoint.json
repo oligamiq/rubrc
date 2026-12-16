@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "phase": "seed",
+  "misses": 8,
+  "budget": 8,
+  "nextKey": "6517e9354241e544018bd0a6dfa9b855f42c142efff2ab5bac3eee595bab124f",
+  "nextIdentity": {
+    "schemaVersion": 1,
+    "inputSha256": "aa84bd44e12c759ddd71b7e43b358133ba51b708c534b028a272c5e7d64115e4",
+    "programSha256": "bad4b6524b2c8e4b27b9aa69bde1a4b9a05ec8887c77ef0d34300f5825acd97c",
+    "args": [
+      "--no-inline=__wvl_reactor_initialize",
+      "-O3",
+      "--enable-threads",
+      "--enable-bulk-memory",
+      "--enable-reference-types",
+      "--enable-simd",
+      "--enable-exception-handling",
+      "--enable-multivalue",
+      "--enable-multimemory",
+      "$INPUT",
+      "--output",
+      "$OUTPUT"
+    ],
+    "sourceSha": "571125a3b4e32d815b134424a4ac7435ac9b6386",
+    "mode": "batching-on",
+    "profile": "strong-compatible-v1",
+    "binaryenCores": "1",
+    "stage": "wvl"
+  }
+}

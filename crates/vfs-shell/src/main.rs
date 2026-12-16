@@ -611,7 +611,10 @@ fn create_session_registry(session_id: u32) -> Arc<CommandRegistry> {
                         sysroot_read_archive_chunk(buffer.as_mut_ptr() as i32, chunk_len);
                     }
                     archive_bytes_read += buffer.len();
+                    // Keep feature-off sampling unchanged for matched combined A/B builds.
+                    #[cfg(not(feature = "sysroot-read-coalescing"))]
                     let elapsed = start_time.elapsed().as_secs_f64();
+                    #[cfg(not(feature = "sysroot-read-coalescing"))]
                     let speed = if elapsed > 0.0 {
                         archive_bytes_read as f64 / elapsed
                     } else {
@@ -622,6 +625,14 @@ fn create_session_registry(session_id: u32) -> Arc<CommandRegistry> {
                             || archive_bytes_read.saturating_sub(last_progress_bytes)
                                 >= 1024 * 1024)
                     {
+                        #[cfg(feature = "sysroot-read-coalescing")]
+                        let elapsed = start_time.elapsed().as_secs_f64();
+                        #[cfg(feature = "sysroot-read-coalescing")]
+                        let speed = if elapsed > 0.0 {
+                            archive_bytes_read as f64 / elapsed
+                        } else {
+                            0.0
+                        };
                         let progress = (archive_bytes_read as f64 / archive_len as f64) * 100.0;
                         write!(
                             io.stdout,
@@ -1238,6 +1249,8 @@ fn run_session_loop(
                 if !STARTUP_SYSROOTS.begin(kind) {
                     continue;
                 }
+                // Startup output temporarily borrows the active input line.
+                write!(stdout, "\r\x1b[K").unwrap();
                 let command_stdin = CommandStdin {
                     rx: Arc::clone(&rx_arc),
                     deferred_events: Arc::clone(&deferred_events),
@@ -1262,10 +1275,28 @@ fn run_session_loop(
                 if let Some(report) = report {
                     writeln!(stdout, "{report}").unwrap();
                 }
+                redraw_input_line(&mut stdout, &line_reader);
                 STARTUP_SYSROOTS.finish(kind, result);
             }
         }
     }
+}
+
+fn redraw_input_line(stdout: &mut dyn Write, line_reader: &LineEditor) {
+    write!(stdout, "\r").unwrap();
+    print_prompt(stdout);
+    let buffer = line_reader.buffer();
+    write!(stdout, "{}", buffer).unwrap();
+    write!(stdout, "\x1b[K").unwrap();
+
+    let pos = line_reader.cursor_pos();
+    if pos < buffer.len() {
+        let suffix_width = UnicodeWidthStr::width(&buffer[pos..]);
+        if suffix_width > 0 {
+            write!(stdout, "\x1b[{}D", suffix_width).unwrap();
+        }
+    }
+    stdout.flush().unwrap();
 }
 
 fn process_input_char(
@@ -1290,20 +1321,7 @@ fn process_input_char(
     let line = line_reader.input_char_with_handler(c, &mut handler);
 
     if handler.needs_redraw {
-        write!(stdout, "\r").unwrap();
-        print_prompt(stdout);
-        let buffer = line_reader.buffer();
-        write!(stdout, "{}", buffer).unwrap();
-        write!(stdout, "\x1b[K").unwrap();
-
-        let pos = line_reader.cursor_pos();
-        if pos < buffer.len() {
-            let suffix_width = UnicodeWidthStr::width(&buffer[pos..]);
-            if suffix_width > 0 {
-                write!(stdout, "\x1b[{}D", suffix_width).unwrap();
-            }
-        }
-        stdout.flush().unwrap();
+        redraw_input_line(stdout, line_reader);
     } else {
         let pos_after = line_reader.cursor_pos();
         let len_after = line_reader.buffer().len();

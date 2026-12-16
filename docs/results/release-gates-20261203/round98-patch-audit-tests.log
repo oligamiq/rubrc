@@ -1,0 +1,10 @@
+✔ same exact patch across phases accepted (1.530999ms)
+✔ reject changed, tampered, diagnostic or wrong-base patch (1.495785ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.329756

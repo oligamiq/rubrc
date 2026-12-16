@@ -1,0 +1,1609 @@
+{
+  "scope": "instrumented semantic-phase CPU profile, NOT timing acceptance",
+  "startedAt": "2026-12-04T05:26:59.112Z",
+  "targets": [
+    {
+      "id": 0,
+      "url": "http://127.0.0.1:42023/",
+      "type": "page",
+      "samples": 872,
+      "hot": [
+        {
+          "id": 3,
+          "microseconds": 7583986,
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "id": 2,
+          "microseconds": 3325073,
+          "functionName": "(program)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "id": 4,
+          "microseconds": 438030,
+          "functionName": "(garbage collector)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "id": 13,
+          "microseconds": 11510,
+          "functionName": "postMessage",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "id": 10,
+          "microseconds": 9901,
+          "functionName": "LT",
+          "scriptId": "10",
+          "url": "http://127.0.0.1:42023/assets/standaloneServices-Cjm5ivqq.js",
+          "lineNumber": 46,
+          "columnNumber": 63616
+        },
+        {
+          "id": 35,
+          "microseconds": 8632,
+          "functionName": "getViewLineCount",
+          "scriptId": "16",
+          "url": "http://127.0.0.1:42023/assets/editorResolverService-BS_vrCew.js",
+          "lineNumber": 194,
+          "columnNumber": 37885
+        },
+        {
+          "id": 54,
+          "microseconds": 7508,
+          "functionName": "",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "id": 49,
+          "microseconds": 4111,
+          "functionName": "get disabled",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:42023/assets/index-BL5Yd9ff.js",
+          "lineNumber": 109,
+          "columnNumber": 25061
+        },
+        {
+          "id": 53,
+          "microseconds": 118,
+          "functionName": "get disabled",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:42023/assets/index-BL5Yd9ff.js",
+          "lineNumber": 109,
+          "columnNumber": 25319
+        },
+        {
+          "id": 50,
+          "microseconds": 70,
+          "functionName": "s.e",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:42023/assets/index-BL5Yd9ff.js",
+          "lineNumber": 109,
+          "columnNumber": 23759
+        },
+        {
+          "id": 38,
+          "microseconds": 60,
+          "functionName": "#h",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:42023/assets/index-BL5Yd9ff.js",
+          "lineNumber": 109,
+          "columnNumber": 8218
+        },
+        {
+          "id": 51,
+          "microseconds": 18,
+          "functionName": "me",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:42023/assets/index-BL5Yd9ff.js",
+          "lineNumber": 109,
+          "columnNumber": 22396
+        },
+        {
+          "id": 52,
+          "microseconds": 14,
+          "functionName": "BX.s.e",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:42023/assets/index-BL5Yd9ff.js",
+          "lineNumber": 109,
+          "columnNumber": 15239
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "url": "http://127.0.0.1:42023/assets/lifecycle_worker-CZPLsQru.js",
+      "type": "other",
+      "samples": 1094,
+      "hot": [
+        {
+          "id": 2,
+          "microseconds": 11469361,
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "http://127.0.0.1:42023/assets/util_cmd-DBSTXRTV.js",
+      "type": "other",
+      "samples": 1061,
+      "hot": [
+        {
+          "id": 2,
+          "microseconds": 11289266,
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "id": 3,
+          "microseconds": 189982,
+          "functionName": "(garbage collector)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "http://127.0.0.1:42023/assets/editor.worker-SaMjm6gF.js",
+      "type": "other",
+      "samples": 1088,
+      "hot": [
+        {
+          "id": 2,
+          "microseconds": 11475969,
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "http://127.0.0.1:42023/assets/worker-DaAnB4HI.js",
+      "type": "other",
+      "samples": 1080,
+      "hot": [
+        {
+          "id": 2,
+          "microseconds": 11481618,
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "id": 3,
+          "microseconds": 22439,
+          "functionName": "(garbage collector)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "http://127.0.0.1:42023/assets/worker_background_worker-rC4lQbhG.js",
+      "type": "other",
+      "samples": 1084,
+      "hot": [
+        {
+          "id": 2,
+          "microseconds": 11502840,
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1064,
+      "hot": [
+        {
+          "id": 20,
+          "microseconds": 11508140,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1068,
+      "hot": [
+        {
+          "id": 19,
+          "microseconds": 11512863,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1090,
+      "hot": [
+        {
+          "id": 1503,
+          "microseconds": 821242,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        },
+        {
+          "id": 1641,
+          "microseconds": 781701,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        },
+        {
+          "id": 58,
+          "microseconds": 292050,
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1083755
+        },
+        {
+          "id": 1611,
+          "microseconds": 273655,
+          "functionName": "wasm-function[212416]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 370434263
+        },
+        {
+          "id": 451,
+          "microseconds": 151038,
+          "functionName": "wasm-function[214129]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 378580950
+        },
+        {
+          "id": 84,
+          "microseconds": 142882,
+          "functionName": "wasm-function[204258]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 348313552
+        },
+        {
+          "id": 806,
+          "microseconds": 132375,
+          "functionName": "wasm-function[221980]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 399251922
+        },
+        {
+          "id": 316,
+          "microseconds": 121025,
+          "functionName": "wasm-function[204161]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 347963658
+        },
+        {
+          "id": 80,
+          "microseconds": 101578,
+          "functionName": "wasm-function[204247]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 348185336
+        },
+        {
+          "id": 136,
+          "microseconds": 100784,
+          "functionName": "wasm-function[221980]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 399251922
+        },
+        {
+          "id": 83,
+          "microseconds": 91586,
+          "functionName": "wasm-function[204247]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 348185336
+        },
+        {
+          "id": 1511,
+          "microseconds": 82790,
+          "functionName": "wasm-function[209188]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 361515966
+        },
+        {
+          "id": 98,
+          "microseconds": 81903,
+          "functionName": "wasm-function[222074]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 399435736
+        },
+        {
+          "id": 362,
+          "microseconds": 81051,
+          "functionName": "wasm-function[204435]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 349410778
+        },
+        {
+          "id": 879,
+          "microseconds": 80722,
+          "functionName": "wasm-function[217268]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 387086545
+        },
+        {
+          "id": 455,
+          "microseconds": 70553,
+          "functionName": "wasm-function[214129]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 378580950
+        },
+        {
+          "id": 716,
+          "microseconds": 70343,
+          "functionName": "wasm-function[222571]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400299607
+        },
+        {
+          "id": 413,
+          "microseconds": 60685,
+          "functionName": "wasm-function[217491]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 387682825
+        },
+        {
+          "id": 333,
+          "microseconds": 60470,
+          "functionName": "wasm-function[204258]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 348313552
+        },
+        {
+          "id": 598,
+          "microseconds": 60214,
+          "functionName": "wasm-function[204247]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 348185336
+        },
+        {
+          "id": 1384,
+          "microseconds": 52354,
+          "functionName": "wasm-function[214129]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 378580950
+        },
+        {
+          "id": 103,
+          "microseconds": 52268,
+          "functionName": "wasm-function[204161]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 347963658
+        },
+        {
+          "id": 1372,
+          "microseconds": 51244,
+          "functionName": "wasm-function[217491]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 387682825
+        },
+        {
+          "id": 1388,
+          "microseconds": 51042,
+          "functionName": "wasm-function[222569]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400281746
+        },
+        {
+          "id": 454,
+          "microseconds": 50493,
+          "functionName": "wasm-function[191868]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 327342648
+        },
+        {
+          "id": 215,
+          "microseconds": 50486,
+          "functionName": "wasm-function[198372]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 338064245
+        },
+        {
+          "id": 787,
+          "microseconds": 50397,
+          "functionName": "wasm-function[217496]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 387733266
+        },
+        {
+          "id": 627,
+          "microseconds": 50379,
+          "functionName": "wasm-function[222078]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 399445192
+        },
+        {
+          "id": 452,
+          "microseconds": 50371,
+          "functionName": "wasm-function[221979]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 399250461
+        },
+        {
+          "id": 813,
+          "microseconds": 50274,
+          "functionName": "wasm-function[218277]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 389519900
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1079,
+      "hot": [
+        {
+          "id": 19,
+          "microseconds": 11515010,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        },
+        {
+          "id": 26,
+          "microseconds": 18001,
+          "functionName": "wasm-function[211232]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 365925641
+        },
+        {
+          "id": 28,
+          "microseconds": 10853,
+          "functionName": "wasm-function[211364]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 366192731
+        },
+        {
+          "id": 34,
+          "microseconds": 10309,
+          "functionName": "wasm-function[211340]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 366144738
+        },
+        {
+          "id": 33,
+          "microseconds": 9636,
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1083755
+        },
+        {
+          "id": 35,
+          "microseconds": 8042,
+          "functionName": "wasm-function[211238]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 365940556
+        },
+        {
+          "id": 27,
+          "microseconds": 6941,
+          "functionName": "wasm-function[211404]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 366283052
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1074,
+      "hot": [
+        {
+          "id": 20,
+          "microseconds": 10881832,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        },
+        {
+          "id": 50,
+          "microseconds": 571297,
+          "functionName": "wait_fd_func",
+          "scriptId": "3",
+          "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+          "lineNumber": 2,
+          "columnNumber": 67673
+        },
+        {
+          "id": 32,
+          "microseconds": 60975,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        },
+        {
+          "id": 25,
+          "microseconds": 40315,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        },
+        {
+          "id": 29,
+          "microseconds": 10808,
+          "functionName": "wasm-function[211355]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 366175135
+        },
+        {
+          "id": 27,
+          "microseconds": 10090,
+          "functionName": "wasm-function[211230]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 365919704
+        },
+        {
+          "id": 69,
+          "microseconds": 10026,
+          "functionName": "wait_fd_func",
+          "scriptId": "3",
+          "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+          "lineNumber": 2,
+          "columnNumber": 67673
+        },
+        {
+          "id": 24,
+          "microseconds": 10025,
+          "functionName": "wasm-function[220050]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 395725017
+        },
+        {
+          "id": 28,
+          "microseconds": 9943,
+          "functionName": "wasm-function[211411]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 366296816
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1086,
+      "hot": [
+        {
+          "id": 21,
+          "microseconds": 11477959,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        },
+        {
+          "id": 40,
+          "microseconds": 67261,
+          "functionName": "waitForTerminalBlocking",
+          "scriptId": "3",
+          "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+          "lineNumber": 2,
+          "columnNumber": 61303
+        },
+        {
+          "id": 74,
+          "microseconds": 43276,
+          "functionName": "waitForTerminalBlocking",
+          "scriptId": "3",
+          "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+          "lineNumber": 2,
+          "columnNumber": 61303
+        },
+        {
+          "id": 77,
+          "microseconds": 12614,
+          "functionName": "wasm-function[1217]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1502221
+        },
+        {
+          "id": 58,
+          "microseconds": 8730,
+          "functionName": "waitForTerminalBlocking",
+          "scriptId": "3",
+          "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+          "lineNumber": 2,
+          "columnNumber": 61303
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1076,
+      "hot": [
+        {
+          "id": 21,
+          "microseconds": 11593545,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        },
+        {
+          "id": 22,
+          "microseconds": 10150,
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1083755
+        },
+        {
+          "id": 20,
+          "microseconds": 10100,
+          "functionName": "wasm-function[217225]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 386945250
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1076,
+      "hot": [
+        {
+          "id": 20,
+          "microseconds": 11648981,
+          "functionName": "wasm-function[317]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 952869
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1093,
+      "hot": [
+        {
+          "id": 19,
+          "microseconds": 11663688,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1087,
+      "hot": [
+        {
+          "id": 29,
+          "microseconds": 9202696,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        },
+        {
+          "id": 608,
+          "microseconds": 919393,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        },
+        {
+          "id": 507,
+          "microseconds": 258878,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        },
+        {
+          "id": 510,
+          "microseconds": 105342,
+          "functionName": "wasm-function[211531]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 366752448
+        },
+        {
+          "id": 108,
+          "microseconds": 82082,
+          "functionName": "wasm-function[205926]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 352687308
+        },
+        {
+          "id": 23,
+          "microseconds": 40511,
+          "functionName": "wasm-function[192273]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 328142491
+        },
+        {
+          "id": 473,
+          "microseconds": 30303,
+          "functionName": "wasm-function[206746]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 356004915
+        },
+        {
+          "id": 95,
+          "microseconds": 30242,
+          "functionName": "wasm-function[206686]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 355583930
+        },
+        {
+          "id": 46,
+          "microseconds": 30212,
+          "functionName": "wasm-function[207735]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 358837912
+        },
+        {
+          "id": 80,
+          "microseconds": 20254,
+          "functionName": "wasm-function[207622]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 358598417
+        },
+        {
+          "id": 68,
+          "microseconds": 20208,
+          "functionName": "wasm-function[193232]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 331141321
+        },
+        {
+          "id": 532,
+          "microseconds": 20135,
+          "functionName": "wasm-function[201792]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 345372334
+        },
+        {
+          "id": 210,
+          "microseconds": 20128,
+          "functionName": "wasm-function[205926]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 352687308
+        },
+        {
+          "id": 546,
+          "microseconds": 20092,
+          "functionName": "wasm-function[191282]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 326261125
+        },
+        {
+          "id": 57,
+          "microseconds": 20071,
+          "functionName": "wasm-function[206819]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 356427135
+        },
+        {
+          "id": 33,
+          "microseconds": 20070,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        },
+        {
+          "id": 512,
+          "microseconds": 19094,
+          "functionName": "wasm-function[211549]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 366834261
+        },
+        {
+          "id": 517,
+          "microseconds": 14566,
+          "functionName": "wasm-function[192702]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 329613019
+        },
+        {
+          "id": 558,
+          "microseconds": 13974,
+          "functionName": "wasm-function[212350]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 370270849
+        },
+        {
+          "id": 500,
+          "microseconds": 13117,
+          "functionName": "wasm-function[1217]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1502221
+        },
+        {
+          "id": 97,
+          "microseconds": 12593,
+          "functionName": "wasm-function[206219]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 353665571
+        },
+        {
+          "id": 602,
+          "microseconds": 11900,
+          "functionName": "wasm-function[219853]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 394587980
+        },
+        {
+          "id": 566,
+          "microseconds": 11218,
+          "functionName": "wasm-function[222569]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400281746
+        },
+        {
+          "id": 601,
+          "microseconds": 11063,
+          "functionName": "wasm-function[192180]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 327933785
+        },
+        {
+          "id": 595,
+          "microseconds": 10972,
+          "functionName": "wasm-function[199104]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 340125890
+        },
+        {
+          "id": 534,
+          "microseconds": 10799,
+          "functionName": "wasm-function[200489]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 342526148
+        },
+        {
+          "id": 580,
+          "microseconds": 10317,
+          "functionName": "wasm-function[191374]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 326395224
+        },
+        {
+          "id": 255,
+          "microseconds": 10280,
+          "functionName": "wasm-function[205408]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 351373328
+        },
+        {
+          "id": 43,
+          "microseconds": 10232,
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1083755
+        },
+        {
+          "id": 100,
+          "microseconds": 10222,
+          "functionName": "wasm-function[206744]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 355797492
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1095,
+      "hot": [
+        {
+          "id": 19,
+          "microseconds": 11687594,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1086,
+      "hot": [
+        {
+          "id": 19,
+          "microseconds": 11698886,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1095,
+      "hot": [
+        {
+          "id": 20,
+          "microseconds": 10498111,
+          "functionName": "wasm-function[654]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1129460
+        },
+        {
+          "id": 22,
+          "microseconds": 947440,
+          "functionName": "wasm-function[1224]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1507156
+        },
+        {
+          "id": 27,
+          "microseconds": 31413,
+          "functionName": "wasm-function[191518]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 326701552
+        },
+        {
+          "id": 35,
+          "microseconds": 20616,
+          "functionName": "wasm-function[222571]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400299607
+        },
+        {
+          "id": 52,
+          "microseconds": 19327,
+          "functionName": "wasm-function[222571]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400299607
+        },
+        {
+          "id": 48,
+          "microseconds": 18752,
+          "functionName": "wasm-function[222571]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400299607
+        },
+        {
+          "id": 61,
+          "microseconds": 12944,
+          "functionName": "wasm-function[222571]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400299607
+        },
+        {
+          "id": 47,
+          "microseconds": 11482,
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1083755
+        },
+        {
+          "id": 29,
+          "microseconds": 11383,
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1083755
+        },
+        {
+          "id": 51,
+          "microseconds": 11100,
+          "functionName": "wasm-function[222571]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400299607
+        },
+        {
+          "id": 42,
+          "microseconds": 10385,
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1083755
+        },
+        {
+          "id": 30,
+          "microseconds": 10114,
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1083755
+        },
+        {
+          "id": 46,
+          "microseconds": 10093,
+          "functionName": "wasm-function[222571]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400299607
+        },
+        {
+          "id": 24,
+          "microseconds": 10084,
+          "functionName": "wasm-function[191518]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 326701552
+        },
+        {
+          "id": 54,
+          "microseconds": 10083,
+          "functionName": "wasm-function[222571]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400299607
+        },
+        {
+          "id": 55,
+          "microseconds": 10083,
+          "functionName": "wasm-function[222571]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400299607
+        },
+        {
+          "id": 53,
+          "microseconds": 10081,
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1083755
+        },
+        {
+          "id": 58,
+          "microseconds": 10077,
+          "functionName": "wasm-function[222571]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400299607
+        },
+        {
+          "id": 44,
+          "microseconds": 9889,
+          "functionName": "wasm-function[222571]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400299607
+        },
+        {
+          "id": 34,
+          "microseconds": 9675,
+          "functionName": "wasm-function[191518]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 326701552
+        },
+        {
+          "id": 41,
+          "microseconds": 9559,
+          "functionName": "wasm-function[541]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 1083755
+        },
+        {
+          "id": 31,
+          "microseconds": 9340,
+          "functionName": "wasm-function[222571]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400299607
+        },
+        {
+          "id": 50,
+          "microseconds": 8899,
+          "functionName": "wasm-function[222571]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 400299607
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1097,
+      "hot": [
+        {
+          "id": 13,
+          "microseconds": 11729966,
+          "functionName": "wasm-function[263]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 839657
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1099,
+      "hot": [
+        {
+          "id": 13,
+          "microseconds": 11741507,
+          "functionName": "wasm-function[263]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 839657
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1091,
+      "hot": [
+        {
+          "id": 13,
+          "microseconds": 11764794,
+          "functionName": "wasm-function[263]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 839657
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "url": "http://127.0.0.1:42023/assets/thread_spawn-Dj6oIf18.js",
+      "type": "other",
+      "samples": 1098,
+      "hot": [
+        {
+          "id": 13,
+          "microseconds": 11779164,
+          "functionName": "wasm-function[263]",
+          "scriptId": "5",
+          "url": "wasm://wasm/7712a49e",
+          "lineNumber": 0,
+          "columnNumber": 839657
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "memoryGuard": true,
+  "memorySamples": [
+    {
+      "epochMs": 1796362019119,
+      "MemTotal": 16367496,
+      "MemAvailable": 14938556,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796362021448,
+      "MemTotal": 16367496,
+      "MemAvailable": 14116884,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796362023448,
+      "MemTotal": 16367496,
+      "MemAvailable": 13210248,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796362025449,
+      "MemTotal": 16367496,
+      "MemAvailable": 12367776,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796362027449,
+      "MemTotal": 16367496,
+      "MemAvailable": 12188120,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796362029451,
+      "MemTotal": 16367496,
+      "MemAvailable": 12397736,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796362031452,
+      "MemTotal": 16367496,
+      "MemAvailable": 12501788,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796362033453,
+      "MemTotal": 16367496,
+      "MemAvailable": 11954692,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796362035453,
+      "MemTotal": 16367496,
+      "MemAvailable": 11750504,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796362037453,
+      "MemTotal": 16367496,
+      "MemAvailable": 11234284,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796362039454,
+      "MemTotal": 16367496,
+      "MemAvailable": 10696764,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796362041455,
+      "MemTotal": 16367496,
+      "MemAvailable": 10668192,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796362043455,
+      "MemTotal": 16367496,
+      "MemAvailable": 10591768,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796362045457,
+      "MemTotal": 16367496,
+      "MemAvailable": 10571260,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796362047458,
+      "MemTotal": 16367496,
+      "MemAvailable": 10528936,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796362049459,
+      "MemTotal": 16367496,
+      "MemAvailable": 10789612,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796362051461,
+      "MemTotal": 16367496,
+      "MemAvailable": 11185748,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    }
+  ],
+  "startState": {
+    "phase": {
+      "phase": "semantic-warming",
+      "history": [
+        "editor-visible",
+        "vfs-starting",
+        "sysroots-loading",
+        "analyzer-initializing",
+        "project-activating",
+        "semantic-warming"
+      ],
+      "overlayVisible": true,
+      "crateGraphReady": false,
+      "cargoCallsBeforeProjectActivation": 0,
+      "projectProgress": {
+        "attempt": 2,
+        "elapsedMs": 7184.140000000014,
+        "remainingMs": 292815.86,
+        "labels": [
+          "rubrc_main",
+          "core",
+          "alloc",
+          "std"
+        ],
+        "ready": true
+      }
+    },
+    "ms": 20984.094999999987
+  },
+  "endState": {
+    "phase": {
+      "phase": "ready",
+      "history": [
+        "editor-visible",
+        "vfs-starting",
+        "sysroots-loading",
+        "analyzer-initializing",
+        "project-activating",
+        "semantic-warming",
+        "ready"
+      ],
+      "overlayVisible": false,
+      "crateGraphReady": true,
+      "diagnosticsVersion": 1,
+      "inlayHintVersion": 1,
+      "cargoCallsBeforeProjectActivation": 0,
+      "projectProgress": {
+        "attempt": 2,
+        "elapsedMs": 7184.140000000014,
+        "remainingMs": 292815.86,
+        "labels": [
+          "rubrc_main",
+          "core",
+          "alloc",
+          "std"
+        ],
+        "ready": true
+      }
+    },
+    "ms": 31843.770000000004
+  },
+  "status": "complete",
+  "finishedAt": "2026-12-04T05:27:32.554Z"
+}

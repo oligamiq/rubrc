@@ -1,0 +1,116 @@
+{
+  "seedStopped": {
+    "tool": "wasm-opt",
+    "program": "/home/runner/work/_temp/stdlib-cache-tools/binaryen/bin/wasm-opt",
+    "args": [
+      "--no-inline=__wvl_reactor_initialize",
+      "-O3",
+      "--enable-threads",
+      "--enable-bulk-memory",
+      "--enable-reference-types",
+      "--enable-simd",
+      "--enable-exception-handling",
+      "--enable-multivalue",
+      "--enable-multimemory",
+      "/tmp/.tmpksXX11",
+      "--output",
+      "./dist/merged.opt.lowered.opt.wasm"
+    ],
+    "stage": "wvl",
+    "status": 75,
+    "signal": null,
+    "startedAt": 1796254746476,
+    "elapsedMs": 323,
+    "checkpoint": true,
+    "checkpointKey": "3fae654d313ccecfabe436777991596bfdb5efe807d2a7640486b424c726370a"
+  },
+  "lowerFresh": [
+    {
+      "tool": "wasm-opt",
+      "program": "/home/runner/work/_temp/stdlib-cache-tools/binaryen/bin/wasm-opt",
+      "args": [
+        "--no-inline=__wvl_reactor_initialize",
+        "-O3",
+        "--enable-threads",
+        "--enable-bulk-memory",
+        "--enable-reference-types",
+        "--enable-simd",
+        "--enable-exception-handling",
+        "--enable-multivalue",
+        "--enable-multimemory",
+        "/tmp/.tmpJMPUFb",
+        "--output",
+        "./dist/merged.opt.lowered.opt.wasm"
+      ],
+      "stage": "wvl",
+      "status": 0,
+      "signal": null,
+      "startedAt": 1796255851408,
+      "elapsedMs": 5926040,
+      "cacheProof": {
+        "hit": false,
+        "key": "b3cd08308c7e6ac40368ea49583beee73d0e39a8004d250c129e492b0b215e7f",
+        "identity": {
+          "schemaVersion": 1,
+          "inputSha256": "1f85fc51ae0e9c8164a297ecede139955c5f837e7ed6b4c76315d322d0a03687",
+          "programSha256": "bad4b6524b2c8e4b27b9aa69bde1a4b9a05ec8887c77ef0d34300f5825acd97c",
+          "args": [
+            "--no-inline=__wvl_reactor_initialize",
+            "-O3",
+            "--enable-threads",
+            "--enable-bulk-memory",
+            "--enable-reference-types",
+            "--enable-simd",
+            "--enable-exception-handling",
+            "--enable-multivalue",
+            "--enable-multimemory",
+            "$INPUT",
+            "--output",
+            "$OUTPUT"
+          ],
+          "sourceSha": "ddd0be33af6d92edc8b8a4b4d3d68912138788a5",
+          "mode": "batching-on",
+          "profile": "strong-compatible-v1",
+          "binaryenCores": "1",
+          "stage": "wvl"
+        },
+        "outputSha256": "03a09273fa7c2e3d7367e0c8538bc047a474a80a2223481c796a8676e5a2d97f",
+        "producer": {
+          "status": 0,
+          "signal": null,
+          "elapsedMs": 5924385,
+          "runId": "46986660946",
+          "runAttempt": "1",
+          "phase": "lower",
+          "stage": "wvl"
+        }
+      }
+    },
+    {
+      "tool": "wasm-opt",
+      "program": "/home/runner/work/_temp/stdlib-cache-tools/binaryen/bin/wasm-opt",
+      "args": [
+        "--no-inline=__wvl_reactor_initialize",
+        "-O3",
+        "--enable-threads",
+        "--enable-bulk-memory",
+        "--enable-reference-types",
+        "--enable-simd",
+        "--enable-exception-handling",
+        "--enable-multivalue",
+        "--enable-multimemory",
+        "/tmp/.tmprvjb2k",
+        "--output",
+        "./dist/vfs.core.opt.wasm"
+      ],
+      "stage": "wvl",
+      "status": 75,
+      "signal": null,
+      "startedAt": 1796261791684,
+      "elapsedMs": 553,
+      "checkpoint": true,
+      "checkpointKey": "b67a35cb1ab3633f5fcfca9e5cfd6ff42acaf2e5531a56336a9a3ca8eef5d750"
+    }
+  ],
+  "scope": "continuation audit failed; investigate input/tool/args mismatch, do not waive"
+}

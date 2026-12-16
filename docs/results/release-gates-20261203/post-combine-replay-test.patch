@@ -1,0 +1,28 @@
+--- a/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs
++++ b/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs
+@@ -1568,6 +1568,25 @@
+         TagSection, TagType, TypeSection,
+     };
+ 
++    /// Manual single-pass replay of a verified merged CI module; never runs by default.
++    #[test]
++    #[ignore = "requires verified large CI input and bounded memory"]
++    fn replay_verified_ci_lowering() -> eyre::Result<()> {
++        let context: serde_json::Value = serde_json::from_slice(&std::fs::read(std::env::var("WVL_REPLAY_CONTEXT")?)?)?;
++        let names: Vec<String> = serde_json::from_value(context["targetNames"].clone())?;
++        let counts: Vec<u32> = serde_json::from_value(context["counts"].clone())?;
++        let input = std::fs::read(context["merged"]["path"].as_str().unwrap())?;
++        let mut pipeline = crate::wasm_stream::pipeline::Pipeline::new();
++        pipeline.add_pass(Box::new(PostCombineStreamPass::new("vfs".into(), names.clone(), counts, true)));
++        pipeline.add_pass(Box::new(crate::wasm_stream::passes::multi_memory_lowering::MultiMemoryLoweringStreamPass::new(true, true, names.clone(), true).with_memory_lock_batching(true)));
++        pipeline.add_pass(Box::new(crate::wasm_stream::passes::shared_global::SharedGlobalStreamPass::new(true, true, names)));
++        let output = pipeline.run(&input)?;
++        wasmparser::Validator::new_with_features(wasmparser::WasmFeatures::all()).validate_all(&output)?;
++        let (protected, _) = crate::wasm_stream::passes::reactor_opt::optimizer_input(&output)?.expect("reactor marker required");
++        std::fs::write(std::env::var("WVL_REPLAY_OUTPUT")?, protected)?;
++        Ok(())
++    }
++
+     /// Repeated host wrapper imports must get stable synthesized function indices.
+     #[test]
+     fn repeated_host_wrappers_emit_identical_bytes() -> eyre::Result<()> {

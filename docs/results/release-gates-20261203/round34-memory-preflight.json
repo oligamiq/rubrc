@@ -1,0 +1,12 @@
+{
+  "scope": "preflight only; no browser launched",
+  "sample": {
+    "epochMs": 1796255327459,
+    "MemTotal": 16136196,
+    "MemAvailable": 4434608,
+    "SwapTotal": 8388604,
+    "SwapFree": 216592
+  },
+  "status": "refused",
+  "reason": "Error: browser preflight: MemAvailable 4434608 KiB below 6291456 KiB; refusing memory-pressure run"
+}

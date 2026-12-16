@@ -1,0 +1,71 @@
+{
+  "status": "verified-cargo-conditions",
+  "archiveSha256": "ed71c26c93fb71342bf2417ab51b12d37ed72b92da93f5bab2ff6e8426da1b0a",
+  "publishedResources": 83,
+  "uniqueWorkloads": 5,
+  "browser": "Chrome/150.0.7871.24",
+  "releaseAcceptance": false,
+  "comparisons": [
+    {
+      "kind": "initial",
+      "publishedMs": [
+        5931.3347950000025,
+        5798.125818999999
+      ],
+      "candidateMs": [
+        2598.602947999996,
+        3616.161325000001
+      ],
+      "publishedMedianMs": 5864.730307000001,
+      "candidateMedianMs": 3107.3821364999985,
+      "candidateToPublished": 0.5298422900693494,
+      "observedMedianNonRegression": true
+    },
+    {
+      "kind": "unchanged",
+      "publishedMs": [
+        1036.5579350000007,
+        998.7830140000005
+      ],
+      "candidateMs": [
+        1425.5593630000003,
+        977.831422999996
+      ],
+      "publishedMedianMs": 1017.6704745000006,
+      "candidateMedianMs": 1201.6953929999981,
+      "candidateToPublished": 1.1808295741216353,
+      "observedMedianNonRegression": false
+    }
+  ],
+  "sequence": [
+    {
+      "kind": "initial",
+      "elapsedMs": 2665.358079999998,
+      "witnessMs": 2654.189999999944,
+      "compiling": true,
+      "sourceSha256": "54409c985d8688206fedc00b65301c96e6549de78a4abbe5845f7e0ab9ad0c04"
+    },
+    {
+      "kind": "unchanged",
+      "elapsedMs": 513.3750700000019,
+      "witnessMs": 495.4649999999674,
+      "compiling": false,
+      "sourceSha256": "54409c985d8688206fedc00b65301c96e6549de78a4abbe5845f7e0ab9ad0c04"
+    },
+    {
+      "kind": "edited",
+      "elapsedMs": 1030.811477999996,
+      "witnessMs": 1013.9250000000466,
+      "compiling": true,
+      "sourceSha256": "52161e12f29f9b9162ddfe7951b503cf8ad366d56f455ac06af5078796f6b034"
+    },
+    {
+      "kind": "edited-unchanged",
+      "elapsedMs": 1131.0871469999984,
+      "witnessMs": 1114.3100000000559,
+      "compiling": false,
+      "sourceSha256": "52161e12f29f9b9162ddfe7951b503cf8ad366d56f455ac06af5078796f6b034"
+    }
+  ],
+  "scope": "two visits per product in serial ABBA; descriptive medians, not statistical assurance"
+}

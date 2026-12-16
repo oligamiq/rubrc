@@ -1,0 +1,12 @@
+✔ accept exact successful old and explicit index candidates (1.033873ms)
+✔ reject wrong run repo ambiguous unknown or failed producer (1.521823ms)
+✔ same exact patch across phases accepted (1.568731ms)
+✔ reject changed, tampered, diagnostic or wrong-base patch (1.691077ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107.163602

@@ -1,0 +1,7 @@
+# Automatic round cap reached with final build still running
+
+2026-12-04 08:47JST remote observation: CI47177831619 finish/build in_progress at Build to verified checkpoint or complete final phase; no failed conclusion. Artifacts only seed/lower/component logs and caches. Saved round256-build-status.json. Source571125a3 unchanged. Seed/lower/component independently verified (actual bytes+exact continuation+both patches), see ROUND250. No final preview or startup result yet.
+
+Goal remains UNFINISHED, not complete or blocked: actual new startup<=30s and same-archive public Cargo comparison pending. Automatic continuation reached configured256roundcap; do not silently extend without direct human request. Existing managed watcher bash-0519e71a75314f02 remains running and may deliver completion separately. All short status jobs collected. No scheduled task created, no duplicate build, no default/deploy changes.
+
+Resume at DETERMINISTIC-CANDIDATE-NEXT-STEPS.md. First collect watcher and finalrunstatus, download finishlogs/cache/preview/startup evidence when available; audit_finish_continuation with component independent report and fifth cache argument, require outputBytesVerifiedtrue. Fresh11thkey0ec8f53276f65a9670ed30f2920936940af1d3d9fabd7c71e4a7a694da71410c. Audit archive/core/producer, latest strict startupgate, then separate-ref publicCargoABBA+4run using latest harness. Preserve old comparison as OLD only. Read/rearm goal if human requests continuation after resume, per goal policy.

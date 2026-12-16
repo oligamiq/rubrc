@@ -1,0 +1,27 @@
+[
+  {
+    "name": "__wasip1_virt_layer_llvm_opt_wrap_unreachable",
+    "kind": 0,
+    "index": 282
+  },
+  {
+    "name": "__wasip1_virt_layer_lsp_opt_wrap_unreachable",
+    "kind": 0,
+    "index": 282
+  },
+  {
+    "name": "__wasip1_virt_layer_rustc_opt_wrap_unreachable",
+    "kind": 0,
+    "index": 282
+  },
+  {
+    "name": "__wasip1_virt_layer_vfs_shell_wrap_unreachable",
+    "kind": 0,
+    "index": 282
+  },
+  {
+    "name": "__wasip1_virt_layer_cargo_opt_wrap_unreachable",
+    "kind": 0,
+    "index": 282
+  }
+]

@@ -1,0 +1,10 @@
+✔ summarize separate index events without timing claims (1.383114ms)
+✔ reject missing, empty, duplicated, failed or unexecuted evidence (6.115708ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65.927215

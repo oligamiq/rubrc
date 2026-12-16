@@ -1,0 +1,136 @@
+name: Checkpointed private startup candidate
+on:
+  workflow_call:
+    inputs:
+      impl_index_cache:
+        type: boolean
+        default: false
+      lang_owner_cache:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  identity:
+    runs-on: ubuntu-24.04
+    outputs:
+      source: ${{ steps.identity.outputs.source }}
+      wvl: ${{ steps.identity.outputs.wvl }}
+    steps:
+      - name: Checkout exact source without submodule action cleanup
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --no-tags --depth=1 origin "$SOURCE_SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+      - id: identity
+        shell: bash
+        run: |
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          wvl=$(<rubrc/.github/stdlib-cache-wvl-revision)
+          [[ "$wvl" =~ ^[a-f0-9]{40}$ ]]
+          printf 'source=%s\nwvl=%s\n' "$GITHUB_SHA" "$wvl" >> "$GITHUB_OUTPUT"
+  seed:
+    needs: identity
+    uses: ./.github/workflows/memory-lock-build.yml
+    with:
+      mode: batching-on
+      phase: seed
+      miss_budget: '8'
+      source_sha: ${{ needs.identity.outputs.source }}
+      wvl_revision: ${{ needs.identity.outputs.wvl }}
+      startup_candidate: true
+      impl_index_cache: ${{ inputs.impl_index_cache }}
+      lang_owner_cache: ${{ inputs.lang_owner_cache }}
+  lower:
+    needs: [identity, seed]
+    uses: ./.github/workflows/memory-lock-build.yml
+    with:
+      mode: batching-on
+      phase: lower
+      restore_phase: seed
+      miss_budget: '1'
+      source_sha: ${{ needs.identity.outputs.source }}
+      wvl_revision: ${{ needs.identity.outputs.wvl }}
+      startup_candidate: true
+      impl_index_cache: ${{ inputs.impl_index_cache }}
+      lang_owner_cache: ${{ inputs.lang_owner_cache }}
+  component:
+    needs: [identity, lower]
+    uses: ./.github/workflows/memory-lock-build.yml
+    with:
+      mode: batching-on
+      phase: component
+      restore_phase: lower
+      miss_budget: '1'
+      source_sha: ${{ needs.identity.outputs.source }}
+      wvl_revision: ${{ needs.identity.outputs.wvl }}
+      startup_candidate: true
+      impl_index_cache: ${{ inputs.impl_index_cache }}
+      lang_owner_cache: ${{ inputs.lang_owner_cache }}
+  finish:
+    needs: [identity, component]
+    uses: ./.github/workflows/memory-lock-build.yml
+    with:
+      mode: batching-on
+      phase: finish
+      restore_phase: component
+      miss_budget: unlimited
+      source_sha: ${{ needs.identity.outputs.source }}
+      wvl_revision: ${{ needs.identity.outputs.wvl }}
+      startup_candidate: true
+      impl_index_cache: ${{ inputs.impl_index_cache }}
+      lang_owner_cache: ${{ inputs.lang_owner_cache }}
+  measure:
+    needs: finish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact source without submodule action cleanup
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --no-tags --depth=1 origin "$SOURCE_SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: lock-preview-batching-on
+          path: rubrc/preview-archive
+      - name: Verify archive and measure actual editor readiness
+        working-directory: rubrc
+        shell: bash
+        run: |
+          mkdir -p ci-logs preview
+          sha256sum preview-archive/preview.tar.gz > ci-logs/downloaded-preview-sha256.txt
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile} from 'node:fs/promises';
+          const expected=(await readFile('preview-archive/preview-sha256.txt','utf8')).trim().split(/\s+/)[0];
+          const actual=(await readFile('ci-logs/downloaded-preview-sha256.txt','utf8')).trim().split(/\s+/)[0];
+          assert.match(expected,/^[a-f0-9]{64}$/);assert.equal(actual,expected);
+          JS
+          tar -xzf preview-archive/preview.tar.gz -C preview
+          bun install --frozen-lockfile
+          bunx puppeteer browsers install chrome
+          node scripts/ci/measure_startup_diagnostic.mjs preview ci-logs/startup
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checkpoint-startup-measurements
+          path: rubrc/ci-logs
+          retention-days: 30

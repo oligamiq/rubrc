@@ -1,0 +1,339 @@
+warning: unused workspace dependency `proc-macro-srv-cli`
+  --> Cargo.toml:75:1
+   |
+75 | proc-macro-srv-cli = { path = "./crates/proc-macro-srv-cli", version = "0.0.0" }
+   | ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `proc-macro-srv-cli`
+warning: workspace (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> lib/ungrammar/ungrammar2json/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+12 ~ ungrammar = { path = "../", version = "1.1.0" }
+13 + [lints]
+14 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+12 ~ ungrammar = { path = "../", version = "1.1.0" }
+13 + [lints]
+   |
+warning: `ungrammar2json` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/proc-macro-srv/proc-macro-test/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ cargo_metadata = "0.23.0"
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ cargo_metadata = "0.23.0"
+14 + [lints]
+   |
+warning: `proc-macro-test` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/query-group-macro/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+24 ~ salsa-macros.workspace = true
+25 + [lints]
+26 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+24 ~ salsa-macros.workspace = true
+25 + [lints]
+   |
+warning: `query-group-macro` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/macros/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+19 ~ synstructure = "0.13.0"
+20 + [lints]
+21 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+19 ~ synstructure = "0.13.0"
+20 + [lints]
+   |
+warning: `macros` (manifest) generated 1 warning
+ Downloading crates ...
+  Downloaded byteorder v1.5.0
+  Downloaded find-msvc-tools v0.1.2
+  Downloaded dirs-sys v0.5.0
+  Downloaded home v0.5.12
+  Downloaded cpufeatures v0.3.1
+  Downloaded dirs v6.0.0
+  Downloaded cobs v0.3.0
+  Downloaded option-ext v0.2.0
+  Downloaded cargo-platform v0.3.1
+  Downloaded form_urlencoded v1.2.2
+  Downloaded constant_time_eq v0.4.2
+  Downloaded dot v0.1.4
+  Downloaded zerofrom-derive v0.1.6
+  Downloaded hash32 v0.2.1
+  Downloaded embedded-io v0.4.0
+  Downloaded protobuf-support v3.7.2
+  Downloaded stable_deref_trait v1.2.0
+  Downloaded displaydoc v0.2.5
+  Downloaded bitflags v1.3.2
+  Downloaded potential_utf v0.1.3
+  Downloaded xflags-macros v0.3.2
+  Downloaded yoke-derive v0.8.0
+  Downloaded inotify-sys v0.1.5
+  Downloaded xflags v0.3.2
+  Downloaded zerofrom v0.1.6
+  Downloaded num_cpus v1.17.0
+  Downloaded rustc_version v0.4.1
+  Downloaded utf8_iter v1.0.4
+  Downloaded same-file v1.0.6
+  Downloaded notify-types v2.0.0
+  Downloaded serde_spanned v1.0.3
+  Downloaded writeable v0.6.1
+  Downloaded embedded-io v0.6.1
+  Downloaded cargo_metadata v0.23.0
+  Downloaded thiserror-impl v2.0.16
+  Downloaded tenthash v1.1.0
+  Downloaded idna_adapter v1.2.1
+  Downloaded tinystr v0.8.1
+  Downloaded lsp-server v0.7.9
+  Downloaded percent-encoding v2.3.2
+  Downloaded toml_writer v1.0.4
+  Downloaded yoke v0.8.0
+  Downloaded zerovec-derive v0.11.1
+  Downloaded pulldown-cmark-to-cmark v10.0.4
+  Downloaded serde_repr v0.1.20
+  Downloaded shlex v1.3.0
+  Downloaded thiserror v1.0.69
+  Downloaded thiserror v2.0.16
+  Downloaded thiserror-impl v1.0.69
+  Downloaded walkdir v2.5.0
+  Downloaded inotify v0.11.0
+  Downloaded anyhow v1.0.100
+  Downloaded notify v8.2.0
+  Downloaded toml_parser v1.0.4
+  Downloaded litemap v0.8.0
+  Downloaded postcard v1.1.3
+  Downloaded toml_datetime v0.7.3
+  Downloaded unicase v2.8.1
+  Downloaded icu_locale_core v2.0.0
+  Downloaded icu_normalizer v2.0.0
+  Downloaded icu_provider v2.0.0
+  Downloaded lsp-types v0.95.0
+  Downloaded spin v0.9.8
+  Downloaded toml v0.9.8
+  Downloaded heapless v0.7.17
+  Downloaded icu_collections v2.0.0
+  Downloaded icu_properties v2.0.1
+  Downloaded scip v0.7.1
+  Downloaded zerotrie v0.2.2
+  Downloaded base64 v0.22.1
+  Downloaded cc v1.2.38
+  Downloaded icu_normalizer_data v2.0.0
+  Downloaded url v2.5.7
+  Downloaded mio v1.1.0
+  Downloaded pulldown-cmark v0.9.6
+  Downloaded process-wrap v8.2.1
+  Downloaded zerovec v0.11.4
+  Downloaded icu_properties_data v2.0.1
+  Downloaded blake3 v1.8.7
+  Downloaded idna v1.1.0
+  Downloaded protobuf v3.7.2
+  Downloaded nix v0.30.1
+   Compiling syn v2.0.106
+   Compiling libc v0.2.175
+   Compiling parking_lot_core v0.9.11 (/home/runner/work/rubrc/rubrc/rust-analyzer/dummy_parking_lot_core)
+   Compiling parking_lot v0.12.4
+   Compiling dashmap v6.1.0
+   Compiling intern v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/intern)
+   Compiling synstructure v0.13.2
+   Compiling tracing-attributes v0.1.30
+   Compiling salsa-macros v0.26.2
+   Compiling tracing v0.1.41
+   Compiling stdx v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/stdx)
+   Compiling vfs v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/vfs)
+   Compiling parser v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/parser)
+   Compiling salsa v0.26.2
+   Compiling syntax v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/syntax)
+   Compiling span v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/span)
+   Compiling stable_deref_trait v1.2.0
+   Compiling tt v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/tt)
+   Compiling zerofrom-derive v0.1.6
+   Compiling serde_json v1.0.145
+   Compiling zerofrom v0.1.6
+   Compiling yoke-derive v0.8.0
+   Compiling ra-ap-rustc_index_macros v0.165.0
+   Compiling yoke v0.8.0
+   Compiling ra-ap-rustc_index v0.165.0
+   Compiling cfg v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/cfg)
+   Compiling query-group-macro v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/query-group-macro)
+   Compiling syntax-bridge v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/syntax-bridge)
+   Compiling zerovec-derive v0.11.1
+   Compiling base-db v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/base-db)
+   Compiling mbe v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/mbe)
+   Compiling zerovec v0.11.4
+   Compiling ra-ap-rustc_abi v0.165.0
+   Compiling displaydoc v0.2.5
+   Compiling time v0.3.47
+   Compiling hir-expand v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir-expand)
+   Compiling ra-ap-rustc_type_ir_macros v0.165.0
+   Compiling derive-where v1.6.1
+   Compiling perf-event-open-sys v4.0.0
+   Compiling ra-ap-rustc_type_ir v0.165.0
+   Compiling perf-event v0.4.8
+   Compiling tracing-subscriber v0.3.20
+   Compiling tracing-tree v0.4.0
+   Compiling profile v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/profile)
+   Compiling ra-ap-rustc_next_trait_solver v0.165.0
+   Compiling hir-def v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir-def)
+   Compiling ra-ap-rustc_pattern_analysis v0.165.0
+   Compiling tinystr v0.8.1
+   Compiling macros v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/macros)
+   Compiling writeable v0.6.1
+   Compiling litemap v0.8.0
+   Compiling icu_locale_core v2.0.0
+   Compiling test-utils v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/test-utils)
+   Compiling zerotrie v0.2.2
+   Compiling potential_utf v0.1.3
+   Compiling icu_normalizer_data v2.0.0
+   Compiling thiserror v2.0.16
+   Compiling icu_properties_data v2.0.1
+   Compiling icu_collections v2.0.0
+   Compiling icu_provider v2.0.0
+   Compiling test-fixture v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/test-fixture)
+   Compiling thiserror-impl v2.0.16
+   Compiling semver v1.0.27
+   Compiling shlex v1.3.0
+   Compiling find-msvc-tools v0.1.2
+   Compiling cc v1.2.38
+   Compiling rustc_version v0.4.1
+   Compiling icu_properties v2.0.1
+   Compiling icu_normalizer v2.0.0
+   Compiling heapless v0.7.17
+   Compiling blake3 v1.8.7
+   Compiling thiserror v1.0.69
+   Compiling byteorder v1.5.0
+   Compiling hash32 v0.2.1
+   Compiling hir-ty v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir-ty)
+warning: lifetime parameter `'db` never used
+   --> crates/hir-ty/src/method_resolution.rs:564:12
+    |
+561 | #[salsa::tracked]
+    | ----------------- help: elide the unused lifetime
+...
+564 |     pub fn for_crate(db: &dyn HirDatabase, krate: Crate) -> Self {
+    |            ^^^^^^^^^
+    |
+    = note: requested on the command line with `-W unused-lifetimes`
+
+warning: lifetime parameter `'db` never used
+   --> crates/hir-ty/src/method_resolution.rs:673:12
+    |
+670 | #[salsa::tracked]
+    | ----------------- help: elide the unused lifetime
+...
+673 |     pub fn for_crate(db: &dyn HirDatabase, krate: Crate) -> Arc<Self> {
+    |            ^^^^^^^^^
+
+warning: unused import: `Ty`
+ --> crates/hir-ty/src/mir/lower/as_place.rs:4:44
+  |
+4 | use rustc_type_ir::inherent::{Region as _, Ty as _};
+  |                                            ^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling idna_adapter v1.2.1
+   Compiling thiserror-impl v1.0.69
+   Compiling spin v0.9.8
+   Compiling inotify-sys v0.1.5
+   Compiling constant_time_eq v0.4.2
+   Compiling pulldown-cmark v0.9.6
+   Compiling anyhow v1.0.100
+   Compiling cfg_aliases v0.2.1
+   Compiling same-file v1.0.6
+   Compiling home v0.5.12
+   Compiling percent-encoding v2.3.2
+   Compiling cpufeatures v0.3.1
+   Compiling utf8_iter v1.0.4
+   Compiling idna v1.1.0
+   Compiling form_urlencoded v1.2.2
+   Compiling toolchain v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/toolchain)
+   Compiling walkdir v2.5.0
+   Compiling nix v0.30.1
+   Compiling inotify v0.11.0
+   Compiling cobs v0.3.0
+   Compiling mio v1.1.0
+   Compiling toml_parser v1.0.4
+   Compiling cargo-platform v0.3.1
+   Compiling serde_spanned v1.0.3
+   Compiling toml_datetime v0.7.3
+   Compiling unicase v2.8.1
+   Compiling arrayvec v0.7.6
+   Compiling notify-types v2.0.0
+   Compiling protobuf v3.7.2
+   Compiling toml_writer v1.0.4
+   Compiling toml v0.9.8
+   Compiling notify v8.2.0
+   Compiling hir v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir)
+   Compiling ide-db v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-db)
+   Compiling cargo_metadata v0.23.0
+   Compiling postcard v1.1.3
+   Compiling protobuf-support v3.7.2
+   Compiling url v2.5.7
+   Compiling temp-dir v0.1.16 (/home/runner/work/rubrc/rubrc/rust-analyzer/dummy_temp_dir)
+   Compiling option-ext v0.2.0
+   Compiling dirs-sys v0.5.0
+   Compiling project-model v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/project-model)
+warning: `hir-ty` (lib) generated 3 warnings (run `cargo fix --lib -p hir-ty` to apply 2 suggestions)
+   Compiling proc-macro-api v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/proc-macro-api)
+   Compiling pulldown-cmark-to-cmark v10.0.4
+   Compiling ide-completion v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-completion)
+   Compiling ide-diagnostics v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-diagnostics)
+   Compiling ide-assists v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-assists)
+   Compiling ide-ssr v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-ssr)
+   Compiling rust-analyzer v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/rust-analyzer)
+   Compiling vfs-notify v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/vfs-notify)
+   Compiling serde_repr v0.1.20
+   Compiling xflags-macros v0.3.2
+   Compiling dot v0.1.4
+   Compiling bitflags v1.3.2
+   Compiling lsp-types v0.95.0
+   Compiling ide v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide)
+   Compiling xflags v0.3.2
+   Compiling load-cargo v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/load-cargo)
+   Compiling scip v0.7.1
+   Compiling process-wrap v8.2.1
+   Compiling dirs v6.0.0
+   Compiling lsp-server v0.7.9
+   Compiling num_cpus v1.17.0
+   Compiling tenthash v1.1.0
+   Compiling base64 v0.22.1
+warning: unused imports: `ChildStderr` and `ChildStdout`
+  --> crates/rust-analyzer/src/command.rs:10:15
+   |
+10 |     process::{ChildStderr, ChildStdout, Command, Stdio},
+   |               ^^^^^^^^^^^  ^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `stdx::process::streaming_output`
+  --> crates/rust-analyzer/src/command.rs:17:5
+   |
+17 | use stdx::process::streaming_output;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `rust-analyzer` (lib) generated 2 warnings (run `cargo fix --lib -p rust-analyzer` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized] target(s) in 1m 49s
+warning: the following packages contain code that will be rejected by a future version of Rust: nix v0.30.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`

@@ -1,0 +1,22 @@
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1220        8557          51        6603       14763
+Swap:           3071           0        3071
+vm.overcommit_memory = 0
+vm.overcommit_ratio = 50
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   47G   98G  33% /
+Setting up swapspace version 1, size = 64 GiB (68719472640 bytes)
+no label, UUID=f723e803-58d3-4a5f-bca2-1095859e05fe
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1279        8498          51        6604       14704
+Swap:          68607           0       68607
+NAME                                         TYPE        SIZE USED PRIO
+/swapfile                                    file  3221221376    0   -1
+/home/runner/work/_temp/rubrc-optimizer.swap file 68719472640    0   -1
+Running as unit: run-u25.service
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 3ms
+CPU time consumed: 3ms
+Memory peak: 256.0K
+Memory swap peak: 0B

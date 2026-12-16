@@ -1,0 +1,710 @@
+diff --git a/crates/hir-ty/src/method_resolution.rs b/crates/hir-ty/src/method_resolution.rs
+index 9e0188f..351dfc8 100644
+--- a/crates/hir-ty/src/method_resolution.rs
++++ b/crates/hir-ty/src/method_resolution.rs
+@@ -560,7 +560,7 @@ pub struct InherentImpls {
+ 
+ #[salsa::tracked]
+ impl InherentImpls {
+-    #[salsa::tracked(returns(ref))]
++    #[salsa::tracked(returns(ref), persist)]
+     pub fn for_crate(db: &dyn HirDatabase, krate: Crate) -> Self {
+         let _p = tracing::info_span!("inherent_impls_in_crate_query", ?krate).entered();
+ 
+@@ -669,7 +669,7 @@ pub struct TraitImpls {
+ 
+ #[salsa::tracked]
+ impl TraitImpls {
+-    #[salsa::tracked(returns(ref))]
++    #[salsa::tracked(returns(ref), persist)]
+     pub fn for_crate(db: &dyn HirDatabase, krate: Crate) -> Arc<Self> {
+         let _p = tracing::info_span!("inherent_impls_in_crate_query", ?krate).entered();
+ 
+@@ -864,3 +864,369 @@ impl TraitImpls {
+         }
+     }
+ }
++
++// Isolated wire keys: definition IDs use existing Salsa-aware serde, never
++// raw addresses/IDs. Closure/coroutine interners remain unsupported (fail closed).
++pub mod index_key_codec {
++    use super::*;
++    use hir_def::{AdtId, TypeAliasId};
++    use rustc_ast_ir::Mutability;
++    use rustc_type_ir::{FloatTy, IntTy, UintTy};
++    use serde::{Deserialize, Serialize};
++    #[derive(Serialize, Deserialize)]
++    pub enum Key {
++        Bool,
++        Char,
++        Int(Int),
++        Uint(Uint),
++        Float(Float),
++        Adt(AdtId),
++        Foreign(TypeAliasId),
++        Str,
++        Array,
++        Slice,
++        Ref(bool),
++        Ptr(bool),
++        Never,
++        Tuple(usize),
++        MarkerTraitObject,
++        Trait(TraitId),
++        FunctionDefinition(FunctionId),
++        Function(usize),
++        UnsafeBinder,
++        Placeholder,
++        Error,
++    }
++    macro_rules! scalar {
++        ($wire:ident, $native:ident, $($variant:ident),+ $(,)?) => {
++            #[derive(Serialize, Deserialize)]
++            pub enum $wire { $($variant),+ }
++            impl From<$native> for $wire {
++                fn from(v:$native)->Self { match v { $($native::$variant=>Self::$variant),+ } }
++            }
++            impl From<$wire> for $native {
++                fn from(v:$wire)->Self { match v { $($wire::$variant=>Self::$variant),+ } }
++            }
++        }
++    }
++    scalar!(Int, IntTy, Isize, I8, I16, I32, I64, I128);
++    scalar!(Uint, UintTy, Usize, U8, U16, U32, U64, U128);
++    scalar!(Float, FloatTy, F16, F32, F64, F128);
++    impl TryFrom<&SimplifiedType> for Key {
++        type Error = &'static str;
++        fn try_from(v: &SimplifiedType) -> Result<Self, &'static str> {
++            use SimplifiedType as S;
++            Ok(match *v {
++                S::Bool => Self::Bool,
++                S::Char => Self::Char,
++                S::Int(x) => Self::Int(x.into()),
++                S::Uint(x) => Self::Uint(x.into()),
++                S::Float(x) => Self::Float(x.into()),
++                S::Adt(SolverDefId::AdtId(x)) => Self::Adt(x),
++                S::Foreign(SolverDefId::TypeAliasId(x)) => Self::Foreign(x),
++                S::Trait(SolverDefId::TraitId(x)) => Self::Trait(x),
++                S::Closure(SolverDefId::FunctionId(x)) => Self::FunctionDefinition(x),
++                S::Str => Self::Str,
++                S::Array => Self::Array,
++                S::Slice => Self::Slice,
++                S::Ref(x) => Self::Ref(x == Mutability::Mut),
++                S::Ptr(x) => Self::Ptr(x == Mutability::Mut),
++                S::Never => Self::Never,
++                S::Tuple(x) => Self::Tuple(x),
++                S::Function(x) => Self::Function(x),
++                S::MarkerTraitObject => Self::MarkerTraitObject,
++                S::UnsafeBinder => Self::UnsafeBinder,
++                S::Placeholder => Self::Placeholder,
++                S::Error => Self::Error,
++                _ => {
++                    return Err(
++                        "unsupported impl index key: closure/coroutine or unexpected definition kind",
++                    );
++                }
++            })
++        }
++    }
++    /// Samples for wire-roundtrip tests; no interned IDs are fabricated.
++    pub fn scalar_samples() -> Vec<SimplifiedType> {
++        use SimplifiedType as S;
++        let mut cases = vec![
++            S::Bool,
++            S::Char,
++            S::Str,
++            S::Array,
++            S::Slice,
++            S::Never,
++            S::MarkerTraitObject,
++            S::UnsafeBinder,
++            S::Placeholder,
++            S::Error,
++            S::Ref(Mutability::Mut),
++            S::Ref(Mutability::Not),
++            S::Ptr(Mutability::Mut),
++            S::Ptr(Mutability::Not),
++            S::Tuple(0),
++            S::Tuple(4),
++            S::Function(0),
++            S::Function(3),
++        ];
++        cases.extend(
++            [
++                IntTy::Isize,
++                IntTy::I8,
++                IntTy::I16,
++                IntTy::I32,
++                IntTy::I64,
++                IntTy::I128,
++            ]
++            .map(S::Int),
++        );
++        cases.extend(
++            [
++                UintTy::Usize,
++                UintTy::U8,
++                UintTy::U16,
++                UintTy::U32,
++                UintTy::U64,
++                UintTy::U128,
++            ]
++            .map(S::Uint),
++        );
++        cases.extend([FloatTy::F16, FloatTy::F32, FloatTy::F64, FloatTy::F128].map(S::Float));
++        cases
++    }
++    impl From<Key> for SimplifiedType {
++        fn from(v: Key) -> Self {
++            match v {
++                Key::Bool => Self::Bool,
++                Key::Char => Self::Char,
++                Key::Int(x) => Self::Int(x.into()),
++                Key::Uint(x) => Self::Uint(x.into()),
++                Key::Float(x) => Self::Float(x.into()),
++                Key::Adt(x) => Self::Adt(SolverDefId::AdtId(x)),
++                Key::Foreign(x) => Self::Foreign(SolverDefId::TypeAliasId(x)),
++                Key::Trait(x) => Self::Trait(SolverDefId::TraitId(x)),
++                Key::FunctionDefinition(x) => Self::Closure(SolverDefId::FunctionId(x)),
++                Key::Str => Self::Str,
++                Key::Array => Self::Array,
++                Key::Slice => Self::Slice,
++                Key::Ref(x) => Self::Ref(if x { Mutability::Mut } else { Mutability::Not }),
++                Key::Ptr(x) => Self::Ptr(if x { Mutability::Mut } else { Mutability::Not }),
++                Key::Never => Self::Never,
++                Key::Tuple(x) => Self::Tuple(x),
++                Key::Function(x) => Self::Function(x),
++                Key::MarkerTraitObject => Self::MarkerTraitObject,
++                Key::UnsafeBinder => Self::UnsafeBinder,
++                Key::Placeholder => Self::Placeholder,
++                Key::Error => Self::Error,
++            }
++        }
++    }
++}
++
++// Isolated index persistence prototype. Unsupported keys fail closed.
++mod persistence_probe {
++    use super::index_key_codec::Key;
++    use super::*;
++    use serde::{Deserialize, Deserializer, Serialize, Serializer};
++
++    impl Serialize for InherentImpls {
++        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
++            let mut entries = Vec::<(Key, Box<[ImplId]>)>::new();
++            for (key, impls) in &self.map {
++                let key = Key::try_from(key).map_err(serde::ser::Error::custom)?;
++                entries.push((key, impls.clone()));
++            }
++            entries.serialize(serializer)
++        }
++    }
++    impl<'de> Deserialize<'de> for InherentImpls {
++        fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
++            let entries = Vec::<(Key, Box<[ImplId]>)>::deserialize(deserializer)?;
++            let mut map = FxHashMap::default();
++            for (id, impls) in entries {
++                let key = SimplifiedType::from(id);
++                if map.insert(key, impls).is_some() {
++                    return Err(serde::de::Error::custom("duplicate inherent index key"));
++                }
++            }
++            Ok(Self { map })
++        }
++    }
++}
++
++// Companion index persistence codec. Unsupported keys fail closed.
++mod trait_persistence_probe {
++    use super::index_key_codec::Key;
++    use super::*;
++    use serde::{Deserialize, Deserializer, Serialize, Serializer};
++    type Bucket = (
++        Vec<(Key, Box<[ImplId]>, Box<[BuiltinDeriveImplId]>)>,
++        Box<[ImplId]>,
++    );
++    impl Serialize for TraitImpls {
++        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
++            let mut traits = Vec::<(TraitId, Bucket)>::new();
++            for (trait_id, data) in &self.map {
++                let mut entries = Vec::new();
++                for (key, (impls, derives)) in &data.non_blanket_impls {
++                    let key = Key::try_from(key).map_err(serde::ser::Error::custom)?;
++                    entries.push((key, impls.clone(), derives.clone()));
++                }
++                traits.push((*trait_id, (entries, data.blanket_impls.clone())));
++            }
++            traits.serialize(serializer)
++        }
++    }
++    impl<'de> Deserialize<'de> for TraitImpls {
++        fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
++            let entries = Vec::<(TraitId, Bucket)>::deserialize(deserializer)?;
++            let mut map = FxHashMap::default();
++            for (trait_id, (entries, blanket_impls)) in entries {
++                let mut non_blanket_impls = FxHashMap::default();
++                for (id, impls, derives) in entries {
++                    if non_blanket_impls
++                        .insert(SimplifiedType::from(id), (impls, derives))
++                        .is_some()
++                    {
++                        return Err(serde::de::Error::custom("duplicate trait index type key"));
++                    }
++                }
++                if map
++                    .insert(
++                        trait_id,
++                        OneTraitImpls {
++                            non_blanket_impls,
++                            blanket_impls,
++                        },
++                    )
++                    .is_some()
++                {
++                    return Err(serde::de::Error::custom("duplicate trait index trait key"));
++                }
++            }
++            Ok(Self { map })
++        }
++    }
++}
++
++// Diagnostic only: classify structural mismatches without relaxing equality.
++impl TraitImpls {
++    pub fn cache_probe_difference(&self, other: &Self) -> String {
++        fn same_multiset<T: PartialEq>(a: &[T], b: &[T]) -> bool {
++            if a.len() != b.len() {
++                return false;
++            }
++            let mut used = vec![false; b.len()];
++            for item in a {
++                let Some(i) = b
++                    .iter()
++                    .enumerate()
++                    .position(|(i, x)| !used[i] && x == item)
++                else {
++                    return false;
++                };
++                used[i] = true;
++            }
++            true
++        }
++        let mut missing_traits = 0;
++        let mut extra_traits = 0;
++        let mut missing_types = 0;
++        let mut extra_types = 0;
++        let mut blanket_order = 0;
++        let mut blanket_content = 0;
++        let mut impl_order = 0;
++        let mut impl_content = 0;
++        let mut derive_order = 0;
++        let mut derive_content = 0;
++        for (id, left) in &self.map {
++            let Some(right) = other.map.get(id) else {
++                missing_traits += 1;
++                continue;
++            };
++            if left.blanket_impls != right.blanket_impls {
++                if same_multiset(&left.blanket_impls, &right.blanket_impls) {
++                    blanket_order += 1;
++                } else {
++                    blanket_content += 1;
++                }
++            }
++            for (key, (li, ld)) in &left.non_blanket_impls {
++                let Some((ri, rd)) = right.non_blanket_impls.get(key) else {
++                    missing_types += 1;
++                    continue;
++                };
++                if li != ri {
++                    if same_multiset(li, ri) {
++                        impl_order += 1;
++                    } else {
++                        impl_content += 1;
++                    }
++                }
++                if ld != rd {
++                    if same_multiset(ld, rd) {
++                        derive_order += 1;
++                    } else {
++                        derive_content += 1;
++                    }
++                }
++            }
++            extra_types += right
++                .non_blanket_impls
++                .keys()
++                .filter(|k| !left.non_blanket_impls.contains_key(k))
++                .count();
++        }
++        extra_traits += other
++            .map
++            .keys()
++            .filter(|k| !self.map.contains_key(k))
++            .count();
++        format!(
++            "left_traits={} right_traits={} missing_traits={missing_traits} extra_traits={extra_traits} missing_types={missing_types} extra_types={extra_types} blanket_order={blanket_order} blanket_content={blanket_content} impl_order={impl_order} impl_content={impl_content} derive_order={derive_order} derive_content={derive_content}",
++            self.map.len(),
++            other.map.len()
++        )
++    }
++}
++
++// Resolve each mismatching impl ID against its OWN database. Raw Salsa IDs
++// allocated after baseline serialization are not assumed equal across DBs.
++impl TraitImpls {
++    pub fn cache_probe_location_difference(
++        &self,
++        left_db: &dyn HirDatabase,
++        other: &Self,
++        right_db: &dyn HirDatabase,
++    ) -> String {
++        let mut changed_buckets = 0;
++        let mut equal_locations = 0;
++        let mut examples = Vec::new();
++        for (trait_id, left) in &self.map {
++            let Some(right) = other.map.get(trait_id) else {
++                continue;
++            };
++            for (key, (li, _)) in &left.non_blanket_impls {
++                let Some((ri, _)) = right.non_blanket_impls.get(key) else {
++                    continue;
++                };
++                if li == ri {
++                    continue;
++                }
++                changed_buckets += 1;
++                let left_locs = li.iter().map(|id| id.loc(left_db)).collect::<Vec<_>>();
++                let right_locs = ri.iter().map(|id| id.loc(right_db)).collect::<Vec<_>>();
++                if left_locs == right_locs {
++                    equal_locations += 1;
++                }
++                if examples.len() < 3 {
++                    let mismatches=li.iter().zip(ri.iter()).enumerate().filter(|(_, (l,r))|l!=r).take(2).map(|(i,(l,r))|format!("slot={i} left_id={l:?} right_id={r:?} left_loc={:?} right_loc={:?}",l.loc(left_db),r.loc(right_db))).collect::<Vec<_>>();
++                    examples.push(format!("trait={trait_id:?} type={key:?} left_len={} right_len={} ordered_locations_equal={} examples={mismatches:?}",li.len(),ri.len(),left_locs==right_locs));
++                }
++            }
++        }
++        format!(
++            "changed_buckets={changed_buckets} ordered_locations_equal_buckets={equal_locations} examples={examples:?}"
++        )
++    }
++}
+diff --git a/crates/hir/src/lib.rs b/crates/hir/src/lib.rs
+index d187763..0b8f90a 100644
+--- a/crates/hir/src/lib.rs
++++ b/crates/hir/src/lib.rs
+@@ -7465,3 +7465,7 @@ pub fn struct_tail_raw<'db>(
+     }
+     ty
+ }
++
++pub use hir_ty::method_resolution::{InherentImpls as CacheProbeInherentImpls, TraitImpls as CacheProbeTraitImpls};
++
++pub use hir_ty::method_resolution::index_key_codec::{Key as CacheProbeIndexKey, scalar_samples as cache_probe_scalar_samples};
+diff --git a/crates/ide-db/src/semantic_cache.rs b/crates/ide-db/src/semantic_cache.rs
+index d9a8b07..24ac3f6 100644
+--- a/crates/ide-db/src/semantic_cache.rs
++++ b/crates/ide-db/src/semantic_cache.rs
+@@ -139,6 +139,12 @@ impl RootDatabase {
+     }
+ 
+     fn initialize_cache_queries(&self) {
++        // Isolated prototype: initialize the persisted DefMap view caster before
++        // a new revision follows the inherent-index dependency edge into it.
++        // Existing warm DefMap memos should be reused, not regenerated.
++        for &krate in base_db::all_crates(self).iter() {
++            hir::crate_def_map(self, krate);
++        }
+         #[cfg(feature = "cache-item-trees")]
+         if let Some(&krate) = base_db::all_crates(self).first() {
+             self.file_item_tree(krate.root_file_id(self).into(), krate);
+diff --git a/crates/ide-db/src/semantic_cache_tests.rs b/crates/ide-db/src/semantic_cache_tests.rs
+index 2c7aa5e..8cbe8ba 100644
+--- a/crates/ide-db/src/semantic_cache_tests.rs
++++ b/crates/ide-db/src/semantic_cache_tests.rs
+@@ -221,3 +221,284 @@ pub use core::Core;
+         .count();
+     assert_eq!(count, 0, "dependency ordering must not invalidate cached std name resolution");
+ }
++
++// Diagnostic appended to ide-db semantic_cache_tests; no production changes.
++#[test]
++fn restored_impl_index_cache_boundary_probe() {
++    use hir::{CacheProbeInherentImpls as InherentImpls, CacheProbeTraitImpls as TraitImpls};
++    let fixture = r#"
++//- /core/lib.rs crate:core library new_source_root:library
++#![no_core]
++pub struct Sentinel;
++pub trait Marker {}
++impl Marker for Sentinel {}
++impl Sentinel { pub fn probe(&self) {} }
++"#;
++    let mut warm = RootDatabase::with_files(fixture);
++    let core = all_crates(&warm)[0];
++    hir::crate_def_map(&warm, core);
++    // Warm both indexes BEFORE serialization: any recomputation after restore
++    // is a persistence boundary, not merely missing generation warmup.
++    hir::attach_db(&warm, || {
++        InherentImpls::for_crate(&warm, core);
++        TraitImpls::for_crate(&warm, core);
++    });
++    let bytes = warm.serialize_cache().unwrap();
++    let events = Arc::new(Mutex::new(Vec::new()));
++    let recorded = Arc::clone(&events);
++    let restored = RootDatabase::deserialize_cache_with_events(
++        &bytes,
++        Some(Box::new(move |event| recorded.lock().unwrap().push(event))),
++    )
++    .unwrap();
++    hir::attach_db(&restored, || {
++        let restored_core = all_crates(&restored)[0];
++        let names = || -> Vec<String> {
++            events
++                .lock()
++                .unwrap()
++                .iter()
++                .filter_map(|event| match event.kind {
++                    salsa::EventKind::WillExecute { database_key } => Some(
++                        (&restored as &dyn salsa::Database)
++                            .ingredient_debug_name(database_key.ingredient_index())
++                            .into_owned(),
++                    ),
++                    _ => None,
++                })
++                .collect()
++        };
++        // Preserve results to compare after both queries; no held event mutex while querying.
++        let restored_inherent = InherentImpls::for_crate(&restored, restored_core);
++        let inherent_events = names();
++        assert!(
++            inherent_events.is_empty(),
++            "persisted inherent index recomputed"
++        );
++        events.lock().unwrap().clear();
++        let restored_traits = TraitImpls::for_crate(&restored, restored_core);
++        let trait_events = names();
++        assert!(
++            trait_events.is_empty(),
++            "persisted trait index recomputed"
++        );
++        assert!(
++            hir::attach_db_allow_change(&warm, || InherentImpls::for_crate(&warm, core)
++                == restored_inherent),
++            "inherent index changed"
++        );
++        assert!(
++            hir::attach_db_allow_change(&warm, || TraitImpls::for_crate(&warm, core)
++                == restored_traits),
++            "trait index changed"
++        );
++        println!("[dual-index-persistence-prototype] restored_inherent={inherent_events:?}");
++        println!("[dual-index-persistence-prototype] restored_traits={trait_events:?}");
++        events.lock().unwrap().clear();
++        InherentImpls::for_crate(&restored, restored_core);
++        TraitImpls::for_crate(&restored, restored_core);
++        let second = names();
++        assert!(
++            second.is_empty(),
++            "same-revision second lookup should reuse memos: {second:?}"
++        );
++        println!(
++            "[dual-index-persistence-prototype] indexes_equal=true second_executions=0 snapshot_bytes={}",
++            bytes.len()
++        );
++    });
++}
++
++// Appended only to isolated ide-db tests after persistence prototype preparation.
++#[test]
++fn persisted_inherent_index_roundtrips_primitive_key() {
++    use hir::CacheProbeInherentImpls as InherentImpls;
++    let mut db = RootDatabase::with_files(
++        r#"
++//- /core/lib.rs crate:core library new_source_root:library
++#![no_core]
++impl u32 { pub fn probe(&self) {} }
++"#,
++    );
++    let core = all_crates(&db)[0];
++    hir::attach_db(&db, || {
++        InherentImpls::for_crate(&db, core);
++    });
++    let bytes = db.serialize_cache().unwrap();
++    let restored = RootDatabase::deserialize_cache(&bytes).unwrap();
++    let restored_core = all_crates(&restored)[0];
++    hir::attach_db(&restored, || {
++        let actual = InherentImpls::for_crate(&restored, restored_core);
++        assert!(hir::attach_db_allow_change(&db, || actual == InherentImpls::for_crate(&db, core)));
++    });
++    println!("[inherent-persistence-invalidation] primitive_roundtrip_equal=true");
++}
++
++#[test]
++fn persisted_inherent_index_invalidates_after_source_change() {
++    use hir::CacheProbeInherentImpls as InherentImpls;
++    use salsa::Database as _;
++    let source = "#![no_core]\npub struct Sentinel;\nimpl Sentinel { pub fn probe(&self) {} }\n";
++    let fixture = format!("//- /core/lib.rs crate:core library new_source_root:library\n{source}");
++    let mut warm = RootDatabase::with_files(&fixture);
++    let core = all_crates(&warm)[0];
++    hir::attach_db(&warm, || {
++        InherentImpls::for_crate(&warm, core);
++    });
++    let bytes = warm.serialize_cache().unwrap();
++    let events = Arc::new(Mutex::new(Vec::new()));
++    let recorded = events.clone();
++    let mut restored = RootDatabase::deserialize_cache_with_events(
++        &bytes,
++        Some(Box::new(move |event| recorded.lock().unwrap().push(event))),
++    )
++    .unwrap();
++    // Force dependency validation before touching either index in the restored DB.
++    restored.synthetic_write(salsa::Durability::MEDIUM);
++    let restored_core = all_crates(&restored)[0];
++    hir::attach_db(&restored, || {
++        let actual = InherentImpls::for_crate(&restored, restored_core);
++        assert!(
++            hir::attach_db_allow_change(&warm, || actual == InherentImpls::for_crate(&warm, core))
++        );
++    });
++    println!("[inherent-persistence-invalidation] revision_validation=true");
++    events.lock().unwrap().clear();
++    let file = restored_core.data(&restored).root_file_id;
++    restored.set_file_text(
++        file,
++        &format!("{source}pub struct Added;\nimpl Added {{ pub fn added(&self) {{}} }}\n"),
++    );
++    hir::attach_db(&restored, || {
++        let changed = InherentImpls::for_crate(&restored, restored_core);
++        assert!(
++            hir::attach_db_allow_change(&warm, || changed != InherentImpls::for_crate(&warm, core)),
++            "stale index survived source edit"
++        );
++    });
++    let executions = events
++        .lock()
++        .unwrap()
++        .iter()
++        .filter(|event| match event.kind {
++            salsa::EventKind::WillExecute { database_key } => (&restored as &dyn salsa::Database)
++                .ingredient_debug_name(database_key.ingredient_index())
++                .contains("InherentImpls::for_crate"),
++            _ => false,
++        })
++        .count();
++    assert_eq!(
++        executions, 1,
++        "changed source must rebuild inherent index exactly once"
++    );
++    // Remove the added impl again, proving no stale extra index entry survives.
++    restored.set_file_text(file, source);
++    hir::attach_db(&restored, || {
++        let reverted = InherentImpls::for_crate(&restored, restored_core);
++        assert!(hir::attach_db_allow_change(&warm, || reverted
++            == InherentImpls::for_crate(&warm, core)));
++    });
++    println!(
++        "[inherent-persistence-invalidation] changed_index=true recomputations=1 reverted_index_equal=true"
++    );
++}
++
++// Isolated trait index revision and edit regression.
++#[test]
++fn persisted_trait_index_invalidates_after_source_change() {
++    use hir::CacheProbeTraitImpls as TraitImpls;
++    use salsa::Database as _;
++    let source =
++        "#![no_core]\npub struct Sentinel;\npub trait Marker {}\nimpl Marker for Sentinel {}\n";
++    let fixture = format!("//- /core/lib.rs crate:core library new_source_root:library\n{source}");
++    let mut warm = RootDatabase::with_files(&fixture);
++    let core = all_crates(&warm)[0];
++    hir::attach_db(&warm, || {
++        TraitImpls::for_crate(&warm, core);
++    });
++    let bytes = warm.serialize_cache().unwrap();
++    let events = Arc::new(Mutex::new(Vec::new()));
++    let recorded = events.clone();
++    let mut restored = RootDatabase::deserialize_cache_with_events(
++        &bytes,
++        Some(Box::new(move |event| recorded.lock().unwrap().push(event))),
++    )
++    .unwrap();
++    // Force dependency validation before touching either index in the restored DB.
++    restored.synthetic_write(salsa::Durability::MEDIUM);
++    let restored_core = all_crates(&restored)[0];
++    hir::attach_db(&restored, || {
++        let actual = TraitImpls::for_crate(&restored, restored_core);
++        assert!(hir::attach_db_allow_change(&warm, || actual == TraitImpls::for_crate(&warm, core)));
++    });
++    println!("[trait-persistence-invalidation] revision_validation=true");
++    events.lock().unwrap().clear();
++    let file = restored_core.data(&restored).root_file_id;
++    restored.set_file_text(
++        file,
++        &format!("{source}pub struct Added;\nimpl Marker for Added {{}}\n"),
++    );
++    hir::attach_db(&restored, || {
++        let changed = TraitImpls::for_crate(&restored, restored_core);
++        assert!(
++            hir::attach_db_allow_change(&warm, || changed != TraitImpls::for_crate(&warm, core)),
++            "stale index survived source edit"
++        );
++    });
++    let executions = events
++        .lock()
++        .unwrap()
++        .iter()
++        .filter(|event| match event.kind {
++            salsa::EventKind::WillExecute { database_key } => (&restored as &dyn salsa::Database)
++                .ingredient_debug_name(database_key.ingredient_index())
++                .contains("TraitImpls::for_crate"),
++            _ => false,
++        })
++        .count();
++    assert_eq!(
++        executions, 1,
++        "changed source must rebuild trait index exactly once"
++    );
++    // Remove the added impl again, proving no stale extra index entry survives.
++    restored.set_file_text(file, source);
++    hir::attach_db(&restored, || {
++        let reverted = TraitImpls::for_crate(&restored, restored_core);
++        assert!(
++            hir::attach_db_allow_change(&warm, || reverted == TraitImpls::for_crate(&warm, core))
++        );
++    });
++    println!(
++        "[trait-persistence-invalidation] changed_index=true recomputations=1 reverted_index_equal=true"
++    );
++}
++
++// Real MessagePack roundtrips for every non-ID key variant and scalar width.
++#[test]
++fn impl_index_key_wire_roundtrips_all_scalar_variants() {
++    use hir::CacheProbeIndexKey as Key;
++    let cases = hir::cache_probe_scalar_samples();
++    assert_eq!(cases.len(), 34);
++    let mut encodings = std::collections::HashSet::new();
++    for original in &cases {
++        let wire = Key::try_from(original).unwrap();
++        let bytes = rmp_serde::to_vec(&wire).unwrap();
++        assert!(
++            encodings.insert(bytes.clone()),
++            "different keys encoded identically"
++        );
++        let decoded: Key = rmp_serde::from_slice(&bytes).unwrap();
++        let restored = decoded.into();
++        assert!(
++            *original == restored,
++            "key changed in MessagePack roundtrip"
++        );
++    }
++    assert!(
++        rmp_serde::from_slice::<Key>(&[0xff]).is_err(),
++        "invalid wire discriminant accepted"
++    );
++    println!(
++        "[impl-index-codec] scalar_roundtrips=34 unique_encodings=34 invalid_wire_rejected=true"
++    );
++}

@@ -1,0 +1,34 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {brotliCompressSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import {verifyCoreTransport} from './verify_core_transport.mjs';
+
+test('verifies ordered split transport and rejects changed raw bytes and manifest sizes',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'rubrc-transport-identity-'));
+ const bytes=Buffer.from('test-core-identity'.repeat(1000));const packed=brotliCompressSync(bytes);
+ const split=Math.floor(packed.length/2);
+ const parts=[{file:'core.part0',size:split},{file:'core.part1',size:packed.length-split}];
+ await writeFile(join(dir,parts[0].file),packed.subarray(0,split));
+ await writeFile(join(dir,parts[1].file),packed.subarray(split));
+ const path=join(dir,'core.br.json'),source=join(dir,'core.wasm');
+ const manifest={version:1,encoding:'br',parts,originalSize:bytes.length,compressedSize:packed.length};
+ await writeFile(path,JSON.stringify(manifest));await writeFile(source,bytes);
+ const result=await verifyCoreTransport(path,{source});
+ assert.equal(result.decodedSha256,createHash('sha256').update(bytes).digest('hex'));
+ await writeFile(source,'different');
+ await assert.rejects(verifyCoreTransport(path,{source}),/differs/);
+ await writeFile(path,JSON.stringify({...manifest,originalSize:bytes.length+1}));
+ await assert.rejects(verifyCoreTransport(path),/decoded size/);
+ await writeFile(path,JSON.stringify({...manifest,parts:[{...parts[0],file:'../escape'}]}));
+ await assert.rejects(verifyCoreTransport(path),/unsafe/);
+ await writeFile(path,JSON.stringify({...manifest,parts:[parts[0],parts[0]]}));
+ await assert.rejects(verifyCoreTransport(path),/duplicate/);
+ await writeFile(path,JSON.stringify({...manifest,compressedSize:1}));
+ await assert.rejects(verifyCoreTransport(path),/compressed size/);
+ await writeFile(path,JSON.stringify({...manifest,parts:[{...parts[0],size:1},parts[1]]}));
+ await assert.rejects(verifyCoreTransport(path),/part size/);
+});

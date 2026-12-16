@@ -1,0 +1,258 @@
+[
+  {
+    "target": 0,
+    "url": "",
+    "top": [
+      "_recomputeBrackets",
+      "_updateBrackets",
+      "",
+      "doRun",
+      "onTimeout"
+    ],
+    "rustc": false,
+    "lsp": false
+  },
+  {
+    "target": 18,
+    "url": "util_cmd-B15Pqkir.js",
+    "top": [
+      "e.onmessage"
+    ],
+    "rustc": false,
+    "lsp": false
+  },
+  {
+    "target": 23,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func184966",
+      "$func187003",
+      "$func84068",
+      "$func84133"
+    ],
+    "rustc": true,
+    "lsp": false
+  },
+  {
+    "target": 24,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221649",
+      "$func221667",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start"
+    ],
+    "rustc": false,
+    "lsp": true
+  },
+  {
+    "target": 25,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func222138",
+      "$func222237",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start"
+    ],
+    "rustc": false,
+    "lsp": true
+  },
+  {
+    "target": 26,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func210994",
+      "$func218011",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start"
+    ],
+    "rustc": false,
+    "lsp": true
+  },
+  {
+    "target": 27,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func191971",
+      "$func191970",
+      "$func188885",
+      "$func221572"
+    ],
+    "rustc": false,
+    "lsp": true
+  },
+  {
+    "target": 28,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func216972",
+      "$func188897",
+      "$func188898",
+      "$func217006"
+    ],
+    "rustc": false,
+    "lsp": true
+  },
+  {
+    "target": 29,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func216972",
+      "$func188897",
+      "$func188898",
+      "$func217005"
+    ],
+    "rustc": false,
+    "lsp": true
+  },
+  {
+    "target": 30,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$func308",
+      "$__wasip1_vfs_lsp_opt_fd_read",
+      "$func222261",
+      "$func217004",
+      "$func221572"
+    ],
+    "rustc": false,
+    "lsp": true
+  },
+  {
+    "target": 31,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func222311",
+      "$func222314",
+      "$func188454",
+      "$func188441"
+    ],
+    "rustc": false,
+    "lsp": true
+  },
+  {
+    "target": 32,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221649",
+      "$func221667",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start"
+    ],
+    "rustc": false,
+    "lsp": true
+  },
+  {
+    "target": 33,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221649",
+      "$func221667",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start"
+    ],
+    "rustc": false,
+    "lsp": true
+  },
+  {
+    "target": 34,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221649",
+      "$func221667",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start"
+    ],
+    "rustc": false,
+    "lsp": true
+  },
+  {
+    "target": 35,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$func252",
+      "$func352",
+      "$func1180",
+      "$wasi_thread_start",
+      "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start"
+    ],
+    "rustc": false,
+    "lsp": false
+  },
+  {
+    "target": 36,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221485",
+      "$func221521",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start"
+    ],
+    "rustc": false,
+    "lsp": true
+  },
+  {
+    "target": 37,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221681",
+      "$func191526",
+      "$func211762",
+      "$func221572"
+    ],
+    "rustc": false,
+    "lsp": true
+  },
+  {
+    "target": 38,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$func252",
+      "$func352",
+      "$func1180",
+      "$wasi_thread_start",
+      "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start"
+    ],
+    "rustc": false,
+    "lsp": false
+  },
+  {
+    "target": 39,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$__vfs_atomic_wait32",
+      "$func221485",
+      "$func221529",
+      "$func221572",
+      "$__wasip1_vfs_lsp_opt_wasi_thread_start"
+    ],
+    "rustc": false,
+    "lsp": true
+  },
+  {
+    "target": 40,
+    "url": "thread_spawn-KrDK-CIl.js",
+    "top": [
+      "$func252",
+      "$func352",
+      "$func1180",
+      "$wasi_thread_start",
+      "$wasip1-vfs:host/virtual-file-system-wasip1-threads-export#wasi-thread-start"
+    ],
+    "rustc": false,
+    "lsp": false
+  }
+]

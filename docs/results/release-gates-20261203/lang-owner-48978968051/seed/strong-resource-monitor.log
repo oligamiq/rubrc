@@ -1,0 +1,1022 @@
+2026-12-12T13:24:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1094        9375          50        5619       14607
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  107G   38G  74% /
+    PID   RSS    VSZ %CPU     ELAPSED
+2026-12-12T13:25:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1831        8323          50        5934       13869
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  107G   38G  74% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52932 18404852 0.1      00:29
+  11145 512828 894868 100       00:02
+  11160 412552 736764 100       00:02
+2026-12-12T13:25:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2423        7637          50        6028       13278
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  107G   38G  74% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52284 18402672 0.1      00:59
+  11827 843908 1337036 99.9     00:13
+  12161 831112 1274072 99.8     00:05
+2026-12-12T13:26:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5564        4448          50        6076       10137
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  107G   38G  74% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52284 18402672 0.0      01:29
+  12161 2245080 3484736 99.9    00:35
+  12355 2634592 3867448 99.9    00:23
+2026-12-12T13:26:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5917        4095          50        6076        9783
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  107G   38G  74% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52284 18402672 0.0      01:59
+  12161 2544556 3703872 99.9    01:05
+  12355 2813504 4080440 99.9    00:53
+2026-12-12T13:27:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3325        6501          50        6262       12375
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  107G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52284 18402672 0.0      02:29
+  12355 1514308 4285804 100     01:23
+  12785 893048 1440112 99.7     00:04
+2026-12-12T13:27:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1532        8058          51        6499       14168
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  107G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52284 18402672 0.0      03:00
+  13823 405232 818480 100       00:01
+  13835 200444 629040 83.3      00:00
+2026-12-12T13:28:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2834        6708          51        6546       12867
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52284 18402672 0.0      03:30
+  13859 1216200 1827404 100     00:21
+  14032 895624 1511168 99.8     00:09
+2026-12-12T13:28:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1992        7508          51        6589       13709
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52284 18402672 0.0      04:00
+  14179 756792 1956428 100      00:17
+2026-12-12T13:29:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1989        7511          51        6589       13712
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52284 18402672 0.0      04:30
+  14179 976384 2161228 100      00:47
+2026-12-12T13:29:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        4775        4693          51        6621       10925
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52284 18402672 0.0      05:00
+  14224 3604408 4868484 100     00:21
+2026-12-12T13:30:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        4056        5412          51        6621       11645
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52284 18402672 0.0      05:30
+  14224 3084440 4868484 100     00:51
+2026-12-12T13:30:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        4570        4898          51        6621       11131
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52284 18402672 0.0      06:00
+  14224 3573204 5392772 100     01:21
+2026-12-12T13:31:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        4838        4630          51        6621       10863
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52284 18402672 0.0      06:30
+  14224 3876388 6058372 100     01:51
+2026-12-12T13:31:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        4767        4701          51        6621       10933
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52284 18402672 0.0      07:00
+  14224 3805496 6058372 100     02:21
+2026-12-12T13:32:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5322        4146          51        6621       10379
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52284 18402672 0.0      07:30
+  14224 4366756 6084996 100     02:51
+2026-12-12T13:32:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        8484         984          51        6621        7217
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52284 18402672 0.0      08:00
+  14224 7587052 10250628 99.9   03:21
+2026-12-12T13:33:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6948        3884          51        5255        8753
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52284 18402672 0.0      08:30
+  14224 5551508 11856260 99.9   03:51
+2026-12-12T13:33:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1957        8881          51        5248       13744
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52364 18402928 0.0      09:00
+  14316 814756 1099488 99.9     00:28
+2026-12-12T13:34:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1868        8970          51        5249       13833
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52364 18402928 0.0      09:30
+  14316 795576 1099488 99.9     00:58
+2026-12-12T13:34:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1886        8951          51        5249       13814
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52364 18402928 0.0      10:00
+  14316 800464 1099488 99.9     01:28
+2026-12-12T13:35:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1929        8908          51        5249       13771
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52364 18402928 0.0      10:30
+  14316 821128 1099488 99.9     01:58
+2026-12-12T13:35:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2013        8824          51        5250       13687
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52364 18402928 0.0      11:00
+  14316 895536 1099488 99.9     02:28
+2026-12-12T13:36:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2068        8769          51        5250       13632
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52364 18402928 0.0      11:30
+  14316 915392 1099488 99.9     02:58
+2026-12-12T13:36:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2151        8686          51        5250       13550
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52364 18402928 0.0      12:00
+  14316 974148 1099488 99.9     03:28
+2026-12-12T13:37:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2247        8590          52        5250       13453
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52364 18402928 0.0      12:30
+  14316 1052288 2148064 99.9    03:58
+2026-12-12T13:37:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2269        8568          52        5250       13432
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52364 18402928 0.0      13:00
+  14316 1058992 2148064 99.9    04:28
+2026-12-12T13:38:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2296        8541          52        5250       13404
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52364 18402928 0.0      13:30
+  14316 1086076 2148064 99.9    04:58
+2026-12-12T13:38:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2272        8565          52        5250       13428
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52364 18402928 0.0      14:00
+  14316 1078108 2148064 99.9    05:28
+2026-12-12T13:39:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2299        8529          52        5260       13402
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   38G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+   8904 52364 18402928 0.0      14:30
+  14316 1079820 2148064 99.9    05:58
+2026-12-12T13:39:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1426        9028          52        5633       14275
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 13476 226276  0.2       00:08
+  15260 350464 675424 100       00:01
+  15389 305092 601048 95.3      00:00
+2026-12-12T13:40:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1488        8791          52        5808       14212
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 14416 226276  0.1       00:38
+  17082 437124 753820 100       00:02
+  17100 293112 596112 98.4      00:00
+2026-12-12T13:40:46Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3003        7069          52        6016       12698
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 7.0       01:08
+  17611 1553400 2148064 100     00:05
+2026-12-12T13:41:16Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2970        7101          52        6016       12731
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 4.9       01:38
+  17611 1705244 2148064 99.9    00:35
+2026-12-12T13:41:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3219        6852          52        6016       12481
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 3.7       02:08
+  17611 1932968 2148064 99.9    01:05
+2026-12-12T13:42:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3227        6844          52        6016       12473
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 3.0       02:38
+  17611 1951400 2148064 99.9    01:35
+2026-12-12T13:42:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3215        6856          52        6016       12485
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 2.5       03:08
+  17611 1953384 2148064 99.9    02:05
+2026-12-12T13:43:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3219        6852          52        6016       12481
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 2.2       03:38
+  17611 1944760 2148064 99.9    02:35
+2026-12-12T13:43:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3244        6827          52        6016       12456
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 1.9       04:08
+  17611 1953236 2148064 99.9    03:05
+2026-12-12T13:44:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3524        6547          52        6016       12176
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 1.7       04:38
+  17611 2225344 3196640 99.9    03:35
+2026-12-12T13:44:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3636        6436          52        6016       12065
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 1.5       05:08
+  17611 2339904 3196640 99.9    04:05
+2026-12-12T13:45:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3646        6426          52        6016       12055
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 1.4       05:38
+  17611 2295324 3196640 99.9    04:35
+2026-12-12T13:45:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3712        6359          52        6016       11988
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 1.3       06:08
+  17611 2356600 3196640 99.9    05:05
+2026-12-12T13:46:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3905        6167          52        6016       11796
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 1.2       06:38
+  17611 2511244 3196640 99.9    05:35
+2026-12-12T13:46:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        4115        5956          52        6016       11585
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 1.1       07:08
+  17611 2713756 3196640 99.9    06:05
+2026-12-12T13:47:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        4320        5751          52        6016       11380
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 1.0       07:38
+  17611 2888216 3196640 99.9    06:35
+2026-12-12T13:47:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        4593        5478          52        6016       11107
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 0.9       08:08
+  17611 3137112 3196640 99.9    07:05
+2026-12-12T13:48:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        4731        5340          52        6016       10970
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 0.9       08:38
+  17611 3262172 4245216 99.9    07:35
+2026-12-12T13:48:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        4758        5313          52        6016       10943
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 0.8       09:08
+  17611 3282952 4245216 99.9    08:05
+2026-12-12T13:49:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5035        5036          52        6016       10665
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 0.8       09:38
+  17611 3543740 4245216 99.9    08:35
+2026-12-12T13:49:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5063        5009          52        6016       10638
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 0.7       10:08
+  17611 3557248 4245216 99.9    09:05
+2026-12-12T13:50:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5370        4701          52        6016       10330
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 0.7       10:38
+  17611 3805144 4245216 99.9    09:35
+2026-12-12T13:50:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5504        4567          52        6017       10196
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 0.7       11:08
+  17611 3886228 4245216 99.9    10:05
+2026-12-12T13:51:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5739        4332          52        6017        9961
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 0.6       11:38
+  17611 4103820 4245216 99.9    10:35
+2026-12-12T13:51:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5938        4133          52        6017        9762
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 0.6       12:08
+  17611 4262988 5293792 99.9    11:05
+2026-12-12T13:52:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6158        3913          53        6017        9542
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 201492 460864 0.6       12:38
+  17611 4459980 5293792 99.9    11:35
+2026-12-12T13:52:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1546        8534          53        6008       14155
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 326648 610752 1.2       13:08
+2026-12-12T13:53:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3169        6910          53        6009       12531
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 1.3       13:38
+  17809 1919144 4245216 99.9    00:29
+2026-12-12T13:53:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3295        6726          53        6068       12406
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 1.2       14:08
+  17809 2000552 4245216 99.9    00:59
+2026-12-12T13:54:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3529        6491          53        6068       12171
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 1.2       14:38
+  17809 2215592 4245216 99.9    01:29
+2026-12-12T13:54:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3536        6484          53        6068       12164
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 1.1       15:08
+  17809 2211080 4245216 99.9    01:59
+2026-12-12T13:55:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3743        6277          53        6068       11957
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 1.1       15:38
+  17809 2393800 4245216 99.9    02:29
+2026-12-12T13:55:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        3870        6150          53        6068       11831
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 1.1       16:08
+  17809 2513848 4245216 99.9    02:59
+2026-12-12T13:56:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        4217        5803          53        6068       11483
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 1.0       16:38
+  17809 2840048 4245216 99.9    03:29
+2026-12-12T13:56:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        4427        5593          53        6068       11274
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 1.0       17:08
+  17809 3038488 4245216 99.9    03:59
+2026-12-12T13:57:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        4548        5472          53        6068       11152
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 1.0       17:38
+  17809 3152980 4245216 99.9    04:29
+2026-12-12T13:57:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        4836        5184          53        6068       10865
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 0.9       18:08
+  17809 3443776 4245216 99.9    04:59
+2026-12-12T13:58:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5104        4916          53        6068       10596
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 0.9       18:38
+  17809 3694076 4245216 99.9    05:29
+2026-12-12T13:58:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5375        4645          53        6068       10326
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 0.9       19:08
+  17809 3896052 4245216 99.9    05:59
+2026-12-12T13:59:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5653        4367          53        6068       10048
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 0.9       19:38
+  17809 4138332 4245216 99.9    06:29
+2026-12-12T13:59:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5902        4118          53        6069        9798
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 0.8       20:08
+  17809 4362232 5293792 99.9    06:59
+2026-12-12T14:00:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6209        3810          53        6069        9491
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 0.8       20:38
+  17809 4652160 5293792 99.9    07:29
+2026-12-12T14:00:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6497        3523          53        6069        9204
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 0.8       21:08
+  17809 4920776 5293792 99.9    07:59
+2026-12-12T14:01:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6823        3197          53        6069        8878
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 0.8       21:39
+  17809 5223384 5293792 99.9    08:29
+2026-12-12T14:01:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        7136        2884          53        6069        8565
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 0.8       22:09
+  17809 5483712 6342368 99.9    08:59
+2026-12-12T14:02:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        7312        2708          53        6069        8389
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 0.7       22:39
+  17809 5623524 6342368 99.9    09:29
+2026-12-12T14:02:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        7451        2569          53        6069        8250
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  108G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 233456 470644 0.7       23:09
+  17809 5742484 6342368 99.9    09:59
+2026-12-12T14:03:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2091        8120          53        5877       13610
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 171092 407580 0.9       23:39
+  18639 904536 1099488 100      00:16
+2026-12-12T14:03:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2165        8046          53        5877       13536
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 171092 407580 0.9       24:09
+  18639 945516 1099488 99.9     00:46
+2026-12-12T14:04:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2168        8042          53        5877       13532
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 171092 407580 0.9       24:39
+  18639 955968 1099488 99.9     01:16
+2026-12-12T14:04:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2194        8017          53        5878       13507
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 171092 407580 0.8       25:09
+  18639 961868 1099488 99.9     01:46
+2026-12-12T14:05:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2188        8023          53        5878       13513
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 171092 407580 0.8       25:39
+  18639 944724 1099488 99.9     02:16
+2026-12-12T14:05:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2204        8007          53        5878       13497
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 171092 407580 0.8       26:09
+  18639 942668 1099488 99.9     02:46
+2026-12-12T14:06:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1721        8418          53        5949       13980
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 209916 413796 0.9       26:39
+  18697 454256 1099488 99.9     00:13
+2026-12-12T14:06:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1700        8439          53        5949       14000
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 209916 413796 0.9       27:09
+  18697 442736 1099488 99.9     00:43
+2026-12-12T14:07:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1693        8446          53        5949       14007
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 209916 413796 0.8       27:39
+  18697 440564 1099488 99.9     01:13
+2026-12-12T14:07:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1728        8411          53        5949       13972
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 209916 413796 0.8       28:09
+  18697 463804 1099488 99.9     01:43
+2026-12-12T14:08:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1748        8391          53        5949       13952
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 209916 413796 0.8       28:39
+  18697 486636 1099488 99.9     02:13
+2026-12-12T14:08:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        1550        8554          53        5984       14151
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   37G  75% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 414504 618252 1.1       29:09
+2026-12-12T14:09:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5838        4010          53        6240        9863
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 1.1      29:39
+  18756 4201388 4245216 99.9    00:29
+2026-12-12T14:09:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5890        3956          53        6242        9811
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 1.1      30:09
+  18756 4259652 5293792 99.9    00:59
+2026-12-12T14:10:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5875        3971          53        6242        9826
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 1.0      30:39
+  18756 4236488 5293792 99.9    01:29
+2026-12-12T14:10:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6115        3731          53        6243        9585
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 1.0      31:09
+  18756 4471996 5293792 99.9    01:59
+2026-12-12T14:11:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6123        3723          53        6243        9578
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 1.0      31:39
+  18756 4466300 5293792 99.9    02:29
+2026-12-12T14:11:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6132        3714          53        6243        9569
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 1.0      32:09
+  18756 4466220 8439520 99.9    02:59
+2026-12-12T14:12:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6129        3716          53        6243        9571
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 1.0      32:39
+  18756 4454868 8439520 99.9    03:29
+2026-12-12T14:12:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6144        3702          53        6243        9557
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 1.0      33:09
+  18756 4463604 8439520 99.9    03:59
+2026-12-12T14:13:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6142        3704          53        6243        9558
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 0.9      33:39
+  18756 4449680 8439520 99.9    04:29
+2026-12-12T14:13:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6177        3669          53        6243        9524
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 0.9      34:09
+  18756 4485896 8439520 99.9    04:59
+2026-12-12T14:14:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6188        3657          53        6243        9512
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 0.9      34:39
+  18756 4494128 8439520 99.9    05:29
+2026-12-12T14:14:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6160        3685          53        6243        9540
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 0.9      35:09
+  18756 4461800 8439520 99.9    05:59
+2026-12-12T14:15:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6202        3643          53        6243        9498
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 0.9      35:39
+  18756 4496140 8439520 99.9    06:29
+2026-12-12T14:15:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6159        3687          53        6243        9542
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 0.9      36:09
+  18756 4458888 8439520 99.9    06:59
+2026-12-12T14:16:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6181        3665          53        6243        9520
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 0.9      36:39
+  18756 4471456 8439520 99.9    07:29
+2026-12-12T14:16:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6179        3666          53        6243        9522
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 0.8      37:09
+  18756 4472304 8439520 99.9    07:59
+2026-12-12T14:17:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6205        3640          53        6243        9496
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 0.8      37:39
+  18756 4475484 8439520 99.9    08:29
+2026-12-12T14:17:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6193        3652          53        6243        9507
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 0.8      38:09
+  18756 4462860 8439520 99.9    08:59
+2026-12-12T14:18:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6204        3641          53        6243        9497
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 0.8      38:39
+  18756 4466116 8439520 99.9    09:29
+2026-12-12T14:18:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6196        3649          53        6243        9505
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 0.8      39:09
+  18756 4450904 8439520 99.9    09:59
+2026-12-12T14:19:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6164        3681          53        6243        9536
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 0.8      39:39
+  18756 4419404 8439520 99.9    10:29
+2026-12-12T14:19:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6232        3613          53        6243        9469
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 0.8      40:09
+  18756 4497436 8439520 99.9    10:59
+2026-12-12T14:20:17Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6283        3562          53        6243        9417
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 0.8      40:39
+  18756 4450856 8439520 99.9    11:29
+2026-12-12T14:20:47Z
+               total        used        free      shared  buff/cache   available
+Mem:           15701        8367        1478          53        6243        7334
+Swap:          68607           0       68607
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G  109G   36G  76% /
+    PID   RSS    VSZ %CPU     ELAPSED
+  14495 673096 1028992 0.8      41:09
+  18756 6612888 8439520 99.9    11:59

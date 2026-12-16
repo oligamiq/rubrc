@@ -1,0 +1,9 @@
+# Compare the actual source-built startup candidate, not only prior dev preview
+
+2026-12-03 JST. CI46986660946 stillseedinprogress,noartifactsatround28query(checkpoint-round28-status/artifacts.json). Existingwatchbash-3779f68ed4704256continues;no duplicateCI.
+
+Started serialABBA publishedsnapshot vs exactsourcecandidate46938130534 (231filearchiveverifiedround25): node scripts/ci/measure_published_cargo_pair.mjs target/release-gates-20261203/public target/release-gates-20261203/source-candidate-46938130534 docs/results/release-gates-20261203/published-source-candidate-abba. Activebash-cd056935ff2a460b. HC4/1280x900sameharness,realpublicUI,paste-copyroundtrip,no browserparallel. Thisclosesidentitygapbetweenmeasured45sCIstartupcandidateandCargo,thoughnotfutureO3candidate. Needindependentsummary+full4runeditcorrectnessonTHISsourcecandidateafterABBA(nooverlap).
+
+Addedverify_thread_diagnostic_test.py(2tests) plusarchive3testsPASS. TightenedUIauditfinitepositiveelapsed,browserclock,nonempty/monotonicsnapshots withregression. Newauditornotpartoftimed3files;runningpairusescapturedharnessunchanged;finalindependentauditorusesnewchecks. ReauditedhistoricaldevABBArawPASSsame7.56→4.28sinitial/1.88→0.581sunchanged,storedreaudit-clock-validation.jsonwithoutoverwritingoriginalsummary. Testinglogsround28-identity/audit/clock-tests.log.
+
+No30sachievementyet. Only2activejobs(CIwatch+sourceABBA). Waitnotificationsthenactualresults,auditandnewcandidatefull4run. Goalactive.

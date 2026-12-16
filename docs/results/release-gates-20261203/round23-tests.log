@@ -1,0 +1,19 @@
+✔ prefix audit cannot turn failed edits into full acceptance (8.589673ms)
+✔ accept complete four-run UI evidence (0.568127ms)
+✔ reject stale marker, wrong prompt, altered source, extra compilation and missing run (2.292157ms)
+✔ only actual interactions below bound pass, release stays false (1.902008ms)
+✔ ready flag under30s does not excuse late diagnostic interaction (0.198153ms)
+✔ reject incomplete, fake or inconsistent functional evidence (6.966915ms)
+✔ aggregate call-tree duplicates but retain distinct script identities (1.922824ms)
+✔ reject malformed sample metadata rather than silently dropping time (2.238976ms)
+✔ empty sample list is explicit and finite (0.213288ms)
+✔ ABBA descriptive medians never imply release acceptance (1.794056ms)
+✔ reject missing visits, altered arm order and invalid observations (9.463035ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 175.518775

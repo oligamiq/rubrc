@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "status": "fail",
+  "startedAt": "2026-11-29T19:03:07.908Z",
+  "metadata": {
+    "mode": "off",
+    "session": 0,
+    "baseline": "experimental frontend-off; NOT deployed version"
+  },
+  "configuration": {
+    "token": "61cc0a927567",
+    "timeoutMs": 180000,
+    "setupTimeoutMs": 15000,
+    "pollMs": 100,
+    "target": "wasm32-wasip1",
+    "stockManifest": "[package]\nname = \"main\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
+  },
+  "scope": "Same-loaded-page public Compile and Run; terminal DOM + shell prompt; NOT an exit-status or release gate",
+  "work": {
+    "base": {
+      "source": "fn main() {\n    let mut total = 0_u64;\n    for value in 1_u64..=100 {\n        total = total.checked_add(value.checked_mul(value).unwrap()).unwrap();\n    }\n    assert_eq!(total, 338350);\n    println!(\"CARGO_61cc0a927567_BASE_338350\");\n}\n",
+      "marker": "CARGO_61cc0a927567_BASE_338350",
+      "expected": 338350,
+      "limit": 100,
+      "sha256": "47f3e1cd622f3e57fba6ad0f0092df49f60173fa05c9f0048458440e01248878"
+    },
+    "edit": {
+      "source": "fn main() {\n    let mut total = 0_u64;\n    for value in 1_u64..=101 {\n        total = total.checked_add(value.checked_mul(value).unwrap()).unwrap();\n    }\n    assert_eq!(total, 348551);\n    println!(\"CARGO_61cc0a927567_EDIT_348551\");\n}\n",
+      "marker": "CARGO_61cc0a927567_EDIT_348551",
+      "expected": 348551,
+      "limit": 101,
+      "sha256": "69dad7ff88ca99d2ef06bc245e9f2f899da40ecc31488e3a547c7ab12296fc06"
+    }
+  },
+  "runs": [
+    {
+      "index": 0,
+      "name": "initial-compile",
+      "marker": "CARGO_61cc0a927567_BASE_338350",
+      "sourceSha256": "47f3e1cd622f3e57fba6ad0f0092df49f60173fa05c9f0048458440e01248878",
+      "status": "fail",
+      "exitCode": null,
+      "modelVersion": 74,
+      "vfsSourceAcknowledged": true
+    }
+  ],
+  "errors": [],
+  "releaseGatePassed": false,
+  "limitations": [
+    "No supported terminal/exit-status hook exists in __rubrcLspTest; successful command exitCode remains null.",
+    "DOM snapshots cover rendered viewport, not a lossless stdout/stderr stream; output channels are merged.",
+    "Freshness requires a larger whole-line marker count than pre-click; viewport rollover fails closed.",
+    "Stock manifest must be ensured by caller; existing hook cannot read the VFS manifest.",
+    "No published baseline identity or statistical non-regression conclusion is established."
+  ],
+  "environment": {
+    "url": "http://127.0.0.1:35619/",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 4,
+    "crossOriginIsolated": true,
+    "timeOrigin": 1795978884046.09,
+    "runtime": {
+      "generation": "68ecf233-5318-4fa1-ab5e-984fb1c13e1a",
+      "phase": "ready",
+      "operation": "idle",
+      "queuedTargets": [],
+      "selectedTarget": "wasm32-wasip1",
+      "completedTargets": [
+        "wasm32-wasip1"
+      ],
+      "reloadRequired": false,
+      "utilityWorkers": 1,
+      "lifecycleWorkers": 1,
+      "farmCallbacks": 1
+    }
+  },
+  "error": "TimeoutError: Waiting failed: 15000ms exceeded",
+  "finishedAt": "2026-11-29T19:03:23.229Z"
+}

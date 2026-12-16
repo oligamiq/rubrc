@@ -1,0 +1,98 @@
+{
+  "scope": "descriptive cross-run cold/reload phase deltas; phase timestamps converted to intervals, NOT CPU time or isolated causal proof",
+  "baselineGate": "over-budget",
+  "candidateGate": "over-budget",
+  "releaseAcceptance": false,
+  "visits": [
+    {
+      "visit": "cold",
+      "baselineEndToEndMs": 42809.737714999996,
+      "candidateEndToEndMs": 45070.093201,
+      "endToEndDeltaMs": 2260.3554860000077,
+      "intervals": [
+        {
+          "interval": "navigation-to-vfs-start",
+          "baselineMs": 589.5750000000698,
+          "candidateMs": 814.9100000000035,
+          "deltaMs": 225.33499999993364
+        },
+        {
+          "interval": "vfs-starting",
+          "baselineMs": 4994.409999999916,
+          "candidateMs": 8140.959999999999,
+          "deltaMs": 3146.550000000083
+        },
+        {
+          "interval": "sysroots-loading",
+          "baselineMs": 3746,
+          "candidateMs": 5493.590000000004,
+          "deltaMs": 1747.5900000000038
+        },
+        {
+          "interval": "analyzer-initializing",
+          "baselineMs": 469.29000000003725,
+          "candidateMs": 750.0199999999968,
+          "deltaMs": 280.72999999995955
+        },
+        {
+          "interval": "project-activating",
+          "baselineMs": 7782.114999999991,
+          "candidateMs": 9235.695,
+          "deltaMs": 1453.580000000009
+        },
+        {
+          "interval": "semantic-warming",
+          "baselineMs": 21788.51000000001,
+          "candidateMs": 18214.265,
+          "deltaMs": -3574.24500000001
+        }
+      ],
+      "note": "ready phase clock and harness readyMs use distinct capture timestamps; no forced equality"
+    },
+    {
+      "visit": "reload",
+      "baselineEndToEndMs": 41601.741358,
+      "candidateEndToEndMs": 42395.169281999995,
+      "endToEndDeltaMs": 793.427923999996,
+      "intervals": [
+        {
+          "interval": "navigation-to-vfs-start",
+          "baselineMs": 392.5899999999674,
+          "candidateMs": 657.8549999999959,
+          "deltaMs": 265.2650000000285
+        },
+        {
+          "interval": "vfs-starting",
+          "baselineMs": 5184.680000000051,
+          "candidateMs": 6640.845000000001,
+          "deltaMs": 1456.16499999995
+        },
+        {
+          "interval": "sysroots-loading",
+          "baselineMs": 3545.8850000000093,
+          "candidateMs": 4644.75,
+          "deltaMs": 1098.8649999999907
+        },
+        {
+          "interval": "analyzer-initializing",
+          "baselineMs": 500.0349999999162,
+          "candidateMs": 700.0299999999988,
+          "deltaMs": 199.99500000008265
+        },
+        {
+          "interval": "project-activating",
+          "baselineMs": 8535.23999999999,
+          "candidateMs": 8949.975000000006,
+          "deltaMs": 414.73500000001513
+        },
+        {
+          "interval": "semantic-warming",
+          "baselineMs": 20201.725000000093,
+          "candidateMs": 18063.690000000002,
+          "deltaMs": -2138.035000000091
+        }
+      ],
+      "note": "ready phase clock and harness readyMs use distinct capture timestamps; no forced equality"
+    }
+  ]
+}

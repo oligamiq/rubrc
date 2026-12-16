@@ -1,0 +1,50 @@
+--- a/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs
++++ b/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs
+@@ -1566,6 +1566,47 @@
+         TagSection, TagType, TypeSection,
+     };
+ 
++    /// Repeated host wrapper imports must get stable synthesized function indices.
++    #[test]
++    fn repeated_host_wrappers_emit_identical_bytes() -> eyre::Result<()> {
++        let mut module = Module::new();
++        let mut types = TypeSection::new();
++        types.ty().function([wasm_encoder::ValType::I32], [wasm_encoder::ValType::I32]);
++        module.section(&types);
++        let mut imports = ImportSection::new();
++        for _ in 0..6 {
++            imports.import("env", "__wasip1_vfs_wasi_thread_spawn_wrapper", wasm_encoder::EntityType::Function(0));
++        }
++        imports.import("wasip1-vfs:host/virtual-file-system-wasip1-threads-import", "[static]wasip1-threads.thread-spawn-import", wasm_encoder::EntityType::Function(0));
++        module.section(&imports);
++        let mut functions = FunctionSection::new();
++        functions.function(0);
++        module.section(&functions);
++        let mut exports = ExportSection::new();
++        exports.export("caller", ExportKind::Func, 7);
++        module.section(&exports);
++        let mut code = CodeSection::new();
++        let mut caller = Function::new([]);
++        caller.instruction(&Instruction::LocalGet(0));
++        for index in 0..6 { caller.instruction(&Instruction::Call(index)); }
++        caller.instruction(&Instruction::End);
++        code.function(&caller);
++        module.section(&code);
++        let input = module.finish();
++        wasmparser::Validator::new_with_features(wasmparser::WasmFeatures::all()).validate_all(&input)?;
++        let mut previous = None;
++        for iteration in 0..32 {
++            let mut pass = PostCombineStreamPass::new("vfs".into(), vec![], vec![1], true);
++            let output = pass.run(&input)?;
++            wasmparser::Validator::new_with_features(wasmparser::WasmFeatures::all()).validate_all(&output)?;
++            if let Some(expected) = &previous {
++                assert!(expected == &output, "post-combine bytes differ at iteration {iteration}");
++            }
++            previous = Some(output);
++        }
++        Ok(())
++    }
++
+     #[test]
+     fn emits_synthesized_start_section_and_export() -> eyre::Result<()> {
+         let input = module_with_flesh_vfs_start();

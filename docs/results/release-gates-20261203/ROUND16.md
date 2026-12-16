@@ -1,0 +1,11 @@
+# Public prefix audited; candidate rollover false timeout fixed; optimized source running
+
+2026-12-03 JST. OptimizedprivateCIresolved46971902300head44c63ee964450e6dd3d56ef43a3fec278a9defa3; watchbash-639ca21e3a0944a4 active interval60s logfileoptimized-watch.log. No redispatch.
+
+Added explicit initial-and-unchanged audit mode preservingfullSequenceAccepted:false/excludededitfailure. Publiccommon-ui-firstprefixauditedPASS6.98s/1.43s, original4runstillFAIL. Tests3PASS includingprefixcannotacceptfailededit/capturelimit. Stagedrawstartup+publicscreenshots/resultsforfuturecommit; notallneweditsstaged.
+
+Candidatebarrierprobecompletedexit1. Initial5.92s freshoutput; unchanged actuallyran0.24sCargo/returnedprompt/newmarker but viewportscrolledoldmarkerawaysoabsolute countremained1,never>baseline1. Harnessfalse timeout,notappstall. Savedrawresult. Newharness beforeeachmeasurement usesordinaryshellprintf80newlines+uniqueCAPTURE_READY andrequiresreadyline+prompt+oldmarkerabsence. NoVFS/corecachemodification. Timingstartsafterthisbarrierforbotharms. Auditoraccepts exactbarecommandline OR / $ prefix (candidate debugprompt renderscommandonnextline); no fuzzydebugcommandmatches. Retrycandidate-common-ui-flushbash-95b094c3fb024420running. TwoactivejobsincludingCIwatch.
+
+Potentialcomparabilityissue: observedpublicsysrootlibstd-c7f... vs newcandidate915d...; publicexternalsysrootversionv0.2.0, candidateassetmaybedifferent release. Need recordfulltoolchaininputs asversiondifferences, notclaimsamebinaries. SameCargoUIworkload/runnerconditions cancomparewholeproduct,but strictsameinputsrequires pinningactualtargetarchivecompatiblebothwithoutchangingpublishedsoftware. Do notquietlyrewritebaseline.
+
+Nextcollectflushprobe; localsnapshotpublicsameharness; implementmatchingABBA andanalyzersemanticprofiling whileoptimizedCIruns. Newharnessrequiresmanualsyntax/regressiontestsafteredits. Objectiveunmet.

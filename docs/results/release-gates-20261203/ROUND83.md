@@ -1,0 +1,9 @@
+# Expanded index codec tests pass; native full-sysroot gate launched
+
+2026-12-03 23:00JST. CI47121005230SUCCESS9tests+independentauditPASSexpanded-codec-47121005230. 34MessagePackscalarroundtripsunique/invalidwireerror;u32indexroundtrip;bothindexesrestore0/indexequal/second0;bothMEDIUMrevision/addimpl/revertPASS. Snapshot1404bytes. Notrealstdlib/browserperformance.
+
+Newprepare_impl_index_sysroot_probe.py instrumentsisolatedexactanalyzersemantic_cache::generate:forALLlangcrateswarmbothindexesunderhirattach;recordpercratems/encodebytes/ms/decode;deserializewitheventobserver;comparebothindexesforeachcrateacrossDBs;requireindexfor_crateexecutions0(includingrestore);existingdefmaproundtripretained. NativecacheNOTusedinbrowser. Unsupportedkeysfailserialization;fullsysrootdiscoversrealcoveragegaps.
+
+Workflowoptionalfull_sysrootdefaultfalse;modeimpl-index-sysroot-probe true+persist. Pinnednightly2026-09-13rust-src,hostsysrootprojectemptycrates. BuildnativeCLIdebug0afterbaseline5/variant9;12GiBvirtual/900scommand45minjob. Artifactlogs+patch/hash/sizeonly(no nativecache upload). ProjectcurrentlyhosttargetNOTWasm;scopeexplicit. NativeWalltimesdiagnosticonly(unoptimized). Generatorprepare/YAML/Bash/diffPASS.
+
+CI47122157083head9fad1c78ACTIVEonlywatchbash-2e585912854d415b. Allotherjobscollected. Nextfull-sysroot.log/readbuildfailureifany;no productpin/defaultchange. Goal30sunmet42.81/41.60,currentCargoComplete.

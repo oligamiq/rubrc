@@ -1,0 +1,7 @@
+# Explicit opt-in client wiring; no application default change
+
+Recoveryround37. startRustLspClient startupoptiondeferInitialDocument (defaultundefined) createsDocumentActivationGate; RustDocumentSyncbeforeDidOpenwaitcombinesruntime+syncabortsignals; activationpassesreleaseInitialDocument callbackandabortsdeferredsyncwhenactivationSignalaborts;listenerremovedfinally. Sessiondispose/startupcatchdisposegate;ownerhandlesremainingresources. Existing callersnotchanged/no browsercandidatebuilt.
+
+80Deno testsPASS deferred-client-round37-tests.log. Bun realfactory/runtime testsPASS deferred-client-round37-runtime.log, but currentcasesdoNOTenabledeferredflag; needexplicitnewintegrationtestnext. LocatedinstalledBun/home/oligami/.bun/bin/bun1.4.2 afterbunxnotinPATH(exit127). Fullpage tscfailedexit2with1168lines includingdependencydeclarations/Denoimports/configallowImportingTsExtensions; no claimfulltypecheckpass and notestskip. No errors atactualrust_lsp_client.ts in this invocation, but doesnotreplacecleanbuild. Rawtypeslogsaved.
+
+Next add actualstartRustLspClient runtimefixturewithdeferredoption: startreturnswhileopenpending; graphproofreleaseslateststrictopen; abortedactivationdoesnotforward; configsingleinitnormalunchanged. Then makeexperimentflagaccessiblefromstartupcoordinator withoutdefaultchange; samecore/cachefrontendbuildandhostedABBA. Noactivejobs. Startup30sunmet,currentCargo complete47%initialgain/18%unchangedregression.

@@ -1,0 +1,597 @@
+{
+  "root": "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-pair-d9f6bc21/off",
+  "source": "d4e764f15216e5b11ceb74cdba2b3892da33f0ad3c83d8a12ef54c0d7b4618a9",
+  "transport": {
+    "manifest": "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-pair-d9f6bc21/off/assets/vfs.core-68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0.wasm.br.json",
+    "parts": [
+      {
+        "file": "vfs.core-68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0.wasm.br.part-000",
+        "size": 25165824
+      },
+      {
+        "file": "vfs.core-68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0.wasm.br.part-001",
+        "size": 25165824
+      },
+      {
+        "file": "vfs.core-68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0.wasm.br.part-002",
+        "size": 25165824
+      },
+      {
+        "file": "vfs.core-68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0.wasm.br.part-003",
+        "size": 25165824
+      },
+      {
+        "file": "vfs.core-68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0.wasm.br.part-004",
+        "size": 7122487
+      }
+    ],
+    "compressedSize": 107785783,
+    "compressedSha256": "559727b260e1842e109d88f8c3832507a3572a054877dbf8b71ae30eecb946c3",
+    "decodedSize": 499427623,
+    "decodedSha256": "68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0",
+    "raw": null,
+    "verifiedAt": "2026-12-12T15:37:28.409Z",
+    "scope": "read-only loader transport identity; not runtime or release acceptance"
+  },
+  "scope": "isolated diagnostic; real loader, terminal RPC replaced by resolved promise; no editor or guest; not acceptance",
+  "releaseAcceptance": false,
+  "startedAt": "2026-12-12T15:37:31.405Z",
+  "sessions": [
+    {
+      "mode": "baseline",
+      "script": "a513bbdb504c00847ccdacd5113616e46af74708851e4a0cf24caccf8a6677fd",
+      "visits": [
+        {
+          "visit": "network",
+          "parts": [
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 7122487
+            }
+          ],
+          "calls": 479,
+          "input": 107785783,
+          "output": 499427623,
+          "peak": 276692992,
+          "start": 64.37999999895692,
+          "moduleCache": false,
+          "last": 1,
+          "ok": true,
+          "wallMs": 8189.900000002235,
+          "bad": [],
+          "checked": 499427623
+        },
+        {
+          "visit": "cache",
+          "parts": [
+            {
+              "cache": true,
+              "bytes": 25165824
+            },
+            {
+              "cache": true,
+              "bytes": 25165824
+            },
+            {
+              "cache": true,
+              "bytes": 25165824
+            },
+            {
+              "cache": true,
+              "bytes": 25165824
+            },
+            {
+              "cache": true,
+              "bytes": 7122487
+            }
+          ],
+          "calls": 477,
+          "input": 107785783,
+          "output": 499427623,
+          "peak": 190840832,
+          "start": 19.375,
+          "moduleCache": false,
+          "last": 1,
+          "ok": true,
+          "wallMs": 5836.855000000447,
+          "bad": [],
+          "checked": 499427623
+        }
+      ]
+    },
+    {
+      "mode": "free",
+      "script": "ee22931a0da5c8d08c7988e58f9ba3ea1787d9cded2ab29662ea0890b1ccaef7",
+      "visits": [
+        {
+          "visit": "network",
+          "parts": [
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 7122487
+            }
+          ],
+          "calls": 479,
+          "input": 107785783,
+          "output": 499427623,
+          "peak": 22282240,
+          "start": 19.820000000298023,
+          "moduleCache": false,
+          "last": 1,
+          "ok": true,
+          "wallMs": 6057.345000002533,
+          "bad": [],
+          "checked": 499427623
+        },
+        {
+          "visit": "cache",
+          "parts": [
+            {
+              "cache": true,
+              "bytes": 25165824
+            },
+            {
+              "cache": true,
+              "bytes": 25165824
+            },
+            {
+              "cache": true,
+              "bytes": 25165824
+            },
+            {
+              "cache": true,
+              "bytes": 25165824
+            },
+            {
+              "cache": true,
+              "bytes": 7122487
+            }
+          ],
+          "calls": 478,
+          "input": 107785783,
+          "output": 499427623,
+          "peak": 23724032,
+          "start": 17.774999998509884,
+          "moduleCache": false,
+          "last": 1,
+          "ok": true,
+          "wallMs": 5582.375,
+          "bad": [],
+          "checked": 499427623
+        }
+      ]
+    },
+    {
+      "mode": "free",
+      "script": "ee22931a0da5c8d08c7988e58f9ba3ea1787d9cded2ab29662ea0890b1ccaef7",
+      "visits": [
+        {
+          "visit": "network",
+          "parts": [
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 7122487
+            }
+          ],
+          "calls": 478,
+          "input": 107785783,
+          "output": 499427623,
+          "peak": 22544384,
+          "start": 47.625,
+          "moduleCache": false,
+          "last": 1,
+          "ok": true,
+          "wallMs": 6773.52499999851,
+          "bad": [],
+          "checked": 499427623
+        },
+        {
+          "visit": "cache",
+          "parts": [
+            {
+              "cache": true,
+              "bytes": 25165824
+            },
+            {
+              "cache": true,
+              "bytes": 25165824
+            },
+            {
+              "cache": true,
+              "bytes": 25165824
+            },
+            {
+              "cache": true,
+              "bytes": 25165824
+            },
+            {
+              "cache": true,
+              "bytes": 7122487
+            }
+          ],
+          "calls": 478,
+          "input": 107785783,
+          "output": 499427623,
+          "peak": 22806528,
+          "start": 29.95999999716878,
+          "moduleCache": false,
+          "last": 1,
+          "ok": true,
+          "wallMs": 8847.98500000313,
+          "bad": [],
+          "checked": 499427623
+        }
+      ]
+    },
+    {
+      "mode": "baseline",
+      "script": "a513bbdb504c00847ccdacd5113616e46af74708851e4a0cf24caccf8a6677fd",
+      "visits": [
+        {
+          "visit": "network",
+          "parts": [
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 7122487
+            }
+          ],
+          "calls": 478,
+          "input": 107785783,
+          "output": 499427623,
+          "peak": 451149824,
+          "start": 40.91000000014901,
+          "moduleCache": false,
+          "last": 1,
+          "ok": true,
+          "wallMs": 9311.145000003278,
+          "bad": [],
+          "checked": 499427623
+        },
+        {
+          "visit": "cache",
+          "parts": [
+            {
+              "cache": true,
+              "bytes": 25165824
+            },
+            {
+              "cache": true,
+              "bytes": 25165824
+            },
+            {
+              "cache": true,
+              "bytes": 25165824
+            },
+            {
+              "cache": true,
+              "bytes": 25165824
+            },
+            {
+              "cache": true,
+              "bytes": 7122487
+            }
+          ],
+          "calls": 477,
+          "input": 107785783,
+          "output": 499427623,
+          "peak": 458883072,
+          "start": 51.980000000447035,
+          "moduleCache": false,
+          "last": 1,
+          "ok": true,
+          "wallMs": 8160.035000000149,
+          "bad": [],
+          "checked": 499427623
+        }
+      ]
+    }
+  ],
+  "memorySamples": [
+    {
+      "epochMs": 1797089851405,
+      "MemTotal": 16136176,
+      "MemAvailable": 8890652,
+      "SwapTotal": 8388604,
+      "SwapFree": 4294480
+    },
+    {
+      "epochMs": 1797089853841,
+      "MemTotal": 16136176,
+      "MemAvailable": 8758136,
+      "SwapTotal": 8388604,
+      "SwapFree": 4293508
+    },
+    {
+      "epochMs": 1797089855841,
+      "MemTotal": 16136176,
+      "MemAvailable": 8262008,
+      "SwapTotal": 8388604,
+      "SwapFree": 4290644
+    },
+    {
+      "epochMs": 1797089857841,
+      "MemTotal": 16136176,
+      "MemAvailable": 7857664,
+      "SwapTotal": 8388604,
+      "SwapFree": 4286876
+    },
+    {
+      "epochMs": 1797089859842,
+      "MemTotal": 16136176,
+      "MemAvailable": 7302508,
+      "SwapTotal": 8388604,
+      "SwapFree": 4286292
+    },
+    {
+      "epochMs": 1797089861841,
+      "MemTotal": 16136176,
+      "MemAvailable": 8557988,
+      "SwapTotal": 8388604,
+      "SwapFree": 4286456
+    },
+    {
+      "epochMs": 1797089863843,
+      "MemTotal": 16136176,
+      "MemAvailable": 8107180,
+      "SwapTotal": 8388604,
+      "SwapFree": 4287556
+    },
+    {
+      "epochMs": 1797089865845,
+      "MemTotal": 16136176,
+      "MemAvailable": 7607044,
+      "SwapTotal": 8388604,
+      "SwapFree": 4287556
+    },
+    {
+      "epochMs": 1797089868328,
+      "MemTotal": 16136176,
+      "MemAvailable": 9960160,
+      "SwapTotal": 8388604,
+      "SwapFree": 4287852
+    },
+    {
+      "epochMs": 1797089870329,
+      "MemTotal": 16136176,
+      "MemAvailable": 9557576,
+      "SwapTotal": 8388604,
+      "SwapFree": 4287852
+    },
+    {
+      "epochMs": 1797089872329,
+      "MemTotal": 16136176,
+      "MemAvailable": 9341096,
+      "SwapTotal": 8388604,
+      "SwapFree": 4287860
+    },
+    {
+      "epochMs": 1797089874329,
+      "MemTotal": 16136176,
+      "MemAvailable": 9337432,
+      "SwapTotal": 8388604,
+      "SwapFree": 4287860
+    },
+    {
+      "epochMs": 1797089876329,
+      "MemTotal": 16136176,
+      "MemAvailable": 9899124,
+      "SwapTotal": 8388604,
+      "SwapFree": 4287936
+    },
+    {
+      "epochMs": 1797089878332,
+      "MemTotal": 16136176,
+      "MemAvailable": 9723612,
+      "SwapTotal": 8388604,
+      "SwapFree": 4287936
+    },
+    {
+      "epochMs": 1797089880334,
+      "MemTotal": 16136176,
+      "MemAvailable": 9368024,
+      "SwapTotal": 8388604,
+      "SwapFree": 4287936
+    },
+    {
+      "epochMs": 1797089882335,
+      "MemTotal": 16136176,
+      "MemAvailable": 10130232,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288012
+    },
+    {
+      "epochMs": 1797089884334,
+      "MemTotal": 16136176,
+      "MemAvailable": 9800128,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288016
+    },
+    {
+      "epochMs": 1797089886335,
+      "MemTotal": 16136176,
+      "MemAvailable": 9387308,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288056
+    },
+    {
+      "epochMs": 1797089888335,
+      "MemTotal": 16136176,
+      "MemAvailable": 9126380,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288068
+    },
+    {
+      "epochMs": 1797089890463,
+      "MemTotal": 16136176,
+      "MemAvailable": 10202352,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288072
+    },
+    {
+      "epochMs": 1797089892472,
+      "MemTotal": 16136176,
+      "MemAvailable": 9798276,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288072
+    },
+    {
+      "epochMs": 1797089894475,
+      "MemTotal": 16136176,
+      "MemAvailable": 9415088,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288072
+    },
+    {
+      "epochMs": 1797089896476,
+      "MemTotal": 16136176,
+      "MemAvailable": 9151808,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288248
+    },
+    {
+      "epochMs": 1797089898478,
+      "MemTotal": 16136176,
+      "MemAvailable": 8696404,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288248
+    },
+    {
+      "epochMs": 1797089900890,
+      "MemTotal": 16136176,
+      "MemAvailable": 9534696,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288248
+    },
+    {
+      "epochMs": 1797089902891,
+      "MemTotal": 16136176,
+      "MemAvailable": 9431284,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288248
+    },
+    {
+      "epochMs": 1797089904893,
+      "MemTotal": 16136176,
+      "MemAvailable": 9059052,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288248
+    },
+    {
+      "epochMs": 1797089906894,
+      "MemTotal": 16136176,
+      "MemAvailable": 8373824,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288248
+    },
+    {
+      "epochMs": 1797089908894,
+      "MemTotal": 16136176,
+      "MemAvailable": 8274652,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288248
+    },
+    {
+      "epochMs": 1797089912305,
+      "MemTotal": 16136176,
+      "MemAvailable": 9595696,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288244
+    },
+    {
+      "epochMs": 1797089914305,
+      "MemTotal": 16136176,
+      "MemAvailable": 9074272,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288244
+    },
+    {
+      "epochMs": 1797089916307,
+      "MemTotal": 16136176,
+      "MemAvailable": 8758108,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288244
+    },
+    {
+      "epochMs": 1797089918308,
+      "MemTotal": 16136176,
+      "MemAvailable": 8294712,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288440
+    },
+    {
+      "epochMs": 1797089920309,
+      "MemTotal": 16136176,
+      "MemAvailable": 8017532,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288444
+    }
+  ],
+  "errors": [],
+  "browser": "Chrome/150.0.7871.24",
+  "status": "complete",
+  "finishedAt": "2026-12-12T15:38:41.946Z"
+}

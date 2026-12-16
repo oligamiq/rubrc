@@ -1,0 +1,7 @@
+# Dual ADT indexes restore without recomputation; expand wire keys
+
+2026-12-03 22:50JST. CI47118636938SUCCESS8tests+independentauditPASSrawdual-index-47118636938. Bothindexesrestore0events/resultsEqual/second0,1394bytes;bothMEDIUMrevision/addimpl/revertPASS;unsupportedprimitiveerrorsasexpected. NotWasm/sysrootperformance.
+
+Newsharedimpl_index_key_codec.rs explicitserdewireenum:bool,char,int/uint/floats(allwidths),ADT,foreignTypeAlias,traitID,functiondefinitionID,refs/pointersmutability,array/slice/str/never/tuple/functionarity/markertrait/unsafebinder/placeholder/error. DefinitionIDsexistingSalsaserde(no rawID/pointer). Actualclosure/coroutineinternersandunexpectedIDvariantremainfailclosed. BothindexserdeusesKeyconversion;duplicatekeysstillfail. Primitivetestnowexpectsu32roundtripinsteadunsupported(supportintentionallyexpanded). No broadSolverDefIdserde. No completecodecunitmatrixyet;mustaddbeforepromotion/realstdlibgate.
+
+CI47119980739headc66f351eACTIVEonlywatchbash-c67c31c453c6449b;baseline5thenvariant8/nativecompile. Rustfmt/Pythoncompile/diffPASS. Old5/6testauditornotapplicablenewvariant;strict8testmanualauditsavedforpriorADTresult. Siblinganalyzeruntouched/productpinsunchanged. Goal30sunmet42.81/41.60,currentCargoComplete.

@@ -1,0 +1,11 @@
+314e00c6dc8e258aa3982bb23f89d514e64763c1b4a0cf30e4e6ca32d81ad10a crates/hir-ty/src/method_resolution.rs
+bc8333c1be2fca3db0695a3ea672fe61de24f8bfb1cb108d36a56a9a1995239a crates/hir-def/src/nameres.rs
+e2359cbada1d4b2fe2b8a955fc9234fdfd6518ddf089e7af92006948074d4633 crates/hir-def/src/lang_item.rs
+bf75e16fcc746f3a85e3d8541f9dd0660abdb1450cb39bab160cc4041a23bdd2 crates/hir/src/lib.rs
+e537123f3235425b9ab8f0eba44da67616ec7c6a588892b5e99d49f3da1c1552 crates/ide-db/src/semantic_cache.rs
+5ca851bed87b8c15a2c64a3dc5076c72062af2746714f2854b50979501ae448a crates/rust-analyzer/src/semantic_cache.rs
+51741dbd44afbefc19af83c72bceb1279f9759b3b025bb6bdefec8c26ec92bf5 crates/rust-analyzer/src/reload.rs
+473b1943809d2e042cf6eaf8c07a5d64e67f153ededf21de92befe178319cf9d crates/rust-analyzer/src/main_loop.rs
+b897e18b51ef794309fe5443ffd7454dd399bd498ba82953522b1364bad58930 crates/ide-db/src/semantic_cache_tests.rs
+PASS: composed syntax via rustfmt, duplicate rejection, no Rust typecheck
+PASS: YAML and bash

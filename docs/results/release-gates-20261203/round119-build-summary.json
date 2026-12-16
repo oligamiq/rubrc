@@ -1,0 +1,20 @@
+{
+  "status": "in_progress",
+  "createdAt": "2026-12-03T18:47:51Z",
+  "jobTimeoutMinutes": 330,
+  "active": [
+    {
+      "name": "impl-index-startup-candidate / seed / build",
+      "startedAt": "2026-12-03T18:48:14Z",
+      "stage": [
+        "Build to verified checkpoint or complete final phase"
+      ],
+      "passedIdentityGates": [
+        "Validate phase contract",
+        "Apply explicit impl index cache candidate to pinned analyzer",
+        "Apply only deterministic WVL ordering to explicit index candidate"
+      ]
+    }
+  ],
+  "artifactsAvailable": false
+}

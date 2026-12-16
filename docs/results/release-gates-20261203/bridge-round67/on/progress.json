@@ -1,0 +1,1472 @@
+{
+  "scope": "single frontend diagnostic, not published baseline acceptance",
+  "root": "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/bridge-round67/on",
+  "startedAt": "2026-12-12T16:11:09.076Z",
+  "visits": [
+    {
+      "visit": "cold",
+      "readyMs": 44425.817402,
+      "endToEndMs": 47507.090567,
+      "state": {
+        "phase": "ready",
+        "history": [
+          "editor-visible",
+          "vfs-starting",
+          "sysroots-loading",
+          "analyzer-initializing",
+          "project-activating",
+          "semantic-warming",
+          "ready"
+        ],
+        "overlayVisible": false,
+        "crateGraphReady": true,
+        "diagnosticsVersion": 1,
+        "inlayHintVersion": 1,
+        "cargoCallsBeforeProjectActivation": 0,
+        "projectProgress": {
+          "attempt": 2,
+          "elapsedMs": 9517.280000001192,
+          "remainingMs": 290482.7199999988,
+          "labels": [
+            "rubrc_main",
+            "core",
+            "alloc",
+            "std"
+          ],
+          "ready": true
+        }
+      },
+      "phases": [
+        {
+          "phase": "vfs-starting",
+          "ms": 1855.780000001192
+        },
+        {
+          "phase": "sysroots-loading",
+          "ms": 12591.22500000149
+        },
+        {
+          "phase": "analyzer-initializing",
+          "ms": 19189.164999999106
+        },
+        {
+          "phase": "project-activating",
+          "ms": 20282.929999999702
+        },
+        {
+          "phase": "semantic-warming",
+          "ms": 29892.344999998808
+        },
+        {
+          "phase": "ready",
+          "ms": 44610.37999999896
+        }
+      ],
+      "interaction": {
+        "completionMs": 1181.0995939999993,
+        "completionCount": 12,
+        "completionSample": [
+          "alloc::",
+          "any::",
+          "arch::",
+          "array::",
+          "ascii::",
+          "assert!(…)macro_rules! assert",
+          "assert_eq!(…)macro_rules! assert_eq",
+          "assert_matches::",
+          "assert_ne!(…)macro_rules! assert_ne",
+          "async_iter::"
+        ],
+        "diagnosticMs": 771.8268920000046,
+        "diagnostics": [
+          "Syntax Error: expected SEMICOLON",
+          "expected u32, found &'static str"
+        ],
+        "fresh": {
+          "before": {
+            "version": 28,
+            "uri": "file:///src/main.rs",
+            "source": "fn main() { let _ = std:: }",
+            "publications": 7,
+            "diagnostics": [
+              "Syntax Error: expected identifier, `self`, `super`, `crate`, or `Self`",
+              "Syntax Error: expected SEMICOLON"
+            ],
+            "overlay": false
+          },
+          "after": {
+            "diagnostics": [
+              "Syntax Error: expected SEMICOLON",
+              "expected u32, found &'static str"
+            ],
+            "version": 72,
+            "source": "fn main() { let value: u32 = \"type error\"; }",
+            "uri": "file:///src/main.rs",
+            "publications": 18,
+            "overlay": false
+          }
+        }
+      }
+    },
+    {
+      "visit": "reload",
+      "readyMs": 39209.609368000005,
+      "endToEndMs": 43474.517143000005,
+      "state": {
+        "phase": "ready",
+        "history": [
+          "editor-visible",
+          "vfs-starting",
+          "sysroots-loading",
+          "analyzer-initializing",
+          "project-activating",
+          "semantic-warming",
+          "ready"
+        ],
+        "overlayVisible": false,
+        "crateGraphReady": true,
+        "diagnosticsVersion": 1,
+        "inlayHintVersion": 1,
+        "cargoCallsBeforeProjectActivation": 0,
+        "projectProgress": {
+          "attempt": 2,
+          "elapsedMs": 7991.085000000894,
+          "remainingMs": 292008.9149999991,
+          "labels": [
+            "rubrc_main",
+            "core",
+            "alloc",
+            "std"
+          ],
+          "ready": true
+        }
+      },
+      "phases": [
+        {
+          "phase": "vfs-starting",
+          "ms": 1780.425000000745
+        },
+        {
+          "phase": "sysroots-loading",
+          "ms": 8999.550000000745
+        },
+        {
+          "phase": "analyzer-initializing",
+          "ms": 15098.595000002533
+        },
+        {
+          "phase": "project-activating",
+          "ms": 15799.650000002235
+        },
+        {
+          "phase": "semantic-warming",
+          "ms": 23941.990000002086
+        },
+        {
+          "phase": "ready",
+          "ms": 39197.9450000003
+        }
+      ],
+      "interaction": {
+        "completionMs": 1887.6220379999868,
+        "completionCount": 12,
+        "completionSample": [
+          "alloc::",
+          "any::",
+          "arch::",
+          "array::",
+          "ascii::",
+          "assert!(…)macro_rules! assert",
+          "assert_eq!(…)macro_rules! assert_eq",
+          "assert_matches::",
+          "assert_ne!(…)macro_rules! assert_ne",
+          "async_iter::"
+        ],
+        "diagnosticMs": 1290.4751909999904,
+        "diagnostics": [
+          "Syntax Error: expected SEMICOLON",
+          "expected u32, found &'static str"
+        ],
+        "fresh": {
+          "before": {
+            "version": 28,
+            "uri": "file:///src/main.rs",
+            "source": "fn main() { let _ = std:: }",
+            "publications": 11,
+            "diagnostics": [
+              "Syntax Error: expected identifier, `self`, `super`, `crate`, or `Self`",
+              "Syntax Error: expected SEMICOLON"
+            ],
+            "overlay": false
+          },
+          "after": {
+            "diagnostics": [
+              "Syntax Error: expected SEMICOLON",
+              "expected u32, found &'static str"
+            ],
+            "version": 72,
+            "source": "fn main() { let value: u32 = \"type error\"; }",
+            "uri": "file:///src/main.rs",
+            "publications": 25,
+            "overlay": false
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "phases": [],
+  "console": [
+    {
+      "epochMs": 1797091871542,
+      "type": "log",
+      "text": "loading virtualized vfs component"
+    },
+    {
+      "epochMs": 1797091878612,
+      "type": "log",
+      "text": "vfs component instantiated [object Object]"
+    },
+    {
+      "epochMs": 1797091879337,
+      "type": "debug",
+      "text": "thread_spawn worker 1 start"
+    },
+    {
+      "epochMs": 1797091879337,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 1 arg 3224328"
+    },
+    {
+      "epochMs": 1797091879380,
+      "type": "debug",
+      "text": "thread_spawn worker 2 start"
+    },
+    {
+      "epochMs": 1797091879380,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 2 arg 5322504"
+    },
+    {
+      "epochMs": 1797091879420,
+      "type": "debug",
+      "text": "thread_spawn worker 3 start"
+    },
+    {
+      "epochMs": 1797091879420,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 3 arg 7420360"
+    },
+    {
+      "epochMs": 1797091879494,
+      "type": "debug",
+      "text": "thread_spawn worker 4 start"
+    },
+    {
+      "epochMs": 1797091879494,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 4 arg 9518216"
+    },
+    {
+      "epochMs": 1797091879592,
+      "type": "debug",
+      "text": "thread_spawn worker 5 start"
+    },
+    {
+      "epochMs": 1797091879592,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 5 arg 11616072"
+    },
+    {
+      "epochMs": 1797091879594,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879595,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879596,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091879598,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091879598,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879650,
+      "type": "debug",
+      "text": "thread_spawn worker 6 start"
+    },
+    {
+      "epochMs": 1797091879650,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 6 arg 13713928"
+    },
+    {
+      "epochMs": 1797091879712,
+      "type": "debug",
+      "text": "thread_spawn worker 7 start"
+    },
+    {
+      "epochMs": 1797091879713,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 7 arg 15811784"
+    },
+    {
+      "epochMs": 1797091879874,
+      "type": "debug",
+      "text": "thread_spawn worker 8 start"
+    },
+    {
+      "epochMs": 1797091879876,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 8 arg 17909640"
+    },
+    {
+      "epochMs": 1797091879878,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879880,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091879881,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879884,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879885,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879887,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879889,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879890,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091879892,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879892,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091879897,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879898,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879899,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091879899,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879900,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879900,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879901,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091879902,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879904,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879904,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879904,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091879905,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091879910,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879913,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879917,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879917,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091879924,
+      "type": "log",
+      "text": "[WASI main] done."
+    },
+    {
+      "epochMs": 1797091882232,
+      "type": "log",
+      "text": "Sysroot fetch start [object Object]"
+    },
+    {
+      "epochMs": 1797091882239,
+      "type": "log",
+      "text": "sysrootArchiveGetMeta returned [object Object]"
+    },
+    {
+      "epochMs": 1797091882506,
+      "type": "info",
+      "text": "[sysroot-bridge] {\"triple\":\"rust-src\",\"start\":3405.839999999851,\"calls\":60,\"bytes\":3887104,\"readMs\":235.4400000050664,\"maxMs\":13.195000000298023,\"histogram\":{\"20480\":1,\"65536\":59},\"encoded\":60,\"total\":3887104,\"elapsedMs\":274.410000000149}"
+    },
+    {
+      "epochMs": 1797091882848,
+      "type": "log",
+      "text": "Sysroot fetch start [object Object]"
+    },
+    {
+      "epochMs": 1797091882850,
+      "type": "log",
+      "text": "sysrootArchiveGetMeta returned [object Object]"
+    },
+    {
+      "epochMs": 1797091882875,
+      "type": "info",
+      "text": "[startup-sysroot] {\"kind\":\"rust-src\",\"epochMs\":1797091882874.94}"
+    },
+    {
+      "epochMs": 1797091888722,
+      "type": "info",
+      "text": "[sysroot-bridge] {\"triple\":\"wasm32-wasip1\",\"start\":4024.484999999404,\"calls\":1131,\"bytes\":74096640,\"readMs\":4166.330000035465,\"maxMs\":23.860000003129244,\"histogram\":{\"40960\":1,\"65536\":1130},\"encoded\":1131,\"total\":74096640,\"elapsedMs\":5874.044999998063}"
+    },
+    {
+      "epochMs": 1797091888777,
+      "type": "info",
+      "text": "[startup-sysroot] {\"kind\":\"target-sysroot\",\"epochMs\":1797091888776.875}"
+    },
+    {
+      "epochMs": 1797091888931,
+      "type": "debug",
+      "text": "thread_spawn worker 9 start"
+    },
+    {
+      "epochMs": 1797091888931,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 9 arg 145655544"
+    },
+    {
+      "epochMs": 1797091889969,
+      "type": "debug",
+      "text": "thread_spawn worker 10 start"
+    },
+    {
+      "epochMs": 1797091889969,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 10 arg 147753064"
+    },
+    {
+      "epochMs": 1797091890108,
+      "type": "debug",
+      "text": "thread_spawn worker 11 start"
+    },
+    {
+      "epochMs": 1797091890108,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 11 arg 149850584"
+    },
+    {
+      "epochMs": 1797091890153,
+      "type": "debug",
+      "text": "thread_spawn worker 12 start"
+    },
+    {
+      "epochMs": 1797091890153,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 12 arg 151948104"
+    },
+    {
+      "epochMs": 1797091890218,
+      "type": "debug",
+      "text": "thread_spawn worker 13 start"
+    },
+    {
+      "epochMs": 1797091890218,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 13 arg 154045624"
+    },
+    {
+      "epochMs": 1797091893266,
+      "type": "info",
+      "text": "[stdlib-cache] loaded: format=MessagePack bytes=35094767 validation_ms=263 decode_ms=2636 audit_enabled=false image_validation=true"
+    },
+    {
+      "epochMs": 1797091893995,
+      "type": "debug",
+      "text": "thread_spawn worker 14 start"
+    },
+    {
+      "epochMs": 1797091893995,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 14 arg 156143144"
+    },
+    {
+      "epochMs": 1797091894102,
+      "type": "debug",
+      "text": "thread_spawn worker 15 start"
+    },
+    {
+      "epochMs": 1797091894102,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 15 arg 158240664"
+    },
+    {
+      "epochMs": 1797091894192,
+      "type": "debug",
+      "text": "thread_spawn worker 16 start"
+    },
+    {
+      "epochMs": 1797091894193,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 16 arg 160338184"
+    },
+    {
+      "epochMs": 1797091895827,
+      "type": "info",
+      "text": "[stdlib-cache] merge_prepared: moved_source_root_files=0"
+    },
+    {
+      "epochMs": 1797091897023,
+      "type": "info",
+      "text": "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=16"
+    },
+    {
+      "epochMs": 1797091897197,
+      "type": "debug",
+      "text": "thread_spawn worker 17 start"
+    },
+    {
+      "epochMs": 1797091897197,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 17 arg 163156664"
+    },
+    {
+      "epochMs": 1797091897657,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091919435,
+      "type": "log",
+      "text": "loading virtualized vfs component"
+    },
+    {
+      "epochMs": 1797091924666,
+      "type": "log",
+      "text": "vfs component instantiated [object Object]"
+    },
+    {
+      "epochMs": 1797091924671,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091924671,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091924729,
+      "type": "debug",
+      "text": "thread_spawn worker 1 start"
+    },
+    {
+      "epochMs": 1797091924729,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 1 arg 3224328"
+    },
+    {
+      "epochMs": 1797091924783,
+      "type": "debug",
+      "text": "thread_spawn worker 2 start"
+    },
+    {
+      "epochMs": 1797091924783,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 2 arg 5322504"
+    },
+    {
+      "epochMs": 1797091924785,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091924785,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091924786,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091924786,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091924786,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091924833,
+      "type": "debug",
+      "text": "thread_spawn worker 3 start"
+    },
+    {
+      "epochMs": 1797091924833,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 3 arg 7420360"
+    },
+    {
+      "epochMs": 1797091924951,
+      "type": "debug",
+      "text": "thread_spawn worker 4 start"
+    },
+    {
+      "epochMs": 1797091924951,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 4 arg 9518216"
+    },
+    {
+      "epochMs": 1797091925029,
+      "type": "debug",
+      "text": "thread_spawn worker 5 start"
+    },
+    {
+      "epochMs": 1797091925029,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 5 arg 11617160"
+    },
+    {
+      "epochMs": 1797091925031,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925031,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925031,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925032,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925032,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925033,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925033,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925112,
+      "type": "debug",
+      "text": "thread_spawn worker 6 start"
+    },
+    {
+      "epochMs": 1797091925113,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 6 arg 13715016"
+    },
+    {
+      "epochMs": 1797091925119,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925119,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925119,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925119,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925189,
+      "type": "debug",
+      "text": "thread_spawn worker 7 start"
+    },
+    {
+      "epochMs": 1797091925190,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 7 arg 15812872"
+    },
+    {
+      "epochMs": 1797091925191,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925193,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925194,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925261,
+      "type": "debug",
+      "text": "thread_spawn worker 8 start"
+    },
+    {
+      "epochMs": 1797091925261,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 8 arg 17910728"
+    },
+    {
+      "epochMs": 1797091925265,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925265,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925267,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925268,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925270,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925270,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925278,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925279,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925283,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925283,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925284,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925287,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925288,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925291,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925295,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925296,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925297,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925299,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925299,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925299,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925301,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925301,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925303,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925305,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925307,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925308,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925310,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925310,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925311,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925313,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1797091925319,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925327,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1797091925327,
+      "type": "log",
+      "text": "[WASI main] done."
+    },
+    {
+      "epochMs": 1797091926975,
+      "type": "log",
+      "text": "Sysroot fetch start [object Object]"
+    },
+    {
+      "epochMs": 1797091926987,
+      "type": "log",
+      "text": "sysrootArchiveGetMeta returned [object Object]"
+    },
+    {
+      "epochMs": 1797091927164,
+      "type": "info",
+      "text": "[sysroot-bridge] {\"triple\":\"rust-src\",\"start\":2291.570000000298,\"calls\":60,\"bytes\":3887104,\"readMs\":152.31000000983477,\"maxMs\":10.695000000298023,\"histogram\":{\"20480\":1,\"65536\":59},\"encoded\":60,\"total\":3887104,\"elapsedMs\":191.48499999940395}"
+    },
+    {
+      "epochMs": 1797091927393,
+      "type": "log",
+      "text": "Sysroot fetch start [object Object]"
+    },
+    {
+      "epochMs": 1797091927395,
+      "type": "log",
+      "text": "sysrootArchiveGetMeta returned [object Object]"
+    },
+    {
+      "epochMs": 1797091927419,
+      "type": "info",
+      "text": "[startup-sysroot] {\"kind\":\"rust-src\",\"epochMs\":1797091927418.25}"
+    },
+    {
+      "epochMs": 1797091932117,
+      "type": "info",
+      "text": "[sysroot-bridge] {\"triple\":\"wasm32-wasip1\",\"start\":2712.460000000894,\"calls\":1131,\"bytes\":74096640,\"readMs\":3252.3749998882413,\"maxMs\":16.820000000298023,\"histogram\":{\"40960\":1,\"65536\":1130},\"encoded\":1131,\"total\":74096640,\"elapsedMs\":4722.804999999702}"
+    },
+    {
+      "epochMs": 1797091932235,
+      "type": "info",
+      "text": "[startup-sysroot] {\"kind\":\"target-sysroot\",\"epochMs\":1797091932235.385}"
+    },
+    {
+      "epochMs": 1797091932307,
+      "type": "debug",
+      "text": "thread_spawn worker 9 start"
+    },
+    {
+      "epochMs": 1797091932308,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 9 arg 145657192"
+    },
+    {
+      "epochMs": 1797091932977,
+      "type": "debug",
+      "text": "thread_spawn worker 10 start"
+    },
+    {
+      "epochMs": 1797091932977,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 10 arg 147754712"
+    },
+    {
+      "epochMs": 1797091933014,
+      "type": "debug",
+      "text": "thread_spawn worker 11 start"
+    },
+    {
+      "epochMs": 1797091933014,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 11 arg 149852232"
+    },
+    {
+      "epochMs": 1797091933053,
+      "type": "debug",
+      "text": "thread_spawn worker 12 start"
+    },
+    {
+      "epochMs": 1797091933053,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 12 arg 151949752"
+    },
+    {
+      "epochMs": 1797091933091,
+      "type": "debug",
+      "text": "thread_spawn worker 13 start"
+    },
+    {
+      "epochMs": 1797091933091,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 13 arg 154047272"
+    },
+    {
+      "epochMs": 1797091935202,
+      "type": "info",
+      "text": "[stdlib-cache] loaded: format=MessagePack bytes=35094767 validation_ms=163 decode_ms=1841 audit_enabled=false image_validation=true"
+    },
+    {
+      "epochMs": 1797091935864,
+      "type": "debug",
+      "text": "thread_spawn worker 14 start"
+    },
+    {
+      "epochMs": 1797091935864,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 14 arg 156144792"
+    },
+    {
+      "epochMs": 1797091935955,
+      "type": "debug",
+      "text": "thread_spawn worker 15 start"
+    },
+    {
+      "epochMs": 1797091935956,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 15 arg 158242312"
+    },
+    {
+      "epochMs": 1797091936049,
+      "type": "debug",
+      "text": "thread_spawn worker 16 start"
+    },
+    {
+      "epochMs": 1797091936049,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 16 arg 160339832"
+    },
+    {
+      "epochMs": 1797091937124,
+      "type": "info",
+      "text": "[stdlib-cache] merge_prepared: moved_source_root_files=0"
+    },
+    {
+      "epochMs": 1797091937980,
+      "type": "info",
+      "text": "[stdlib-cache] merged: moved_source_root_files=0 activation_ms=13"
+    },
+    {
+      "epochMs": 1797091938292,
+      "type": "debug",
+      "text": "thread_spawn worker 17 start"
+    },
+    {
+      "epochMs": 1797091938294,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 17 arg 162437352"
+    },
+    {
+      "epochMs": 1797091957204,
+      "type": "error",
+      "text": "overly long loop turn took 198.99ms (event handling took 155µs): Notification { method: \"textDocument/didChange\" }"
+    },
+    {
+      "epochMs": 1797091957238,
+      "type": "error",
+      "text": "overly long loop turn took 123.44ms (event handling took 105µs): Notification { method: \"textDocument/didChange\" }"
+    },
+    {
+      "epochMs": 1797091957591,
+      "type": "error",
+      "text": "overly long loop turn took 113.905ms (event handling took 105µs): Notification { method: \"textDocument/didChange\" }"
+    },
+    {
+      "epochMs": 1797091959505,
+      "type": "error",
+      "text": "overly long loop turn took 242.485ms (event handling took 140µs): Notification { method: \"textDocument/didChange\" }"
+    }
+  ],
+  "memoryGuard": true,
+  "memorySamples": [
+    {
+      "epochMs": 1797091869076,
+      "MemTotal": 16136176,
+      "MemAvailable": 11678620,
+      "SwapTotal": 8388604,
+      "SwapFree": 4458016
+    },
+    {
+      "epochMs": 1797091871579,
+      "MemTotal": 16136176,
+      "MemAvailable": 11504920,
+      "SwapTotal": 8388604,
+      "SwapFree": 4458016
+    },
+    {
+      "epochMs": 1797091873579,
+      "MemTotal": 16136176,
+      "MemAvailable": 10584784,
+      "SwapTotal": 8388604,
+      "SwapFree": 4458016
+    },
+    {
+      "epochMs": 1797091875581,
+      "MemTotal": 16136176,
+      "MemAvailable": 9663756,
+      "SwapTotal": 8388604,
+      "SwapFree": 4458016
+    },
+    {
+      "epochMs": 1797091877582,
+      "MemTotal": 16136176,
+      "MemAvailable": 10050540,
+      "SwapTotal": 8388604,
+      "SwapFree": 4456136
+    },
+    {
+      "epochMs": 1797091879581,
+      "MemTotal": 16136176,
+      "MemAvailable": 10114724,
+      "SwapTotal": 8388604,
+      "SwapFree": 4440964
+    },
+    {
+      "epochMs": 1797091881581,
+      "MemTotal": 16136176,
+      "MemAvailable": 10351920,
+      "SwapTotal": 8388604,
+      "SwapFree": 4438220
+    },
+    {
+      "epochMs": 1797091883582,
+      "MemTotal": 16136176,
+      "MemAvailable": 10312572,
+      "SwapTotal": 8388604,
+      "SwapFree": 4438220
+    },
+    {
+      "epochMs": 1797091885582,
+      "MemTotal": 16136176,
+      "MemAvailable": 10560272,
+      "SwapTotal": 8388604,
+      "SwapFree": 4439260
+    },
+    {
+      "epochMs": 1797091887582,
+      "MemTotal": 16136176,
+      "MemAvailable": 10596488,
+      "SwapTotal": 8388604,
+      "SwapFree": 4439260
+    },
+    {
+      "epochMs": 1797091889583,
+      "MemTotal": 16136176,
+      "MemAvailable": 10110252,
+      "SwapTotal": 8388604,
+      "SwapFree": 4441024
+    },
+    {
+      "epochMs": 1797091891584,
+      "MemTotal": 16136176,
+      "MemAvailable": 9869832,
+      "SwapTotal": 8388604,
+      "SwapFree": 4441056
+    },
+    {
+      "epochMs": 1797091893585,
+      "MemTotal": 16136176,
+      "MemAvailable": 8917624,
+      "SwapTotal": 8388604,
+      "SwapFree": 4441000
+    },
+    {
+      "epochMs": 1797091895586,
+      "MemTotal": 16136176,
+      "MemAvailable": 8522044,
+      "SwapTotal": 8388604,
+      "SwapFree": 4439672
+    },
+    {
+      "epochMs": 1797091897586,
+      "MemTotal": 16136176,
+      "MemAvailable": 8457972,
+      "SwapTotal": 8388604,
+      "SwapFree": 4440156
+    },
+    {
+      "epochMs": 1797091899586,
+      "MemTotal": 16136176,
+      "MemAvailable": 8243512,
+      "SwapTotal": 8388604,
+      "SwapFree": 4439776
+    },
+    {
+      "epochMs": 1797091901585,
+      "MemTotal": 16136176,
+      "MemAvailable": 8257556,
+      "SwapTotal": 8388604,
+      "SwapFree": 4439776
+    },
+    {
+      "epochMs": 1797091903586,
+      "MemTotal": 16136176,
+      "MemAvailable": 8184392,
+      "SwapTotal": 8388604,
+      "SwapFree": 4438220
+    },
+    {
+      "epochMs": 1797091905588,
+      "MemTotal": 16136176,
+      "MemAvailable": 8864628,
+      "SwapTotal": 8388604,
+      "SwapFree": 4436456
+    },
+    {
+      "epochMs": 1797091907589,
+      "MemTotal": 16136176,
+      "MemAvailable": 8315480,
+      "SwapTotal": 8388604,
+      "SwapFree": 4436456
+    },
+    {
+      "epochMs": 1797091909590,
+      "MemTotal": 16136176,
+      "MemAvailable": 8210072,
+      "SwapTotal": 8388604,
+      "SwapFree": 4436456
+    },
+    {
+      "epochMs": 1797091911592,
+      "MemTotal": 16136176,
+      "MemAvailable": 8197780,
+      "SwapTotal": 8388604,
+      "SwapFree": 4436456
+    },
+    {
+      "epochMs": 1797091913594,
+      "MemTotal": 16136176,
+      "MemAvailable": 8096400,
+      "SwapTotal": 8388604,
+      "SwapFree": 4436452
+    },
+    {
+      "epochMs": 1797091915595,
+      "MemTotal": 16136176,
+      "MemAvailable": 7879228,
+      "SwapTotal": 8388604,
+      "SwapFree": 4434428
+    },
+    {
+      "epochMs": 1797091917599,
+      "MemTotal": 16136176,
+      "MemAvailable": 7887688,
+      "SwapTotal": 8388604,
+      "SwapFree": 4434096
+    },
+    {
+      "epochMs": 1797091919600,
+      "MemTotal": 16136176,
+      "MemAvailable": 9276292,
+      "SwapTotal": 8388604,
+      "SwapFree": 4434096
+    },
+    {
+      "epochMs": 1797091921600,
+      "MemTotal": 16136176,
+      "MemAvailable": 8741340,
+      "SwapTotal": 8388604,
+      "SwapFree": 4434096
+    },
+    {
+      "epochMs": 1797091923601,
+      "MemTotal": 16136176,
+      "MemAvailable": 8980612,
+      "SwapTotal": 8388604,
+      "SwapFree": 4434096
+    },
+    {
+      "epochMs": 1797091925601,
+      "MemTotal": 16136176,
+      "MemAvailable": 8579088,
+      "SwapTotal": 8388604,
+      "SwapFree": 4434064
+    },
+    {
+      "epochMs": 1797091927600,
+      "MemTotal": 16136176,
+      "MemAvailable": 9253992,
+      "SwapTotal": 8388604,
+      "SwapFree": 4434032
+    },
+    {
+      "epochMs": 1797091929601,
+      "MemTotal": 16136176,
+      "MemAvailable": 9100972,
+      "SwapTotal": 8388604,
+      "SwapFree": 4433864
+    },
+    {
+      "epochMs": 1797091931601,
+      "MemTotal": 16136176,
+      "MemAvailable": 8937924,
+      "SwapTotal": 8388604,
+      "SwapFree": 4433280
+    },
+    {
+      "epochMs": 1797091933601,
+      "MemTotal": 16136176,
+      "MemAvailable": 7879068,
+      "SwapTotal": 8388604,
+      "SwapFree": 4432760
+    },
+    {
+      "epochMs": 1797091935603,
+      "MemTotal": 16136176,
+      "MemAvailable": 7220468,
+      "SwapTotal": 8388604,
+      "SwapFree": 4429500
+    },
+    {
+      "epochMs": 1797091937603,
+      "MemTotal": 16136176,
+      "MemAvailable": 6944880,
+      "SwapTotal": 8388604,
+      "SwapFree": 4429104
+    },
+    {
+      "epochMs": 1797091939716,
+      "MemTotal": 16136176,
+      "MemAvailable": 6731804,
+      "SwapTotal": 8388604,
+      "SwapFree": 4364968
+    },
+    {
+      "epochMs": 1797091941717,
+      "MemTotal": 16136176,
+      "MemAvailable": 7072304,
+      "SwapTotal": 8388604,
+      "SwapFree": 4287168
+    },
+    {
+      "epochMs": 1797091943719,
+      "MemTotal": 16136176,
+      "MemAvailable": 7088776,
+      "SwapTotal": 8388604,
+      "SwapFree": 4287168
+    },
+    {
+      "epochMs": 1797091945720,
+      "MemTotal": 16136176,
+      "MemAvailable": 6977860,
+      "SwapTotal": 8388604,
+      "SwapFree": 4287216
+    },
+    {
+      "epochMs": 1797091947722,
+      "MemTotal": 16136176,
+      "MemAvailable": 7616104,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288408
+    },
+    {
+      "epochMs": 1797091949724,
+      "MemTotal": 16136176,
+      "MemAvailable": 7625076,
+      "SwapTotal": 8388604,
+      "SwapFree": 4288408
+    },
+    {
+      "epochMs": 1797091951725,
+      "MemTotal": 16136176,
+      "MemAvailable": 7492680,
+      "SwapTotal": 8388604,
+      "SwapFree": 4284840
+    },
+    {
+      "epochMs": 1797091953727,
+      "MemTotal": 16136176,
+      "MemAvailable": 7425324,
+      "SwapTotal": 8388604,
+      "SwapFree": 4284844
+    },
+    {
+      "epochMs": 1797091955729,
+      "MemTotal": 16136176,
+      "MemAvailable": 7211184,
+      "SwapTotal": 8388604,
+      "SwapFree": 4273736
+    },
+    {
+      "epochMs": 1797091957729,
+      "MemTotal": 16136176,
+      "MemAvailable": 7082356,
+      "SwapTotal": 8388604,
+      "SwapFree": 4260620
+    },
+    {
+      "epochMs": 1797091959734,
+      "MemTotal": 16136176,
+      "MemAvailable": 7160556,
+      "SwapTotal": 8388604,
+      "SwapFree": 4210536
+    }
+  ],
+  "browser": "Chrome/150.0.7871.24"
+}

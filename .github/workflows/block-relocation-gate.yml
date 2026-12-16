@@ -1,0 +1,111 @@
+name: Isolated block batching threaded relocation safety
+'on':
+  workflow_call: null
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: nightly-2026-09-13
+  CARGO_BUILD_JOBS: '2'
+  CARGO_INCREMENTAL: '0'
+  BINARYEN_CORES: '1'
+  CARGO_PROFILE_RELEASE_OPT_LEVEL: '3'
+  CARGO_PROFILE_RELEASE_LTO: fat
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '1'
+  WVL_OPTIMIZATION_PROFILE: max-compatible
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    defaults:
+      run:
+        shell: bash
+        working-directory: wvl
+    steps:
+    - name: Checkout pinned WVL and exact experiment patch
+      env:
+        SHA: ${{ github.sha }}
+      working-directory: .
+      run: |-
+        set -euo pipefail
+        [[ "$SHA" =~ ^[a-f0-9]{40}$ ]]
+        git init rubrc
+        git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+        git -C rubrc fetch --depth=1 origin "$SHA"
+        git -C rubrc checkout --detach FETCH_HEAD
+        git init wvl
+        git -C wvl remote add origin https://github.com/oligamiq/wasi_virt_layer.git
+        git -C wvl fetch --depth=1 origin 77f45543eb976e4e7843e78fcd67bd837acac6bd
+        git -C wvl checkout --detach FETCH_HEAD
+        git -C wvl apply "$GITHUB_WORKSPACE/rubrc/docs/results/release-gates-20261203/post-combine-complete-fix.patch"
+        git -C wvl apply "$GITHUB_WORKSPACE/rubrc/docs/results/release-gates-20261203/block-entry-relocation-gate.patch"
+        mkdir -p wvl/ci-logs
+        git -C wvl diff > wvl/ci-logs/applied.patch
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: 1.4.2
+    - uses: denoland/setup-deno@v2
+      with:
+        deno-version: 2.9.7
+    - name: Pinned toolchain and required targets
+      run: |
+        set -euo pipefail
+        rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rust-src --target wasm32-wasip1,wasm32-wasip1-threads
+        mkdir -p ci-logs "$RUNNER_TEMP/lock-tools/bin"
+        real_cargo=$(command -v cargo)
+        printf '%s\n' '#!/usr/bin/env bash' \
+          'if [[ "${1:-}" == "+nightly" ]]; then shift; set -- "+${RUSTUP_TOOLCHAIN}" "$@"; fi' \
+          "exec \"$real_cargo\" \"\$@\"" > "$RUNNER_TEMP/lock-tools/bin/cargo"
+        chmod +x "$RUNNER_TEMP/lock-tools/bin/cargo"
+        echo "$RUNNER_TEMP/lock-tools/bin" >> "$GITHUB_PATH"
+        rustup target list --installed | tee ci-logs/targets.txt
+        grep -Fx wasm32-wasip1 ci-logs/targets.txt
+        grep -Fx wasm32-wasip1-threads ci-logs/targets.txt
+        { rustc -Vv; cargo -V; bun --version; deno --version; lscpu; free -m; } > ci-logs/environment.txt
+    - name: Native tests in both feature modes
+      run: |
+        set -euo pipefail
+        rustc --test --edition=2024 wasi_virt_layer-cli/tests/optimization_profile_native.rs -o "$RUNNER_TEMP/optimization-profile"
+        "$RUNNER_TEMP/optimization-profile" | tee ci-logs/optimization-profile.log
+        rustc --test --edition=2024 wasi_virt_layer/tests/memory_lock_protocol.rs -o "$RUNNER_TEMP/lock-baseline"
+        "$RUNNER_TEMP/lock-baseline" | tee ci-logs/native-baseline.log
+        rustc --test --edition=2024 --cfg 'feature="waiter-aware-memory-lock"' wasi_virt_layer/tests/memory_lock_protocol.rs -o "$RUNNER_TEMP/lock-candidate"
+        "$RUNNER_TEMP/lock-candidate" | tee ci-logs/native-candidate.log
+    - name: Install validated WASM tools
+      run: |
+        set -euo pipefail
+        tools="$RUNNER_TEMP/lock-tools"
+        mkdir -p "$tools/wasm-tools" "$tools/binaryen"
+        curl -fL --retry 2 https://github.com/bytecodealliance/wasm-tools/releases/download/v1.252.0/wasm-tools-1.252.0-x86_64-linux.tar.gz -o "$tools/wasm-tools.tar.gz"
+        printf '%s  %s\n' 097b1181d5b2bc3f2ebc44b4e72edf18308902023f1f1483a1a7dc1268ea988d "$tools/wasm-tools.tar.gz" | sha256sum -c -
+        curl -fL --retry 2 https://github.com/WebAssembly/binaryen/releases/download/version_131/binaryen-version_131-x86_64-linux.tar.gz -o "$tools/binaryen.tar.gz"
+        printf '%s  %s\n' b5bf1f0eaf17c63ee588ff7a5954dc8f6ce2c26989051c66f24dfe9ece3e46db "$tools/binaryen.tar.gz" | sha256sum -c -
+        tar -xf "$tools/wasm-tools.tar.gz" -C "$tools/wasm-tools" --strip-components=1
+        tar -xf "$tools/binaryen.tar.gz" -C "$tools/binaryen" --strip-components=1
+        printf '%s\n' "$tools/wasm-tools" "$tools/binaryen/bin" >> "$GITHUB_PATH"
+    - name: Required optimized passive-data reset regression
+      run: |
+        set -euo pipefail
+        cargo test --locked -p wasi_virt_layer-cli --lib preserve_reset_data -- --nocapture 2>&1 | tee ci-logs/preserve-reset-data.log
+    - name: Validate batching boundaries and executable equivalence
+      run: |
+        set -euo pipefail
+        cargo test --locked -p wasi_virt_layer-cli --test test_memory_lock_batching -- --nocapture 2>&1 | tee ci-logs/batching-boundaries.log
+    - name: Required threaded relocation and reset regressions
+      run: |
+        set -euo pipefail
+        ulimit -c 0
+        status=0
+        cargo test --locked -p wasi_virt_layer-cli --lib max_compatible_eh_tests -- --nocapture 2>&1 | tee ci-logs/eh-optimization-ceiling.log || status=1
+        for batching in off on; do
+          export WVL_MEMORY_LOCK_BATCHING="$batching"
+          cargo test --locked -p wasi_virt_layer-cli --test test_memory_lock_relocation -- --nocapture 2>&1 | tee "ci-logs/relocation-$batching.log" || status=1
+          cargo test --locked -p wasi_virt_layer-cli --test test_pool_own_memory test_pool_own_memory -- --exact --nocapture 2>&1 | tee "ci-logs/pool-$batching.log" || status=1
+          cargo test --locked -p wasi_virt_layer-cli --test test_atomic_wait_reset -- --nocapture 2>&1 | tee "ci-logs/atomic-reset-$batching.log" || status=1
+        done
+        exit "$status"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: block-relocation-gate-${{ github.run_id }}
+        path: wvl/ci-logs
+        retention-days: 30

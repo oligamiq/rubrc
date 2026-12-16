@@ -1,0 +1,32 @@
+{
+  "manifest": "/home/oligami/projects/rubrc/target/release-gates-20261203/lang-owner-48978968051/candidate/assets/vfs.core-b5b0b5c9a16e85ee3c06c83233e62ced9799e5aa3c3efd2b0bf5e490335ffa61.wasm.br.json",
+  "parts": [
+    {
+      "file": "vfs.core-b5b0b5c9a16e85ee3c06c83233e62ced9799e5aa3c3efd2b0bf5e490335ffa61.wasm.br.part-000",
+      "size": 25165824
+    },
+    {
+      "file": "vfs.core-b5b0b5c9a16e85ee3c06c83233e62ced9799e5aa3c3efd2b0bf5e490335ffa61.wasm.br.part-001",
+      "size": 25165824
+    },
+    {
+      "file": "vfs.core-b5b0b5c9a16e85ee3c06c83233e62ced9799e5aa3c3efd2b0bf5e490335ffa61.wasm.br.part-002",
+      "size": 25165824
+    },
+    {
+      "file": "vfs.core-b5b0b5c9a16e85ee3c06c83233e62ced9799e5aa3c3efd2b0bf5e490335ffa61.wasm.br.part-003",
+      "size": 25165824
+    },
+    {
+      "file": "vfs.core-b5b0b5c9a16e85ee3c06c83233e62ced9799e5aa3c3efd2b0bf5e490335ffa61.wasm.br.part-004",
+      "size": 7062012
+    }
+  ],
+  "compressedSize": 107725308,
+  "compressedSha256": "dc0d20f31e3551bc8cd7f90bce17866bfffb74b770d635a1e3074d44d002b284",
+  "decodedSize": 499527356,
+  "decodedSha256": "b5b0b5c9a16e85ee3c06c83233e62ced9799e5aa3c3efd2b0bf5e490335ffa61",
+  "raw": null,
+  "verifiedAt": "2026-12-12T20:04:10.817Z",
+  "scope": "read-only loader transport identity; not runtime or release acceptance"
+}

@@ -30,6 +30,8 @@ wit_bindgen::generate!({
 });
 
 const LSP_SESSION_ID: u32 = 0xFFFFFFFF;
+// Output only. Keep in sync with LSP_STDERR_SESSION_ID in page/src/lsp_protocol.ts.
+const LSP_STDERR_SESSION_ID: u32 = 0xffff_fffe;
 const EVENT_TYPE_LSP: u32 = 6;
 const EVENT_TYPE_WRITE_FILE: u32 = 7;
 const EVENT_TYPE_BOOTSTRAP_RUST_SRC: u32 = 8;
@@ -239,8 +241,40 @@ thread_local! {
     static CARGO_OUTPUT: RefCell<Option<CargoOutput>> = const { RefCell::new(None) };
     static RUSTC_ACTIVE: Cell<bool> = const { Cell::new(false) };
 }
-static HOST_CARGO_OUTPUT: std::sync::LazyLock<parking_lot::Mutex<Option<CargoOutput>>> =
-    std::sync::LazyLock::new(|| parking_lot::Mutex::new(None));
+// The caller holds CARGO_RUN_LOCK for the invocation. Unlike the shell TLS,
+// this route is also visible to writes made on Cargo's own worker threads.
+enum CargoOutputSink {
+    Capture(CargoOutput),
+    Streaming {
+        context_id: u32,
+        write: ShellWriter,
+        verbose: bool,
+    },
+}
+static HOST_CARGO_OUTPUT: parking_lot::Mutex<Option<CargoOutputSink>> =
+    parking_lot::Mutex::new(None);
+
+struct CargoRoute;
+
+impl CargoRoute {
+    fn install(sink: CargoOutputSink) -> Self {
+        *HOST_CARGO_OUTPUT.lock() = Some(sink);
+        Self
+    }
+
+    fn finish_capture(self) -> CargoOutput {
+        let Some(CargoOutputSink::Capture(output)) = HOST_CARGO_OUTPUT.lock().take() else {
+            unreachable!("capture route missing")
+        };
+        output
+    }
+}
+
+impl Drop for CargoRoute {
+    fn drop(&mut self) {
+        *HOST_CARGO_OUTPUT.lock() = None;
+    }
+}
 
 pub(crate) static CARGO_RUN_LOCK: parking_lot::Mutex<()> = parking_lot::Mutex::new(());
 pub(crate) static CARGO_EXIT_STATUS: AtomicI32 = AtomicI32::new(0);
@@ -380,10 +414,101 @@ pub(crate) fn run_cargo() {
     debug_trace("cargo:_main:return");
 }
 
+type ShellWriter = fn(u32, bool, &[u8]) -> Result<usize, wasi_virt_layer::__private::wasip1::Errno>;
+
+// The bundled rustc emits its internal linker command even in quiet builds.
+// Only trim complete records from that guest's spawn result, never the
+// generated program's streams or analyzer requests.
+fn prepare_rustc_output(child: &mut CargoOutput, status: i32) {
+    if !matches!(
+        *HOST_CARGO_OUTPUT.lock(),
+        Some(CargoOutputSink::Streaming { verbose: false, .. })
+    ) {
+        return;
+    }
+    // On failure the bundled Cargo prints the child's stderr verbatim instead
+    // of processing its JSON messages. Use rustc's own human-readable text.
+    if status != 0 {
+        let mut rendered = Vec::new();
+        for line in child.stderr.split_inclusive(|&b| b == b'\n') {
+            if let Ok(record) = serde_json::from_slice::<serde_json::Value>(line) {
+                if record["$message_type"] == "artifact" {
+                    continue;
+                }
+                if record["$message_type"] == "diagnostic" {
+                    if let Some(text) = record["rendered"].as_str().filter(|s| !s.is_empty()) {
+                        rendered.extend_from_slice(text.as_bytes());
+                        continue;
+                    }
+                }
+            }
+            rendered.extend_from_slice(line);
+        }
+        child.stderr = rendered;
+    }
+    const LINK: &[u8] =
+        b"Linking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\"";
+    for bytes in [&mut child.stdout, &mut child.stderr] {
+        let mut pos = 0;
+        while pos < bytes.len() {
+            let Some(end) = bytes[pos..].iter().position(|&b| b == b'\n') else {
+                break;
+            };
+            if bytes[pos..pos + end].starts_with(LINK) {
+                bytes.drain(pos..=pos + end);
+            } else {
+                pos += end + 1;
+            }
+        }
+    }
+}
+
+// This rustc guest can emit a fatal JSON diagnostic without calling proc_exit.
+// Its synthesized _main also returns 1 on successful builds. Preserve explicit
+// failures and only correct false success at the rustc -> Cargo boundary.
+fn rustc_spawn_status(status: i32, stderr: &[u8]) -> i32 {
+    if status != 0 {
+        return status;
+    }
+    for line in stderr.split(|&b| b == b'\n') {
+        if !line.starts_with(b"{") {
+            continue;
+        }
+        if let Ok(record) = serde_json::from_slice::<serde_json::Value>(line) {
+            if record["$message_type"] == "diagnostic" && record["level"] == "error" {
+                return 1;
+            }
+        }
+    }
+    status
+}
+
+fn with_interactive_cargo(context_id: u32, write: ShellWriter, run: impl FnOnce(), verbose: bool) {
+    let _route = CargoRoute::install(CargoOutputSink::Streaming {
+        context_id,
+        write,
+        verbose,
+    });
+    run();
+}
+
+pub(crate) fn run_cargo_streaming(context_id: u32) {
+    with_interactive_cargo(
+        context_id,
+        shell::write_context_output,
+        run_cargo,
+        DEBUG_TERMINAL_CAPTURE.load(Ordering::Relaxed),
+    );
+}
+
 pub(crate) fn run_cargo_capture_output() -> (CargoOutput, i32) {
-    *HOST_CARGO_OUTPUT.lock() = Some(CargoOutput::default());
-    run_cargo();
-    let output = HOST_CARGO_OUTPUT.lock().take().unwrap_or_default();
+    capture_cargo_run(run_cargo)
+}
+
+fn capture_cargo_run(run: impl FnOnce()) -> (CargoOutput, i32) {
+    let route = CargoRoute::install(CargoOutputSink::Capture(CargoOutput::default()));
+    run();
+    let output = route.finish_capture();
     let status = CARGO_EXIT_STATUS.load(Ordering::SeqCst);
     debug_trace(&format!(
         "host-cargo:capture-return stdout={} stderr={} status={status}",
@@ -441,17 +566,38 @@ fn capture_cargo_output(stderr: bool, buf: &[u8]) -> bool {
     })
 }
 
-fn capture_host_cargo_output(stderr: bool, buf: &[u8]) -> bool {
-    let mut output = HOST_CARGO_OUTPUT.lock();
-    let Some(output) = output.as_mut() else {
-        return false;
+fn route_cargo_output(
+    stderr: bool,
+    buf: &[u8],
+) -> Option<Result<usize, wasi_virt_layer::__private::wasip1::Errno>> {
+    let (id, write) = match HOST_CARGO_OUTPUT.lock().as_mut()? {
+        CargoOutputSink::Capture(output) => {
+            let bytes = if stderr {
+                &mut output.stderr
+            } else {
+                &mut output.stdout
+            };
+            bytes.extend_from_slice(buf);
+            return Some(Ok(buf.len()));
+        }
+        CargoOutputSink::Streaming {
+            context_id,
+            write,
+            verbose,
+        } => {
+            if !*verbose
+                && matches!(
+                    buf,
+                    b"DEBUG: main started\n" | b"DEBUG: logger setup done\n"
+                )
+            {
+                return Some(Ok(buf.len()));
+            }
+            (*context_id, *write)
+        }
     };
-    if stderr {
-        output.stderr.extend_from_slice(buf);
-    } else {
-        output.stdout.extend_from_slice(buf);
-    }
-    true
+    // Shell writes can cross into the host; never hold the routing lock there.
+    Some(write(id, stderr, buf))
 }
 
 fn next_debug_invocation_id() -> Option<usize> {
@@ -878,8 +1024,23 @@ impl Guest for Wit {
                             }
 
                             if let Some(id) = file_inode {
+                                #[cfg(feature = "mutable-file-clock")]
+                                let _ = mutable_file_ops::replace(&VIRTUAL_FILE_SYSTEM.lfs, &MUTABLE_FILE_CLOCK, id, content_bytes, mutable_file_now());
+                                #[cfg(not(any(feature = "workspace-write-mtime", feature = "mutable-file-clock")))]
                                 let _ = VIRTUAL_FILE_SYSTEM.lfs.write_file(id, content_bytes);
+                                #[cfg(all(feature = "workspace-write-mtime", not(feature = "mutable-file-clock")))]
+                                {
+                                    let now = std::time::SystemTime::now()
+                                        .duration_since(std::time::UNIX_EPOCH)
+                                        .unwrap_or_default().as_nanos().min(u64::MAX as u128) as u64;
+                                    let _ = workspace_file_write::write_workspace_file(
+                                        &VIRTUAL_FILE_SYSTEM.lfs, id, content_bytes, now,
+                                    );
+                                }
                             } else {
+                                #[cfg(feature = "mutable-file-clock")]
+                                let _ = mutable_file_ops::create_file(&VIRTUAL_FILE_SYSTEM.lfs, &MUTABLE_FILE_CLOCK, current_vfs_parent, &name_str, content_bytes, wasip1::RIGHTS_FD_READ | wasip1::RIGHTS_FD_WRITE | wasip1::RIGHTS_FD_FILESTAT_GET, mutable_file_now());
+                                #[cfg(not(feature = "mutable-file-clock"))]
                                 let _ = VIRTUAL_FILE_SYSTEM.lfs.add_file(
                                     current_vfs_parent,
                                     &name_str,
@@ -1060,20 +1221,26 @@ impl<'a> VirtualEnv<'a> for VirtualEnvState {
 
 const CARGO_BUILD_TARGET_ENV: &str = "CARGO_BUILD_TARGET=wasm32-wasip1";
 
+fn initial_guest_env() -> parking_lot::Mutex<VirtualEnvState> {
+    parking_lot::Mutex::new(VirtualEnvState {
+        env: vec![
+            "HOME=/".to_string(),
+            "CARGO=/cargo".to_string(),
+            "CARGO_INCREMENTAL=0".to_string(),
+            CARGO_BUILD_TARGET_ENV.to_string(),
+            // "RUST_SRC_PATH=/sysroot/lib/rustlib".to_string(),
+            "SYSROOT=/sysroot".to_string(),
+            "PATH=/bin".to_string(),
+        ],
+    })
+}
+
 pub static VIRTUAL_SHELL_ENV: std::sync::LazyLock<parking_lot::Mutex<VirtualEnvState>> =
-    std::sync::LazyLock::new(|| {
-        parking_lot::Mutex::new(VirtualEnvState {
-            env: vec![
-                "HOME=/".to_string(),
-                "CARGO=/cargo".to_string(),
-                "CARGO_INCREMENTAL=0".to_string(),
-                CARGO_BUILD_TARGET_ENV.to_string(),
-                // "RUST_SRC_PATH=/sysroot/lib/rustlib".to_string(),
-                "SYSROOT=/sysroot".to_string(),
-                "PATH=/bin".to_string(),
-            ],
-        })
-    });
+    std::sync::LazyLock::new(initial_guest_env);
+// Do not snapshot the live shell here: a nested rustc can temporarily replace
+// its entire environment between the analyzer's two WASI environ calls.
+static LSP_ENV: std::sync::LazyLock<parking_lot::Mutex<VirtualEnvState>> =
+    std::sync::LazyLock::new(initial_guest_env);
 
 #[cfg(feature = "stdio-profiling")]
 #[derive(Debug)]
@@ -1263,7 +1430,7 @@ fn stdio_output_target<Wasm: 'static>(
     if is_lsp_wasm::<Wasm>() {
         match stream {
             StdioStream::Stdout => StdioOutputTarget::TerminalSession(LSP_SESSION_ID),
-            StdioStream::Stderr => StdioOutputTarget::Default,
+            StdioStream::Stderr => StdioOutputTarget::TerminalSession(LSP_STDERR_SESSION_ID),
         }
     } else if context_id != 0 {
         StdioOutputTarget::ShellContext(context_id)
@@ -1289,7 +1456,7 @@ mod stdio_routing_tests {
                 );
                 assert_eq!(
                     stdio_output_target::<lsp_opt>(StdioStream::Stderr, context, session),
-                    StdioOutputTarget::Default,
+                    StdioOutputTarget::TerminalSession(0xffff_fffe),
                     "LSP stderr: context={context}, session={session}",
                 );
             }
@@ -1299,6 +1466,10 @@ mod stdio_routing_tests {
     #[test]
     fn non_lsp_stdio_preserves_context_session_and_default_routing() {
         for stream in [StdioStream::Stdout, StdioStream::Stderr] {
+            assert_eq!(
+                stdio_output_target::<cargo_opt>(stream, 42, 7),
+                StdioOutputTarget::ShellContext(42),
+            );
             assert_eq!(
                 stdio_output_target::<rustc_opt>(stream, 42, 7),
                 StdioOutputTarget::ShellContext(42),
@@ -1345,8 +1516,10 @@ fn route_stdio_output<Wasm: WasmAccess + WasmAccessName + 'static>(
 
     let stderr = matches!(stream, StdioStream::Stderr);
     let wasm_id = TypeId::of::<Wasm>();
-    if wasm_id == TypeId::of::<cargo_opt>() && capture_host_cargo_output(stderr, buf) {
-        return Ok(buf.len());
+    if wasm_id == TypeId::of::<cargo_opt>() {
+        if let Some(result) = route_cargo_output(stderr, buf) {
+            return result;
+        }
     }
     if wasm_id == TypeId::of::<rustc_opt>() && capture_cargo_output(stderr, buf) {
         return Ok(buf.len());
@@ -1358,21 +1531,7 @@ fn route_stdio_output<Wasm: WasmAccess + WasmAccessName + 'static>(
     let session_id = crate::shell::CURRENT_SESSION_ID.with(|id| id.get());
     // Child-process and cargo captures above take precedence over destination routing.
     match stdio_output_target::<Wasm>(stream, id, session_id) {
-        StdioOutputTarget::ShellContext(id) => {
-            let len = buf.len() as u32;
-            let shell_ptr = unsafe { crate::shell::vfs_shell_alloc_buf(len) };
-            vfs_shell::memcpy(shell_ptr as *mut u8, buf);
-            let written = match stream {
-                StdioStream::Stdout => unsafe {
-                    crate::shell::vfs_shell_write_stdout(id, shell_ptr, len)
-                },
-                StdioStream::Stderr => unsafe {
-                    crate::shell::vfs_shell_write_stderr(id, shell_ptr, len)
-                },
-            };
-            unsafe { crate::shell::vfs_shell_free_buf(shell_ptr, len) };
-            return Ok(written as usize);
-        }
+        StdioOutputTarget::ShellContext(id) => return shell::write_context_output(id, stderr, buf),
         StdioOutputTarget::TerminalSession(session_id) => {
             crate::vfs::host::bridge::Terminal::terminal_write(
                 session_id,
@@ -1953,6 +2112,21 @@ impl Wasip1FileSystem for CwdAwareFileSystem<StandardDynamicFileSystem<LFS>> {
             return wasip1::ERRNO_ROFS;
         }
 
+        #[cfg(feature = "mutable-file-clock")]
+        {
+            let bytes = match copy_mutable_iovecs::<Wasm>(iovs_ptr, iovs_len) {
+                Ok(bytes) => bytes, Err(error) => return error,
+            };
+            let Some(mut entry) = self.inner.fd_map.get_mut(&fd) else { return wasip1::ERRNO_BADF; };
+            let open_fd = entry.value_mut();
+            let offset = if open_fd.fd_flags() & wasip1::FDFLAGS_APPEND != 0 { None } else { Some(open_fd.cursor()) };
+            match mutable_file_ops::write(&self.inner.lfs, &MUTABLE_FILE_CLOCK, *open_fd.inode_id(), offset, &bytes, mutable_file_now()) {
+                Ok(cursor) => { open_fd.set_cursor(cursor); drop(entry); Wasm::store_le(nwritten, bytes.len() as Size); return wasip1::ERRNO_SUCCESS; }
+                Err(error) => return error,
+            }
+        }
+        #[cfg(not(feature = "mutable-file-clock"))]
+        {
         let Some(mut entry) = self.inner.fd_map.get_mut(&fd) else {
             return wasip1::ERRNO_BADF;
         };
@@ -1986,6 +2160,7 @@ impl Wasip1FileSystem for CwdAwareFileSystem<StandardDynamicFileSystem<LFS>> {
         open_fd.set_cursor(cursor);
         Wasm::store_le(nwritten, written as Size);
         wasip1::ERRNO_SUCCESS
+        }
     }
 
     fn fd_pwrite_raw<Wasm: WasmAccess + WasmAccessName + 'static>(
@@ -1999,8 +2174,19 @@ impl Wasip1FileSystem for CwdAwareFileSystem<StandardDynamicFileSystem<LFS>> {
         if self.rust_src_fd_is_mounted(fd) {
             return wasip1::ERRNO_ROFS;
         }
-        self.inner
-            .fd_pwrite_raw::<Wasm>(fd, iovs_ptr, iovs_len, offset, nwritten)
+        #[cfg(feature = "mutable-file-clock")]
+        {
+            // Preserve stdio delegation. No inode guards while accessing guest memory.
+            if fd <= 2 { return self.inner.fd_pwrite_raw::<Wasm>(fd, iovs_ptr, iovs_len, offset, nwritten); }
+            let offset = match usize::try_from(offset) { Ok(v) => v, Err(_) => return wasip1::ERRNO_FBIG };
+            let bytes = match copy_mutable_iovecs::<Wasm>(iovs_ptr, iovs_len) { Ok(v) => v, Err(e) => return e };
+            let Some(entry) = self.inner.fd_map.get(&fd) else { return wasip1::ERRNO_BADF; };
+            let result = mutable_file_ops::write(&self.inner.lfs, &MUTABLE_FILE_CLOCK, *entry.inode_id(), Some(offset), &bytes, mutable_file_now());
+            drop(entry);
+            match result { Ok(_) => { Wasm::store_le(nwritten, bytes.len() as Size); wasip1::ERRNO_SUCCESS }, Err(e) => e }
+        }
+        #[cfg(not(feature = "mutable-file-clock"))]
+        { self.inner.fd_pwrite_raw::<Wasm>(fd, iovs_ptr, iovs_len, offset, nwritten) }
     }
 
     fn fd_advise_raw<Wasm: WasmAccess + WasmAccessName + 'static>(
@@ -2022,7 +2208,13 @@ impl Wasip1FileSystem for CwdAwareFileSystem<StandardDynamicFileSystem<LFS>> {
         if self.rust_src_fd_is_mounted(fd) {
             return wasip1::ERRNO_ROFS;
         }
-        self.inner.fd_allocate_raw::<Wasm>(fd, offset, len)
+        #[cfg(feature = "mutable-file-clock")]
+        {
+            let Some(entry) = self.inner.fd_map.get(&fd) else { return wasip1::ERRNO_BADF; };
+            match mutable_file_ops::resize(&self.inner.lfs, &MUTABLE_FILE_CLOCK, *entry.inode_id(), match offset.checked_add(len) { Some(n) => n, None => return wasip1::ERRNO_FBIG }, true, mutable_file_now()) { Ok(()) => wasip1::ERRNO_SUCCESS, Err(e) => e }
+        }
+        #[cfg(not(feature = "mutable-file-clock"))]
+        { self.inner.fd_allocate_raw::<Wasm>(fd, offset, len) }
     }
 
     fn fd_datasync_raw<Wasm: WasmAccess + WasmAccessName + 'static>(
@@ -2070,7 +2262,13 @@ impl Wasip1FileSystem for CwdAwareFileSystem<StandardDynamicFileSystem<LFS>> {
         if self.rust_src_fd_is_mounted(fd) {
             return wasip1::ERRNO_ROFS;
         }
-        self.inner.fd_filestat_set_size_raw::<Wasm>(fd, size)
+        #[cfg(feature = "mutable-file-clock")]
+        {
+            let Some(entry) = self.inner.fd_map.get(&fd) else { return wasip1::ERRNO_BADF; };
+            match mutable_file_ops::resize(&self.inner.lfs, &MUTABLE_FILE_CLOCK, *entry.inode_id(), size, false, mutable_file_now()) { Ok(()) => wasip1::ERRNO_SUCCESS, Err(e) => e }
+        }
+        #[cfg(not(feature = "mutable-file-clock"))]
+        { self.inner.fd_filestat_set_size_raw::<Wasm>(fd, size) }
     }
 
     fn fd_filestat_set_times_raw<Wasm: WasmAccess + WasmAccessName + 'static>(
@@ -2083,8 +2281,14 @@ impl Wasip1FileSystem for CwdAwareFileSystem<StandardDynamicFileSystem<LFS>> {
         if self.rust_src_fd_is_mounted(fd) {
             return wasip1::ERRNO_ROFS;
         }
-        self.inner
-            .fd_filestat_set_times_raw::<Wasm>(fd, atim, mtim, fst_flags)
+        #[cfg(feature = "mutable-file-clock")]
+        {
+            let Some(entry) = self.inner.fd_map.get(&fd) else { return wasip1::ERRNO_BADF; };
+            match mutable_file_ops::set_times(&self.inner.lfs, &MUTABLE_FILE_CLOCK, *entry.inode_id(), atim, mtim, fst_flags, mutable_file_now()) { Ok(()) => wasip1::ERRNO_SUCCESS, Err(e) => e }
+        }
+        #[cfg(not(feature = "mutable-file-clock"))]
+        { self.inner
+            .fd_filestat_set_times_raw::<Wasm>(fd, atim, mtim, fst_flags) }
     }
 
     fn path_filestat_set_times_raw<Wasm: WasmAccess + WasmAccessName + 'static>(
@@ -2102,9 +2306,19 @@ impl Wasip1FileSystem for CwdAwareFileSystem<StandardDynamicFileSystem<LFS>> {
         if self.rust_src_path_touches_mount::<Wasm>(fd, path_ptr, path_len) {
             return wasip1::ERRNO_ROFS;
         }
-        self.inner.path_filestat_set_times_raw::<Wasm>(
+        #[cfg(feature = "mutable-file-clock")]
+        {
+            let Some(entry) = self.inner.fd_map.get(&fd) else { return wasip1::ERRNO_BADF; };
+            let Some(mut inode) = self.inner.lfs.get_inode_for_path::<Wasm>(entry.inode_id(), path_ptr, path_len) else { return wasip1::ERRNO_NOENT; };
+            if flags & wasip1::LOOKUPFLAGS_SYMLINK_FOLLOW != 0 {
+                inode = match self.inner.lfs.resolve_inode(inode, 0) { Some(inode) => inode, None => return wasip1::ERRNO_LOOP };
+            }
+            match mutable_file_ops::set_times(&self.inner.lfs, &MUTABLE_FILE_CLOCK, inode, atim, mtim, fst_flags, mutable_file_now()) { Ok(()) => wasip1::ERRNO_SUCCESS, Err(error) => error }
+        }
+        #[cfg(not(feature = "mutable-file-clock"))]
+        { self.inner.path_filestat_set_times_raw::<Wasm>(
             fd, flags, path_ptr, path_len, atim, mtim, fst_flags,
-        )
+        ) }
     }
 
     fn path_symlink_raw<Wasm: WasmAccess + WasmAccessName + 'static>(
@@ -2408,6 +2622,19 @@ impl Wasip1FileSystem for CwdAwareFileSystem<StandardDynamicFileSystem<LFS>> {
                 return wasip1::ERRNO_ROFS;
             }
         }
+        #[cfg(feature = "mutable-file-clock")]
+        if o_flags & wasip1::OFLAGS_DIRECTORY == 0 {
+            let mut path = Vec::new();
+            if path.try_reserve(path_len).is_err() { return wasip1::ERRNO_NOMEM; }
+            path.resize(path_len, 0);
+            Wasm::memcpy_to(&mut path, path_ptr);
+            let directory = match self.inner.fd_map.get(&dir_fd) { Some(entry) => *entry.inode_id(), None => return wasip1::ERRNO_BADF };
+            let inode = match mutable_file_ops::open_file(&self.inner.lfs, &MUTABLE_FILE_CLOCK, directory, &path, o_flags, fs_rights_base, mutable_file_now()) { Ok(inode) => inode, Err(error) => return error };
+            let fd = self.inner.add_fd(inode, fs_rights_base, fs_rights_inheriting);
+            if let Some(mut entry) = self.inner.fd_map.get_mut(&fd) { entry.value_mut().set_fd_flags(fd_flags); }
+            Wasm::store_le(fd_ret, fd);
+            return wasip1::ERRNO_SUCCESS;
+        }
         let result = self.inner.path_open_raw::<Wasm>(
             dir_fd,
             dir_flags,
@@ -2597,11 +2824,11 @@ const VIRTUAL_ENV: VirtualEnvEmbeddedState = VirtualEnvEmbeddedState {
     ],
 };
 
+plug_env!(@dynamic, { &mut LSP_ENV.lock() }, lsp_opt);
 plug_env!(
     @dynamic,
     { &mut VIRTUAL_SHELL_ENV.lock() },
     vfs_shell,
-    lsp_opt,
     rustc_opt,
     llvm_opt,
     cargo_opt
@@ -2620,7 +2847,48 @@ plug_random!(
 
 plug_poll!(WaitPoll, rustc_opt, llvm_opt, vfs_shell, lsp_opt, cargo_opt);
 
+#[cfg(feature = "rustc-worker-entry-reset")]
+mod reused_guest_thread;
+#[cfg(feature = "workspace-write-mtime")]
+mod workspace_file_write;
+#[cfg(feature = "mutable-file-clock")]
+mod mutable_file_clock;
+#[cfg(feature = "mutable-file-clock")]
+mod mutable_file_ops;
+#[cfg(feature = "mutable-file-clock")]
+static MUTABLE_FILE_CLOCK: mutable_file_clock::MutableFileClock = mutable_file_clock::MutableFileClock::new();
+#[cfg(feature = "mutable-file-clock")]
+fn copy_mutable_iovecs<Wasm: WasmAccess + WasmAccessName + 'static>(ptr: *const Ciovec, len: usize) -> Result<Vec<u8>, wasip1::Errno> {
+    let mut bytes = Vec::new();
+    for iov in Wasm::as_array(ptr, len) {
+        let start = bytes.len();
+        let end = start.checked_add(iov.buf_len).ok_or(wasip1::ERRNO_FBIG)?;
+        if end > u32::MAX as usize { return Err(wasip1::ERRNO_FBIG); }
+        bytes.try_reserve(iov.buf_len).map_err(|_|wasip1::ERRNO_NOMEM)?;
+        bytes.resize(end, 0);
+        Wasm::memcpy_to(&mut bytes[start..end], iov.buf);
+    }
+    Ok(bytes)
+}
+#[cfg(feature = "mutable-file-clock")]
+fn mutable_file_now() -> u64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default().as_nanos().min(u64::MAX as u128) as u64
+}
+
+#[cfg(not(feature = "rustc-worker-entry-reset"))]
 static THREAD_POOL: VirtualThreadPool<ThreadAccessor> = unsafe { VirtualThreadPool::new_const(8) };
+#[cfg(feature = "rustc-worker-entry-reset")]
+static THREAD_POOL: reused_guest_thread::CleanGuestPool<ThreadAccessor> =
+    reused_guest_thread::CleanGuestPool(unsafe { VirtualThreadPool::new_const(8) });
+#[cfg(feature = "rustc-worker-entry-reset")]
+impl reused_guest_thread::ResetGuestEntry for ThreadAccessor {
+    fn reset_entry_flag(&self) {
+        if matches!(self, Self::rustc_opt) {
+            process::WrapUnreachableRustcOpt::set_flag(0);
+        }
+    }
+}
 
 plug_thread!(
     { &THREAD_POOL },
@@ -2919,12 +3187,39 @@ fn rustc_root_path_hints(argv: &[String]) -> Vec<Vec<String>> {
     hints
 }
 
-fn cargo_root_path_hints(argv: &[String], cwd: &str) -> Vec<Vec<String>> {
+fn cargo_root_path_hints(argv: &[String], cwd: &str, env: &[String]) -> Vec<Vec<String>> {
     let mut hints = rustc_root_path_hints(argv);
     if let Some(cwd_hint) = normalize_root_path_hint(cwd)
         && !hints.contains(&cwd_hint)
     {
         hints.push(cwd_hint);
+    }
+
+    // WASI strips the preopen prefix from absolute cache paths. Only pin Cargo's
+    // cache entries: a relative .cargo/config.toml still belongs to the project.
+    let get = |prefix: &str| {
+        env.iter()
+            .find_map(|entry| entry.strip_prefix(prefix))
+            .filter(|value| !value.is_empty())
+    };
+    let home = get("CARGO_HOME=")
+        .map(std::path::PathBuf::from)
+        .or_else(|| get("HOME=").map(|home| Path::new(home).join(".cargo")));
+    if let Some(home) = home.filter(|path| path.is_absolute()) {
+        for name in [
+            ".package-cache",
+            ".package-cache-mutate",
+            ".global-cache",
+            ".global-cache-journal",
+            ".global-cache-shm",
+            ".global-cache-wal",
+            "registry",
+            "git",
+        ] {
+            if let Some(hint) = home.join(name).to_str().and_then(normalize_root_path_hint) {
+                hints.push(hint);
+            }
+        }
     }
     hints
 }
@@ -3060,8 +3355,10 @@ pub extern "C" fn wasi_ext_spawn(
         .filter(|entry| !entry.is_empty())
         .map(|entry| String::from_utf8_lossy(entry).into_owned())
         .collect();
-    let (child_output, status) =
+    let (mut child_output, status) =
         run_rustc_invocation(rustc_env, argv, cwd.to_vec(), stdin, run_rustc);
+    let status = rustc_spawn_status(status, &child_output.stderr);
+    prepare_rustc_output(&mut child_output, status);
 
     drop(cwd_guard);
 
@@ -4119,8 +4416,9 @@ pub extern "C" fn host_run_cargo(
                 .get("cwd")
                 .and_then(serde_json::Value::as_str)
                 .unwrap_or_default();
+            let hints = cargo_root_path_hints(&args, cwd, &VIRTUAL_SHELL_ENV.lock().env);
             let cwd_guard = match VIRTUAL_FILE_SYSTEM
-                .enter_target_cwd::<cargo_opt>(cwd.as_bytes(), cargo_root_path_hints(&args, cwd))
+                .enter_target_cwd::<cargo_opt>(cwd.as_bytes(), hints)
             {
                 Ok(guard) => guard,
                 Err(error) => {
@@ -4714,6 +5012,57 @@ mod cwd_aware_fs_tests {
         assert!(fixture.fs.lfs.read_file(inode).unwrap().is_empty());
     }
 
+    #[cfg(feature = "mutable-file-clock")]
+    #[test]
+    fn path_open_empty_build_anchor_refreshes_only_on_truncate() {
+        let fixture=fixture(); let path=b"invoked.timestamp"; let mut fd=0;
+        assert_eq!(fixture.fs.path_open_raw::<MappedWasm>(fixture.root_fd,0,path.as_ptr(),path.len(),wasip1::OFLAGS_CREAT,!0,!0,0,&mut fd),wasip1::ERRNO_SUCCESS);
+        let inode=fixture.fs.inode_for_fd(fd).unwrap();
+        let first=fixture.fs.lfs.metadata(inode).unwrap().add_info.modification_time();
+        assert!(first>1_000_000_000_000_000_000);
+        assert_eq!(fixture.fs.fd_close_raw::<MappedWasm>(fd),wasip1::ERRNO_SUCCESS);
+        assert_eq!(fixture.fs.path_open_raw::<MappedWasm>(fixture.root_fd,0,path.as_ptr(),path.len(),wasip1::OFLAGS_CREAT,!0,!0,0,&mut fd),wasip1::ERRNO_SUCCESS);
+        assert_eq!(fixture.fs.lfs.metadata(inode).unwrap().add_info.modification_time(),first);
+        assert_eq!(fixture.fs.fd_close_raw::<MappedWasm>(fd),wasip1::ERRNO_SUCCESS);
+        assert_eq!(fixture.fs.path_open_raw::<MappedWasm>(fixture.root_fd,0,path.as_ptr(),path.len(),wasip1::OFLAGS_CREAT|wasip1::OFLAGS_TRUNC,!0,!0,0,&mut fd),wasip1::ERRNO_SUCCESS);
+        assert!(fixture.fs.lfs.metadata(inode).unwrap().add_info.modification_time()>first);
+        assert!(fixture.fs.lfs.read_file(inode).unwrap().is_empty());
+    }
+
+    #[cfg(feature = "mutable-file-clock")]
+    #[test]
+    fn descriptor_clock_operations_preserve_cursor_and_explicit_rewind() {
+        let fixture = fixture();
+        let path = b"clock-descriptor";
+        let mut fd = 0;
+        assert_eq!(fixture.fs.path_open_raw::<MappedWasm>(fixture.root_fd, 0, path.as_ptr(), path.len(), wasip1::OFLAGS_CREAT, !0, !0, 0, &mut fd), wasip1::ERRNO_SUCCESS);
+        let inode = fixture.fs.inode_for_fd(fd).unwrap();
+        let iov = Ciovec { buf: b"abc".as_ptr(), buf_len: 3 };
+        let mut written = 0;
+        assert_eq!(fixture.fs.fd_write_raw::<MappedWasm>(fd, &iov, 1, &mut written), wasip1::ERRNO_SUCCESS);
+        let first = fixture.fs.lfs.metadata(inode).unwrap().add_info.modification_time();
+        assert!(first > 1_000_000_000_000_000_000);
+        assert_eq!(fixture.fs.fd_pwrite_raw::<MappedWasm>(fd, &iov, 1, 1, &mut written), wasip1::ERRNO_SUCCESS);
+        let mut cursor = 0;
+        assert_eq!(fixture.fs.fd_tell_raw::<MappedWasm>(fd, &mut cursor), wasip1::ERRNO_SUCCESS);
+        assert_eq!(cursor, 3);
+        assert_eq!(fixture.fs.lfs.read_file(inode).unwrap(), b"aabc");
+        assert!(fixture.fs.lfs.metadata(inode).unwrap().add_info.modification_time() > first);
+        assert_eq!(fixture.fs.fd_filestat_set_times_raw::<MappedWasm>(fd, 0, first, wasip1::FSTFLAGS_MTIM), wasip1::ERRNO_SUCCESS);
+        assert_eq!(fixture.fs.lfs.metadata(inode).unwrap().add_info.modification_time(), first);
+        assert_eq!(fixture.fs.fd_allocate_raw::<MappedWasm>(fd, 4, 4), wasip1::ERRNO_SUCCESS);
+        assert_eq!(fixture.fs.lfs.read_file(inode).unwrap().len(), 8);
+        assert_eq!(fixture.fs.fd_filestat_set_size_raw::<MappedWasm>(fd, 1), wasip1::ERRNO_SUCCESS);
+        assert_eq!(fixture.fs.lfs.read_file(inode).unwrap(), b"a");
+        assert_eq!(fixture.fs.fd_filestat_set_times_raw::<MappedWasm>(fd, 0, 0, wasip1::FSTFLAGS_MTIM_NOW | wasip1::FSTFLAGS_MTIM), wasip1::ERRNO_INVAL);
+        assert_eq!(fixture.fs.fd_allocate_raw::<MappedWasm>(fd, u64::MAX, 1), wasip1::ERRNO_FBIG);
+        assert_eq!(fixture.fs.lfs.read_file(inode).unwrap(), b"a");
+        assert_eq!(fixture.fs.path_filestat_set_times_raw::<MappedWasm>(fixture.root_fd, 0, path.as_ptr(), path.len(), 0, first, wasip1::FSTFLAGS_MTIM), wasip1::ERRNO_SUCCESS);
+        assert_eq!(fixture.fs.lfs.metadata(inode).unwrap().add_info.modification_time(), first);
+        assert_eq!(fixture.fs.path_filestat_set_times_raw::<MappedWasm>(fixture.root_fd, 0, path.as_ptr(), path.len(), 0, 0, wasip1::FSTFLAGS_MTIM_NOW), wasip1::ERRNO_SUCCESS);
+        assert!(fixture.fs.lfs.metadata(inode).unwrap().add_info.modification_time() > first);
+    }
+
     #[test]
     fn fd_write_overwrites_at_the_current_cursor() {
         let fixture = fixture();
@@ -5184,6 +5533,69 @@ mod cwd_aware_fs_tests {
             14
         );
         drop(guard);
+    }
+
+    #[test]
+    fn cargo_cache_lock_is_created_at_root_without_making_rust_src_writable() {
+        let f = rust_src_fixture();
+        f.fs.lfs.add_dir(f.fs.root_inode, ".cargo").unwrap();
+        let cwd = "/sysroot/lib/rustlib/src/rust/library";
+        let args = [
+            "/cargo",
+            "metadata",
+            "--manifest-path",
+            &format!("{cwd}/Cargo.toml"),
+        ]
+        .map(str::to_owned);
+        let hints = cargo_root_path_hints(&args, cwd, &["HOME=/".into()]);
+        let _guard =
+            f.fs.enter_target_cwd::<MappedWasm>(cwd.as_bytes(), hints)
+                .unwrap();
+        let create = |path: &[u8]| {
+            f.fs.path_open_raw::<MappedWasm>(
+                f.root_fd,
+                0,
+                path.as_ptr(),
+                path.len(),
+                wasip1::OFLAGS_CREAT,
+                !0,
+                !0,
+                0,
+                &mut 0,
+            )
+        };
+        assert_eq!(create(b".cargo/.package-cache"), wasip1::ERRNO_SUCCESS);
+        assert_eq!(
+            stat_size::<UnmappedWasm>(&f.fs, f.root_fd, b".cargo/.package-cache"),
+            0
+        );
+        assert_eq!(create(b"test.tmp"), wasip1::ERRNO_ROFS);
+    }
+
+    #[test]
+    fn cargo_cache_routing_preserves_project_config_and_relative_cargo_home() {
+        for (env, path, at_root) in [
+            ("HOME=/", ".cargo/registry/index/config.json", true),
+            ("HOME=/", ".cargo/config.toml", false),
+            ("HOME=/user", "user/.cargo/git/db/foo", true),
+            ("CARGO_HOME=/cache", "cache/.package-cache-mutate", true),
+            ("CARGO_HOME=/cache", ".cargo/.package-cache", false),
+            ("CARGO_HOME=local", "local/.package-cache", false),
+            ("CARGO_HOME=local", ".cargo/.package-cache", false),
+            ("CARGO_HOME=", ".cargo/.package-cache", true),
+        ] {
+            let f = fixture();
+            let hints = cargo_root_path_hints(&[], "/cwd", &[env.into(), "HOME=/".into()]);
+            let guard = f.fs.enter_target_cwd::<MappedWasm>(b"/cwd", hints).unwrap();
+            let fd = f.fs.routed_fd::<MappedWasm>(
+                &f.fs.target_cwds.read(),
+                f.root_fd,
+                path.as_ptr(),
+                path.len(),
+            );
+            assert_eq!(fd == f.root_fd, at_root, "{env} {path}");
+            drop(guard);
+        }
     }
 
     #[test]
@@ -5708,9 +6120,157 @@ mod invocation_state_tests {
     }
 
     #[test]
+    fn interactive_worker_output_reaches_invoking_shell_before_return() {
+        let _run_guard = CARGO_RUN_LOCK.lock();
+        static EVENTS: parking_lot::Mutex<Vec<(u32, bool, Vec<u8>)>> =
+            parking_lot::Mutex::new(Vec::new());
+        with_interactive_cargo(
+            42,
+            |id, stderr, buf| {
+                assert!(HOST_CARGO_OUTPUT.try_lock().is_some());
+                EVENTS.lock().push((id, stderr, buf.to_vec()));
+                Ok(buf.len())
+            },
+            || {
+                std::thread::spawn(|| {
+                    assert_eq!(
+                        route_stdio_output::<cargo_opt>(StdioStream::Stderr, b"progress").unwrap(),
+                        8
+                    );
+                    assert_eq!(
+                        route_stdio_output::<cargo_opt>(StdioStream::Stdout, b"out").unwrap(),
+                        3
+                    );
+                })
+                .join()
+                .unwrap();
+                assert_eq!(
+                    &*EVENTS.lock(),
+                    &[
+                        (42, true, b"progress".to_vec()),
+                        (42, false, b"out".to_vec())
+                    ]
+                );
+            },
+            false,
+        );
+        assert!(HOST_CARGO_OUTPUT.lock().is_none());
+        let (output, _) = capture_cargo_run(|| {
+            route_stdio_output::<cargo_opt>(StdioStream::Stdout, b"metadata-json").unwrap();
+        });
+        assert_eq!(output.stdout, b"metadata-json");
+        assert_eq!(EVENTS.lock().len(), 2);
+        assert!(HOST_CARGO_OUTPUT.lock().is_none());
+    }
+
+    #[test]
+    fn rustc_spawn_status_rejects_stale_build_on_structured_errors() {
+        let stderr = br#"{"$message_type":"artifact","emit":"dep-info"}
+{"$message_type":"diagnostic","message":"mismatched types","code":{"code":"E0308"},"level":"error"}
+"#;
+        assert_eq!(rustc_spawn_status(0, stderr), 1);
+        assert_eq!(rustc_spawn_status(101, stderr), 101);
+        assert_eq!(rustc_spawn_status(0, br#"{"$message_type":"diagnostic","message":"error","level":"warning","children":[{"level":"error"}]}"#), 0);
+        assert_eq!(rustc_spawn_status(0, b"error: not a JSON diagnostic\n"), 0);
+        assert_eq!(
+            rustc_spawn_status(0, br#"{"$message_type":"artifact","level":"error"}"#),
+            0
+        );
+    }
+
+    #[test]
+    fn interactive_compile_error_uses_rendered_diagnostics_not_internal_json() {
+        let _run_guard = CARGO_RUN_LOCK.lock();
+        let bytes = br#"{"$message_type":"artifact","emit":"dep-info"}
+{"$message_type":"diagnostic","level":"error","rendered":"error[E0308]: mismatch\n"}
+plain note
+{"$message_type":"diagnostic","level":"note","rendered":null,"message":"keep"}
+"#;
+        let mut child = CargoOutput {
+            stderr: bytes.to_vec(),
+            ..Default::default()
+        };
+        with_interactive_cargo(
+            42,
+            |_, _, _| unreachable!(),
+            || {
+                prepare_rustc_output(&mut child, 1);
+            },
+            false,
+        );
+        assert_eq!(child.stderr, b"error[E0308]: mismatch\nplain note\n{\"$message_type\":\"diagnostic\",\"level\":\"note\",\"rendered\":null,\"message\":\"keep\"}\n");
+        for status in [0, 1] {
+            child.stderr = bytes.to_vec();
+            with_interactive_cargo(
+                42,
+                |_, _, _| unreachable!(),
+                || {
+                    prepare_rustc_output(&mut child, status);
+                },
+                status != 0,
+            );
+            assert_eq!(child.stderr, bytes);
+        }
+    }
+
+    #[test]
+    fn guest_trace_policy_keeps_user_diagnostics_and_internal_bytes() {
+        let _run_guard = CARGO_RUN_LOCK.lock();
+        static VISIBLE: parking_lot::Mutex<Vec<u8>> = parking_lot::Mutex::new(Vec::new());
+        const START: &[u8] = b"DEBUG: main started\n";
+        const LOGGER: &[u8] = b"DEBUG: logger setup done\n";
+        let link = b"Linking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\"\n";
+        for verbose in [false, true] {
+            VISIBLE.lock().clear();
+            with_interactive_cargo(
+                42,
+                |_, _, bytes| {
+                    VISIBLE.lock().extend_from_slice(bytes);
+                    Ok(bytes.len())
+                },
+                || {
+                    for buf in [START, LOGGER, b"error: example\n"] {
+                        assert_eq!(
+                            route_stdio_output::<cargo_opt>(StdioStream::Stderr, buf).unwrap(),
+                            buf.len()
+                        );
+                    }
+                    let mut child = CargoOutput {
+                        stdout: [link.as_slice(), b"warning: keep\n"].concat(),
+                        stderr: b"note: Linking using another linker\n".to_vec(),
+                    };
+                    prepare_rustc_output(&mut child, 0);
+                    assert_eq!(
+                        child.stdout,
+                        if verbose {
+                            [link.as_slice(), b"warning: keep\n"].concat()
+                        } else {
+                            b"warning: keep\n".to_vec()
+                        }
+                    );
+                    assert_eq!(child.stderr, b"note: Linking using another linker\n");
+                },
+                verbose,
+            );
+            assert_eq!(
+                *VISIBLE.lock(),
+                if verbose {
+                    [START, LOGGER, b"error: example\n"].concat()
+                } else {
+                    b"error: example\n".to_vec()
+                }
+            );
+        }
+        let (output, _) = capture_cargo_run(|| {
+            route_stdio_output::<cargo_opt>(StdioStream::Stderr, START).unwrap();
+        });
+        assert_eq!(output.stderr, START);
+    }
+
+    #[test]
     fn cargo_output_capture_is_visible_across_threads() {
         let _run_guard = CARGO_RUN_LOCK.lock();
-        *HOST_CARGO_OUTPUT.lock() = Some(CargoOutput::default());
+        let route = CargoRoute::install(CargoOutputSink::Capture(CargoOutput::default()));
         let written = std::thread::spawn(|| {
             <ShellVirtualStdIO as wasi_virt_layer::wasi::file::stdio::StdIO>::write::<cargo_opt>(
                 b"metadata-json",
@@ -5719,7 +6279,7 @@ mod invocation_state_tests {
         })
         .join()
         .unwrap();
-        let output = HOST_CARGO_OUTPUT.lock().take().unwrap_or_default();
+        let output = route.finish_capture();
 
         assert_eq!(written, b"metadata-json".len());
         assert_eq!(output.stdout, b"metadata-json");
@@ -5728,7 +6288,7 @@ mod invocation_state_tests {
     #[test]
     fn cargo_output_capture_uses_global_sink_while_child_stdio_has_another_owner() {
         let _run_guard = CARGO_RUN_LOCK.lock();
-        *HOST_CARGO_OUTPUT.lock() = Some(CargoOutput::default());
+        let route = CargoRoute::install(CargoOutputSink::Capture(CargoOutput::default()));
         let _child_reset = ChildProcessStdioReset::install(Some(ChildProcessStdio::new(
             b"/child".to_vec(),
             Vec::new(),
@@ -5743,7 +6303,7 @@ mod invocation_state_tests {
         })
         .join()
         .unwrap();
-        let output = HOST_CARGO_OUTPUT.lock().take().unwrap_or_default();
+        let output = route.finish_capture();
 
         assert_eq!(written, b"metadata-during-rustc".len());
         assert_eq!(output.stdout, b"metadata-during-rustc");
@@ -5811,7 +6371,7 @@ mod invocation_state_tests {
         ]
         .map(str::to_string);
 
-        let hints = cargo_root_path_hints(&argv, "/sysroot/lib/rustlib/src/rust/library");
+        let hints = cargo_root_path_hints(&argv, "/sysroot/lib/rustlib/src/rust/library", &[]);
         assert!(hints.contains(&vec!["cargo".to_string()]));
         assert!(hints.contains(&vec![
             "sysroot".to_string(),

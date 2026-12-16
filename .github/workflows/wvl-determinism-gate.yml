@@ -1,0 +1,46 @@
+name: Minimal WVL post-combine determinism gate
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      RUSTUP_TOOLCHAIN: nightly-2026-09-13
+      CARGO_BUILD_JOBS: '2'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - name: Checkout exact harness and pinned WVL
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --depth=1 origin "$SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+          git init wvl
+          git -C wvl remote add origin https://github.com/oligamiq/wasi_virt_layer.git
+          git -C wvl fetch --depth=1 origin 77f45543eb976e4e7843e78fcd67bd837acac6bd
+          git -C wvl checkout --detach FETCH_HEAD
+          mkdir evidence
+          git -C wvl apply ../rubrc/scripts/ci/wvl_deterministic_post_combine.patch
+          git -C wvl diff --check
+          git -C wvl diff > evidence/applied.patch
+          sha256sum evidence/applied.patch > evidence/applied.sha256
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          { git -C wvl rev-parse HEAD; rustc -Vv; } > evidence/identity.txt
+      - name: Require all post-combine unit regressions and repeated bytes
+        working-directory: wvl
+        run: |
+          set -euo pipefail
+          cargo test --locked -p wasi_virt_layer-cli --lib post_combine -- --nocapture 2>&1 | tee ../evidence/post-combine-tests.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wvl-determinism-${{ github.run_id }}
+          path: evidence
+          retention-days: 30

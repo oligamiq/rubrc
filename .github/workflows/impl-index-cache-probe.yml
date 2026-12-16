@@ -1,0 +1,141 @@
+name: Isolated analyzer impl index persistence probe
+on:
+  workflow_call:
+    inputs:
+      full_sysroot:
+        type: boolean
+        default: false
+      persist_inherent:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RUSTUP_TOOLCHAIN: nightly-2026-09-13
+      CARGO_BUILD_JOBS: '2'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+      RUST_BACKTRACE: '1'
+    steps:
+      - name: Checkout harness without legacy submodule traversal
+        env:
+          SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --depth=1 origin "$SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+      - uses: actions/checkout@v4
+        with:
+          repository: oligamiq/rust-analyzer
+          ref: 07e8d30e340e504655ebace245a8df17f7f91fbf
+          path: rust-analyzer
+          persist-credentials: false
+      - name: Prepare diagnostic only and pinned compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          mkdir -p evidence
+          python3 - <<'PY'
+          from pathlib import Path
+          target=Path('rust-analyzer/crates/ide-db/src/semantic_cache_tests.rs')
+          original=target.read_text()
+          probe=Path('rubrc/scripts/ci/impl_index_cache_probe.rs').read_text()
+          assert 'restored_impl_index_cache_boundary_probe' not in original
+          control=Path('rubrc/scripts/ci/nested_impl_no_cache_control.rs').read_text()
+          target.write_text(original+'\n'+probe+'\n'+control)
+          # Diagnostic-only re-export follows ide-db's hir-only dependency rule.
+          facade=Path('rust-analyzer/crates/hir/src/lib.rs')
+          facade.write_text(facade.read_text()+'\npub use hir_ty::method_resolution::{InherentImpls as CacheProbeInherentImpls, TraitImpls as CacheProbeTraitImpls};\n')
+          PY
+          git -C rust-analyzer diff > evidence/diagnostic.patch
+          { git -C rust-analyzer rev-parse HEAD; rustc -Vv; free -m; } > evidence/environment.txt
+      - name: Execute existing cache regressions and impl index probe
+        working-directory: rust-analyzer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo test --locked -p ide-db semantic_cache_tests -- --nocapture 2>&1 | tee ../evidence/cache-tests.log
+      - name: Prepare ADT-only inherent index persistence feasibility prototype
+        if: inputs.persist_inherent
+        working-directory: rubrc
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/prepare_inherent_persistence_probe.py ../rust-analyzer
+          git -C ../rust-analyzer diff > ../evidence/persistence-prototype.patch
+      - name: Require restored inherent index reuse with existing regressions
+        if: inputs.persist_inherent
+        working-directory: rust-analyzer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo test --locked -p ide-db semantic_cache_tests -- --nocapture 2>&1 | tee ../evidence/persistence-tests.log
+      - name: Prepare native full sysroot generation and roundtrip probe
+        if: inputs.full_sysroot
+        working-directory: rubrc
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup component add rust-src
+          python3 scripts/ci/prepare_impl_index_sysroot_probe.py ../rust-analyzer
+          git -C ../rust-analyzer diff > ../evidence/full-sysroot-probe.patch
+          export SYSROOT="$(rustc --print sysroot)"
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          root=os.environ['SYSROOT']
+          Path('../evidence/rust-project.json').write_text(json.dumps({'sysroot':root,'sysroot_src':root+'/lib/rustlib/src/rust/library','crates':[]}))
+          PY
+      - name: Build and validate native real sysroot index cache
+        if: inputs.full_sysroot
+        working-directory: rust-analyzer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --locked -p rust-analyzer --bin rust-analyzer 2>&1 | tee ../evidence/native-build.log
+          # Correctness-only full-sysroot run. Prior ABBA mismatch remains failed.
+          unset RA_IMPL_INDEX_RESTORE_COMPARISON
+          (ulimit -v 12582912; /usr/bin/time -v timeout --kill-after=30s 900s target/debug/rust-analyzer generate-std-cache ../evidence/rust-project.json ../native-sysroot-cache.bin) 2>&1 | tee ../evidence/full-sysroot.log
+          sha256sum ../native-sysroot-cache.bin > ../evidence/native-cache.sha256
+          stat -c '%s' ../native-sysroot-cache.bin > ../evidence/native-cache-bytes.txt
+          node ../rubrc/scripts/ci/audit_impl_index_sysroot.mjs ../evidence
+      - name: Validate diagnostic-free candidate patch independently
+        if: inputs.full_sysroot
+        working-directory: rubrc
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C ../rust-analyzer worktree add --detach ../candidate-analyzer 07e8d30e340e504655ebace245a8df17f7f91fbf
+          python3 scripts/ci/prepare_impl_index_candidate.py ../candidate-analyzer
+          git -C ../candidate-analyzer diff > ../evidence/production-shaped.patch
+          export CARGO_TARGET_DIR="$GITHUB_WORKSPACE/rust-analyzer/target"
+          cargo build --locked --manifest-path ../candidate-analyzer/Cargo.toml -p rust-analyzer --bin rust-analyzer 2>&1 | tee ../evidence/candidate-native-build.log
+          (ulimit -v 12582912; /usr/bin/time -v timeout --kill-after=30s 900s "$CARGO_TARGET_DIR/debug/rust-analyzer" generate-std-cache ../evidence/rust-project.json ../candidate-native-cache.bin) 2>&1 | tee ../evidence/candidate-native-generation.log
+          sha256sum ../candidate-native-cache.bin > ../evidence/candidate-native-cache.sha256
+          stat -c '%s' ../candidate-native-cache.bin > ../evidence/candidate-native-cache-bytes.txt
+          # Test-only aliases added AFTER the production-shaped binary/cache build.
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path('../candidate-analyzer')
+          p=root/'crates/hir/src/lib.rs'
+          p.write_text(p.read_text()+'\npub use hir_ty::method_resolution::{InherentImpls as CacheProbeInherentImpls, TraitImpls as CacheProbeTraitImpls};\n')
+          p=root/'crates/ide-db/src/semantic_cache_tests.rs'
+          p.write_text(p.read_text()+'\n'+Path('scripts/ci/nested_impl_persistence_probe.rs').read_text())
+          PY
+          cargo test --locked --manifest-path ../candidate-analyzer/Cargo.toml -p ide-db semantic_cache_tests -- --nocapture 2>&1 | tee ../evidence/candidate-cache-tests.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: impl-index-cache-probe-${{ github.run_id }}
+          path: evidence
+          retention-days: 30

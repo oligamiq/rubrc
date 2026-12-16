@@ -39,13 +39,11 @@ thread_local! {
     pub static CURRENT_SESSION_ID: std::cell::Cell<u32> = std::cell::Cell::new(0);
 }
 
-pub(crate) fn write_current_context_output(
+pub(crate) fn write_context_output(
+    id: u32,
     stderr: bool,
     buf: &[u8],
 ) -> Result<usize, wasi_virt_layer::__private::wasip1::Errno> {
-    let Some(id) = CURRENT_CONTEXT_ID.with(|id| id.get()) else {
-        return Err(wasi_virt_layer::__private::wasip1::ERRNO_BADF);
-    };
     let len =
         u32::try_from(buf.len()).map_err(|_| wasi_virt_layer::__private::wasip1::ERRNO_OVERFLOW)?;
     let shell_ptr = unsafe { vfs_shell_alloc_buf(len) };
@@ -82,7 +80,7 @@ pub extern "C" fn vfs_execute_command(context_id: u32) -> i32 {
     // 3. Execute command with context_id for stdout/stderr routing
     CURRENT_CONTEXT_ID.with(|id| id.set(Some(context_id)));
     crate::debug_trace(&format!("command:start {}", args_vec.join(" ")));
-    crate::command::handle_command(args_vec);
+    crate::command::handle_command(context_id, args_vec);
     crate::debug_trace("command:return");
     CURRENT_CONTEXT_ID.with(|id| id.set(None));
     0

@@ -1,0 +1,204 @@
+{
+  "scope": "single frontend diagnostic, not published baseline acceptance",
+  "root": "/home/oligami/projects/rubrc/target/release-gates-20261203/graph-poll-500ms",
+  "startedAt": "2026-12-02T23:33:20.360Z",
+  "visits": [],
+  "errors": [],
+  "phases": [],
+  "console": [
+    {
+      "epochMs": 1796254434922,
+      "type": "log",
+      "text": "loading virtualized vfs component"
+    },
+    {
+      "epochMs": 1796254526756,
+      "type": "log",
+      "text": "vfs component instantiated [object Object]"
+    },
+    {
+      "epochMs": 1796254527022,
+      "type": "debug",
+      "text": "thread_spawn worker 1 start"
+    },
+    {
+      "epochMs": 1796254527022,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 1 arg 3236576"
+    },
+    {
+      "epochMs": 1796254527070,
+      "type": "debug",
+      "text": "thread_spawn worker 2 start"
+    },
+    {
+      "epochMs": 1796254527070,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 2 arg 5334720"
+    },
+    {
+      "epochMs": 1796254527113,
+      "type": "debug",
+      "text": "thread_spawn worker 3 start"
+    },
+    {
+      "epochMs": 1796254527113,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 3 arg 7432640"
+    },
+    {
+      "epochMs": 1796254528218,
+      "type": "debug",
+      "text": "thread_spawn worker 4 start"
+    },
+    {
+      "epochMs": 1796254528218,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 4 arg 9530496"
+    },
+    {
+      "epochMs": 1796254535255,
+      "type": "debug",
+      "text": "thread_spawn worker 5 start"
+    },
+    {
+      "epochMs": 1796254535255,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 5 arg 11628352"
+    },
+    {
+      "epochMs": 1796254535302,
+      "type": "debug",
+      "text": "thread_spawn worker 6 start"
+    },
+    {
+      "epochMs": 1796254535302,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 6 arg 13726208"
+    },
+    {
+      "epochMs": 1796254535623,
+      "type": "debug",
+      "text": "thread_spawn worker 7 start"
+    },
+    {
+      "epochMs": 1796254535623,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 7 arg 15824064"
+    },
+    {
+      "epochMs": 1796254535666,
+      "type": "debug",
+      "text": "thread_spawn worker 8 start"
+    },
+    {
+      "epochMs": 1796254535666,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 8 arg 17921920"
+    },
+    {
+      "epochMs": 1796254535688,
+      "type": "warn",
+      "text": "notify number is 0. ref is late?"
+    },
+    {
+      "epochMs": 1796254535689,
+      "type": "warn",
+      "text": "invoke_func_loop is late"
+    },
+    {
+      "epochMs": 1796254535692,
+      "type": "log",
+      "text": "[WASI main] done."
+    },
+    {
+      "epochMs": 1796254539028,
+      "type": "log",
+      "text": "Sysroot fetch start [object Object]"
+    },
+    {
+      "epochMs": 1796254539033,
+      "type": "log",
+      "text": "sysrootArchiveGetMeta returned [object Object]"
+    },
+    {
+      "epochMs": 1796254540112,
+      "type": "log",
+      "text": "Sysroot fetch start [object Object]"
+    },
+    {
+      "epochMs": 1796254540113,
+      "type": "log",
+      "text": "sysrootArchiveGetMeta returned [object Object]"
+    },
+    {
+      "epochMs": 1796254540129,
+      "type": "info",
+      "text": "[startup-sysroot] {\"kind\":\"rust-src\",\"epochMs\":1796254540129.5151}"
+    },
+    {
+      "epochMs": 1796254544949,
+      "type": "info",
+      "text": "[startup-sysroot] {\"kind\":\"target-sysroot\",\"epochMs\":1796254544948.5752}"
+    },
+    {
+      "epochMs": 1796254545035,
+      "type": "debug",
+      "text": "thread_spawn worker 9 start"
+    },
+    {
+      "epochMs": 1796254545035,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 9 arg 144695824"
+    },
+    {
+      "epochMs": 1796254552112,
+      "type": "debug",
+      "text": "thread_spawn worker 10 start"
+    },
+    {
+      "epochMs": 1796254552113,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 10 arg 146793344"
+    },
+    {
+      "epochMs": 1796254552153,
+      "type": "debug",
+      "text": "thread_spawn worker 11 start"
+    },
+    {
+      "epochMs": 1796254552154,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 11 arg 148890864"
+    },
+    {
+      "epochMs": 1796254552196,
+      "type": "debug",
+      "text": "thread_spawn worker 12 start"
+    },
+    {
+      "epochMs": 1796254552196,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 12 arg 150988384"
+    },
+    {
+      "epochMs": 1796254552547,
+      "type": "debug",
+      "text": "thread_spawn worker 13 start"
+    },
+    {
+      "epochMs": 1796254552548,
+      "type": "log",
+      "text": "[WASI wasi_thread_start] tid 13 arg 153085904"
+    },
+    {
+      "epochMs": 1796254591169,
+      "type": "info",
+      "text": "[stdlib-cache] loaded: format=MessagePack bytes=34346014 validation_ms=190 decode_ms=2030 audit_enabled=false image_validation=true"
+    }
+  ],
+  "browser": "Chrome/150.0.7871.24",
+  "status": "fail",
+  "error": "Error: waitForFunction failed: frame got detached.",
+  "finishedAt": "2026-12-02T23:36:42.199Z"
+}

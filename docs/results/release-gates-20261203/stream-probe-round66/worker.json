@@ -1,0 +1,110 @@
+{
+  "root": "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-pair-d9f6bc21/off",
+  "source": "d4e764f15216e5b11ceb74cdba2b3892da33f0ad3c83d8a12ef54c0d7b4618a9",
+  "transport": {
+    "manifest": "/mnt/xubuntu-extra/rubrc-target-evidence-20261205/release-gates-20261203/wire-pair-d9f6bc21/off/assets/vfs.core-68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0.wasm.br.json",
+    "parts": [
+      {
+        "file": "vfs.core-68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0.wasm.br.part-000",
+        "size": 25165824
+      },
+      {
+        "file": "vfs.core-68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0.wasm.br.part-001",
+        "size": 25165824
+      },
+      {
+        "file": "vfs.core-68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0.wasm.br.part-002",
+        "size": 25165824
+      },
+      {
+        "file": "vfs.core-68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0.wasm.br.part-003",
+        "size": 25165824
+      },
+      {
+        "file": "vfs.core-68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0.wasm.br.part-004",
+        "size": 7122487
+      }
+    ],
+    "compressedSize": 107785783,
+    "compressedSha256": "559727b260e1842e109d88f8c3832507a3572a054877dbf8b71ae30eecb946c3",
+    "decodedSize": 499427623,
+    "decodedSha256": "68d1d28d62ea6008951bf9c78d9da542a7f5dffe8b15c5fa9887ebcfd4623ef0",
+    "raw": null,
+    "verifiedAt": "2026-12-12T15:35:48.720Z",
+    "scope": "read-only loader transport identity; not runtime or release acceptance"
+  },
+  "scope": "isolated diagnostic; real loader, terminal RPC replaced by resolved promise; no editor or guest; not acceptance",
+  "releaseAcceptance": false,
+  "startedAt": "2026-12-12T15:35:48.721Z",
+  "sessions": [
+    {
+      "mode": "baseline",
+      "script": "7df891de1b970cfbcc834f029ad9fd2d14c8401613149448279bc3a8c20f44c1",
+      "visits": [
+        {
+          "visit": "network",
+          "parts": [
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 25165824
+            },
+            {
+              "cache": false,
+              "bytes": 7122487
+            }
+          ],
+          "calls": 478,
+          "input": 107785783,
+          "output": 499427623,
+          "peak": 367067136,
+          "start": 206.17500000074506,
+          "moduleCache": false,
+          "last": 1,
+          "ok": false,
+          "error": "CompileError: WebAssembly.compileStreaming(): Compiling function #234870 failed: invalid alignment; expected maximum alignment is 0, actual alignment is 7 @+431215601",
+          "wallMs": 5278.170000001788
+        }
+      ]
+    }
+  ],
+  "memorySamples": [
+    {
+      "epochMs": 1797089748721,
+      "MemTotal": 16136176,
+      "MemAvailable": 9669392,
+      "SwapTotal": 8388604,
+      "SwapFree": 4223892
+    },
+    {
+      "epochMs": 1797089751109,
+      "MemTotal": 16136176,
+      "MemAvailable": 8944668,
+      "SwapTotal": 8388604,
+      "SwapFree": 4223940
+    },
+    {
+      "epochMs": 1797089753110,
+      "MemTotal": 16136176,
+      "MemAvailable": 8080764,
+      "SwapTotal": 8388604,
+      "SwapFree": 4223940
+    }
+  ],
+  "errors": [],
+  "browser": "Chrome/150.0.7871.24",
+  "status": "failed",
+  "error": "Error: isolated worker: CompileError: WebAssembly.compileStreaming(): Compiling function #234870 failed: invalid alignment; expected maximum alignment is 0, actual alignment is 7 @+431215601",
+  "finishedAt": "2026-12-12T15:35:54.996Z"
+}

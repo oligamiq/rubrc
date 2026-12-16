@@ -1,0 +1,363 @@
+name: Checkpointed strong memory lock build
+on:
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
+      phase:
+        type: string
+        required: true
+      restore_phase:
+        type: string
+        required: false
+        default: ""
+      miss_budget:
+        type: string
+        required: true
+      wvl_revision:
+        type: string
+        required: true
+      source_sha:
+        type: string
+        required: true
+      impl_index_cache:
+        type: boolean
+        default: false
+      lang_owner_cache:
+        type: boolean
+        default: false
+      startup_candidate:
+        type: boolean
+        default: false
+      restore_run:
+        type: string
+        default: ""
+permissions:
+  contents: read
+  actions: read
+env:
+  RA_TOOLCHAIN: nightly-2026-09-13
+  RUSTUP_TOOLCHAIN: nightly-2026-09-13
+  CARGO_BUILD_JOBS: "2"
+  CARGO_INCREMENTAL: "0"
+  BINARYEN_CORES: "1"
+  PUPPETEER_SKIP_DOWNLOAD: "true"
+  VFS_CORE_OPT_LEVEL: O3
+  ACTUAL_VFS_CORE_OPT_LEVEL: none
+  CORE_OPT_FAILED: "0"
+  RUBRC_VFS_INITIAL_HEAP_BYTES: "536870912"
+  RUBRC_OPTIMIZATION_PROFILE: strong-compatible-v1
+  CARGO_PROFILE_RELEASE_OPT_LEVEL: "3"
+  CARGO_PROFILE_RELEASE_LTO: fat
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "1"
+  WVL_OPTIMIZATION_PROFILE: max-compatible
+  RA_WASM_OPT_LEVEL: O3
+  # Equal bounded headroom for both arms; unchanged from the paired build.
+  STD_CACHE_TIMEOUT_MS: "1800000"
+  RUBRC_MEMORY_LOCK_EXPERIMENT: batching
+  RUBRC_MEMORY_LOCK_MODE: ${{ inputs.mode }}
+  WVL_MEMORY_LOCK_BATCHING: ${{ inputs.mode == 'batching-on' && 'on' || 'off' }}
+  RUBRC_OPTIMIZER_CACHE_DIR: ${{ github.workspace }}/.optimizer-checkpoints
+  RUBRC_OPTIMIZER_MISS_BUDGET: ${{ inputs.miss_budget }}
+  RUBRC_CARGO_LIFECYCLE_FEATURES: ${{ inputs.startup_candidate && 'rustc-worker-entry-reset,mutable-file-clock' || '' }}
+  RUBRC_SYSROOT_READ_COALESCING: ${{ inputs.startup_candidate && '1' || '0' }}
+  VITE_RUBRC_MEASUREMENT_TRACE: ${{ inputs.startup_candidate && '0' || '1' }}
+  VITE_RUBRC_RA_SINGLE_PROJECT_INIT: ${{ inputs.startup_candidate && '1' || '0' }}
+  RUBRC_BUILD_PHASE: ${{ inputs.phase }}
+  RUBRC_BUILD_SOURCE_SHA: ${{ inputs.source_sha }}
+defaults:
+  run:
+    shell: bash
+    working-directory: rubrc
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - name: Checkout unchanged application source
+        working-directory: ${{ github.workspace }}
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --no-tags --depth=1 origin "$SOURCE_SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+          mkdir -p rubrc/ci-logs
+      - name: Validate phase contract
+        env:
+          RESTORE_PHASE: ${{ inputs.restore_phase }}
+          OWNER_CONFIG_OK: ${{ !inputs.lang_owner_cache || (inputs.startup_candidate && inputs.impl_index_cache && inputs.mode == 'batching-on' && inputs.restore_run == '' && inputs.source_sha == github.sha) }}
+          WVL_REVISION: ${{ inputs.wvl_revision }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {isAbsolute} from 'node:path';
+          const env = process.env;
+          assert.equal(env.OWNER_CONFIG_OK, 'true', 'owner cache requires fresh same-run startup index chain');
+          assert.ok(['batching-off', 'batching-on'].includes(env.RUBRC_MEMORY_LOCK_MODE));
+          const phases = {
+            seed: ['', '8'],
+            lower: ['seed', '1'],
+            component: ['lower', '1'],
+            finish: ['component', 'unlimited'],
+          };
+          assert.ok(Object.hasOwn(phases, env.RUBRC_BUILD_PHASE), 'unknown build phase');
+          assert.deepEqual([env.RESTORE_PHASE, env.RUBRC_OPTIMIZER_MISS_BUDGET], phases[env.RUBRC_BUILD_PHASE]);
+          assert.ok(isAbsolute(env.RUBRC_OPTIMIZER_CACHE_DIR), 'optimizer cache path must be absolute');
+          assert.match(env.WVL_REVISION, /^[0-9a-f]{40}$/);
+          assert.equal(env.WVL_REVISION, readFileSync('.github/stdlib-cache-wvl-revision', 'utf8').trim());
+          NODE
+      - uses: ./rubrc/.github/actions/stdlib-cache-setup
+      - name: Apply explicit impl index cache candidate to pinned analyzer
+        if: inputs.impl_index_cache
+        run: |
+          set -euo pipefail
+          test "$(git -C ../rust-analyzer rev-parse HEAD)" = 07e8d30e340e504655ebace245a8df17f7f91fbf
+          test -z "$(git -C ../rust-analyzer status --porcelain)"
+          python3 scripts/ci/prepare_impl_index_candidate.py ../rust-analyzer
+          git -C ../rust-analyzer diff --check
+          git -C ../rust-analyzer diff > ci-logs/impl-index-candidate.patch
+          sha256sum ci-logs/impl-index-candidate.patch > ci-logs/impl-index-candidate.sha256
+          git -C ../rust-analyzer rev-parse HEAD > ci-logs/impl-index-analyzer-base.txt
+          node scripts/ci/audit_impl_index_patch.mjs ci-logs > ci-logs/impl-index-patch-audit.json
+          # Exact production-shaped patch verified by native CI 47135945627.
+          test "$(cut -d ' ' -f1 ci-logs/impl-index-candidate.sha256)" = 08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e
+      - name: Verify clean language-owner delta on pinned impl index
+        if: inputs.lang_owner_cache
+        run: |
+          set -euo pipefail
+          # A separate Git index records the delta without modifying checkout staging.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/owner-base.index"
+          git -C ../rust-analyzer read-tree HEAD
+          git -C ../rust-analyzer add -u
+          python3 scripts/ci/prepare_lang_item_candidate.py ../rust-analyzer
+          git -C ../rust-analyzer diff --abbrev=7 > ci-logs/lang-owner-delta.patch
+          unset GIT_INDEX_FILE
+          git -C ../rust-analyzer diff --check
+          git -C ../rust-analyzer diff > ci-logs/lang-owner-combined.patch
+          sha256sum ci-logs/lang-owner-combined.patch > ci-logs/lang-owner-combined.sha256
+          node scripts/ci/audit_lang_owner_patch.mjs ci-logs > ci-logs/lang-owner-audit.json
+      - uses: actions/checkout@v4
+        with:
+          repository: oligamiq/wasi_virt_layer
+          ref: ${{ inputs.wvl_revision }}
+          path: wasi_virt_layer
+          persist-credentials: false
+      - name: Apply only deterministic WVL ordering to explicit index candidate
+        if: inputs.impl_index_cache
+        run: |
+          set -euo pipefail
+          test "$(git -C ../wasi_virt_layer rev-parse HEAD)" = 77f45543eb976e4e7843e78fcd67bd837acac6bd
+          test -z "$(git -C ../wasi_virt_layer status --porcelain)"
+          git -C ../wasi_virt_layer apply "$GITHUB_WORKSPACE/rubrc/scripts/ci/wvl_deterministic_post_combine.patch"
+          git -C ../wasi_virt_layer diff --check
+          git -C ../wasi_virt_layer diff > ci-logs/wvl-order.patch
+          sha256sum ci-logs/wvl-order.patch > ci-logs/wvl-order.sha256
+          git -C ../wasi_virt_layer rev-parse HEAD > ci-logs/wvl-order-base.txt
+          node scripts/ci/audit_wvl_order_patch.mjs ci-logs > ci-logs/wvl-order-audit.json
+      # Restore only optimizer outputs/proofs, never old build logs or compiler outputs.
+      # Each phase recompiles at the same paths; verified content-addressed hits must
+      # supply fresh invocation evidence for the unchanged final verifier.
+      - uses: actions/download-artifact@v4
+        if: inputs.restore_phase != ''
+        with:
+          name: checkpoint-${{ inputs.mode }}-${{ inputs.restore_phase }}
+          path: ${{ env.RUBRC_OPTIMIZER_CACHE_DIR }}
+          run-id: ${{ inputs.restore_run || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Restore prior startup checkpoint audit
+        if: inputs.startup_candidate && inputs.restore_phase != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: lock-build-${{ inputs.mode }}-${{ inputs.restore_phase }}
+          path: rubrc/prior-checkpoint-evidence
+          run-id: ${{ inputs.restore_run || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Require verified prior startup phase before expensive rebuild
+        if: inputs.startup_candidate && inputs.restore_phase != ''
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const prior=JSON.parse(readFileSync('prior-checkpoint-evidence/checkpoint-audit.json','utf8'));
+          assert.equal(prior.status,'verified-checkpoint');
+          assert.equal(prior.sourceSha,process.env.RUBRC_BUILD_SOURCE_SHA);
+          assert.equal(prior.phase,'${{ inputs.restore_phase }}');
+          NODE
+      - name: Require identical analyzer patch across candidate phases
+        if: inputs.impl_index_cache && inputs.restore_phase != ''
+        run: |
+          set -euo pipefail
+          node scripts/ci/audit_impl_index_patch.mjs ci-logs prior-checkpoint-evidence > ci-logs/impl-index-patch-continuity.json
+          node scripts/ci/audit_wvl_order_patch.mjs ci-logs prior-checkpoint-evidence > ci-logs/wvl-order-continuity.json
+      - name: Require exact language-owner patch continuity
+        if: inputs.lang_owner_cache && inputs.restore_phase != ''
+        run: node scripts/ci/audit_lang_owner_patch.mjs ci-logs prior-checkpoint-evidence > ci-logs/lang-owner-continuity.json
+      - name: Configure isolated dependency and verify resolved features
+        run: node scripts/ci/wvl_experiment.mjs configure ../wasi_virt_layer "$RUBRC_MEMORY_LOCK_MODE"
+      - name: Install pinned WASM tools
+        run: bash scripts/ci/stdlib_cache.sh tools 2>&1 | tee ci-logs/tools.log
+      - name: Build the pinned CLI with explicit speed policy support
+        env:
+          # These settings build the native tool, not a delivered WASM module.
+          CARGO_PROFILE_RELEASE_LTO: "false"
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+        run: |
+          cargo build --locked --release --manifest-path ../wasi_virt_layer/Cargo.toml -p wasi_virt_layer-cli
+          printf '%s\n' "$GITHUB_WORKSPACE/wasi_virt_layer/target/release" >> "$GITHUB_PATH"
+      - name: Retain native CLI without disposable compilation intermediates
+        run: |
+          target=$(realpath ../wasi_virt_layer/target)
+          expected="$GITHUB_WORKSPACE/wasi_virt_layer/target"
+          [[ "$target" == "$expected" && -x "$target/release/wasi_virt_layer" ]]
+          install -m 755 "$target/release/wasi_virt_layer" "$RUNNER_TEMP/wvl-checkpoint-cli"
+          # This is the isolated fresh CI tool checkout, not the application target.
+          rm -rf -- "$target"
+          mkdir -p "$target/release"
+          install -m 755 "$RUNNER_TEMP/wvl-checkpoint-cli" "$target/release/wasi_virt_layer"
+          df -h .
+      - name: Free unused hosted SDKs before reserving optimizer swap
+        run: |
+          # This experiment uses Rust/Node/Deno, not .NET or Android. Delete only
+          # these fixed SDK roots on the disposable GitHub-hosted build runner.
+          [[ "$GITHUB_ACTIONS" == true && "$RUNNER_ENVIRONMENT" == github-hosted ]]
+          for sdk in /usr/share/dotnet /usr/local/lib/android; do
+            if [[ -d "$sdk" ]]; then
+              resolved=$(realpath -- "$sdk")
+              [[ "$resolved" == "$sdk" ]]
+              du -sh -- "$resolved"
+              sudo rm -rf -- "$resolved"
+            fi
+          done
+          df -B1 "$RUNNER_TEMP"
+      - name: Prepare optimizer budget
+        run: bash scripts/ci/optimizer_memory.sh prepare 2>&1 | tee ci-logs/optimization-environment.log
+      - name: Observe actual compiler and optimizer arguments
+        run: GITHUB_SHA="$RUBRC_BUILD_SOURCE_SHA" node scripts/ci/strong_optimization.mjs install ../wasi_virt_layer
+      - name: Build to verified checkpoint or complete final phase
+        run: |
+          export GITHUB_SHA="$RUBRC_BUILD_SOURCE_SHA"
+          # A stale marker must never turn an unrelated build failure into success.
+          test ! -e ci-logs/optimizer-checkpoint.json
+          (
+            while true; do
+              date -u +%FT%TZ
+              free -m
+              df -h .
+              ps -C rustc,wasm-opt,wvl,wasi_virt_layer,deno -o pid,rss,vsz,pcpu,etime || true
+              sleep 30
+            done
+          ) > ci-logs/strong-resource-monitor.log 2>&1 &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          set +e
+          bash scripts/ci/stdlib_cache.sh build 2>&1 | tee ci-logs/build.log
+          statuses=("${PIPESTATUS[@]}")
+          set -e
+          # Logging failure is not an intentional optimizer checkpoint.
+          test "${statuses[1]}" -eq 0
+          export BUILD_EXIT_STATUS="${statuses[0]}"
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+          import {validateCacheProof} from './scripts/ci/optimizer_checkpoint.mjs';
+          const phase = process.env.RUBRC_BUILD_PHASE;
+          const status = Number(process.env.BUILD_EXIT_STATUS);
+          const marker = 'ci-logs/optimizer-checkpoint.json';
+          assert.ok(Number.isSafeInteger(status) && status >= 0 && status <= 255);
+          let checkpoint;
+          if (phase === 'finish') {
+            assert.equal(status, 0, 'final phase requires full build success');
+            assert.equal(existsSync(marker), false, 'final phase must not checkpoint');
+          } else {
+            // wasm-opt exits 75, but WVL/build may propagate it as 1. The marker,
+            // not a specific child exit code, proves the intended budget stop.
+            assert.notEqual(status, 0, 'nonfinal phase unexpectedly completed; refusing unverified phase boundaries');
+            checkpoint = JSON.parse(readFileSync(marker, 'utf8'));
+            const budget = Number(process.env.RUBRC_OPTIMIZER_MISS_BUDGET);
+            assert.ok(Number.isSafeInteger(budget) && budget > 0);
+            assert.equal(checkpoint.schemaVersion, 1);
+            assert.equal(checkpoint.phase, phase);
+            assert.equal(checkpoint.budget, budget);
+            assert.equal(checkpoint.misses, budget);
+            assert.match(checkpoint.nextKey, /^[0-9a-f]{64}$/);
+            // A budget marker cannot excuse an earlier native/compiler failure,
+            // even if a child catches that failure and invokes the wrapper again.
+            const invocations = readFileSync('ci-logs/optimization-invocations.jsonl', 'utf8')
+              .trim().split('\n').map(JSON.parse);
+            assert.equal(invocations.filter(row => row.checkpoint === true).length, 1,
+              'exactly one intentional optimizer checkpoint required');
+            const stopped = invocations.at(-1);
+            assert.equal(stopped.tool, 'wasm-opt');
+            assert.equal(stopped.status, 75);
+            assert.equal(stopped.signal, null);
+            assert.equal(stopped.checkpoint, true);
+            assert.equal(stopped.checkpointKey, checkpoint.nextKey);
+            assert.ok(!stopped.error, 'checkpoint wrapper error');
+            for (const row of invocations.slice(0, -1)) {
+              assert.equal(row.status, 0, 'command failed before checkpoint');
+              assert.ok(!row.signal && !row.checkpoint && !row.error,
+                'command failed before checkpoint');
+              assert.ok(['rustc', 'wasm-opt'].includes(row.tool), 'unknown observed command');
+              if (row.tool === 'wasm-opt') {
+                validateCacheProof(row.cacheProof, {args: row.args, stage: row.stage,
+                  sourceSha: process.env.GITHUB_SHA, mode: process.env.RUBRC_MEMORY_LOCK_MODE,
+                  profile: process.env.RUBRC_OPTIMIZATION_PROFILE, binaryenCores: process.env.BINARYEN_CORES});
+              }
+            }
+          }
+          const result = {phase, status, checkpoint};
+          writeFileSync('ci-logs/build-phase-result.json', JSON.stringify(result, null, 2));
+          console.log(JSON.stringify(result));
+          NODE
+      - name: Audit exact startup checkpoint continuation before next job
+        if: inputs.startup_candidate && inputs.phase != 'finish'
+        run: |
+          previous=()
+          if [[ '${{ inputs.restore_phase }}' != '' ]]; then
+            previous=(prior-checkpoint-evidence/checkpoint-audit.json)
+          fi
+          node scripts/ci/audit_optimizer_checkpoint.mjs ci-logs "$RUBRC_OPTIMIZER_CACHE_DIR" "$RUBRC_BUILD_SOURCE_SHA" "$RUBRC_BUILD_PHASE" "$RUBRC_OPTIMIZER_MISS_BUDGET" ci-logs/checkpoint-audit.json "${previous[@]}"
+      - name: Verify optimization and package variant
+        if: inputs.phase == 'finish'
+        run: |
+          export GITHUB_SHA="$RUBRC_BUILD_SOURCE_SHA"
+          [[ "$CORE_OPT_FAILED" == 0 && "$ACTUAL_VFS_CORE_OPT_LEVEL" == O3 ]]
+          test ! -e ci-logs/optimizer-checkpoint.json
+          node scripts/ci/strong_optimization.mjs verify
+          node scripts/ci/wvl_experiment.mjs package "$RUBRC_MEMORY_LOCK_MODE"
+          mkdir -p "$RUNNER_TEMP/lock-preview"
+          tar -czf "$RUNNER_TEMP/lock-preview/preview.tar.gz" -C page/dist .
+          test "$(stat -c %s "$RUNNER_TEMP/lock-preview/preview.tar.gz")" -lt 268435456
+          sha256sum "$RUNNER_TEMP/lock-preview/preview.tar.gz" > "$RUNNER_TEMP/lock-preview/preview-sha256.txt"
+          cp ci-logs/artifact-sha256.txt "$RUNNER_TEMP/lock-preview/artifact-sha256.txt"
+      - uses: actions/upload-artifact@v4
+        if: inputs.phase == 'finish'
+        with:
+          name: lock-preview-${{ inputs.mode }}
+          path: ${{ runner.temp }}/lock-preview
+          compression-level: 0
+          retention-days: 7
+      - name: Release optimizer swap
+        if: always()
+        run: bash scripts/ci/optimizer_memory.sh cleanup
+      - name: Preserve cumulative verified optimizer checkpoints
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkpoint-${{ inputs.mode }}-${{ inputs.phase }}
+          path: ${{ env.RUBRC_OPTIMIZER_CACHE_DIR }}
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lock-build-${{ inputs.mode }}-${{ inputs.phase }}
+          path: rubrc/ci-logs
+          retention-days: 7

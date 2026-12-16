@@ -103,6 +103,7 @@ export interface RuntimeFarmResources {
 export interface RuntimeOperationOwner {
   readonly settlementLabel?: string;
   abort?(reason?: unknown): void;
+  waitForCompiler?(): Promise<void>;
   flush?(): Promise<void>;
   dispose(): Promise<void>;
 }
@@ -868,6 +869,9 @@ export class AppRuntime<
     }
     this.#transition({ operation: "run" });
     try {
+      const handoff = this.#coordinator?.waitForCompiler?.();
+      if (handoff) await this.trackOperation(handoff, "run:compiler");
+      this.signal.throwIfAborted();
       await this.flushWorkspace();
       await this.trackOperation(this.commands.run(triple), "run:command");
     } finally {

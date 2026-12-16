@@ -1,0 +1,320 @@
+{
+  "error": "Error: page errors observed",
+  "cargo": "Error: edit-rebuild timed out waiting for fresh terminal marker + returned prompt + runtime run/idle",
+  "stderr": {
+    "capacity": 0,
+    "ptr": 0,
+    "head": 0,
+    "length": 0,
+    "truncated": false,
+    "text": "",
+    "hex": "",
+    "scope": "exact core child stderr deque; read-only non-atomic snapshot"
+  },
+  "workers": [
+    {
+      "target": 23,
+      "top": [
+        "$__vfs_atomic_wait32",
+        "$func240807",
+        "$func240707"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 1
+      },
+      "tls": {
+        "type": "i32",
+        "value": 1048576
+      }
+    },
+    {
+      "target": 24,
+      "top": [
+        "$__vfs_atomic_wait32",
+        "$func222138",
+        "$func222237"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 0
+      },
+      "tls": {
+        "type": "i32",
+        "value": 0
+      }
+    },
+    {
+      "target": 25,
+      "top": [
+        "$__vfs_atomic_wait32",
+        "$func221649",
+        "$func221667"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 1
+      },
+      "tls": {
+        "type": "i32",
+        "value": 1048576
+      }
+    },
+    {
+      "target": 26,
+      "top": [
+        "$__vfs_atomic_wait32",
+        "$func210994",
+        "$func218011"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 0
+      },
+      "tls": {
+        "type": "i32",
+        "value": 0
+      }
+    },
+    {
+      "target": 27,
+      "top": [
+        "$__vfs_atomic_wait32",
+        "$func191971",
+        "$func191970"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 0
+      },
+      "tls": {
+        "type": "i32",
+        "value": 0
+      }
+    },
+    {
+      "target": 28,
+      "top": [
+        "$__vfs_atomic_wait32",
+        "$func216972",
+        "$func188897"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 0
+      },
+      "tls": {
+        "type": "i32",
+        "value": 0
+      }
+    },
+    {
+      "target": 29,
+      "top": [
+        "$__vfs_atomic_wait32",
+        "$func216972",
+        "$func188897"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 0
+      },
+      "tls": {
+        "type": "i32",
+        "value": 0
+      }
+    },
+    {
+      "target": 30,
+      "top": [
+        "$func308",
+        "$__wasip1_vfs_lsp_opt_fd_read",
+        "$func222261"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 0
+      },
+      "tls": {
+        "type": "i32",
+        "value": 0
+      }
+    },
+    {
+      "target": 31,
+      "top": [
+        "$__vfs_atomic_wait32",
+        "$func222311",
+        "$func222314"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 0
+      },
+      "tls": {
+        "type": "i32",
+        "value": 0
+      }
+    },
+    {
+      "target": 32,
+      "top": [
+        "$__vfs_atomic_wait32",
+        "$func221649",
+        "$func221667"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 0
+      },
+      "tls": {
+        "type": "i32",
+        "value": 0
+      }
+    },
+    {
+      "target": 33,
+      "top": [
+        "$__vfs_atomic_wait32",
+        "$func221649",
+        "$func221667"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 1
+      },
+      "tls": {
+        "type": "i32",
+        "value": 1048576
+      }
+    },
+    {
+      "target": 34,
+      "top": [
+        "$__vfs_atomic_wait32",
+        "$func221649",
+        "$func221667"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 0
+      },
+      "tls": {
+        "type": "i32",
+        "value": 0
+      }
+    },
+    {
+      "target": 35,
+      "top": [
+        "$__vfs_atomic_wait32",
+        "$func221681",
+        "$func191526"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 1
+      },
+      "tls": {
+        "type": "i32",
+        "value": 1048576
+      }
+    },
+    {
+      "target": 36,
+      "top": [
+        "$__vfs_atomic_wait32",
+        "$func221485",
+        "$func221529"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 1
+      },
+      "tls": {
+        "type": "i32",
+        "value": 1048576
+      }
+    },
+    {
+      "target": 37,
+      "top": [
+        "$__vfs_atomic_wait32",
+        "$func221485",
+        "$func221521"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 1
+      },
+      "tls": {
+        "type": "i32",
+        "value": 1048576
+      }
+    },
+    {
+      "target": 38,
+      "top": [
+        "$func252",
+        "$func352",
+        "$func1180"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 0
+      },
+      "tls": {
+        "type": "i32",
+        "value": 26602360
+      }
+    },
+    {
+      "target": 39,
+      "top": [
+        "$func252",
+        "$func352",
+        "$func1180"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 0
+      },
+      "tls": {
+        "type": "i32",
+        "value": 26678616
+      }
+    },
+    {
+      "target": 40,
+      "top": [
+        "$func252",
+        "$func352",
+        "$func1180"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 0
+      },
+      "tls": {
+        "type": "i32",
+        "value": 43124568
+      }
+    },
+    {
+      "target": 41,
+      "top": [
+        "$func252",
+        "$func352",
+        "$func1180"
+      ],
+      "flag": {
+        "type": "i32",
+        "value": 0
+      },
+      "tls": {
+        "type": "i32",
+        "value": 26778552
+      }
+    }
+  ]
+}

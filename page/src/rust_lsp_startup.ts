@@ -12,7 +12,11 @@ export type RustProjectActivation<TModel> = {
   model: TModel & { getValue(): string; getVersionId(): number };
   signal: AbortSignal;
   uri: string;
+  // Opt-in first-open path; caller owns abort/disposal and strict VFS mirroring.
+  releaseInitialDocument?: () => void;
   writeMain(content: string): Promise<void>;
+  // null means the exact full configuration was already supplied at initialize.
+  projectSettings?: ReturnType<typeof createRustAnalyzerProjectSettings> | null;
   client: {
     sendNotification(method: string, params: unknown): Promise<void>;
     sendRequest?(method: string, params?: unknown): Promise<unknown>;
@@ -89,19 +93,37 @@ export async function activateRustProject<TModel>(
     throw new Error("Rust activation model changed after initialization");
   }
   signal.throwIfAborted();
-  const content = model.getValue();
-  signal.throwIfAborted();
-  await awaitMutationWithAbort(
-    client.sendNotification("workspace/didChangeConfiguration", {
-      settings: createRustAnalyzerProjectSettings(),
-    }),
-    signal,
-  );
+  if (activation.projectSettings !== null) {
+    await awaitMutationWithAbort(
+      client.sendNotification("workspace/didChangeConfiguration", {
+        settings: activation.projectSettings ??
+          createRustAnalyzerProjectSettings(),
+      }),
+      signal,
+    );
+  }
   signal.throwIfAborted();
   await awaitWithAbort(
     readiness.waitForCrateGraph(signal, reportProjectProgress),
     signal,
   );
+  signal.throwIfAborted();
+  if (activation.releaseInitialDocument) {
+    // Reset after graph proof, before any first-open diagnostics can arrive.
+    readiness.noteDocumentChanged(model.getVersionId());
+    const opened = sync.waitForStrictDidOpen(uri);
+    void opened.catch(() => undefined);
+    signal.throwIfAborted();
+    activation.releaseInitialDocument();
+    await awaitWithAbort(opened, signal);
+    signal.throwIfAborted();
+    semanticWarming();
+    await awaitWithAbort(readiness.waitForSemanticReadiness(model, signal), signal);
+    signal.throwIfAborted();
+    return;
+  }
+  // Edits can be compiled while the crate graph is loading. Never revert them.
+  const content = model.getValue();
   signal.throwIfAborted();
   await awaitMutationWithAbort(writeMain(content), signal);
   signal.throwIfAborted();
@@ -169,8 +191,8 @@ export async function runRustLspStartup(
     void startupPromise.catch(() => undefined);
     await Promise.race([startupPromise, startupTimeout, aborted]);
   } catch (error) {
-    const activelyCancelled =
-      error === timeoutError || (signal.aborted && error === signal.reason);
+    const activelyCancelled = error === timeoutError ||
+      (signal.aborted && error === signal.reason);
     if (activelyCancelled && startupPromise) {
       if (startPromise) {
         try {

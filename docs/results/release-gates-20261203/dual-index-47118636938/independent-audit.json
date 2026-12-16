@@ -1,0 +1,12 @@
+{
+  "status": "verified-dual-ADT-index-native-prototype",
+  "passed": 8,
+  "inherentExecutions": 0,
+  "traitExecutions": 0,
+  "indexesEqual": true,
+  "revisionAndEditInvalidation": true,
+  "unsupportedPrimitiveRejected": true,
+  "snapshotBytes": 1394,
+  "releaseAcceptance": false,
+  "scope": "tiny native fixture, not real sysroot or browser performance"
+}

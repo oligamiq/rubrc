@@ -1,0 +1,47 @@
+✔ resume selects producer application source, allowing a failed later stage (1.234812ms)
+✔ resume rejects foreign, running and malformed producer identities (2.777537ms)
+✔ resume requires both exact unexpired nonempty component artifacts (7.260136ms)
+✔ miss uses exact program args and env; hit verifies and preserves binary bytes without running (335.408542ms)
+✔ canonical input/output and identical program path changes reuse content-addressed entry (38.692778ms)
+✔ input changes invalidate the cache key (156.669021ms)
+✔ flags changes invalidate the cache key (84.994094ms)
+✔ flag order changes invalidate the cache key (152.813881ms)
+✔ program changes invalidate the cache key (132.417308ms)
+✔ source changes invalidate the cache key (98.167637ms)
+✔ mode changes invalidate the cache key (90.682374ms)
+✔ profile changes invalidate the cache key (112.268678ms)
+✔ cores changes invalidate the cache key (74.747067ms)
+✔ stage changes invalidate the cache key (90.100556ms)
+✔ --output preserves exact command spelling (35.431419ms)
+✔ --output= preserves exact command spelling (36.226435ms)
+✔ input=output is safe both on native miss and restored hit (61.398684ms)
+✔ budget zero stops before native execution and does not create or modify output (9.791246ms)
+✔ budget persists across calls/phases, hits are free, fresh traceDir resumes missing work (80.921274ms)
+✔ native exit failures are returned and never cached (32.358977ms)
+✔ native signal failures are returned and never cached (28.979123ms)
+✔ native spawn failures are returned and never cached (5.201216ms)
+✔ successful native exit without output rejects and leaves no cache entry (38.686329ms)
+✔ rejects missing manifest without running or overwriting destination (37.316029ms)
+✔ rejects malformed manifest without running or overwriting destination (40.439371ms)
+✔ rejects schema without running or overwriting destination (39.515933ms)
+✔ rejects identity without running or overwriting destination (55.080145ms)
+✔ rejects key without running or overwriting destination (54.989868ms)
+✔ rejects producer status without running or overwriting destination (44.310578ms)
+✔ rejects producer signal without running or overwriting destination (38.057217ms)
+✔ rejects missing output without running or overwriting destination (52.208648ms)
+✔ rejects output hash without running or overwriting destination (41.317754ms)
+✔ rejects output symlink without running or overwriting destination (36.53015ms)
+✔ rejects manifest symlink without running or overwriting destination (33.982924ms)
+✔ proof validator binds trace args, producer stage, expected identity, and stored manifest (41.116166ms)
+✔ rejects ambiguous/unsupported commands and invalid budgets before execution or filesystem mutation (3.182277ms)
+✔ corrupt persistent state is rejected rather than resetting the budget (7.64646ms)
+✔ bare program resolves through supplied PATH while spawn receives the unchanged name (33.735933ms)
+✔ installed observer keeps checkpoint identity under systemd-like clean environment (760.829921ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2339.16199

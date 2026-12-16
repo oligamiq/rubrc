@@ -1,3 +1,4 @@
+import { enableMeasurementTrace } from "../measurement_trace_policy.ts";
 import { SharedObject, SharedObjectRef } from "@oligami/shared-object";
 import { WASIFarmAnimal } from "@oligami/browser_wasi_shim-threads";
 import { wasi } from "@bjorn3/browser_wasi_shim";
@@ -8,7 +9,7 @@ import { custom_instantiate } from "./vfs_bindings/inst";
 import { set_fake_worker } from "./vfs_bindings/common";
 import { prebindWasiMemory } from "./prebind_wasi_memory.ts";
 import { VFS_INITIAL_MEMORY_PAGES } from "./vfs_bindings/memory_limits.ts";
-import { get_brotli_decompress_stream } from "../../../lib/src/brotli_stream";
+import { createBoundedCoreDecoder, get_brotli_decompress_stream } from "../../../lib/src/brotli_stream";
 import { createParallelPartStream } from "./parallel_part_download.ts";
 import {
   createAdditionalSysrootStatusEndpoint,
@@ -25,15 +26,21 @@ import {
 } from "../runtime_worker_protocol.ts";
 import { createRustSrcFsEndpoint } from "../rust_src_vfs_rpc.ts";
 import { VFS_THREAD_INITIAL_CAPACITY } from "../runtime_parallelism.ts";
+import { readVfsMemorySnapshot } from "../vfs_memory_measurements.ts";
 
 import thread_spawn_path from "./vfs_bindings/thread_spawn.ts?worker&url";
 import worker_background_worker_url from "./vfs_bindings/worker_background_worker.ts?worker&url";
 
 await set_fake_worker();
 
-import { dispatchSpecialInput, routeTerminalWrite } from "./lsp_dispatch.ts";
+import {
+  createAnalyzerConsole,
+  dispatchSpecialInput,
+  routeTerminalWrite,
+} from "./lsp_dispatch.ts";
 
 const shared: SharedObject[] = [];
+let stopMemoryMeasurements: (() => void) | undefined;
 
 const utilityWorker = createUtilityWorkerStateMachine({
   prepareAnimal: prepareUtilityAnimal,
@@ -41,6 +48,8 @@ const utilityWorker = createUtilityWorkerStateMachine({
   startGuest: startUtilityGuest,
   postMessage: (message) => globalThis.postMessage(message),
   onFailure: () => {
+    stopMemoryMeasurements?.();
+    stopMemoryMeasurements = undefined;
     for (const object of shared.splice(0)) object.bc.close();
   },
 });
@@ -129,6 +138,7 @@ async function prepareUtilityAnimal(
   const vfs_wasm_path = new URL("./vfs_bindings/vfs.core.wasm", import.meta.url)
     .href;
   let vfs_wasm: WebAssembly.Module | null = null;
+  let disposeCoreDecoder: (() => void) | undefined;
 
   try {
     if (import.meta.env.PROD) {
@@ -218,7 +228,11 @@ async function prepareUtilityAnimal(
         });
       } else {
         const total = manifest.compressedSize;
-        const decompressStream = await get_brotli_decompress_stream();
+        const bounded = import.meta.env?.VITE_RUBRC_BOUNDED_CORE_BROTLI === "1"
+          ? await createBoundedCoreDecoder()
+          : undefined;
+        disposeCoreDecoder = bounded?.dispose;
+        const decompressStream = bounded?.stream ?? await get_brotli_decompress_stream();
 
         let loaded = 0;
         let reportedLoaded = 0;
@@ -423,6 +437,8 @@ async function prepareUtilityAnimal(
       ),
     });
     throw err;
+  } finally {
+    disposeCoreDecoder?.();
   }
 
   if (!vfs_wasm) throw new Error("VFS module was not loaded");
@@ -475,12 +491,14 @@ async function startUtilityGuest(
     set_end_of_exec: (_end_of_exec: boolean) => Promise<void>;
   }>();
 
-  const debugTraceEnabled = import.meta.env.VITE_RUBRC_LSP_TEST === "1";
+  const debugTraceEnabled = enableMeasurementTrace(import.meta.env.VITE_RUBRC_LSP_TEST, import.meta.env.VITE_RUBRC_MEASUREMENT_TRACE);
   const emitDebugTrace = (chunk: string) => {
     console.debug("[vfs-stall-trace]", chunk);
   };
   const sharedMemory = animal.get_share_memory();
   prebindWasiMemory(animal, sharedMemory.memory);
+  let diagnosticExports: WebAssembly.Exports | undefined;
+  const analyzerConsole = createAnalyzerConsole();
   const vfs_root = await custom_instantiate(
     vfs_wasm,
     animal.wasiImport as any,
@@ -500,12 +518,34 @@ async function startUtilityGuest(
               console.error,
             );
           },
+          analyzerConsole,
         );
       }
       return animal.call_unknown_fn(idx, unknown);
     },
+    debugTraceEnabled ? (exports) => { diagnosticExports = exports; } : undefined,
   );
+  stopMemoryMeasurements?.();
+  stopMemoryMeasurements = undefined;
+  const reportMemory = (stage: string) => {
+    if (!diagnosticExports) return;
+    let snapshot: Record<string, unknown>;
+    try {
+      snapshot = readVfsMemorySnapshot(diagnosticExports, sharedMemory.memory);
+    } catch (error) {
+      snapshot = { status: "error", error: String(error) };
+    }
+    console.info(`[startup-memory] ${JSON.stringify({
+      stage, workerTimeOrigin: performance.timeOrigin,
+      epochMs: performance.timeOrigin + performance.now(), ...snapshot,
+    })}`);
+  };
   if (debugTraceEnabled) {
+    // Sample from independent JS boundaries/timers only, never host callbacks.
+    reportMemory("after-instantiation");
+    const timer = setInterval(() => reportMemory("poll"), 5000);
+    const end = setTimeout(() => stopMemoryMeasurements?.(), 10 * 60_000);
+    stopMemoryMeasurements = () => { clearInterval(timer); clearTimeout(end); };
     startVfsDebugTracePump({
       root: vfs_root,
       memory: sharedMemory.memory,
@@ -517,6 +557,7 @@ async function startUtilityGuest(
 
   // Initialize VFS component (runs its main function which sets up thread pool etc.)
   animal.start(vfs_root as any);
+  if (debugTraceEnabled) reportMemory("after-vfs-main");
 
   // Initialize main session
   vfs_root.dispatch(0, 3, 0, 0);
@@ -650,6 +691,12 @@ async function startUtilityGuest(
     new SharedObject(
       createStartupSysrootStatusEndpoint(vfs_root, {
         timeoutMs: STARTUP_SYSROOT_TIMEOUT_MS,
+        ...(import.meta.env.VITE_RUBRC_LSP_TEST === "1" ? {
+          onReady: (kind: 0 | 1) => console.info(`[startup-sysroot] ${JSON.stringify({
+            kind: kind === 0 ? "rust-src" : "target-sysroot",
+            epochMs: performance.timeOrigin + performance.now(),
+          })}`),
+        } : {}),
       }),
       ctx.install_startup_sysroots_id,
     ),

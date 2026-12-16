@@ -1,0 +1,22 @@
+   Compiling wasi_virt_layer-cli v0.10.0 (/home/oligami/projects/rubrc/target/release-gates-20261203/wvl-order-regression/wasi_virt_layer-cli)
+    Finished `test` profile [optimized] target(s) in 16.46s
+     Running unittests src/lib.rs (target/debug/deps/wasi_virt_layer_cli-4484b677be558e12)
+
+running 1 test
+test wasm_stream::passes::post_combine::tests::repeated_host_wrappers_emit_identical_bytes ... FAILED
+
+failures:
+
+---- wasm_stream::passes::post_combine::tests::repeated_host_wrappers_emit_identical_bytes stdout ----
+
+thread 'wasm_stream::passes::post_combine::tests::repeated_host_wrappers_emit_identical_bytes' (3988581) panicked at wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs:1603:17:
+post-combine bytes differ at iteration 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    wasm_stream::passes::post_combine::tests::repeated_host_wrappers_emit_identical_bytes
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p wasi_virt_layer-cli --lib`

@@ -1,0 +1,128 @@
+warning: unused workspace dependency `proc-macro-srv-cli`
+  --> Cargo.toml:75:1
+   |
+75 | proc-macro-srv-cli = { path = "./crates/proc-macro-srv-cli", version = "0.0.0" }
+   | ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `proc-macro-srv-cli`
+warning: workspace (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> lib/ungrammar/ungrammar2json/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+12 ~ ungrammar = { path = "../", version = "1.1.0" }
+13 + [lints]
+14 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+12 ~ ungrammar = { path = "../", version = "1.1.0" }
+13 + [lints]
+   |
+warning: `ungrammar2json` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/proc-macro-srv/proc-macro-test/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ cargo_metadata = "0.23.0"
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ cargo_metadata = "0.23.0"
+14 + [lints]
+   |
+warning: `proc-macro-test` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/query-group-macro/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+24 ~ salsa-macros.workspace = true
+25 + [lints]
+26 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+24 ~ salsa-macros.workspace = true
+25 + [lints]
+   |
+warning: `query-group-macro` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/macros/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+19 ~ synstructure = "0.13.0"
+20 + [lints]
+21 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+19 ~ synstructure = "0.13.0"
+20 + [lints]
+   |
+warning: `macros` (manifest) generated 1 warning
+   Compiling hir-ty v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir-ty)
+warning: lifetime parameter `'db` never used
+   --> crates/hir-ty/src/method_resolution.rs:564:12
+    |
+561 | #[salsa::tracked]
+    | ----------------- help: elide the unused lifetime
+...
+564 |     pub fn for_crate(db: &dyn HirDatabase, krate: Crate) -> Self {
+    |            ^^^^^^^^^
+    |
+    = note: requested on the command line with `-W unused-lifetimes`
+
+warning: unused import: `Ty`
+ --> crates/hir-ty/src/mir/lower/as_place.rs:4:44
+  |
+4 | use rustc_type_ir::inherent::{Region as _, Ty as _};
+  |                                            ^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling hir v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir)
+warning: `hir-ty` (lib) generated 2 warnings (run `cargo fix --lib -p hir-ty` to apply 1 suggestion)
+   Compiling ide-db v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-db)
+error[E0308]: mismatched types
+   --> crates/ide-db/src/semantic_cache_tests.rs:346:9
+    |
+346 |         format!("{source}pub struct Added;\nimpl Added {{ pub fn added(&self) {{}} }}\n"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found `String`
+
+error[E0308]: mismatched types
+   --> crates/ide-db/src/semantic_cache_tests.rs:345:9
+    |
+344 |     restored.set_file_text(
+    |              ------------- arguments to this method are incorrect
+345 |         file,
+    |         ^^^^ expected `FileId`, found `EditionedFileId`
+    |
+note: method defined here
+   --> crates/base-db/src/lib.rs:289:8
+    |
+289 |     fn set_file_text(&mut self, file_id: vfs::FileId, text: &str);
+    |        ^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> crates/ide-db/src/semantic_cache_tests.rs:371:28
+    |
+371 |     restored.set_file_text(file, source);
+    |              ------------- ^^^^ expected `FileId`, found `EditionedFileId`
+    |              |
+    |              arguments to this method are incorrect
+    |
+note: method defined here
+   --> crates/base-db/src/lib.rs:289:8
+    |
+289 |     fn set_file_text(&mut self, file_id: vfs::FileId, text: &str);
+    |        ^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `ide-db` (lib test) due to 3 previous errors

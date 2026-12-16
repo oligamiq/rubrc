@@ -1,0 +1,91 @@
+{
+  "status": "verified-checkpoint",
+  "sourceSha": "789bbe6de5f0535e75837e6caba468c051d3e324",
+  "phase": "seed",
+  "budget": 8,
+  "nextKey": "78e3680bfa2f175e16cc798af92c98057d226ded8c3e5921e31134cfb142c150",
+  "nextIdentity": {
+    "schemaVersion": 1,
+    "inputSha256": "0e0aae3a0d7d85b85082dbc0ae80662bb6a591f9a2ea50e6e62d94d2b2b640b3",
+    "programSha256": "bad4b6524b2c8e4b27b9aa69bde1a4b9a05ec8887c77ef0d34300f5825acd97c",
+    "args": [
+      "--no-inline=__wvl_reactor_initialize",
+      "-O3",
+      "--enable-threads",
+      "--enable-bulk-memory",
+      "--enable-reference-types",
+      "--enable-simd",
+      "--enable-exception-handling",
+      "--enable-multivalue",
+      "--enable-multimemory",
+      "$INPUT",
+      "--output",
+      "$OUTPUT"
+    ],
+    "sourceSha": "789bbe6de5f0535e75837e6caba468c051d3e324",
+    "mode": "batching-on",
+    "profile": "strong-compatible-v1",
+    "binaryenCores": "1",
+    "stage": "wvl"
+  },
+  "nextIdentityVerified": true,
+  "entries": [
+    {
+      "key": "09c72e111cacd3a3b465f8de7f17e3cf5aa27aa8ea57c49fe383daa84b92d1fa",
+      "hit": false,
+      "stage": "analyzer",
+      "elapsedMs": 379586,
+      "outputSha256": "729a6a0c0e1ef5d34e72a9713eaffa1faa3b45fcb58138e878043b670995d903"
+    },
+    {
+      "key": "2a147ca147b579e23445ec47d53b43cd32b59c7e04631981c69a3cf77945ba15",
+      "hit": false,
+      "stage": "wvl",
+      "elapsedMs": 6095,
+      "outputSha256": "53fee50adf97adef7d8f55d86a061a03f39bba9cf80a651b04b5b8b3e81e197b"
+    },
+    {
+      "key": "885111503ecce893e85613af91af91ad3f0e0d4e33f95bc64fe130b53253a85f",
+      "hit": false,
+      "stage": "wvl",
+      "elapsedMs": 721709,
+      "outputSha256": "4e81718b7008a9906bb1d2ef05af0709c7ab59776944612eb31c4a8109d2acad"
+    },
+    {
+      "key": "62d965e6390bb6a6c7e5ab56ba022b2e474216ddc7fd9c0f9904f3a8aec4e451",
+      "hit": false,
+      "stage": "wvl",
+      "elapsedMs": 610516,
+      "outputSha256": "7c7d112efec1a41ef71340ad070d233d72669ae3dbe04fb2fd6ba06f141bc61f"
+    },
+    {
+      "key": "981260076e3b417eaaa254b659ad9c58e4ceff8f69747d3d1462e43e195d6dde",
+      "hit": false,
+      "stage": "wvl",
+      "elapsedMs": 181589,
+      "outputSha256": "1928f03f893bdb072f851e0f4f1939d0943c876f005e27170d171f518a325621"
+    },
+    {
+      "key": "3e0ee86e558e477853a9cbec9a24595cc84e88cdda483b0c0dd00af6fc9b1529",
+      "hit": false,
+      "stage": "wvl",
+      "elapsedMs": 147370,
+      "outputSha256": "86a50b8f2e25073678b353fad00e41b34322f7b882636b02af7eb1ce70d58fe4"
+    },
+    {
+      "key": "fcb3664f5aa5b6f074b4e17ea3cf10c7300b75c64d6bd955e06a1f2224aedfbd",
+      "hit": false,
+      "stage": "wvl",
+      "elapsedMs": 11016,
+      "outputSha256": "d76216fc26a0a38da77ee105b5d4583b180bad7d719f134563aeabdb375e90db"
+    },
+    {
+      "key": "140a87a1dfe3bb88de87acc3d2b02a61be1aced1e65c2b7dcbf02a7da5f5c59a",
+      "hit": false,
+      "stage": "wvl",
+      "elapsedMs": 730319,
+      "outputSha256": "4dc9e1cbab8fec0963a9c091e023e2354d5625de4eafa661a28ed8425cc7855e"
+    }
+  ],
+  "scope": "successful optimizer output identities and intentional budget stop; NOT final preview or startup acceptance"
+}

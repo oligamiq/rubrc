@@ -1,0 +1,29 @@
+{
+  "status": "verified-startup-archive-binding",
+  "archiveSha256": "4a54eb9bc062da2d069b66ea773d0c549e6f1fb47f83835bd0f0131f63c2856b",
+  "startup": {
+    "status": "pass",
+    "limitMs": 30000,
+    "scope": "actual completion+diagnostic cold/reload bound; NOT published Cargo or complete release acceptance",
+    "releaseAcceptance": false,
+    "visits": [
+      {
+        "visit": "cold",
+        "readyMs": 22305.571347,
+        "completionMs": 796.3492479999986,
+        "diagnosticMs": 314.6320510000005,
+        "endToEndMs": 23816.048929,
+        "withinLimit": true
+      },
+      {
+        "visit": "reload",
+        "readyMs": 24058.803342999996,
+        "completionMs": 1323.414131999998,
+        "diagnosticMs": 387.13712600000144,
+        "endToEndMs": 26264.882378,
+        "withinLimit": true
+      }
+    ]
+  },
+  "releaseAcceptance": false
+}

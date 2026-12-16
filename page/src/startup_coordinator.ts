@@ -43,6 +43,11 @@ export type StagedAnalyzerSession = {
   dispose(): Promise<void>;
 };
 
+// A sequencing capability, not proof that rust-analyzer accepted a semantic cache.
+export type AnalyzerInitializationContext = {
+  readonly sysrootsReady: boolean;
+};
+
 export type StartupDependencies = {
   waitForVfsRuntime(signal: AbortSignal): Promise<void>;
   prefetchSysroots(
@@ -52,8 +57,11 @@ export type StartupDependencies = {
   initializeAnalyzer(
     model: StartupModel,
     signal: AbortSignal,
+    context: AnalyzerInitializationContext,
   ): Promise<StagedAnalyzerSession>;
   installSysroots(signal: AbortSignal): Promise<void>;
+  writeEarlyMain?: (content: string) => Promise<void>;
+  prefetchStdlibCache?: (signal: AbortSignal) => Promise<void>;
   prepareStdlibCache?: (signal: AbortSignal) => Promise<boolean>;
 };
 
@@ -104,14 +112,12 @@ const taskStateForPhase = (
         : "pending";
       break;
     case "analyzer-initializing":
-      state = task.id === "editor" ? "complete" : task.id === "analyzer" ||
-          task.id === "rust-src" ||
-          task.id === "target-sysroot"
-        ? "running"
-        : "pending";
+      state = task.id === "analyzer" ? "running" : task.id === "project"
+        ? "pending"
+        : "complete";
       break;
     case "sysroots-loading":
-      state = task.id === "editor" || task.id === "analyzer"
+      state = task.id === "editor"
         ? "complete"
         : task.id === "rust-src" || task.id === "target-sysroot"
         ? "running"
@@ -157,6 +163,11 @@ export class StartupCoordinator {
   readonly #listeners = new Set<(snapshot: StartupSnapshot) => void>();
   #generation = 0;
   #snapshot = freezeSnapshot(0, "editor-visible", INITIAL_TASKS);
+  #executionModel: StartupModel | undefined;
+  #releaseCompiler!: () => void;
+  readonly #compiler = new Promise<void>((resolve) => {
+    this.#releaseCompiler = resolve;
+  });
   #session: StagedAnalyzerSession | undefined;
   #startup: Promise<void> | undefined;
   #disposal: Promise<void> | undefined;
@@ -186,11 +197,33 @@ export class StartupCoordinator {
     return startup;
   }
 
+  get executionReady(): boolean {
+    return this.#executionModel !== undefined && !this.#controller.signal.aborted;
+  }
+
+  async waitForCompiler(): Promise<void> {
+    await this.#compiler;
+    this.#controller.signal.throwIfAborted();
+    if (!this.#executionModel) throw new Error("Startup sysroots are unavailable");
+  }
+
   async flush(): Promise<void> {
-    if (this.#snapshot.phase !== "ready" || this.#session === undefined) {
-      throw new Error("Startup coordinator is not ready");
+    const signal = this.#controller.signal;
+    signal.throwIfAborted();
+    if (this.#snapshot.phase === "ready" && this.#session) {
+      await this.#session.flush();
+      signal.throwIfAborted();
+      return;
     }
-    await this.#session.flush();
+    const model = this.#executionModel;
+    const write = this.#dependencies.writeEarlyMain;
+    if (!model || !write) throw new Error("Startup coordinator is not ready");
+    // During initialization the LSP middleware may not yet observe edits.
+    // Drain any older scheduled writes before mirroring the live document.
+    await this.#session?.flush();
+    signal.throwIfAborted();
+    await write(model.getValue());
+    signal.throwIfAborted();
   }
 
   abort(
@@ -200,6 +233,7 @@ export class StartupCoordinator {
     ),
   ): void {
     if (!this.#controller.signal.aborted) this.#controller.abort(reason);
+    this.#releaseCompiler();
   }
 
   dispose(): Promise<void> {
@@ -229,36 +263,32 @@ export class StartupCoordinator {
           signal,
         ))();
       void prefetch.catch(() => undefined);
+      const cacheDownload = (async () =>
+        await this.#dependencies.prefetchStdlibCache?.(signal))();
+      void cacheDownload.catch(() => undefined);
       await vfsRuntime;
       signal.throwIfAborted();
-      let cacheEnabled = false;
+      await prefetch;
+      signal.throwIfAborted();
+      this.#setPhase(generation, "sysroots-loading");
+      await this.#dependencies.installSysroots(signal);
+      signal.throwIfAborted();
+      this.#executionModel = model;
+      this.#releaseCompiler();
+      // Cargo needs the installed sysroots, not the analyzer's optional cache.
+      // Publish the capability before waiting for that cache.
+      this.#setPhase(generation, "analyzer-initializing");
+      await cacheDownload;
+      signal.throwIfAborted();
       if (this.#dependencies.prepareStdlibCache) {
-        cacheEnabled = await this.#dependencies.prepareStdlibCache(signal);
+        await this.#dependencies.prepareStdlibCache(signal);
       }
       signal.throwIfAborted();
-
-      if (cacheEnabled) {
-        await prefetch;
-        signal.throwIfAborted();
-        this.#setPhase(generation, "sysroots-loading");
-        await this.#dependencies.installSysroots(signal);
-        signal.throwIfAborted();
-
-        this.#setPhase(generation, "analyzer-initializing");
-        analyzer = await this.#dependencies.initializeAnalyzer(model, signal);
-        this.#session = analyzer;
-        signal.throwIfAborted();
-      } else {
-        this.#setPhase(generation, "analyzer-initializing");
-        analyzer = await this.#dependencies.initializeAnalyzer(model, signal);
-        this.#session = analyzer;
-        signal.throwIfAborted();
-        await prefetch;
-        signal.throwIfAborted();
-        this.#setPhase(generation, "sysroots-loading");
-        await this.#dependencies.installSysroots(signal);
-        signal.throwIfAborted();
-      }
+      analyzer = await this.#dependencies.initializeAnalyzer(model, signal, {
+        sysrootsReady: true,
+      });
+      this.#session = analyzer;
+      signal.throwIfAborted();
 
       this.#setPhase(generation, "project-activating");
       await analyzer.activateProject(
@@ -351,6 +381,7 @@ export class StartupCoordinator {
 
   #publish(snapshot: StartupSnapshot): void {
     this.#snapshot = snapshot;
+    if (snapshot.phase === "failed") this.#releaseCompiler();
     for (const listener of [...this.#listeners]) {
       try {
         listener(snapshot);

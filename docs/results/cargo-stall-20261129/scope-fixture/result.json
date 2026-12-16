@@ -1,0 +1,5 @@
+{
+  "status": "fail",
+  "modes": [],
+  "error": "Error: Could not find Chrome (ver. 150.0.7871.24). This can occur if either\n 1. you did not perform an installation before running the script (e.g. `npx puppeteer browsers install chrome`) or\n 2. your cache path is incorrectly configured (which is: /home/oligami/.cache/puppeteer).\nFor (2), check out our guide on configuring puppeteer at https://pptr.dev/guides/configuration."
+}

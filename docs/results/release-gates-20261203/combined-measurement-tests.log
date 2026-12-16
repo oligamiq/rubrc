@@ -1,0 +1,13 @@
+✔ accept complete four-run UI evidence (6.789635ms)
+✔ reject stale marker, wrong prompt, altered source, extra compilation and missing run (8.674623ms)
+✔ public source roundtrip uses paste copy and rejects altered text (6.800686ms)
+✔ trace defaults remain unchanged and timing opt-out leaves test API independent (1.320824ms)
+✔ both high-volume trace call sites use shared explicit policy (12.68746ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 229.315236

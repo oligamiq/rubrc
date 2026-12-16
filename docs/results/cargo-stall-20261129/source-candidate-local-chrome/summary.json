@@ -1,0 +1,62 @@
+{
+  "error": "Error: page errors observed",
+  "sessionError": null,
+  "pageErrors": [
+    "DOMException: InvalidStateError: Failed to execute 'postMessage' on 'BroadcastChannel': Channel is closed\n    at func_call (http://127.0.0.1:41539/assets/index-DWTxFQed.js:157:2126)\n    at e.onmessage (http://127.0.0.1:41539/assets/index-DWTxFQed.js:157:1698)"
+  ],
+  "visits": [
+    {
+      "visit": "cold",
+      "endToEndMs": 213424.057629
+    },
+    {
+      "visit": "reload",
+      "endToEndMs": 202567.31654200002
+    }
+  ],
+  "cargoError": "Error: terminal must end at an empty absolute-directory shell prompt",
+  "failureState": {
+    "runtime": {
+      "generation": "b0f6bb17-fd7a-40e5-98d8-0169f971b9e4",
+      "phase": "ready",
+      "operation": "idle",
+      "queuedTargets": [],
+      "selectedTarget": "wasm32-wasip1",
+      "completedTargets": [
+        "wasm32-wasip1"
+      ],
+      "reloadRequired": false,
+      "utilityWorkers": 1,
+      "lifecycleWorkers": 1,
+      "farmCallbacks": 1
+    },
+    "terminal": ")), result: None, error: None })\n2026-11-29T21:17:33.519000Z ERROR overly long loop turn took 139.99ms (event handling took 160\u00b5s): Response(Response { id: RequestId(I32(198\n)), result: None, error: None })\nCARGO_c326fc3b67cb_BASE_338350\nDEBUG: main started\nDEBUG: logger setup done\nLinking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\" \"--export\" \"__main_void\" \"-z\" \"stack-size=1048576\" \"--stack-first\" \"--allo\nw-undefined\" \"--no-demangle\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/self-contained/crt1-command.o\" \"/target/wasm32-wasip1/debug/deps/main-6\n706044ec27f8078.main.b1d74d80b4388a55-cgu.0.rcgu.o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.0oxsw0tdtyxatzoqlabugf3q6.rcgu.o\n\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd-915de2a49f0ab168.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libpanic_abort-a294034b53c49\na57.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libwasi-10065663b6848bc6.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_demangle-0\n856835adec3bb64.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd_detect-ba53d2aa72ef9c55.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/l\nibhashbrown-9c8dafa47b78b34b.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_alloc-d64a451cc35bdca2.rlib\" \"/sysroot/lib\n/rustlib/wasm32-wasip1/lib/libminiz_oxide-a8aeb7d5a1f40cd2.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libadler-5d2bc5cb76b650af.rlib\" \"/s\nysroot/lib/rustlib/wasm32-wasip1/lib/libunwind-2dd503e6e65b9b2c.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcfg_if-e4ab76cb259868a3.rli\nb\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liblibc-05812c69ed546a50.rlib\" \"-l\" \"c\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liballoc-e06f1c1a\neb0883db.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_core-4e237761d66d6cde.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip\n1/lib/libcore-3e70038323b3a06e.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcompiler_builtins-484d0a925ca4c99b.rlib\" \"-L\" \"/sysroot/lib/\nrustlib/wasm32-wasip1/lib/self-contained\" \"-o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.wasm\" \"--gc-sections\" \"-O0\"\n   Compiling main v0.1.0 (/)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 10.68s\n     Running `target/wasm32-wasip1/debug/main.wasm`\n[vfs-shell-debug] fallback:vfs_execute_command:return sid=0 tid=ThreadId(2) context_id=1 status=0\n[vfs-shell-debug] handle_parallel:return tid=ThreadId(2) results=1\n[vfs-shell-debug] prompt:enter tid=ThreadId(2)\n/ $ [vfs-shell-debug] prompt:return tid=ThreadId(2)\n\n[vfs-shell-debug] prompt:enter tid=ThreadId(2)\n/ $ [vfs-shell-debug] prompt:return tid=ThreadId(2)\n "
+  },
+  "runs": [
+    {
+      "name": "initial-compile",
+      "status": "pass-observed-interaction",
+      "elapsedMs": 11230.312465999974,
+      "vfsSourceAcknowledged": true,
+      "error": null,
+      "assertions": {
+        "freshTerminalMarker": true,
+        "shellPromptAfterMarker": true,
+        "runtimeRunThenIdle": true,
+        "runtimeReadyAndIdle": true,
+        "sameGeneration": true,
+        "noObservedNonzeroExit": true,
+        "exitCodeObserved": false,
+        "exitCodeZero": false
+      }
+    },
+    {
+      "name": "unchanged-rerun",
+      "status": "fail",
+      "elapsedMs": null,
+      "vfsSourceAcknowledged": true,
+      "error": "Error: terminal must end at an empty absolute-directory shell prompt",
+      "assertions": null
+    }
+  ]
+}

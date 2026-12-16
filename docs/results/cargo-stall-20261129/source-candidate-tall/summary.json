@@ -1,0 +1,86 @@
+{
+  "status": "complete",
+  "browser": "Chrome/157.0.8103.78",
+  "viewport": {
+    "width": 1280,
+    "height": 12000
+  },
+  "pageErrors": [],
+  "events": [
+    {
+      "epochMs": 1795995870696,
+      "kind": "cargo-setup-start"
+    },
+    {
+      "epochMs": 1795995888971,
+      "kind": "cargo-observation-returned",
+      "detail": "pass-observed-interactions"
+    }
+  ],
+  "visits": [
+    {
+      "visit": "cold",
+      "endToEndMs": 217114.458843,
+      "under30s": false
+    },
+    {
+      "visit": "reload",
+      "endToEndMs": 204164.38407200002,
+      "under30s": false
+    }
+  ],
+  "cargoStatus": "pass-observed-interactions",
+  "runs": [
+    {
+      "name": "initial-compile",
+      "status": "pass-observed-interaction",
+      "elapsedMs": 10470.303453999979,
+      "vfsSourceAcknowledged": true,
+      "exitCode": null,
+      "assertions": {
+        "freshTerminalMarker": true,
+        "shellPromptAfterMarker": true,
+        "runtimeRunThenIdle": true,
+        "runtimeReadyAndIdle": true,
+        "sameGeneration": true,
+        "noObservedNonzeroExit": true,
+        "exitCodeObserved": false,
+        "exitCodeZero": false
+      }
+    },
+    {
+      "name": "unchanged-rerun",
+      "status": "pass-observed-interaction",
+      "elapsedMs": 3273.261918000004,
+      "vfsSourceAcknowledged": true,
+      "exitCode": null,
+      "assertions": {
+        "freshTerminalMarker": true,
+        "shellPromptAfterMarker": true,
+        "runtimeRunThenIdle": true,
+        "runtimeReadyAndIdle": true,
+        "sameGeneration": true,
+        "noObservedNonzeroExit": true,
+        "exitCodeObserved": false,
+        "exitCodeZero": false
+      }
+    },
+    {
+      "name": "edit-rebuild",
+      "status": "pass-observed-interaction",
+      "elapsedMs": 3235.439232999983,
+      "vfsSourceAcknowledged": true,
+      "exitCode": null,
+      "assertions": {
+        "freshTerminalMarker": true,
+        "shellPromptAfterMarker": true,
+        "runtimeRunThenIdle": true,
+        "runtimeReadyAndIdle": true,
+        "sameGeneration": true,
+        "noObservedNonzeroExit": true,
+        "exitCodeObserved": false,
+        "exitCodeZero": false
+      }
+    }
+  ]
+}

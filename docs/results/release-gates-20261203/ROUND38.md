@@ -1,0 +1,7 @@
+# Graph polling experiment finished and rejected for promotion
+
+2026-12-03 JST. CI46998508427success/watchbash-1ecdaa94886c4675collectedexit0;artifactdownloadbash-170347f1869f4eacexit0. IndependentrawsummaryandprovenanceauditsPASS(graph-poll-ci-46998508427/independent-summary.json,provenance-audit.json). Exactarchive/sourcebundleidentitymatched. GuardminMemAvailable>10GiB,nopageerrors.
+
+Actualcoldmedian49.880→48.337s,reload47.353→47.927s;all8visits>30. Combinedactivation+semanticroughlyunchanged. No consistentgain,doNOTadopt500mssource/defaultchange. GRAPH-POLL-RESULT.mdfullobservations/limits. Thisnarrowexperimentisdone,notblockedandnotrepeatneeded.
+
+Onlyactivebackgroundjoboptimizerwatchbash-3779f68ed4704256run46986660946;round38statuslowerbuildinprogress. Seedproof/featureauditsalreadycomplete. Needlowercheckpointthencomponent/finishactualstartupandnewCargo. Sourcecandidatecomparisoncomplete;goal30sunmet.

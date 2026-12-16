@@ -1,0 +1,23 @@
+	Command being timed: "wasm-opt -O3 --enable-threads --enable-bulk-memory --enable-reference-types --enable-exception-handling --enable-simd --enable-multivalue --enable-mutable-globals --enable-sign-ext --enable-nontrapping-float-to-int --enable-extended-const dist/vfs.core.wasm -o dist/vfs.core.optimized.wasm"
+	User time (seconds): 2739.24
+	System time (seconds): 21.07
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 46:49.44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15444680
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 130926
+	Minor (reclaiming a frame) page faults: 5862394
+	Voluntary context switches: 169033
+	Involuntary context switches: 21443
+	Swaps: 0
+	File system inputs: 4934840
+	File system outputs: 1951456
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -4,6 +4,7 @@ import { SetupMyTerminal } from "./xterm";
 import { DownloadButton, RunButton } from "./btn";
 import { triples } from "./sysroot";
 import { workspaceFileSystem } from "./workspace_fs";
+import { createWorkspaceVfsWriter } from "./workspace_sync";
 import {
   awaitStartupSysrootsSettlement,
   nextVisibleTerminalSessionId,
@@ -18,6 +19,7 @@ import {
   recordStartupTestState,
 } from "./lsp_test_api";
 import {
+  type AnalyzerInitializationContext,
   type StagedAnalyzerSession,
   StartupCoordinator,
 } from "./startup_coordinator";
@@ -67,6 +69,7 @@ const App = (props: {
   startLspClient: (
     monaco: typeof import("monaco-editor"),
     model: monaco.editor.ITextModel,
+    context: AnalyzerInitializationContext,
   ) => Promise<StagedAnalyzerSession>;
   registerRemountPreparation?: (
     prepare: (() => Promise<void>) | undefined,
@@ -109,10 +112,18 @@ const App = (props: {
     },
   );
 
+  const [terminalReady, setTerminalReady] = createSignal(false);
+  const writeWorkspace = createWorkspaceVfsWriter(({ sessionId, data }) =>
+    runtime.inputTerminal(sessionId, data)
+  );
+  let stdlibCacheBytes: Uint8Array<ArrayBuffer> | undefined;
   const coordinator = new StartupCoordinator({
+    writeEarlyMain: (content) => writeWorkspace("/src/main.rs", content),
     waitForVfsRuntime: async (signal) => {
       const result = await waitForResult(vfsReady, signal);
       if (result.ok === false) throw new Error(result.error);
+      signal.throwIfAborted();
+      setTerminalReady(true);
     },
     prefetchSysroots: async (report, signal) => {
       await yieldAnimationFrame(signal);
@@ -122,7 +133,7 @@ const App = (props: {
         signal,
       );
     },
-    initializeAnalyzer: async (model) => {
+    initializeAnalyzer: async (model, _signal, context) => {
       await yieldAnimationFrame(runtime.signal);
       const mountedMonaco = mountedMonacoRef;
       if (mountedMonaco === undefined) {
@@ -131,6 +142,7 @@ const App = (props: {
       const session = await props.startLspClient(
         mountedMonaco,
         model as monaco.editor.ITextModel,
+        context,
       );
       return {
         activateProject: async (
@@ -159,17 +171,15 @@ const App = (props: {
       );
       if (result.ok === false) throw new Error(result.error);
     },
+    prefetchStdlibCache: async (signal) => {
+      const { fetchStdlibCache } = await import("./stdlib_cache");
+      stdlibCacheBytes = await fetchStdlibCache(import.meta.env.BASE_URL, signal);
+    },
     prepareStdlibCache: async (signal) => {
-      const { fetchStdlibCache, installStdlibCache } = await import(
-        "./stdlib_cache"
-      );
-      const { createWorkspaceVfsWriter } = await import(
-        "./workspace_sync"
-      );
-
-      const bytes = await fetchStdlibCache(import.meta.env.BASE_URL, signal);
-      // Benchmark both modes with identical sequential sysroot-first startup.
-      if (!bytes) return import.meta.env.VITE_RUBRC_STD_CACHE_COMPARE === "1";
+      const { installStdlibCache } = await import("./stdlib_cache");
+      const bytes = stdlibCacheBytes;
+      stdlibCacheBytes = undefined;
+      if (!bytes) return false;
 
       const vfsSharedRef = runtime.lspDependencies.factories
         .createSharedObjectRef(
@@ -204,9 +214,11 @@ const App = (props: {
   });
   runtime.adoptCoordinator(coordinator);
 
+  const [executionReady, setExecutionReady] = createSignal(false);
   const [startup, setStartup] = createSignal(coordinator.snapshot());
   const [runtimeState, setRuntimeState] = createSignal(runtime.state);
   const unsubscribeStartup = coordinator.subscribe((snapshot) => {
+    setExecutionReady(coordinator.executionReady);
     setStartup(snapshot);
     const generation = testApiGeneration;
     if (generation === undefined) return;
@@ -412,8 +424,9 @@ const App = (props: {
     return ids;
   };
 
-  const controlsDisabled = () =>
-    startup().phase !== "ready" || runtimeState().phase !== "ready";
+  const terminalDisabled = () =>
+    !terminalReady() || runtimeState().phase !== "ready";
+  const executionDisabled = () => terminalDisabled() || !executionReady();
 
   return (
     <div class="h-[100dvh] w-full flex flex-col overflow-hidden overscroll-none">
@@ -492,12 +505,12 @@ const App = (props: {
                 <button
                   type="button"
                   class={`px-3 py-2 text-sm transition-colors whitespace-nowrap focus:outline-none ${
-                    controlsDisabled()
+                    terminalDisabled()
                       ? "text-gray-600 cursor-not-allowed"
                       : "text-gray-400 hover:text-white hover:bg-gray-700"
                   }`}
                   onClick={() => addTerminalToPane(pane.id)}
-                  disabled={controlsDisabled()}
+                  disabled={terminalDisabled()}
                   title="New Tab"
                 >
                   +
@@ -506,12 +519,12 @@ const App = (props: {
                 <button
                   type="button"
                   class={`px-3 py-2 text-sm transition-colors whitespace-nowrap focus:outline-none border-l border-gray-700 ${
-                    controlsDisabled()
+                    terminalDisabled()
                       ? "text-gray-600 cursor-not-allowed"
                       : "text-gray-400 hover:text-white hover:bg-gray-700"
                   }`}
                   onClick={() => splitPane(pane.id)}
-                  disabled={controlsDisabled()}
+                  disabled={terminalDisabled()}
                   title="Split Pane Horizontally"
                 >
                   ◫
@@ -547,6 +560,7 @@ const App = (props: {
                 >
                   <SetupMyTerminal
                     runtime={runtime}
+                    waitForCompiler={() => coordinator.waitForCompiler()}
                     sessionId={sessionId}
                     isActive={isActive()}
                   />
@@ -562,7 +576,7 @@ const App = (props: {
           <RunButton
             triple={runtimeState().selectedTarget}
             run={(triple) => runtime.run(triple)}
-            disabled={controlsDisabled() || runtimeState().operation !== "idle"}
+            disabled={executionDisabled() || runtimeState().operation !== "idle"}
           />
         </div>
         <div class="flex-1 min-w-[150px] sm:max-w-xs mx-auto">
@@ -572,7 +586,7 @@ const App = (props: {
             activeTarget={runtimeState().activeTarget}
             operation={runtimeState().operation}
             completedTargets={runtimeState().completedTargets}
-            disabled={controlsDisabled() || runtimeState().operation === "run"}
+            disabled={executionDisabled() || runtimeState().operation === "run"}
             loadTarget={(triple) =>
               targetErrors.load(triple, () => runtime.loadTarget(triple))}
           />

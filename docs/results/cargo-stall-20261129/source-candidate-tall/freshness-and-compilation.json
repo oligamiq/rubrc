@@ -1,0 +1,35 @@
+[
+  {
+    "name": "initial-compile",
+    "expectedMarker": "CARGO_8cb5683c92ff_BASE_338350",
+    "baselineMarkerCount": 0,
+    "finalMarkerCount": 1,
+    "newCompilingMessages": 1,
+    "finishedLines": [
+      "Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.84s"
+    ]
+  },
+  {
+    "name": "unchanged-rerun",
+    "expectedMarker": "CARGO_8cb5683c92ff_BASE_338350",
+    "baselineMarkerCount": 1,
+    "finalMarkerCount": 2,
+    "newCompilingMessages": 1,
+    "finishedLines": [
+      "Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.84s",
+      "Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.88s"
+    ]
+  },
+  {
+    "name": "edit-rebuild",
+    "expectedMarker": "CARGO_8cb5683c92ff_EDIT_348551",
+    "baselineMarkerCount": 0,
+    "finalMarkerCount": 1,
+    "newCompilingMessages": 1,
+    "finishedLines": [
+      "Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.84s",
+      "Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.88s",
+      "Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.89s"
+    ]
+  }
+]

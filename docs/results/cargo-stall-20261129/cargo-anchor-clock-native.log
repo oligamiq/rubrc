@@ -1,0 +1,46 @@
+{
+  "anchorRelativePath": "target/debug/.fingerprint/anchor-clock-fixture-8860d5ea58a4ef6d/dep-bin-anchor-clock-fixture",
+  "originalAnchorMtimeNs": 1795995796515637904,
+  "runs": [
+    {
+      "label": "initial",
+      "exitCode": 0,
+      "stdout": "{\"reason\":\"compiler-artifact\",\"package_id\":\"path+file:///home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native#anchor-clock-fixture@0.0.0\",\"manifest_path\":\"/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native/Cargo.toml\",\"target\":{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"anchor-clock-fixture\",\"src_path\":\"/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native/src/main.rs\",\"edition\":\"2024\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":2,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[],\"filenames\":[\"/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native/target/debug/anchor-clock-fixture\"],\"executable\":\"/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native/target/debug/anchor-clock-fixture\",\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\nANCHOR\n",
+      "stderr": "   Compiling anchor-clock-fixture v0.0.0 (/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.18s\n     Running `target/debug/anchor-clock-fixture`\n",
+      "freshFlags": [
+        false
+      ],
+      "sourceMtimeNs": 1795995796425056876
+    },
+    {
+      "label": "unchanged_real_clock",
+      "exitCode": 0,
+      "stdout": "{\"reason\":\"compiler-artifact\",\"package_id\":\"path+file:///home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native#anchor-clock-fixture@0.0.0\",\"manifest_path\":\"/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native/Cargo.toml\",\"target\":{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"anchor-clock-fixture\",\"src_path\":\"/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native/src/main.rs\",\"edition\":\"2024\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":2,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[],\"filenames\":[\"/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native/target/debug/anchor-clock-fixture\"],\"executable\":\"/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native/target/debug/anchor-clock-fixture\",\"fresh\":true}\n{\"reason\":\"build-finished\",\"success\":true}\nANCHOR\n",
+      "stderr": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running `target/debug/anchor-clock-fixture`\n",
+      "freshFlags": [
+        true
+      ],
+      "sourceMtimeNs": 1795995796425056876
+    },
+    {
+      "label": "unchanged_source_but_epoch_dep_info",
+      "exitCode": 0,
+      "stdout": "{\"reason\":\"compiler-artifact\",\"package_id\":\"path+file:///home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native#anchor-clock-fixture@0.0.0\",\"manifest_path\":\"/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native/Cargo.toml\",\"target\":{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"anchor-clock-fixture\",\"src_path\":\"/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native/src/main.rs\",\"edition\":\"2024\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":2,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[],\"filenames\":[\"/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native/target/debug/anchor-clock-fixture\"],\"executable\":\"/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native/target/debug/anchor-clock-fixture\",\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\nANCHOR\n",
+      "stderr": "   Compiling anchor-clock-fixture v0.0.0 (/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s\n     Running `target/debug/anchor-clock-fixture`\n",
+      "freshFlags": [
+        false
+      ],
+      "sourceMtimeNs": 1795995796425056876
+    },
+    {
+      "label": "rebuilt_with_host_clock",
+      "exitCode": 0,
+      "stdout": "{\"reason\":\"compiler-artifact\",\"package_id\":\"path+file:///home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native#anchor-clock-fixture@0.0.0\",\"manifest_path\":\"/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native/Cargo.toml\",\"target\":{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"anchor-clock-fixture\",\"src_path\":\"/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native/src/main.rs\",\"edition\":\"2024\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":2,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[],\"filenames\":[\"/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native/target/debug/anchor-clock-fixture\"],\"executable\":\"/home/oligami/projects/rubrc/docs/results/cargo-stall-20261129/cargo-anchor-clock-native/target/debug/anchor-clock-fixture\",\"fresh\":true}\n{\"reason\":\"build-finished\",\"success\":true}\nANCHOR\n",
+      "stderr": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s\n     Running `target/debug/anchor-clock-fixture`\n",
+      "freshFlags": [
+        true
+      ],
+      "sourceMtimeNs": 1795995796425056876
+    }
+  ]
+}

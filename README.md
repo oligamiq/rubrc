@@ -2,7 +2,7 @@
 
 Rubrc runs a WebAssembly-hosted Rust toolchain directly inside a browser worker.
 
-> **Note:** This project is under active pre-release development (v2.0). Some package metadata may still report older versions. It is a work in progress and is not yet ready for general production use. See `RELEASE.md` and the issue tracker for the current status.
+> **Pre-release:** Rubrc v2.0.0-beta.2 is under active development and is not yet ready for general production use. See the [release notes](RELEASE.md) for changes and performance measurements.
 
 **Live Demo:** [Rubrc](https://rubrc.pages.dev/) (v1 is available at [Rubrc v1](https://rubrc.pages.dev/v1/))
 
@@ -61,6 +61,8 @@ These modules are invoked directly by the VFS runtime instead of being launched 
 - **Adaptive rust-analyzer parallelism**: The browser passes a conservative, capped `rust-analyzer.numThreads` value derived from `navigator.hardwareConcurrency`; unavailable or single-core environments retain the one-thread fallback. This is separate from the VFS virtual thread pool.
 - **Stability Issues**: Commands still occasionally throw errors that can render the session unusable.
 - **Performance**: In original v2 development measurements, one tested workflow improved from approximately 61s down to 12s. Actual results depend heavily on the browser, hardware, cache state, and workload. Bugs and performance constraints still exist.
+
+Before changing startup or benchmarking Cargo, see the [regression checklist and offline audit (日本語)](docs/STARTUP-CARGO-CHECKLIST.md). It covers cache failures, artifact checks and fair comparisons with the deployed demo.
 
 ## Building and Running
 

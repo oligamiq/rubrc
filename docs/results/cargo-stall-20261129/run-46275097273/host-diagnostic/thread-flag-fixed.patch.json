@@ -1,0 +1,8 @@
+{
+  "sourceSha256": "1448142480a5d35519f5eb7048e1a4b684cb94ae3bc31ad09ae6bb276a665d25",
+  "patchedSha256": "e8eed72d72b444870862b59823139f377ba0a7118499987472bb9b7e1ca37e65",
+  "function": 185192,
+  "global": 9,
+  "change": "prepend i32.const0 global.set9",
+  "scope": "diagnostic candidate only; no production/deployment authorization"
+}

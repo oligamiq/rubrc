@@ -1,0 +1,595 @@
+{
+  "scope": "common UI Cargo measurement; source roundtrip + fresh marker + returned prompt; no structured exit code",
+  "startedAt": "2026-12-02T23:22:46.906Z",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "hardwareConcurrencyHint": 4,
+  "token": "bc5443c60ac1",
+  "runs": [
+    {
+      "i": 0,
+      "kind": "initial",
+      "workload": {
+        "source": "fn main() {\n    let mut total = 0_u64;\n    for value in 1_u64..=100 {\n        total = total.checked_add(value.checked_mul(value).unwrap()).unwrap();\n    }\n    assert_eq!(total, 338350);\n    println!(\"CARGO_bc5443c60ac1_BASE_338350\");\n}\n",
+        "marker": "CARGO_bc5443c60ac1_BASE_338350",
+        "expected": 338350,
+        "limit": 100,
+        "sha256": "99454e856de0b42bd5733d8b6b82323621d509d9ea7387d39a900b8a8006245e"
+      },
+      "exitCode": null,
+      "snapshots": [
+        {
+          "atMs": 40368.31500005722,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 40398.110000014305,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run -\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 40415.31000006199,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run --tar\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 40431.28500008583,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run --target\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 40447.90499997139,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run --target wasm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 40464.96000003815,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run --target wasm32-w\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 40481.18000006676,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run --target wasm32-wasip\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 40497.94500005245,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run --target wasm32-wasip1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 40614.89499998093,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run --target wasm32-wasip1\nDEBUG: main started\nDEBUG: logger setup done\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 41834.450000047684,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run --target wasm32-wasip1\nDEBUG: main started\nDEBUG: logger setup done\n   Compiling main v0.1.0 (/)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 46871.389999985695,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run --target wasm32-wasip1\nDEBUG: main started\nDEBUG: logger setup done\n   Compiling main v0.1.0 (/)\nLinking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\" \"--export\" \"__main_void\" \"-z\" \"stack-size=1048576\" \"--stack-first\" \"--allo\nw-undefined\" \"--no-demangle\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/self-contained/crt1-command.o\" \"/target/wasm32-wasip1/debug/deps/main-6\n706044ec27f8078.main.b1d74d80b4388a55-cgu.0.rcgu.o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.0oxsw0tdtyxatzoqlabugf3q6.rcgu.o\n\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd-c7f97b33ddfcbfbf.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libpanic_abort-431cc2501a123\nc59.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libwasi-f7d0229d2fe97cfd.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_demangle-7\n10d955f336192eb.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd_detect-a196185ed7f17cfc.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/l\nibhashbrown-35a68b834152af94.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_alloc-9c960f87e9d5a453.rlib\" \"/sysroot/lib\n/rustlib/wasm32-wasip1/lib/libminiz_oxide-0bc4b046969a6755.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libadler-a6b90b86640ec179.rlib\" \"/s\nysroot/lib/rustlib/wasm32-wasip1/lib/libunwind-2e570680d1c4cd0a.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcfg_if-75a956684c8aceef.rli\nb\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liblibc-374b1b6cc5790f18.rlib\" \"-l\" \"c\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liballoc-be9b2b68\na2d6adbd.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_core-4e237761d66d6cde.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip\n1/lib/libcore-3e70038323b3a06e.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcompiler_builtins-3a0795e4489d8e8b.rlib\" \"-L\" \"/sysroot/lib/\nrustlib/wasm32-wasip1/lib/self-contained\" \"-o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.wasm\" \"--gc-sections\" \"-O0\"\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 46886.56500005722,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run --target wasm32-wasip1\nDEBUG: main started\nDEBUG: logger setup done\n   Compiling main v0.1.0 (/)\nLinking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\" \"--export\" \"__main_void\" \"-z\" \"stack-size=1048576\" \"--stack-first\" \"--allo\nw-undefined\" \"--no-demangle\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/self-contained/crt1-command.o\" \"/target/wasm32-wasip1/debug/deps/main-6\n706044ec27f8078.main.b1d74d80b4388a55-cgu.0.rcgu.o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.0oxsw0tdtyxatzoqlabugf3q6.rcgu.o\n\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd-c7f97b33ddfcbfbf.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libpanic_abort-431cc2501a123\nc59.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libwasi-f7d0229d2fe97cfd.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_demangle-7\n10d955f336192eb.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd_detect-a196185ed7f17cfc.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/l\nibhashbrown-35a68b834152af94.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_alloc-9c960f87e9d5a453.rlib\" \"/sysroot/lib\n/rustlib/wasm32-wasip1/lib/libminiz_oxide-0bc4b046969a6755.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libadler-a6b90b86640ec179.rlib\" \"/s\nysroot/lib/rustlib/wasm32-wasip1/lib/libunwind-2e570680d1c4cd0a.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcfg_if-75a956684c8aceef.rli\nb\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liblibc-374b1b6cc5790f18.rlib\" \"-l\" \"c\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liballoc-be9b2b68\na2d6adbd.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_core-4e237761d66d6cde.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip\n1/lib/libcore-3e70038323b3a06e.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcompiler_builtins-3a0795e4489d8e8b.rlib\" \"-L\" \"/sysroot/lib/\nrustlib/wasm32-wasip1/lib/self-contained\" \"-o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.wasm\" \"--gc-sections\" \"-O0\"\n    Finished\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 46898.64999997616,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run --target wasm32-wasip1\nDEBUG: main started\nDEBUG: logger setup done\n   Compiling main v0.1.0 (/)\nLinking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\" \"--export\" \"__main_void\" \"-z\" \"stack-size=1048576\" \"--stack-first\" \"--allo\nw-undefined\" \"--no-demangle\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/self-contained/crt1-command.o\" \"/target/wasm32-wasip1/debug/deps/main-6\n706044ec27f8078.main.b1d74d80b4388a55-cgu.0.rcgu.o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.0oxsw0tdtyxatzoqlabugf3q6.rcgu.o\n\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd-c7f97b33ddfcbfbf.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libpanic_abort-431cc2501a123\nc59.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libwasi-f7d0229d2fe97cfd.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_demangle-7\n10d955f336192eb.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd_detect-a196185ed7f17cfc.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/l\nibhashbrown-35a68b834152af94.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_alloc-9c960f87e9d5a453.rlib\" \"/sysroot/lib\n/rustlib/wasm32-wasip1/lib/libminiz_oxide-0bc4b046969a6755.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libadler-a6b90b86640ec179.rlib\" \"/s\nysroot/lib/rustlib/wasm32-wasip1/lib/libunwind-2e570680d1c4cd0a.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcfg_if-75a956684c8aceef.rli\nb\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liblibc-374b1b6cc5790f18.rlib\" \"-l\" \"c\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liballoc-be9b2b68\na2d6adbd.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_core-4e237761d66d6cde.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip\n1/lib/libcore-3e70038323b3a06e.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcompiler_builtins-3a0795e4489d8e8b.rlib\" \"-L\" \"/sysroot/lib/\nrustlib/wasm32-wasip1/lib/self-contained\" \"-o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.wasm\" \"--gc-sections\" \"-O0\"\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.26s\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 47144.21000003815,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run --target wasm32-wasip1\nDEBUG: main started\nDEBUG: logger setup done\n   Compiling main v0.1.0 (/)\nLinking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\" \"--export\" \"__main_void\" \"-z\" \"stack-size=1048576\" \"--stack-first\" \"--allo\nw-undefined\" \"--no-demangle\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/self-contained/crt1-command.o\" \"/target/wasm32-wasip1/debug/deps/main-6\n706044ec27f8078.main.b1d74d80b4388a55-cgu.0.rcgu.o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.0oxsw0tdtyxatzoqlabugf3q6.rcgu.o\n\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd-c7f97b33ddfcbfbf.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libpanic_abort-431cc2501a123\nc59.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libwasi-f7d0229d2fe97cfd.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_demangle-7\n10d955f336192eb.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd_detect-a196185ed7f17cfc.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/l\nibhashbrown-35a68b834152af94.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_alloc-9c960f87e9d5a453.rlib\" \"/sysroot/lib\n/rustlib/wasm32-wasip1/lib/libminiz_oxide-0bc4b046969a6755.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libadler-a6b90b86640ec179.rlib\" \"/s\nysroot/lib/rustlib/wasm32-wasip1/lib/libunwind-2e570680d1c4cd0a.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcfg_if-75a956684c8aceef.rli\nb\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liblibc-374b1b6cc5790f18.rlib\" \"-l\" \"c\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liballoc-be9b2b68\na2d6adbd.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_core-4e237761d66d6cde.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip\n1/lib/libcore-3e70038323b3a06e.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcompiler_builtins-3a0795e4489d8e8b.rlib\" \"-L\" \"/sysroot/lib/\nrustlib/wasm32-wasip1/lib/self-contained\" \"-o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.wasm\" \"--gc-sections\" \"-O0\"\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.26s\n     Running\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 47254.87000000477,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run --target wasm32-wasip1\nDEBUG: main started\nDEBUG: logger setup done\n   Compiling main v0.1.0 (/)\nLinking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\" \"--export\" \"__main_void\" \"-z\" \"stack-size=1048576\" \"--stack-first\" \"--allo\nw-undefined\" \"--no-demangle\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/self-contained/crt1-command.o\" \"/target/wasm32-wasip1/debug/deps/main-6\n706044ec27f8078.main.b1d74d80b4388a55-cgu.0.rcgu.o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.0oxsw0tdtyxatzoqlabugf3q6.rcgu.o\n\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd-c7f97b33ddfcbfbf.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libpanic_abort-431cc2501a123\nc59.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libwasi-f7d0229d2fe97cfd.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_demangle-7\n10d955f336192eb.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd_detect-a196185ed7f17cfc.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/l\nibhashbrown-35a68b834152af94.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_alloc-9c960f87e9d5a453.rlib\" \"/sysroot/lib\n/rustlib/wasm32-wasip1/lib/libminiz_oxide-0bc4b046969a6755.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libadler-a6b90b86640ec179.rlib\" \"/s\nysroot/lib/rustlib/wasm32-wasip1/lib/libunwind-2e570680d1c4cd0a.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcfg_if-75a956684c8aceef.rli\nb\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liblibc-374b1b6cc5790f18.rlib\" \"-l\" \"c\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liballoc-be9b2b68\na2d6adbd.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_core-4e237761d66d6cde.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip\n1/lib/libcore-3e70038323b3a06e.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcompiler_builtins-3a0795e4489d8e8b.rlib\" \"-L\" \"/sysroot/lib/\nrustlib/wasm32-wasip1/lib/self-contained\" \"-o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.wasm\" \"--gc-sections\" \"-O0\"\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.26s\n     Running `target/wasm32-wasip1/debug/main.wasm`\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 47550.675000071526,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run --target wasm32-wasip1\nDEBUG: main started\nDEBUG: logger setup done\n   Compiling main v0.1.0 (/)\nLinking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\" \"--export\" \"__main_void\" \"-z\" \"stack-size=1048576\" \"--stack-first\" \"--allo\nw-undefined\" \"--no-demangle\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/self-contained/crt1-command.o\" \"/target/wasm32-wasip1/debug/deps/main-6\n706044ec27f8078.main.b1d74d80b4388a55-cgu.0.rcgu.o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.0oxsw0tdtyxatzoqlabugf3q6.rcgu.o\n\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd-c7f97b33ddfcbfbf.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libpanic_abort-431cc2501a123\nc59.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libwasi-f7d0229d2fe97cfd.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_demangle-7\n10d955f336192eb.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd_detect-a196185ed7f17cfc.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/l\nibhashbrown-35a68b834152af94.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_alloc-9c960f87e9d5a453.rlib\" \"/sysroot/lib\n/rustlib/wasm32-wasip1/lib/libminiz_oxide-0bc4b046969a6755.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libadler-a6b90b86640ec179.rlib\" \"/s\nysroot/lib/rustlib/wasm32-wasip1/lib/libunwind-2e570680d1c4cd0a.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcfg_if-75a956684c8aceef.rli\nb\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liblibc-374b1b6cc5790f18.rlib\" \"-l\" \"c\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liballoc-be9b2b68\na2d6adbd.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_core-4e237761d66d6cde.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip\n1/lib/libcore-3e70038323b3a06e.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcompiler_builtins-3a0795e4489d8e8b.rlib\" \"-L\" \"/sysroot/lib/\nrustlib/wasm32-wasip1/lib/self-contained\" \"-o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.wasm\" \"--gc-sections\" \"-O0\"\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.26s\n     Running `target/wasm32-wasip1/debug/main.wasm`\nCARGO_bc5443c60ac1_BASE_338350\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 47614.955000042915,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run --target wasm32-wasip1\nDEBUG: main started\nDEBUG: logger setup done\n   Compiling main v0.1.0 (/)\nLinking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\" \"--export\" \"__main_void\" \"-z\" \"stack-size=1048576\" \"--stack-first\" \"--allo\nw-undefined\" \"--no-demangle\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/self-contained/crt1-command.o\" \"/target/wasm32-wasip1/debug/deps/main-6\n706044ec27f8078.main.b1d74d80b4388a55-cgu.0.rcgu.o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.0oxsw0tdtyxatzoqlabugf3q6.rcgu.o\n\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd-c7f97b33ddfcbfbf.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libpanic_abort-431cc2501a123\nc59.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libwasi-f7d0229d2fe97cfd.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_demangle-7\n10d955f336192eb.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd_detect-a196185ed7f17cfc.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/l\nibhashbrown-35a68b834152af94.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_alloc-9c960f87e9d5a453.rlib\" \"/sysroot/lib\n/rustlib/wasm32-wasip1/lib/libminiz_oxide-0bc4b046969a6755.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libadler-a6b90b86640ec179.rlib\" \"/s\nysroot/lib/rustlib/wasm32-wasip1/lib/libunwind-2e570680d1c4cd0a.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcfg_if-75a956684c8aceef.rli\nb\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liblibc-374b1b6cc5790f18.rlib\" \"-l\" \"c\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liballoc-be9b2b68\na2d6adbd.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_core-4e237761d66d6cde.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip\n1/lib/libcore-3e70038323b3a06e.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcompiler_builtins-3a0795e4489d8e8b.rlib\" \"-L\" \"/sysroot/lib/\nrustlib/wasm32-wasip1/lib/self-contained\" \"-o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.wasm\" \"--gc-sections\" \"-O0\"\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.26s\n     Running `target/wasm32-wasip1/debug/main.wasm`\nCARGO_bc5443c60ac1_BASE_338350\n/ $\n\n\n\n\n\n\n"
+        }
+      ],
+      "sourceRoundtrip": {
+        "method": "public clipboard paste/copy roundtrip",
+        "source": "fn main() {\n    let mut total = 0_u64;\n    for value in 1_u64..=100 {\n        total = total.checked_add(value.checked_mul(value).unwrap()).unwrap();\n    }\n    assert_eq!(total, 338350);\n    println!(\"CARGO_bc5443c60ac1_BASE_338350\");\n}\n"
+      },
+      "preparationQuietMs": 1000.2450000047684,
+      "baseline": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "baselineCount": 0,
+      "browserStartMs": 40351.94000005722,
+      "status": "observed",
+      "elapsedMs": 7283.141272000001,
+      "captureError": null,
+      "terminal": "/ $ echo CAPTURE_READY_bc5443c60ac1_0\nCAPTURE_READY_bc5443c60ac1_0\n/ $ cargo run --target wasm32-wasip1\nDEBUG: main started\nDEBUG: logger setup done\n   Compiling main v0.1.0 (/)\nLinking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\" \"--export\" \"__main_void\" \"-z\" \"stack-size=1048576\" \"--stack-first\" \"--allo\nw-undefined\" \"--no-demangle\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/self-contained/crt1-command.o\" \"/target/wasm32-wasip1/debug/deps/main-6\n706044ec27f8078.main.b1d74d80b4388a55-cgu.0.rcgu.o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.0oxsw0tdtyxatzoqlabugf3q6.rcgu.o\n\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd-c7f97b33ddfcbfbf.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libpanic_abort-431cc2501a123\nc59.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libwasi-f7d0229d2fe97cfd.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_demangle-7\n10d955f336192eb.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd_detect-a196185ed7f17cfc.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/l\nibhashbrown-35a68b834152af94.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_alloc-9c960f87e9d5a453.rlib\" \"/sysroot/lib\n/rustlib/wasm32-wasip1/lib/libminiz_oxide-0bc4b046969a6755.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libadler-a6b90b86640ec179.rlib\" \"/s\nysroot/lib/rustlib/wasm32-wasip1/lib/libunwind-2e570680d1c4cd0a.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcfg_if-75a956684c8aceef.rli\nb\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liblibc-374b1b6cc5790f18.rlib\" \"-l\" \"c\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liballoc-be9b2b68\na2d6adbd.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_core-4e237761d66d6cde.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip\n1/lib/libcore-3e70038323b3a06e.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcompiler_builtins-3a0795e4489d8e8b.rlib\" \"-L\" \"/sysroot/lib/\nrustlib/wasm32-wasip1/lib/self-contained\" \"-o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.wasm\" \"--gc-sections\" \"-O0\"\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.26s\n     Running `target/wasm32-wasip1/debug/main.wasm`\nCARGO_bc5443c60ac1_BASE_338350\n/ $\n\n\n\n\n\n\n"
+    },
+    {
+      "i": 1,
+      "kind": "unchanged",
+      "workload": {
+        "source": "fn main() {\n    let mut total = 0_u64;\n    for value in 1_u64..=100 {\n        total = total.checked_add(value.checked_mul(value).unwrap()).unwrap();\n    }\n    assert_eq!(total, 338350);\n    println!(\"CARGO_bc5443c60ac1_BASE_338350\");\n}\n",
+        "marker": "CARGO_bc5443c60ac1_BASE_338350",
+        "expected": 338350,
+        "limit": 100,
+        "sha256": "99454e856de0b42bd5733d8b6b82323621d509d9ea7387d39a900b8a8006245e"
+      },
+      "exitCode": null,
+      "snapshots": [
+        {
+          "atMs": 48924.31000006199,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_1\nCAPTURE_READY_bc5443c60ac1_1\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 48947.925000071526,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_1\nCAPTURE_READY_bc5443c60ac1_1\n/ $ cargo run --targe\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 48966.28500008583,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_1\nCAPTURE_READY_bc5443c60ac1_1\n/ $ cargo run --target wasm32-wasip1\nDEBUG: main started\nDEBUG: logger setup done\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 49614.830000042915,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_1\nCAPTURE_READY_bc5443c60ac1_1\n/ $ cargo run --target wasm32-wasip1\nDEBUG: main started\nDEBUG: logger setup done\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.64s\n     Running `target/wasm32-wasip1/debug/main.wasm`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 49814.27999997139,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_1\nCAPTURE_READY_bc5443c60ac1_1\n/ $ cargo run --target wasm32-wasip1\nDEBUG: main started\nDEBUG: logger setup done\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.64s\n     Running `target/wasm32-wasip1/debug/main.wasm`\nCARGO_bc5443c60ac1_BASE_338350\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 49865.46000003815,
+          "text": "/ $ echo CAPTURE_READY_bc5443c60ac1_1\nCAPTURE_READY_bc5443c60ac1_1\n/ $ cargo run --target wasm32-wasip1\nDEBUG: main started\nDEBUG: logger setup done\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.64s\n     Running `target/wasm32-wasip1/debug/main.wasm`\nCARGO_bc5443c60ac1_BASE_338350\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        }
+      ],
+      "baseline": "/ $ echo CAPTURE_READY_bc5443c60ac1_1\nCAPTURE_READY_bc5443c60ac1_1\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "baselineCount": 0,
+      "browserStartMs": 48903.60000002384,
+      "status": "observed",
+      "elapsedMs": 979.1907590000046,
+      "captureError": null,
+      "terminal": "/ $ echo CAPTURE_READY_bc5443c60ac1_1\nCAPTURE_READY_bc5443c60ac1_1\n/ $ cargo run --target wasm32-wasip1\nDEBUG: main started\nDEBUG: logger setup done\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.64s\n     Running `target/wasm32-wasip1/debug/main.wasm`\nCARGO_bc5443c60ac1_BASE_338350\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    }
+  ],
+  "errors": [],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:44719/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/standaloneServices-Bm0gmUL-.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/monaco-vscode-extensions-service-override-BXk-Pgkw.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/editorResolverService-CCPTekUU.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/files-D-i9Sw5U.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/configuration-Dn3QhQI5.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/index-C6l6F3eg.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/rolldown-runtime-CNC7AqOf.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/web-CzrtGP3P.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/languageConfiguration-Coi94h8u.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/platformObservableUtils-CfXSq0LN.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/editorBrowser-De_Hm6W3.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/tools-DaiceNBk.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/filesConfigurationService-D-Oy3wdf.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/index-CngPy3NA.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/languageStatusService.service-wypuo7W8.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/extensionManagement.service-zWtwP8Z4.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/preload-helper-kj0qgpxa.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/monaco-vscode-files-service-override-Ck8bihTm.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/jsonErrorMessages-D08s27Z0.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/extensions-CAvb1ZLb.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/environmentService.service-Dt6NjhBg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/extensionFeatures-Bh9KRqwr.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/webWorkerDescriptor-IpM6EHym.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/languageService-DdkAh4j9.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/standaloneServices-CRFbKdNm.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/textEditorService.service-CZ7huEb9.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/hostColorSchemeService.service-CHpcN9jU.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/textMateTokenizationFeature.service-DffIEu_Y.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/editorResolverService-DwK1216g.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/files-Dx2V3grl.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/semanticTokensConfig-a9c3J34T.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/workbenchThemeService.service-n2n8cerQ.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/webview-C2C_D4mV.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/monaco-CfR50jnB.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/monaco-vscode-theme-defaults-default-extension-e22RwyWe.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/configuration.service-BtDWlyWF.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/extension.api-CtQybf-F.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/monaco-vscode-extensions-service-override-evE8n2ko.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/monaco-vscode-textmate-service-override-2aWsC1O6.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/tokenClassificationRegistry-CO4CTcDJ.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/monaco-vscode-textmate-service-override-BYxKoQBy.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/favicon.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/monaco-vscode-theme-service-override-LImk_yEy.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/monaco-vscode-languages-service-override-ksi-rATV.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/fileCommands-BWjklncq.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/monaco-vscode-editor-service-override-CMw84LzT.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/editor-81vXoBPU.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/fileCommands._save-Cr-Xhyay.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/monaco-vscode-extensions-service-override-DkFbQWGf.js",
+      "status": 200
+    },
+    {
+      "url": "data:application/json;base64,eyJkaXNwbGF5TmFtZSI6IkRlZmF1bHQgVGhlbWVzIiwiZGVzY3JpcHRpb24iOiJUaGUgZGVmYXVsdCBWaXN1YWwgU3R1ZGlvIGxpZ2h0IGFuZCBkYXJrIHRoZW1lcyIsImRhcmtQbHVzQ29sb3JUaGVtZUxhYmVsIjoiRGFyaysiLCJkYXJrTW9kZXJuVGhlbWVMYWJlbCI6IkRhcmsgTW9kZXJuIiwibGlnaHRQbHVzQ29sb3JUaGVtZUxhYmVsIjoiTGlnaHQrIiwibGlnaHRNb2Rlcm5UaGVtZUxhYmVsIjoiTGlnaHQgTW9kZXJuIiwiZGFya0NvbG9yVGhlbWVMYWJlbCI6IkRhcmsgKFZpc3VhbCBTdHVkaW8pIiwibGlnaHRDb2xvclRoZW1lTGFiZWwiOiJMaWdodCAoVmlzdWFsIFN0dWRpbykiLCJoY0NvbG9yVGhlbWVMYWJlbCI6IkRhcmsgSGlnaCBDb250cmFzdCIsImxpZ2h0SGNDb2xvclRoZW1lTGFiZWwiOiJMaWdodCBIaWdoIENvbnRyYXN0IiwibWluaW1hbEljb25UaGVtZUxhYmVsIjoiTWluaW1hbCAoVmlzdWFsIFN0dWRpbyBDb2RlKSJ9",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/light_modern-2Q9DJYhB.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/monaco-vscode-theme-defaults-default-extension-Cc7Q0Yj9.js",
+      "status": 200
+    },
+    {
+      "url": "data:application/json;base64,eyIkc2NoZW1hIjoidnNjb2RlOi8vc2NoZW1hcy9jb2xvci10aGVtZSIsIm5hbWUiOiJMaWdodCsiLCJpbmNsdWRlIjoiLi9saWdodF92cy5qc29uIiwidG9rZW5Db2xvcnMiOlt7Im5hbWUiOiJGdW5jdGlvbiBkZWNsYXJhdGlvbnMiLCJzY29wZSI6WyJlbnRpdHkubmFtZS5mdW5jdGlvbiIsInN1cHBvcnQuZnVuY3Rpb24iLCJzdXBwb3J0LmNvbnN0YW50LmhhbmRsZWJhcnMiLCJzb3VyY2UucG93ZXJzaGVsbCB2YXJpYWJsZS5vdGhlci5tZW1iZXIiLCJlbnRpdHkubmFtZS5vcGVyYXRvci5jdXN0b20tbGl0ZXJhbCJdLCJzZXR0aW5ncyI6eyJmb3JlZ3JvdW5kIjoiIzc5NUUyNiJ9fSx7Im5hbWUiOiJUeXBlcyBkZWNsYXJhdGlvbiBhbmQgcmVmZXJlbmNlcyIsInNjb3BlIjpbInN1cHBvcnQuY2xhc3MiLCJzdXBwb3J0LnR5cGUiLCJlbnRpdHkubmFtZS50eXBlIiwiZW50aXR5Lm5hbWUubmFtZXNwYWNlIiwiZW50aXR5Lm90aGVyLmF0dHJpYnV0ZSIsImVudGl0eS5uYW1lLnNjb3BlLXJlc29sdXRpb24iLCJlbnRpdHkubmFtZS5jbGFzcyIsInN0b3JhZ2UudHlwZS5udW1lcmljLmdvIiwic3RvcmFnZS50eXBlLmJ5dGUuZ28iLCJzdG9yYWdlLnR5cGUuYm9vbGVhbi5nbyIsInN0b3JhZ2UudHlwZS5zdHJpbmcuZ28iLCJzdG9yYWdlLnR5cGUudWludHB0ci5nbyIsInN0b3JhZ2UudHlwZS5lcnJvci5nbyIsInN0b3JhZ2UudHlwZS5ydW5lLmdvIiwic3RvcmFnZS50eXBlLmNzIiwic3RvcmFnZS50eXBlLmdlbmVyaWMuY3MiLCJzdG9yYWdlLnR5cGUubW9kaWZpZXIuY3MiLCJzdG9yYWdlLnR5cGUudmFyaWFibGUuY3MiLCJzdG9yYWdlLnR5cGUuYW5ub3RhdGlvbi5qYXZhIiwic3RvcmFnZS50eXBlLmdlbmVyaWMuamF2YSIsInN0b3JhZ2UudHlwZS5qYXZhIiwic3RvcmFnZS50eXBlLm9iamVjdC5hcnJheS5qYXZhIiwic3RvcmFnZS50eXBlLnByaW1pdGl2ZS5hcnJheS5qYXZhIiwic3RvcmFnZS50eXBlLnByaW1pdGl2ZS5qYXZhIiwic3RvcmFnZS50eXBlLnRva2VuLmphdmEiLCJzdG9yYWdlLnR5cGUuZ3Jvb3Z5Iiwic3RvcmFnZS50eXBlLmFubm90YXRpb24uZ3Jvb3Z5Iiwic3RvcmFnZS50eXBlLnBhcmFtZXRlcnMuZ3Jvb3Z5Iiwic3RvcmFnZS50eXBlLmdlbmVyaWMuZ3Jvb3Z5Iiwic3RvcmFnZS50eXBlLm9iamVjdC5hcnJheS5ncm9vdnkiLCJzdG9yYWdlLnR5cGUucHJpbWl0aXZlLmFycmF5Lmdyb292eSIsInN0b3JhZ2UudHlwZS5wcmltaXRpdmUuZ3Jvb3Z5Il0sInNldHRpbmdzIjp7ImZvcmVncm91bmQiOiIjMjY3Zjk5In19LHsibmFtZSI6IlR5cGVzIGRlY2xhcmF0aW9uIGFuZCByZWZlcmVuY2VzLCBUUyBncmFtbWFyIHNwZWNpZmljIiwic2NvcGUiOlsibWV0YS50eXBlLmNhc3QuZXhwciIsIm1ldGEudHlwZS5uZXcuZXhwciIsInN1cHBvcnQuY29uc3RhbnQubWF0aCIsInN1cHBvcnQuY29uc3RhbnQuZG9tIiwic3VwcG9ydC5jb25zdGFudC5qc29uIiwiZW50aXR5Lm90aGVyLmluaGVyaXRlZC1jbGFzcyIsInB1bmN0dWF0aW9uLnNlcGFyYXRvci5uYW1lc3BhY2UucnVieSJdLCJzZXR0aW5ncyI6eyJmb3JlZ3JvdW5kIjoiIzI2N2Y5OSJ9fSx7Im5hbWUiOiJDb250cm9sIGZsb3cgLyBTcGVjaWFsIGtleXdvcmRzIiwic2NvcGUiOlsia2V5d29yZC5jb250cm9sIiwic291cmNlLmNwcCBrZXl3b3JkLm9wZXJhdG9yLm5ldyIsInNvdXJjZS5jcHAga2V5d29yZC5vcGVyYXRvci5kZWxldGUiLCJrZXl3b3JkLm90aGVyLnVzaW5nIiwia2V5d29yZC5vdGhlci5kaXJlY3RpdmUudXNpbmciLCJrZXl3b3JkLm90aGVyLm9wZXJhdG9yIiwiZW50aXR5Lm5hbWUub3BlcmF0b3IiXSwic2V0dGluZ3MiOnsiZm9yZWdyb3VuZCI6IiNBRjAwREIifX0seyJuYW1lIjoiVmFyaWFibGUgYW5kIHBhcmFtZXRlciBuYW1lIiwic2NvcGUiOlsidmFyaWFibGUiLCJtZXRhLmRlZmluaXRpb24udmFyaWFibGUubmFtZSIsInN1cHBvcnQudmFyaWFibGUiLCJlbnRpdHkubmFtZS52YXJpYWJsZSIsImNvbnN0YW50Lm90aGVyLnBsYWNlaG9sZGVyIl0sInNldHRpbmdzIjp7ImZvcmVncm91bmQiOiIjMDAxMDgwIn19LHsibmFtZSI6IkNvbnN0YW50cyBhbmQgZW51bXMiLCJzY29wZSI6WyJ2YXJpYWJsZS5vdGhlci5jb25zdGFudCIsInZhcmlhYmxlLm90aGVyLmVudW1tZW1iZXIiXSwic2V0dGluZ3MiOnsiZm9yZWdyb3VuZCI6IiMwMDcwQzEifX0seyJuYW1lIjoiT2JqZWN0IGtleXMsIFRTIGdyYW1tYXIgc3BlY2lmaWMiLCJzY29wZSI6WyJtZXRhLm9iamVjdC1saXRlcmFsLmtleSJdLCJzZXR0aW5ncyI6eyJmb3JlZ3JvdW5kIjoiIzAwMTA4MCJ9fSx7Im5hbWUiOiJDU1MgcHJvcGVydHkgdmFsdWUiLCJzY29wZSI6WyJzdXBwb3J0LmNvbnN0YW50LnByb3BlcnR5LXZhbHVlIiwic3VwcG9ydC5jb25zdGFudC5mb250LW5hbWUiLCJzdXBwb3J0LmNvbnN0YW50Lm1lZGlhLXR5cGUiLCJzdXBwb3J0LmNvbnN0YW50Lm1lZGlhIiwiY29uc3RhbnQub3RoZXIuY29sb3IucmdiLXZhbHVlIiwiY29uc3RhbnQub3RoZXIucmdiLXZhbHVlIiwic3VwcG9ydC5jb25zdGFudC5jb2xvciJdLCJzZXR0aW5ncyI6eyJmb3JlZ3JvdW5kIjoiIzA0NTFhNSJ9fSx7Im5hbWUiOiJSZWd1bGFyIGV4cHJlc3Npb24gZ3JvdXBzIiwic2NvcGUiOlsicHVuY3R1YXRpb24uZGVmaW5pdGlvbi5ncm91cC5yZWdleHAiLCJwdW5jdHVhdGlvbi5kZWZpbml0aW9uLmdyb3VwLmFzc2VydGlvbi5yZWdleHAiLCJwdW5jdHVhdGlvbi5kZWZpbml0aW9uLmNoYXJhY3Rlci1jbGFzcy5yZWdleHAiLCJwdW5jdHVhdGlvbi5jaGFyYWN0ZXIuc2V0LmJlZ2luLnJlZ2V4cCIsInB1bmN0dWF0aW9uLmNoYXJhY3Rlci5zZXQuZW5kLnJlZ2V4cCIsImtleXdvcmQub3BlcmF0b3IubmVnYXRpb24ucmVnZXhwIiwic3VwcG9ydC5vdGhlci5wYXJlbnRoZXNpcy5yZWdleHAiXSwic2V0dGluZ3MiOnsiZm9yZWdyb3VuZCI6IiNkMTY5NjkifX0seyJzY29wZSI6WyJjb25zdGFudC5jaGFyYWN0ZXIuY2hhcmFjdGVyLWNsYXNzLnJlZ2V4cCIsImNvbnN0YW50Lm90aGVyLmNoYXJhY3Rlci1jbGFzcy5zZXQucmVnZXhwIiwiY29uc3RhbnQub3RoZXIuY2hhcmFjdGVyLWNsYXNzLnJlZ2V4cCIsImNvbnN0YW50LmNoYXJhY3Rlci5zZXQucmVnZXhwIl0sInNldHRpbmdzIjp7ImZvcmVncm91bmQiOiIjODExZjNmIn19LHsic2NvcGUiOiJrZXl3b3JkLm9wZXJhdG9yLnF1YW50aWZpZXIucmVnZXhwIiwic2V0dGluZ3MiOnsiZm9yZWdyb3VuZCI6IiMwMDAwMDAifX0seyJzY29wZSI6WyJrZXl3b3JkLm9wZXJhdG9yLm9yLnJlZ2V4cCIsImtleXdvcmQuY29udHJvbC5hbmNob3IucmVnZXhwIl0sInNldHRpbmdzIjp7ImZvcmVncm91bmQiOiIjRUUwMDAwIn19LHsic2NvcGUiOlsiY29uc3RhbnQuY2hhcmFjdGVyIiwiY29uc3RhbnQub3RoZXIub3B0aW9uIl0sInNldHRpbmdzIjp7ImZvcmVncm91bmQiOiIjMDAwMGZmIn19LHsic2NvcGUiOiJjb25zdGFudC5jaGFyYWN0ZXIuZXNjYXBlIiwic2V0dGluZ3MiOnsiZm9yZWdyb3VuZCI6IiNFRTAwMDAifX0seyJzY29wZSI6ImVudGl0eS5uYW1lLmxhYmVsIiwic2V0dGluZ3MiOnsiZm9yZWdyb3VuZCI6IiMwMDAwMDAifX1dLCJzZW1hbnRpY0hpZ2hsaWdodGluZyI6dHJ1ZSwic2VtYW50aWNUb2tlbkNvbG9ycyI6eyJuZXdPcGVyYXRvciI6IiNBRjAwREIiLCJzdHJpbmdMaXRlcmFsIjoiI2EzMTUxNSIsImN1c3RvbUxpdGVyYWwiOiIjNzk1RTI2IiwibnVtYmVyTGl0ZXJhbCI6IiMwOTg2NTgifX0=",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/light_vs-DwwM7VRG.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/App-B5GW2Kcv.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/compile_and_run-D343a3IQ.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/dist-DNN2O_ON.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/App-fTdpCUsO.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/ctx-CEh2WCKM.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/worker-YirIfv8g.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/cmd_parser-CWPYsLxR.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/monaco_worker-Dlkt8hF9.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/compile_and_run-8wCf9J0K.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/dist-vkL2kBfE.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/editor-C_MIXMFK.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/monaco.contribution-Cbkh83MR.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/dist-C0-g2n8h.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/worker-DeMJtd9P.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/editor.api-D26iW1m9.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/util_cmd-Bxy799I_.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/brotli_dec_wasm_bg-Dn-Szc7i.wasm?wasm",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/vfs.core-G3YEEGQv.wasm.br.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/rust-DdL9SqIa.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/editor.worker-SaMjm6gF.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/codicon-DWH9l-dS.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/vfs.core-G3YEEGQv.wasm.br.part-000",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/vfs.core-G3YEEGQv.wasm.br.part-001",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/vfs.core-G3YEEGQv.wasm.br.part-002",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/worker_background_worker-tkArdhGo.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/thread_spawn-BnDZP8uk.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/thread_spawn-BnDZP8uk.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/thread_spawn-BnDZP8uk.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/thread_spawn-BnDZP8uk.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/thread_spawn-BnDZP8uk.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/thread_spawn-BnDZP8uk.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/thread_spawn-BnDZP8uk.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/thread_spawn-BnDZP8uk.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/brotli_stream-B-D-GM6e.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/brotli_dec_wasm_bg-Dn-Szc7i.wasm?wasm",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/parse_tar-C0P0ZEBY.js",
+      "status": 200
+    },
+    {
+      "url": "https://oligamiq.github.io/rust_wasm/v0.2.0/wasm32-wasip1.tar.br",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/child_process_worker-C-J0gSOq.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44719/assets/child_process_worker-C-J0gSOq.js",
+      "status": 200
+    }
+  ],
+  "harnessFiles": [
+    {
+      "name": "measure_public_ui_cargo.mjs",
+      "sha256": "38e83af8baa41bf81f6039b6e0e26163accce5b3371c93ef2f539ec08bb2392e"
+    },
+    {
+      "name": "editor_ui_source.mjs",
+      "sha256": "937f9b92a9c82f6e851165e963f4f9135597b8fcb9ff42e52afb7767c0895860"
+    },
+    {
+      "name": "measure_cargo_interactions.mjs",
+      "sha256": "5fe0b3b20d5f208ae78f9c83800d2ca84e22e281dde702536ea2101ff92ab739"
+    }
+  ],
+  "runCount": 2,
+  "readSourceAfterFailure": false,
+  "startedEpochMs": 1796253766911,
+  "url": "http://127.0.0.1:44719/",
+  "root": "/home/oligami/projects/rubrc/target/release-gates-20261203/public",
+  "browser": "Chrome/150.0.7871.24",
+  "promptPolicy": "^/[^\\r\\n]* \\$(?: \\[vfs-shell-debug\\] prompt:return tid=ThreadId\\(\\d+\\))?$",
+  "targetBefore": "Hello, World!\nls -la\ntotal 2\ndr--r--r--   1 user     user            0 Jan 01 00:00 .\ndr--r--r--   1 user     user            0 Jan 01 00:00 ..\ndr--r--r--   1 user     user            0 Jan 01 00:00 .cargo\n-r--r--r--   1 user     user           59 Jan 01 00:00 Cargo.toml\n-r--r--r--   1 user     user          124 Jan 01 00:00 rust-project.json\ndr--r--r--   1 user     user            0 Jan 01 00:00 src\ndr--r--r--   1 user     user            0 Jan 01 00:00 sysroot\ntree\n.\n├── Cargo.toml\n├── rust-project.json\n├── src\n│   └── main.rs\n└── sysroot\n\n2 directories, 3 files\nseq | grep 2 | head -n5\n2\n12\n20\n21\n22\nload_sysroot wasm32-wasip1\nLoading sysroot: wasm32-wasip1 ...\nLoaded 31 files (70.6 MB total) - Speed: 16.5 MB/s\nSysroot 'wasm32-wasip1' loaded successfully (31 files, 70.6 MB total) in 4.3s.\n/ $",
+  "targetAfter": "-r--r--r--   1 user     user           59 Jan 01 00:00 Cargo.toml\n-r--r--r--   1 user     user          124 Jan 01 00:00 rust-project.json\ndr--r--r--   1 user     user            0 Jan 01 00:00 src\ndr--r--r--   1 user     user            0 Jan 01 00:00 sysroot\ntree\n.\n├── Cargo.toml\n├── rust-project.json\n├── src\n│   └── main.rs\n└── sysroot\n\n2 directories, 3 files\nseq | grep 2 | head -n5\n2\n12\n20\n21\n22\nload_sysroot wasm32-wasip1\nLoading sysroot: wasm32-wasip1 ...\nLoaded 31 files (70.6 MB total) - Speed: 16.5 MB/s\nSysroot 'wasm32-wasip1' loaded successfully (31 files, 70.6 MB total) in 4.3s.\n/ $ load_sysroot wasm32-wasip1\nLoading sysroot: wasm32-wasip1 ...\nLoaded 31 files (70.6 MB total) - Speed: 17.9 MB/s\nSysroot 'wasm32-wasip1' loaded successfully (31 files, 70.6 MB total) in 4.0s.\n/ $ echo TARGET_READY_bc5443c60ac1\nTARGET_READY_bc5443c60ac1\n/ $",
+  "preparationPolicy": "target barrier, no visible Starting rust-analyzer overlay, then 1000ms terminal quiet after source changes",
+  "finishedAt": "2026-12-02T23:23:46.863Z"
+}

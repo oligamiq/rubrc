@@ -1,0 +1,7 @@
+# Stop repeated wait calls; historical optimizer work explains long build
+
+2026-12-04 04:38JST. User flagged repeated identical job_output waits; acknowledged and stopped. Managedwatchbash-0519e71a75314f02remainsactivefor47177831619;doNOTrepeatwait/statuscallswithoutmeaningfulnewtime/event. No new performance evidence.
+
+Independentusefulanalysisofsavedpriorfailed47138281780:seed8optimizercommands39.6856minutesaggregate;lowerfreshoptimizer91.4992minutes. Both excludeallRustcompilation/setup/otherwork. Thuscurrent~50minutesfrom03:48startwithoutseedartifactNOTsufficienthangdiagnosis. NotETA/currentprogressprediction. Savedround122-historical-build-durations.json. Existing330minperjobtimeoutretained/no cancellation/no duplication.
+
+Allshortanalysisjobscollected. Nextactiononnotificationorcompletedstageevidence;thenverifyexactcontinuity/startup/Cargonewpayload. Goal30sunmet;old42.81/41.60andoldCargoCompleteonly.

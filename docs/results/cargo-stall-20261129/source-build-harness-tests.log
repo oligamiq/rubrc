@@ -1,0 +1,27 @@
+✔ exact-core stderr probe preserves wrapped deque and rejects invalid layout (1506.996547ms)
+✔ exact-core diagnostic resolves bounded TLS park state without writing (1.165947ms)
+✔ captures worker stack and disables debugger even when evaluate fails (1.180357ms)
+✔ records memory without replacing imports and scans bounded contexts (7.428381ms)
+✔ instantiation failure propagates and search count is capped (54.658097ms)
+✔ std-only deterministic checked workloads use different values and unique markers (2.016382ms)
+✔ whole-line output witness excludes source, command echoes, and stale output (0.670497ms)
+✔ whitespace-prefixed marker cannot reuse an earlier prompt (0.232046ms)
+✔ idle, marker without prompt, prompt before marker, or wrong generation cannot pass (0.244334ms)
+✔ marker plus returned prompt reports completion but never fabricates exit zero (0.19186ms)
+✔ explicit nonzero shell status fails even after a valid stdout marker (0.170425ms)
+✔ failed compile with no marker still preserves explicit failure status (0.129561ms)
+✔ stale failure status is not attributed to the next run (0.15997ms)
+✔ orchestrates three public clicks on one page, unchanged rerun, edit, restore (5.304527ms)
+✔ source marker plus idle with no terminal stdout times out and preserves failed evidence (16.210163ms)
+✔ unsupported renderer fails closed without a body-text fallback or click (0.607398ms)
+✔ capture is terminal-only, bounded, and detects terminal replacement (0.346631ms)
+✔ helper cannot launch/navigate or shortcut through runtime test run control (4.195826ms)
+✔ actual production transport decodes to selected bytes with bounded parts (22.100152ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1631.456233

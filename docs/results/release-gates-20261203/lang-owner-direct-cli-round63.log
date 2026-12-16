@@ -1,0 +1,4 @@
+{'status': 'verified-impl-index-patch-identity', 'base': '07e8d30e340e504655ebace245a8df17f7f91fbf', 'patchSha256': '08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e'}
+{'status': 'verified-lang-owner-patch', 'production': '08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e', 'delta': '022dd0b464360b2d545ef1ef6063473cdb7bf539285b5b599ece9bb2364a43f3', 'combined': '73db09c3d472c572667ef5c1d53f92f79be47d06249be6156b2f8b9ba9387e3e', 'continuity': False}
+{'status': 'verified-lang-owner-patch', 'production': '08d36d83a4193e73a43a1970602dbec78e1c3c2c4c8f9ae07aae835295ce067e', 'delta': '022dd0b464360b2d545ef1ef6063473cdb7bf539285b5b599ece9bb2364a43f3', 'combined': '73db09c3d472c572667ef5c1d53f92f79be47d06249be6156b2f8b9ba9387e3e', 'continuity': True}
+PASS: real scripts, checked JSON output, tampered prior delta rejected

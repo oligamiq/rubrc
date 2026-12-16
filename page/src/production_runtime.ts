@@ -26,7 +26,10 @@ import {
   SysrootArchiveStore,
 } from "./sysroot_archive_store.ts";
 import { createChannelOwner } from "./terminal_channel_lifecycle.ts";
-import { routeWasiTerminalWrite } from "./worker_process/lsp_dispatch.ts";
+import {
+  createAnalyzerConsole,
+  routeWasiTerminalWrite,
+} from "./worker_process/lsp_dispatch.ts";
 import type { WorkspaceFileSystem } from "./workspace_fs.ts";
 import {
   activateRustSrcFsEndpoint,
@@ -161,6 +164,7 @@ export function createProductionRuntimeDependencies(options: {
       generations.set(generation, resources);
       activeGeneration = generation;
 
+      const analyzerConsole = createAnalyzerConsole();
       const terminalHandler = ({
         sessionId,
         data,
@@ -291,6 +295,7 @@ export function createProductionRuntimeDependencies(options: {
               unknown.args as { session_id: number; data: unknown },
               (lspMessage) => void lsp(lspMessage).catch(console.error),
               (sessionId, data) => terminal.write(sessionId, bytes(data)),
+              analyzerConsole,
             );
           } else {
             console.warn("Unknown function called", unknown);

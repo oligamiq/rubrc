@@ -1,0 +1,8 @@
+running 4 tests from ./page/src/document_activation_gate_test.ts
+document gate waits, releases all and opens idempotently ... ok (1ms)
+aborted waiter is not released and does not cancel another ... ok (3ms)
+dispose rejects pending and future waits and cannot reopen ... ok (245µs)
+disposing open gate rejects future operations ... ok (175µs)
+
+ok | 4 passed | 0 failed (10ms)
+

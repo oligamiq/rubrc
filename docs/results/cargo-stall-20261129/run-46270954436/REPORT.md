@@ -1,0 +1,9 @@
+# INVALID intervention: production transport still original core
+
+2026-11-29 run46270954436 (0bb14f42) stalls180s but no global19 in ANY captured module. Snapshot code PCs remain original. Investigation: prepare_frontend_pair finalizes raw selectedcore then copies retained .wasm.br.json/parts. util_cmd.ts production loader ALWAYS fetches compressed manifest/parts, not rawcore. Therefore candidate identities recorded rawfile hash but not actual loadedcore identity. This INVALIDATES intervention efficacy conclusions from runs46269336168 and46269981727 (flagclear), and this34128site trace run46270954436. They in fact reobserve originalcore. No claim that flagclear failed or new errors after reset is supportable. Prior statements are retracted, not silently relabeled.
+
+Read-only originalcore observations remain useful: main MPMCpark,returnedworkerflag1,117byte stderr dep-info. They are not measurements of changedcode. Small patchfixture and validation remain valid for generatedbinary only.
+
+Fix harness: when selectedcore differs from verifiedoriginal144814..., regenerate actual production transport from selectedcore with Brotliquality4 into bounded24MiBparts; stream-decompress and compareSHA/size; record transport.json; copy only regeneratedmanifest/parts for that basename. Existing unchangedcore benchmark transport preserved. Q4diagnostic timings NOT comparable releasebenchmark. Tiny multiparts test checks manifest names,size,and decodedbytes,existingoutputrefusal. Next run must show global19 at runtime, then candidate flagclear must be rerun separately before any efficacy conclusion.
+
+Separate provenance progress: git ls-tree ff3e160d... crates/vfs/rustc_opt.wasm and git hash-object current guest both55a9b69497f820c1b5412b59de17c7c701232b36; establishes checkedin guest identity at originalpreview source revision (not independent proof rebuild used it unchanged).

@@ -1,0 +1,7 @@
+# Executed branch paths detect nested acquisition and release imbalance
+
+2026-12-03 18:42JST. ActualinputblockCI47078047881stillcompile/testatonesnapshot;ONLYactivewatchbash-0a69d6efcaca4a37. Alllocaljobscollectedexit0.
+
+Addedtest-onlyfixturecounterexportheld:acquiretrapsunless0then1;releasetrapsunless1then0. No productionlock/codechange. Generated8realWasmfixtures(4controlpaths×baseline/batched)runDeno4invocationseachconditions0/1/0/1=32executions. Coverconditionalbranchbothoutcomes,nestedblockouterbranch,br_table,earlyreturn. Allreturns7/held0;doubleacquire/releasewouldtrap. Existingstructuralpairs/barriers/validator/fullSharedGlobalnonzeromemorytestremain. 15integrationPASSround71-path-lock-tests.log. Expandedpatchblock-entry-path-tested.patchrelative74998ca2;productionidenticaltoround70CI,onlytestfixtureextended.
+
+Scope:singlethreadexecutionbalance,NOTconcurrentphysicalrelocation/traprecovery. UnreachableOOBleaksalreadybaselineknown,notfixed. No promotionuntilactualinputbenefit/concurrencygate. Goal30sunmet42.81/41.60,currentCargoComplete.

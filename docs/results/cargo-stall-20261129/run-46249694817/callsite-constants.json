@@ -1,0 +1,82 @@
+[
+  {
+    "address": 2052420,
+    "rawWords": [
+      2052336,
+      81,
+      615,
+      50
+    ],
+    "text": "\ufffdP\u001f\u0000Q\u0000\u0000\u0000g\u0002\u0000\u00002\u0000\u0000\u0000Error writing pre-lto-bitcode file ``: \u0000TQ\u001f\u0000$\u0000\u0000\u0000xQ\u001f\u0000\u0003\u0000\u0000\u0000ON\u001f\u0000W\u0000\u0000\u0000\ufffd\u0003\u0000\u0000\u0015\u0000\u0000\u0000ON\u001f\u0000W\u0000\u0000\u0000\ufffd\u0003\u0000\u0000\u0015\u0000\u0000\u0000failed to open bitcode file `\u0000\u0000\u0000\ufffdQ\u001f\u0000\u001d\u0000\u0000\u0000xQ\u001f\u0000\u0003\u0000\u0000\u0000ON\u001f\u0000W\u0000\u0000\u0000",
+    "sourceLocation": {
+      "path": "/home/runner/work/rust_wasm/rust_wasm/rust/compiler/rustc_codegen_ssa/src/base.rs",
+      "line": 615,
+      "column": 50
+    }
+  },
+  {
+    "address": 2053212,
+    "rawWords": [
+      2053120,
+      76,
+      452,
+      57
+    ],
+    "text": "\u0000T\u001f\u0000L\u0000\u0000\u0000\ufffd\u0001\u0000\u00009\u0000\u0000\u0000expected abort due to worker thread errors\u0000\u0000lT\u001f\u0000*\u0000\u0000\u0000ON\u001f\u0000W\u0000\u0000\u0000\u0006\b\u0000\u0000\u0011\u0000\u0000\u0000panic during codegen/LLVM phase\u0000\ufffdT\u001f\u0000\u001f\u0000\u0000\u0000ON\u001f\u0000W\u0000\u0000\u0000\t\b\u0000\u0000\u0011\u0000\u0000\u0000/home/runner/work/ru",
+    "sourceLocation": {
+      "path": "/home/runner/work/rust_wasm/rust_wasm/rust/library/std/src/sync/mpmc/list.rs",
+      "line": 452,
+      "column": 57
+    }
+  },
+  {
+    "address": 2055904,
+    "rawWords": [
+      2055808,
+      77,
+      58,
+      40
+    ],
+    "text": "\ufffd^\u001f\u0000M\u0000\u0000\u0000:\u0000\u0000\u0000(\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0015\u0010\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0004\u0000\u0000\u0000H\u000e\u0000\u0000NulError\u0016\u0010\u0000\u0000\f\u0000\u0000\u0000\u0004\u0000\u0000\u00007\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0004\u0000\u0000\u0000L\u000e\u0000\u0000FromUtf8Errorbyteserror\u0000\u0000\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0004\u0000\u0000\u0000J\u000e\u0000\u0000TryFromIntError\u0000\u0010M\u001f\u0000J\u0000\u0000\u0000L\u0004\u0000\u0000$\u0000\u0000\u0000",
+    "sourceLocation": {
+      "path": "/home/runner/work/rust_wasm/rust_wasm/rust/library/std/src/sync/mpmc/waker.rs",
+      "line": 58,
+      "column": 40
+    }
+  },
+  {
+    "address": 2053196,
+    "rawWords": [
+      2053120,
+      76,
+      450,
+      42
+    ],
+    "text": "\u0000T\u001f\u0000L\u0000\u0000\u0000\ufffd\u0001\u0000\u0000*\u0000\u0000\u0000\u0000T\u001f\u0000L\u0000\u0000\u0000\ufffd\u0001\u0000\u00009\u0000\u0000\u0000expected abort due to worker thread errors\u0000\u0000lT\u001f\u0000*\u0000\u0000\u0000ON\u001f\u0000W\u0000\u0000\u0000\u0006\b\u0000\u0000\u0011\u0000\u0000\u0000panic during codegen/LLVM phase\u0000\ufffdT\u001f\u0000\u001f\u0000\u0000\u0000ON\u001f\u0000W\u0000\u0000\u0000\t\b\u0000\u0000\u0011\u0000\u0000\u0000/hom",
+    "sourceLocation": {
+      "path": "/home/runner/work/rust_wasm/rust_wasm/rust/library/std/src/sync/mpmc/list.rs",
+      "line": 450,
+      "column": 42
+    }
+  },
+  {
+    "address": 2053080,
+    "rawWords": [
+      1702129257,
+      1818324594,
+      1920099616,
+      540701295
+    ],
+    "text": "internal error: entered unreachable code/home/runner/work/rust_wasm/rust_wasm/rust/library/std/src/sync/mpmc/list.rs\u0000T\u001f\u0000L\u0000\u0000\u0000\ufffd\u0001\u0000\u0000*\u0000\u0000\u0000\u0000T\u001f\u0000L\u0000\u0000\u0000\ufffd\u0001\u0000\u00009\u0000\u0000\u0000expected abo"
+  },
+  {
+    "address": 25624788,
+    "rawWords": [
+      543519605,
+      1931503215,
+      976905332,
+      1701996660
+    ],
+    "text": "use of std::thread::current() is not possible after the thread's local data has been destroyedstd/src/thread/mod.rs\u00002\u0001\ufffd\u0001\u0015\u0000\u0000\u0000\ufffd\u0002\u0000\u0000\u0013\u0000\u0000\u0000failed to generate unique th"
+  }
+]

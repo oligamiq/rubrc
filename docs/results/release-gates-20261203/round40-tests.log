@@ -1,0 +1,16 @@
+✔ only actual interactions below bound pass, release stays false (4.954947ms)
+✔ instrumented traces never qualify as uninstrumented acceptance (4.098377ms)
+✔ ready flag under30s does not excuse late diagnostic interaction (0.213001ms)
+✔ reject incomplete, fake or inconsistent functional evidence (5.949599ms)
+✔ record request/response and versions without source or diagnostic bodies (1.175668ms)
+✔ bound capture and isolate observer failures (0.369077ms)
+✔ report separate navigation medians without release claim (1019.269279ms)
+✔ reject malformed ABBA identity, phase or timing evidence (2.684793ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1163.087667

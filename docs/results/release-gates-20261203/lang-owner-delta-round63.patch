@@ -1,0 +1,204 @@
+diff --git a/crates/hir-def/src/lang_item.rs b/crates/hir-def/src/lang_item.rs
+index f9d5a84..c7e9ea2 100644
+--- a/crates/hir-def/src/lang_item.rs
++++ b/crates/hir-def/src/lang_item.rs
+@@ -45,59 +45,12 @@ pub fn crate_lang_items(db: &dyn DefDatabase, krate: Crate) -> Option<Box<LangIt
+         return None;
+     }
+ 
+-    for (_, module_data) in crate_def_map.modules() {
+-        for impl_def in module_data.scope.inherent_impls() {
+-            lang_items.collect_lang_item(db, impl_def);
+-            for &(_, assoc) in impl_def.impl_items(db).items.iter() {
+-                match assoc {
+-                    AssocItemId::FunctionId(f) => lang_items.collect_lang_item(db, f),
+-                    AssocItemId::TypeAliasId(t) => lang_items.collect_lang_item(db, t),
+-                    AssocItemId::ConstId(c) => lang_items.collect_lang_item(db, c),
+-                }
+-            }
+-        }
+-
+-        for def in module_data.scope.declarations() {
+-            match def {
+-                ModuleDefId::TraitId(trait_) => {
+-                    lang_items.collect_lang_item(db, trait_);
+-                    TraitItems::query(db, trait_).items.iter().for_each(|&(_, assoc_id)| {
+-                        match assoc_id {
+-                            AssocItemId::FunctionId(f) => {
+-                                lang_items.collect_lang_item(db, f);
+-                            }
+-                            AssocItemId::TypeAliasId(alias) => {
+-                                lang_items.collect_lang_item(db, alias)
+-                            }
+-                            AssocItemId::ConstId(c) => lang_items.collect_lang_item(db, c),
+-                        }
+-                    });
+-                }
+-                ModuleDefId::AdtId(AdtId::EnumId(e)) => {
+-                    lang_items.collect_lang_item(db, e);
+-                    e.enum_variants(db).variants.values().for_each(|&(id, _)| {
+-                        lang_items.collect_lang_item(db, id);
+-                    });
+-                }
+-                ModuleDefId::AdtId(AdtId::StructId(s)) => {
+-                    lang_items.collect_lang_item(db, s);
+-                }
+-                ModuleDefId::AdtId(AdtId::UnionId(u)) => {
+-                    lang_items.collect_lang_item(db, u);
+-                }
+-                ModuleDefId::FunctionId(f) => {
+-                    lang_items.collect_lang_item(db, f);
+-                }
+-                ModuleDefId::StaticId(s) => {
+-                    lang_items.collect_lang_item(db, s);
+-                }
+-                ModuleDefId::TypeAliasId(t) => {
+-                    lang_items.collect_lang_item(db, t);
+-                }
+-                ModuleDefId::ConstId(c) => lang_items.collect_lang_item(db, c),
+-                _ => {}
++    for &owner in lang_item_owners(db, krate) {
++        owner.visit(db, |attr, target| {
++            if let Some(name) = AttrFlags::lang_item(db, attr) {
++                lang_items.assign_lang_item(name, target);
+             }
+-        }
++        });
+     }
+ 
+     if matches!(krate.data(db).origin, base_db::CrateOrigin::Lang(base_db::LangCrateOrigin::Core)) {
+@@ -136,16 +89,78 @@ pub fn lang_items(db: &dyn DefDatabase, start_crate: Crate) -> LangItems {
+     result
+ }
+ 
+-impl LangItems {
+-    fn collect_lang_item<T>(&mut self, db: &dyn DefDatabase, item: T)
+-    where
+-        T: Into<AttrDefId> + Into<LangItemTarget> + Copy,
+-    {
+-        let _p = tracing::info_span!("collect_lang_item").entered();
+-        if let Some(lang_item) = AttrFlags::lang_item(db, item.into()) {
+-            self.assign_lang_item(lang_item, item.into());
++// Persist only owners from the already persisted definition map. Associated
++// items and enum variants must be created by the live database, not replayed
++// as raw child IDs from an earlier revision.
++#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
++enum LangOwner {
++    Inherent(ImplId),
++    Declaration(ModuleDefId),
++}
++
++impl LangOwner {
++    fn visit(self, db: &dyn DefDatabase, mut visit: impl FnMut(AttrDefId, LangItemTarget)) {
++        macro_rules! item {
++            ($id:expr) => {{
++                let id = $id;
++                visit(id.into(), id.into());
++            }};
++        }
++        macro_rules! associated {
++            ($items:expr) => {
++                for &(_, assoc) in $items.items.iter() {
++                    match assoc {
++                        AssocItemId::FunctionId(f) => item!(f),
++                        AssocItemId::TypeAliasId(t) => item!(t),
++                        AssocItemId::ConstId(c) => item!(c),
++                    }
++                }
++            };
++        }
++        match self {
++            Self::Inherent(id) => {
++                item!(id);
++                associated!(id.impl_items(db));
++            }
++            Self::Declaration(def) => match def {
++                ModuleDefId::TraitId(id) => {
++                    item!(id);
++                    associated!(TraitItems::query(db, id));
++                }
++                ModuleDefId::AdtId(AdtId::EnumId(id)) => {
++                    item!(id);
++                    for &(variant, _) in id.enum_variants(db).variants.values() {
++                        item!(variant);
++                    }
++                }
++                ModuleDefId::AdtId(AdtId::StructId(id)) => item!(id),
++                ModuleDefId::AdtId(AdtId::UnionId(id)) => item!(id),
++                ModuleDefId::FunctionId(id) => item!(id),
++                ModuleDefId::StaticId(id) => item!(id),
++                ModuleDefId::TypeAliasId(id) => item!(id),
++                ModuleDefId::ConstId(id) => item!(id),
++                _ => {}
++            },
++        }
++    }
++}
++
++#[salsa_macros::tracked(returns(ref), persist)]
++fn lang_item_owners(db: &dyn DefDatabase, krate: Crate) -> Vec<LangOwner> {
++    let map = crate_def_map(db, krate);
++    let mut candidates = Vec::new();
++    for (_, module) in map.modules() {
++        let owners = module.scope.inherent_impls().map(LangOwner::Inherent)
++            .chain(module.scope.declarations().map(LangOwner::Declaration));
++        for owner in owners {
++            let mut found = false;
++            owner.visit(db, |attr, _| {
++                found |= AttrFlags::lang_item(db, attr).is_some();
++            });
++            if found { candidates.push(owner); }
+         }
+     }
++    candidates
+ }
+ 
+ fn resolve_core_trait(
+diff --git a/crates/hir/src/lib.rs b/crates/hir/src/lib.rs
+index fc33d13..d54d969 100644
+--- a/crates/hir/src/lib.rs
++++ b/crates/hir/src/lib.rs
+@@ -7490,3 +7490,23 @@ pub fn std_impl_indexes_equal(left: &dyn db::HirDatabase, right: &dyn db::HirDat
+         })
+     })
+ }
++
++/// Prepare only per-crate and transitive language item results for std snapshots.
++pub fn warm_std_lang_items(db: &dyn db::HirDatabase, krate: base_db::Crate) {
++    attach_db(db, || {
++        hir_def::lang_item::crate_lang_items(db, krate);
++        hir_def::lang_item::lang_items(db, krate);
++    });
++}
++
++/// Compare all language item targets across a same-build snapshot roundtrip.
++pub fn std_lang_items_equal(left: &dyn db::HirDatabase, right: &dyn db::HirDatabase, krate: base_db::Crate) -> bool {
++    attach_db(left, || {
++        let local = hir_def::lang_item::crate_lang_items(left, krate);
++        let transitive = hir_def::lang_item::lang_items(left, krate);
++        attach_db_allow_change(right, || {
++            local == hir_def::lang_item::crate_lang_items(right, krate)
++                && transitive == hir_def::lang_item::lang_items(right, krate)
++        })
++    })
++}
+diff --git a/crates/rust-analyzer/src/semantic_cache.rs b/crates/rust-analyzer/src/semantic_cache.rs
+index cbf37a5..5f577a9 100644
+--- a/crates/rust-analyzer/src/semantic_cache.rs
++++ b/crates/rust-analyzer/src/semantic_cache.rs
+@@ -299,6 +299,7 @@ pub(crate) fn generate(project: &Path, output: &Path, benchmark: bool) -> anyhow
+         );
+         hir::crate_def_map(&db, krate);
+         hir::warm_std_impl_indexes(&db, krate);
++        hir::warm_std_lang_items(&db, krate);
+     }
+     let mut files = Vec::new();
+     for (id, path) in vfs.iter_all_paths() {
+@@ -340,6 +341,7 @@ pub(crate) fn generate(project: &Path, output: &Path, benchmark: bool) -> anyhow
+             "restored sysroot name resolution differs"
+         );
+         ensure!(hir::std_impl_indexes_equal(&db, &restored, krate), "restored sysroot impl index differs");
++        ensure!(hir::std_lang_items_equal(&db, &restored, krate), "restored sysroot lang items differ");
+     }
+     drop(restored);
+     let envelope = CacheEnvelope {

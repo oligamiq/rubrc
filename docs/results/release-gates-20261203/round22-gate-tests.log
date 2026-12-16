@@ -1,0 +1,14 @@
+✔ only actual interactions below bound pass, release stays false (2.002181ms)
+✔ ready flag under30s does not excuse late diagnostic interaction (0.201898ms)
+✔ reject incomplete, fake or inconsistent functional evidence (315.118282ms)
+✔ aggregate call-tree duplicates but retain distinct script identities (1.770183ms)
+✔ reject malformed sample metadata rather than silently dropping time (2.41507ms)
+✔ empty sample list is explicit and finite (0.207217ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 389.100612

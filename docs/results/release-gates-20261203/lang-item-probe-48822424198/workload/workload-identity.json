@@ -1,0 +1,9 @@
+{
+  "scope": "exact browser default source only; native diagnostic, not browser timing or coherent cache proof",
+  "configSha256": "35494887f38555a1d86fa95813030157f6acbf2958f2b6e797de657bd8605010",
+  "sourceSha256": "c9b1504c7d9b4fd1bf9485c2981d0f2955883d03c7495a2b16bffd0fd3979624",
+  "sourceBytes": 328,
+  "edition": "2021",
+  "dependencies": [],
+  "limitations": "Native host target/sysroot differs unless explicitly configured; record analyzer/toolchain/flags separately."
+}

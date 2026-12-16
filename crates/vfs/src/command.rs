@@ -18,6 +18,11 @@ impl<'a> VirtualArgs<'a> for VirtualArgsState {
 pub static VIRTUAL_ARGS: LazyLock<Mutex<VirtualArgsState>> =
     LazyLock::new(|| Mutex::new(VirtualArgsState { args: vec![] }));
 
+// The long-lived analyzer starts outside CARGO_RUN_LOCK. Its WASI size
+// query and argv copy must see the same arguments even during `cargo r`.
+static LSP_ARGS: LazyLock<Mutex<VirtualArgsState>> =
+    LazyLock::new(|| Mutex::new(VirtualArgsState { args: vec![] }));
+
 const DEFAULT_RUSTC_SYSROOT: &str = "/sysroot";
 
 pub fn set_rustc_opt_args(args: &[impl AsRef<str>]) {
@@ -29,7 +34,7 @@ pub fn set_llvm_opt_args(args: &[impl AsRef<str>]) {
 }
 
 pub fn set_lsp_opt_args(args: &[impl AsRef<str>]) {
-    VIRTUAL_ARGS.lock().args = args.iter().map(|s| s.as_ref().to_string()).collect();
+    LSP_ARGS.lock().args = args.iter().map(|s| s.as_ref().to_string()).collect();
 }
 
 pub fn set_cargo_opt_args(args: &[impl AsRef<str>]) {
@@ -46,9 +51,45 @@ wasi_virt_layer::plug_args!(
     rustc_opt,
     llvm_opt,
     vfs_shell,
-    lsp_opt,
     cargo_opt
 );
+wasi_virt_layer::plug_args!(@dynamic, { &mut LSP_ARGS.lock() }, lsp_opt);
+
+#[cfg(test)]
+mod argument_isolation_tests {
+    use super::*;
+
+    #[test]
+    fn cargo_start_does_not_replace_analyzer_startup_arguments() {
+        let _guard = crate::CARGO_RUN_LOCK.lock();
+        let _rustc = crate::RUSTC_RUN_LOCK.lock();
+        set_lsp_opt_args(&["rust-analyzer"]);
+        // WASI asks for sizes before copying argv. A different guest must not
+        // change either the contents or the required allocation in between.
+        let before = LSP_ARGS.lock().args_sizes_get();
+        set_cargo_opt_args(&["cargo", "r", "--manifest-path", "/some/long/project/Cargo.toml"]);
+        assert_eq!(LSP_ARGS.lock().args_sizes_get(), before);
+        assert_eq!(LSP_ARGS.lock().get_args(), ["rust-analyzer"]);
+    }
+
+    #[test]
+    fn analyzer_start_does_not_replace_cargo_arguments() {
+        let _guard = crate::CARGO_RUN_LOCK.lock();
+        let _rustc = crate::RUSTC_RUN_LOCK.lock();
+        set_cargo_opt_args(&["cargo", "r"]);
+        set_lsp_opt_args(&["rust-analyzer"]);
+        assert_eq!(VIRTUAL_ARGS.lock().get_args(), ["cargo", "r"]);
+    }
+
+    #[test]
+    fn child_compiler_does_not_change_analyzer_environment() {
+        let _guard = crate::CARGO_RUN_LOCK.lock();
+        let _rustc = crate::RUSTC_RUN_LOCK.lock();
+        let before = LSP_ENV.lock().get_environ().to_vec();
+        let _child = RustcInvocationState::new(vec!["CHILD_ONLY=1".into()], vec!["rustc".into()]);
+        assert_eq!(LSP_ENV.lock().get_environ(), before);
+    }
+}
 
 fn format_size(size: usize) -> String {
     if size < 1024 {
@@ -60,7 +101,7 @@ fn format_size(size: usize) -> String {
     }
 }
 
-pub fn handle_command(args: Vec<String>) {
+pub fn handle_command(context_id: u32, args: Vec<String>) {
     if args.is_empty() {
         return;
     }
@@ -167,13 +208,7 @@ pub fn handle_command(args: Vec<String>) {
         "cargo" => {
             let _run_guard = crate::CARGO_RUN_LOCK.lock();
             set_cargo_opt_args(&args);
-            let (output, _status) = crate::run_cargo_capture_output();
-            if !output.stdout.is_empty() {
-                let _ = crate::shell::write_current_context_output(false, &output.stdout);
-            }
-            if !output.stderr.is_empty() {
-                let _ = crate::shell::write_current_context_output(true, &output.stderr);
-            }
+            crate::run_cargo_streaming(context_id);
         }
         "rust-analyzer" => {
             if LSP_START_ONCE.is_started() {

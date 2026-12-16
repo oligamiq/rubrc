@@ -1,0 +1,67 @@
+{
+  "status": "verified",
+  "acquires": 4478605,
+  "accesses": 11272598,
+  "groups": {
+    "calls": {
+      "count": 1370226,
+      "fraction": 0.3059492855476203
+    },
+    "control": {
+      "count": 2906595,
+      "fraction": 0.6489956135894994
+    },
+    "budget": {
+      "count": 31657,
+      "fraction": 0.007068495658804471
+    },
+    "globals": {
+      "count": 93437,
+      "fraction": 0.020862969607723835
+    }
+  },
+  "top": [
+    [
+      "Call",
+      1223217
+    ],
+    [
+      "BrIf",
+      1080843
+    ],
+    [
+      "If",
+      762993
+    ],
+    [
+      "End",
+      305934
+    ],
+    [
+      "Br",
+      294764
+    ],
+    [
+      "Block",
+      258848
+    ],
+    [
+      "CallIndirect",
+      147009
+    ],
+    [
+      "Loop",
+      74730
+    ],
+    [
+      "GlobalGet",
+      59512
+    ],
+    [
+      "BrTable",
+      46084
+    ]
+  ],
+  "outputUnchangedSha256": "d75e05b1253f8c677aa12bc0af2e49ed1d52baa332fcdc7a95c6390a88c8c613",
+  "scope": "static boundary counts only, not dynamic lock cost or achievable speedup"
+}

@@ -1,0 +1,362 @@
+warning: unused workspace dependency `proc-macro-srv-cli`
+  --> Cargo.toml:75:1
+   |
+75 | proc-macro-srv-cli = { path = "./crates/proc-macro-srv-cli", version = "0.0.0" }
+   | ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `proc-macro-srv-cli`
+warning: workspace (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> lib/ungrammar/ungrammar2json/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+12 ~ ungrammar = { path = "../", version = "1.1.0" }
+13 + [lints]
+14 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+12 ~ ungrammar = { path = "../", version = "1.1.0" }
+13 + [lints]
+   |
+warning: `ungrammar2json` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/proc-macro-srv/proc-macro-test/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+13 ~ cargo_metadata = "0.23.0"
+14 + [lints]
+15 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+13 ~ cargo_metadata = "0.23.0"
+14 + [lints]
+   |
+warning: `proc-macro-test` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/query-group-macro/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+24 ~ salsa-macros.workspace = true
+25 + [lints]
+26 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+24 ~ salsa-macros.workspace = true
+25 + [lints]
+   |
+warning: `query-group-macro` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/macros/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+19 ~ synstructure = "0.13.0"
+20 + [lints]
+21 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+19 ~ synstructure = "0.13.0"
+20 + [lints]
+   |
+warning: `macros` (manifest) generated 1 warning
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded cov-mark v2.1.0
+  Downloaded cfg_aliases v0.2.1
+  Downloaded crossbeam-queue v0.3.12
+  Downloaded boxcar v0.2.14
+  Downloaded scopeguard v1.2.0
+  Downloaded equivalent v1.0.2
+  Downloaded rustc-hash v2.1.1
+  Downloaded time-core v0.1.8
+  Downloaded cfg-if v1.0.3
+  Downloaded jod-thread v1.0.0
+  Downloaded smol_str v0.3.2
+  Downloaded countme v3.0.1
+  Downloaded autocfg v1.5.0
+  Downloaded crossbeam-deque v0.8.6
+  Downloaded rustc-stable-hash v0.1.2
+  Downloaded either v1.15.0
+  Downloaded foldhash v0.2.0
+  Downloaded crossbeam-epoch v0.9.18
+  Downloaded rmp v0.8.15
+  Downloaded arrayvec v0.7.6
+  Downloaded crossbeam-utils v0.8.21
+  Downloaded hashlink v0.10.0
+  Downloaded bitflags v2.9.4
+  Downloaded camino v1.2.2
+  Downloaded derive-where v1.6.1
+  Downloaded allocator-api2 v0.2.21
+  Downloaded tracing-attributes v0.1.30
+  Downloaded expect-test v1.5.1
+  Downloaded nohash-hasher v0.2.0
+  Downloaded powerfmt v0.2.0
+  Downloaded borsh v1.5.7
+  Downloaded crossbeam-channel v0.5.15
+  Downloaded drop_bomb v0.1.5
+  Downloaded nu-ansi-term v0.50.3
+  Downloaded ra-ap-rustc_abi v0.165.0
+  Downloaded hashbrown v0.14.5
+  Downloaded perf-event-open-sys v4.0.0
+  Downloaded salsa v0.26.2
+  Downloaded num-conv v0.2.0
+  Downloaded time-macros v0.2.27
+  Downloaded itoa v1.0.15
+  Downloaded line-index v0.1.2
+  Downloaded memchr v2.7.6
+  Downloaded text-size v1.1.1
+  Downloaded ra-ap-rustc_lexer v0.165.0
+  Downloaded ra-ap-rustc_type_ir_macros v0.165.0
+  Downloaded rmp-serde v1.3.1
+  Downloaded rustc-literal-escaper v0.0.4
+  Downloaded hashbrown v0.15.5
+  Downloaded parking_lot v0.12.4
+  Downloaded serde_derive v1.0.229
+  Downloaded inventory v0.3.24
+  Downloaded ena v0.14.3
+  Downloaded rayon v1.11.0
+  Downloaded rustc_apfloat v0.2.3+llvm-462a31f5a5ab
+  Downloaded thread_local v1.1.9
+  Downloaded quote v1.0.40
+  Downloaded lock_api v0.4.13
+  Downloaded synstructure v0.13.2
+  Downloaded typed-arena v2.0.2
+  Downloaded typeid v1.0.3
+  Downloaded tracing-log v0.2.0
+  Downloaded thin-vec v0.2.16
+  Downloaded triomphe v0.1.14
+  Downloaded tracing-core v0.1.34
+  Downloaded tracing-tree v0.4.0
+  Downloaded unicode-properties v0.1.4
+  Downloaded unicode-ident v1.0.24
+  Downloaded tracing v0.1.41
+  Downloaded ra-ap-rustc_hashes v0.165.0
+  Downloaded rustc-literal-escaper v0.0.7
+  Downloaded salsa-macros v0.26.2
+  Downloaded semver v1.0.27
+  Downloaded winnow v0.7.13
+  Downloaded time v0.3.47
+  Downloaded tracing-subscriber v0.3.20
+  Downloaded syn v2.0.106
+  Downloaded syn v3.0.6
+  Downloaded rustc-hash v1.1.0
+  Downloaded ra-ap-rustc_parse_format v0.165.0
+  Downloaded ra-ap-rustc_ast_ir v0.165.0
+  Downloaded memoffset v0.9.1
+  Downloaded lazy_static v1.5.0
+  Downloaded ra-ap-rustc_index_macros v0.165.0
+  Downloaded num_threads v0.1.7
+  Downloaded serde_bytes v0.11.19
+  Downloaded la-arena v0.3.1
+  Downloaded deranged v0.5.3
+  Downloaded dissimilar v1.0.10
+  Downloaded pin-project-lite v0.2.16
+  Downloaded oorandom v11.1.5
+  Downloaded salsa-macro-rules v0.26.2
+  Downloaded dashmap v6.1.0
+  Downloaded foldhash v0.1.5
+  Downloaded erased-serde v0.4.10
+  Downloaded ra-ap-rustc_index v0.165.0
+  Downloaded perf-event v0.4.8
+  Downloaded once_cell v1.21.3
+  Downloaded fixedbitset v0.5.7
+  Downloaded rowan v0.15.18
+  Downloaded ryu v1.0.20
+  Downloaded smallvec v1.15.1
+  Downloaded intrusive-collections v0.9.7
+  Downloaded log v0.4.28
+  Downloaded serde_core v1.0.229
+  Downloaded num-traits v0.2.19
+  Downloaded proc-macro2 v1.0.101
+  Downloaded ra-ap-rustc_pattern_analysis v0.165.0
+  Downloaded sharded-slab v0.1.7
+  Downloaded rayon-core v1.13.0
+  Downloaded indexmap v2.11.4
+  Downloaded ra-ap-rustc_next_trait_solver v0.165.0
+  Downloaded serde v1.0.229
+  Downloaded ra-ap-rustc_type_ir v0.165.0
+  Downloaded hashbrown v0.17.0
+  Downloaded itertools v0.14.0
+  Downloaded portable-atomic v1.11.1
+  Downloaded serde_json v1.0.145
+  Downloaded hashbrown v0.16.0
+  Downloaded petgraph v0.8.2
+  Downloaded libc v0.2.175
+  Downloaded fst v0.4.7
+   Compiling unicode-ident v1.0.24
+   Compiling proc-macro2 v1.0.101
+   Compiling serde_core v1.0.229
+   Compiling quote v1.0.40
+   Compiling syn v3.0.6
+   Compiling serde v1.0.229
+   Compiling syn v2.0.106
+   Compiling serde_derive v1.0.229
+   Compiling once_cell v1.21.3
+   Compiling autocfg v1.5.0
+   Compiling libc v0.2.175
+   Compiling crossbeam-utils v0.8.21
+   Compiling tracing-core v0.1.34
+   Compiling tracing-attributes v0.1.30
+   Compiling pin-project-lite v0.2.16
+   Compiling smallvec v1.15.1
+   Compiling equivalent v1.0.2
+   Compiling either v1.15.0
+   Compiling cfg-if v1.0.3
+   Compiling rustc-hash v2.1.1
+   Compiling lock_api v0.4.13
+   Compiling memoffset v0.9.1
+   Compiling synstructure v0.13.2
+   Compiling tracing v0.1.41
+   Compiling parking_lot_core v0.9.11 (/home/runner/work/rubrc/rubrc/rust-analyzer/dummy_parking_lot_core)
+   Compiling hashbrown v0.16.0
+   Compiling crossbeam-epoch v0.9.18
+   Compiling allocator-api2 v0.2.21
+   Compiling indexmap v2.11.4
+   Compiling camino v1.2.2
+   Compiling scopeguard v1.2.0
+   Compiling memchr v2.7.6
+   Compiling rayon-core v1.13.0
+   Compiling crossbeam-deque v0.8.6
+   Compiling itertools v0.14.0
+   Compiling crossbeam-channel v0.5.15
+   Compiling text-size v1.1.1
+   Compiling foldhash v0.1.5
+   Compiling unicode-properties v0.1.4
+   Compiling hashbrown v0.14.5
+   Compiling typeid v1.0.3
+   Compiling jod-thread v1.0.0
+   Compiling ra-ap-rustc_lexer v0.165.0
+   Compiling stdx v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/stdx)
+   Compiling hashbrown v0.15.5
+   Compiling thin-vec v0.2.16
+   Compiling erased-serde v0.4.10
+   Compiling portable-atomic v1.11.1
+   Compiling fst v0.4.7
+   Compiling paths v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/paths)
+   Compiling rayon v1.11.0
+   Compiling triomphe v0.1.14
+   Compiling edition v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/edition)
+   Compiling arrayvec v0.7.6
+   Compiling rustc-hash v1.1.0
+   Compiling foldhash v0.2.0
+   Compiling drop_bomb v0.1.5
+   Compiling countme v3.0.1
+   Compiling rustc-literal-escaper v0.0.4
+   Compiling winnow v0.7.13
+   Compiling nohash-hasher v0.2.0
+   Compiling rowan v0.15.18
+   Compiling parser v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/parser)
+   Compiling hashbrown v0.17.0
+   Compiling hashlink v0.10.0
+   Compiling parking_lot v0.12.4
+   Compiling intrusive-collections v0.9.7
+   Compiling salsa-macros v0.26.2
+   Compiling crossbeam-queue v0.3.12
+   Compiling inventory v0.3.24
+   Compiling boxcar v0.2.14
+   Compiling salsa-macro-rules v0.26.2
+   Compiling smol_str v0.3.2
+   Compiling syntax v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/syntax)
+   Compiling salsa v0.26.2
+   Compiling vfs v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/vfs)
+   Compiling dashmap v6.1.0
+   Compiling bitflags v2.9.4
+   Compiling la-arena v0.3.1
+   Compiling span v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/span)
+   Compiling intern v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/intern)
+   Compiling tt v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/tt)
+   Compiling ra-ap-rustc_index_macros v0.165.0
+   Compiling log v0.4.28
+   Compiling ra-ap-rustc_index v0.165.0
+   Compiling rustc-stable-hash v0.1.2
+   Compiling ra-ap-rustc_hashes v0.165.0
+   Compiling syntax-bridge v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/syntax-bridge)
+   Compiling cfg v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/cfg)
+   Compiling query-group-macro v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/query-group-macro)
+   Compiling semver v1.0.27
+   Compiling itoa v1.0.15
+   Compiling powerfmt v0.2.0
+   Compiling cov-mark v2.1.0
+   Compiling rustc_apfloat v0.2.3+llvm-462a31f5a5ab
+   Compiling deranged v0.5.3
+   Compiling mbe v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/mbe)
+   Compiling base-db v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/base-db)
+   Compiling ra-ap-rustc_abi v0.165.0
+   Compiling lazy_static v1.5.0
+   Compiling time-core v0.1.8
+   Compiling num-conv v0.2.0
+   Compiling num_threads v0.1.7
+   Compiling time v0.3.47
+   Compiling hir-expand v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir-expand)
+   Compiling sharded-slab v0.1.7
+   Compiling tracing-log v0.2.0
+   Compiling ena v0.14.3
+   Compiling ra-ap-rustc_type_ir_macros v0.165.0
+   Compiling thread_local v1.1.9
+   Compiling derive-where v1.6.1
+   Compiling perf-event-open-sys v4.0.0
+   Compiling num-traits v0.2.19
+   Compiling rustc-literal-escaper v0.0.7
+   Compiling ra-ap-rustc_ast_ir v0.165.0
+   Compiling ra-ap-rustc_type_ir v0.165.0
+   Compiling ra-ap-rustc_parse_format v0.165.0
+   Compiling perf-event v0.4.8
+   Compiling tracing-subscriber v0.3.20
+   Compiling fixedbitset v0.5.7
+   Compiling nu-ansi-term v0.50.3
+   Compiling serde_json v1.0.145
+   Compiling dissimilar v1.0.10
+   Compiling tracing-tree v0.4.0
+   Compiling petgraph v0.8.2
+   Compiling ra-ap-rustc_next_trait_solver v0.165.0
+   Compiling profile v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/profile)
+   Compiling hir-def v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir-def)
+   Compiling ra-ap-rustc_pattern_analysis v0.165.0
+   Compiling macros v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/macros)
+   Compiling typed-arena v2.0.2
+   Compiling oorandom v11.1.5
+   Compiling ryu v1.0.20
+   Compiling rmp v0.8.15
+   Compiling test-utils v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/test-utils)
+   Compiling test-fixture v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/test-fixture)
+   Compiling rmp-serde v1.3.1
+   Compiling expect-test v1.5.1
+   Compiling line-index v0.1.2
+   Compiling serde_bytes v0.11.19
+   Compiling hir-ty v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir-ty)
+warning: unused import: `Ty`
+ --> crates/hir-ty/src/mir/lower/as_place.rs:4:44
+  |
+4 | use rustc_type_ir::inherent::{Region as _, Ty as _};
+  |                                            ^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling hir v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/hir)
+warning: `hir-ty` (lib) generated 1 warning
+   Compiling ide-db v0.0.0 (/home/runner/work/rubrc/rubrc/rust-analyzer/crates/ide-db)
+    Finished `test` profile [unoptimized] target(s) in 1m 01s
+     Running unittests src/lib.rs (target/debug/build/ide-db/cc15d00858a29481/out/ide_db-cc15d00858a29481)
+
+running 6 tests
+[nested-no-cache-control] serialized=false removed=true recreated=true raw_revert_equal=true
+test semantic_cache_tests::nested_impl_delete_revert_without_cache_control ... ok
+[impl-index-cache-probe] restored_inherent=["InherentImpls::for_crate_", "impl_self_ty_with_diagnostics", "ImplSignature::of_", "ImplSignature::with_source_map_", "ast_id_map", "parse", "real_span_map", "lang_items", "crate_lang_items", "StructSignature::of_", "StructSignature::with_source_map_", "AttrFlags::query_"]
+[impl-index-cache-probe] restored_traits=["TraitImpls::for_crate_", "impl_trait_with_diagnostics", "ImplSignature::of_", "ImplSignature::with_source_map_", "impl_self_ty_with_diagnostics", "TraitSignature::of_", "TraitSignature::with_source_map_", "AttrFlags::query_", "AttrFlags::query_"]
+[impl-index-cache-probe] indexes_equal=true second_executions=0 snapshot_bytes=1250
+test semantic_cache_tests::restored_module_can_validate_its_creator_after_a_revision_change ... ok
+test semantic_cache_tests::restored_impl_index_cache_boundary_probe ... ok
+test semantic_cache_tests::restored_core_survives_workspace_loading_and_user_edits ... ok
+test semantic_cache_tests::restored_std_ignores_builder_dependency_order ... ok
+test semantic_cache_tests::warmed_core_has_persisted_semantic_work ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 197 filtered out; finished in 0.02s
+

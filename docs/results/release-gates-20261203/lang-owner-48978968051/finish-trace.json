@@ -1,0 +1,9 @@
+{
+  "status": "verified-finish-continuation",
+  "sourceSha": "789bbe6de5f0535e75837e6caba468c051d3e324",
+  "restoredPrefix": 10,
+  "nextKey": "2d688a1df0b24a570652700d5fcbe7573dcb21617dcb1a13bab7d8dbfbf5bd3a",
+  "optimizerOutputs": 12,
+  "scope": "trace and prior report continuity only; output bytes require separate cache verification; NOT startup or Cargo acceptance",
+  "outputBytesVerified": false
+}

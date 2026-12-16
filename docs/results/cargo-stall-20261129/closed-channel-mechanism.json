@@ -1,0 +1,10 @@
+{
+  "status": "reproduced",
+  "calls": [
+    "decoder-failure-handler",
+    "close",
+    "func_call::return",
+    "func_call::error"
+  ],
+  "scope": "Closing channel synchronously inside callback makes SharedObject reply then error-reply throw; not proof of original stream-corruption cause"
+}

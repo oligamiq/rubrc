@@ -1,0 +1,977 @@
+{
+  "scope": "common UI Cargo measurement; source roundtrip + fresh marker + returned prompt; no structured exit code",
+  "startedAt": "2026-12-03T08:49:18.803Z",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "hardwareConcurrencyHint": 4,
+  "token": "82f2e8b90706",
+  "runs": [
+    {
+      "i": 0,
+      "kind": "initial",
+      "workload": {
+        "source": "fn main() {\n    let mut total = 0_u64;\n    for value in 1_u64..=100 {\n        total = total.checked_add(value.checked_mul(value).unwrap()).unwrap();\n    }\n    assert_eq!(total, 338350);\n    println!(\"CARGO_82f2e8b90706_BASE_338350\");\n}\n",
+        "marker": "CARGO_82f2e8b90706_BASE_338350",
+        "expected": 338350,
+        "limit": 100,
+        "sha256": "75f6afc3d24ea0ef324a66d5521d49663ce605db6cb1a8af88e7af8e98d0ce4c"
+      },
+      "exitCode": null,
+      "snapshots": [
+        {
+          "atMs": 37865.119999999995,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_0\nCAPTURE_READY_82f2e8b90706_0\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 37896.405,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_0\nCAPTURE_READY_82f2e8b90706_0\n/ $ cargo run --target wasm32-wasip1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 41449.405,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_0\nCAPTURE_READY_82f2e8b90706_0\n/ $ cargo run --target wasm32-wasip1\nCARGO_82f2e8b90706_BASE_338350\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 41514.715,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_0\nCAPTURE_READY_82f2e8b90706_0\n/ $ cargo run --target wasm32-wasip1\nCARGO_82f2e8b90706_BASE_338350\nDEBUG: main started\nDEBUG: logger setup done\nLinking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\" \"--export\" \"__main_void\" \"-z\" \"stack-size=1048576\" \"--stack-first\" \"--allo\nw-undefined\" \"--no-demangle\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/self-contained/crt1-command.o\" \"/target/wasm32-wasip1/debug/deps/main-6\n706044ec27f8078.main.b1d74d80b4388a55-cgu.0.rcgu.o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.0oxsw0tdtyxatzoqlabugf3q6.rcgu.o\n\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd-915de2a49f0ab168.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libpanic_abort-a294034b53c49\na57.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libwasi-10065663b6848bc6.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_demangle-0\n856835adec3bb64.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd_detect-ba53d2aa72ef9c55.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/l\nibhashbrown-9c8dafa47b78b34b.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_alloc-d64a451cc35bdca2.rlib\" \"/sysroot/lib\n/rustlib/wasm32-wasip1/lib/libminiz_oxide-a8aeb7d5a1f40cd2.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libadler-5d2bc5cb76b650af.rlib\" \"/s\nysroot/lib/rustlib/wasm32-wasip1/lib/libunwind-2dd503e6e65b9b2c.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcfg_if-e4ab76cb259868a3.rli\nb\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liblibc-05812c69ed546a50.rlib\" \"-l\" \"c\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liballoc-e06f1c1a\neb0883db.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_core-4e237761d66d6cde.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip\n1/lib/libcore-3e70038323b3a06e.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcompiler_builtins-484d0a925ca4c99b.rlib\" \"-L\" \"/sysroot/lib/\nrustlib/wasm32-wasip1/lib/self-contained\" \"-o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.wasm\" \"--gc-sections\" \"-O0\"\n   Compiling main v0.1.0 (/)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.34s\n     Running `target/wasm32-wasip1/debug/main.wasm`\n/ $\n\n\n\n\n\n\n"
+        }
+      ],
+      "sourceRoundtrip": {
+        "method": "public clipboard paste/copy roundtrip",
+        "source": "fn main() {\n    let mut total = 0_u64;\n    for value in 1_u64..=100 {\n        total = total.checked_add(value.checked_mul(value).unwrap()).unwrap();\n    }\n    assert_eq!(total, 338350);\n    println!(\"CARGO_82f2e8b90706_BASE_338350\");\n}\n"
+      },
+      "preparationQuietMs": 1000.2350000000151,
+      "baseline": "/ $ echo CAPTURE_READY_82f2e8b90706_0\nCAPTURE_READY_82f2e8b90706_0\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "baselineCount": 0,
+      "browserStartMs": 37856.06999999998,
+      "status": "observed",
+      "elapsedMs": 3674.5316220000022,
+      "captureError": null,
+      "terminal": "/ $ echo CAPTURE_READY_82f2e8b90706_0\nCAPTURE_READY_82f2e8b90706_0\n/ $ cargo run --target wasm32-wasip1\nCARGO_82f2e8b90706_BASE_338350\nDEBUG: main started\nDEBUG: logger setup done\nLinking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\" \"--export\" \"__main_void\" \"-z\" \"stack-size=1048576\" \"--stack-first\" \"--allo\nw-undefined\" \"--no-demangle\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/self-contained/crt1-command.o\" \"/target/wasm32-wasip1/debug/deps/main-6\n706044ec27f8078.main.b1d74d80b4388a55-cgu.0.rcgu.o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.0oxsw0tdtyxatzoqlabugf3q6.rcgu.o\n\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd-915de2a49f0ab168.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libpanic_abort-a294034b53c49\na57.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libwasi-10065663b6848bc6.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_demangle-0\n856835adec3bb64.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd_detect-ba53d2aa72ef9c55.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/l\nibhashbrown-9c8dafa47b78b34b.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_alloc-d64a451cc35bdca2.rlib\" \"/sysroot/lib\n/rustlib/wasm32-wasip1/lib/libminiz_oxide-a8aeb7d5a1f40cd2.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libadler-5d2bc5cb76b650af.rlib\" \"/s\nysroot/lib/rustlib/wasm32-wasip1/lib/libunwind-2dd503e6e65b9b2c.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcfg_if-e4ab76cb259868a3.rli\nb\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liblibc-05812c69ed546a50.rlib\" \"-l\" \"c\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liballoc-e06f1c1a\neb0883db.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_core-4e237761d66d6cde.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip\n1/lib/libcore-3e70038323b3a06e.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcompiler_builtins-484d0a925ca4c99b.rlib\" \"-L\" \"/sysroot/lib/\nrustlib/wasm32-wasip1/lib/self-contained\" \"-o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.wasm\" \"--gc-sections\" \"-O0\"\n   Compiling main v0.1.0 (/)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.34s\n     Running `target/wasm32-wasip1/debug/main.wasm`\n/ $\n\n\n\n\n\n\n"
+    },
+    {
+      "i": 1,
+      "kind": "unchanged",
+      "workload": {
+        "source": "fn main() {\n    let mut total = 0_u64;\n    for value in 1_u64..=100 {\n        total = total.checked_add(value.checked_mul(value).unwrap()).unwrap();\n    }\n    assert_eq!(total, 338350);\n    println!(\"CARGO_82f2e8b90706_BASE_338350\");\n}\n",
+        "marker": "CARGO_82f2e8b90706_BASE_338350",
+        "expected": 338350,
+        "limit": 100,
+        "sha256": "75f6afc3d24ea0ef324a66d5521d49663ce605db6cb1a8af88e7af8e98d0ce4c"
+      },
+      "exitCode": null,
+      "snapshots": [
+        {
+          "atMs": 43784.965,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_1\nCAPTURE_READY_82f2e8b90706_1\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 43813.345,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_1\nCAPTURE_READY_82f2e8b90706_1\n/ $ cargo run\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 43829.79500000001,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_1\nCAPTURE_READY_82f2e8b90706_1\n/ $ cargo run --ta\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 43846.48000000001,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_1\nCAPTURE_READY_82f2e8b90706_1\n/ $ cargo run --target\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 43864.03,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_1\nCAPTURE_READY_82f2e8b90706_1\n/ $ cargo run --target w\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 43880.035,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_1\nCAPTURE_READY_82f2e8b90706_1\n/ $ cargo run --target wasm32-wasi\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 43896.35500000001,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_1\nCAPTURE_READY_82f2e8b90706_1\n/ $ cargo run --target wasm32-wasip1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 44263.79999999996,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_1\nCAPTURE_READY_82f2e8b90706_1\n/ $ cargo run --target wasm32-wasip1\nCARGO_82f2e8b90706_BASE_338350\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 44313.07999999999,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_1\nCAPTURE_READY_82f2e8b90706_1\n/ $ cargo run --target wasm32-wasip1\nCARGO_82f2e8b90706_BASE_338350\nDEBUG: main started\nDEBUG: logger setup done\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s\n     Running `target/wasm32-wasip1/debug/main.wasm`\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        }
+      ],
+      "baseline": "/ $ echo CAPTURE_READY_82f2e8b90706_1\nCAPTURE_READY_82f2e8b90706_1\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "baselineCount": 0,
+      "browserStartMs": 43769.119999999966,
+      "status": "observed",
+      "elapsedMs": 561.3054269999993,
+      "captureError": null,
+      "terminal": "/ $ echo CAPTURE_READY_82f2e8b90706_1\nCAPTURE_READY_82f2e8b90706_1\n/ $ cargo run --target wasm32-wasip1\nCARGO_82f2e8b90706_BASE_338350\nDEBUG: main started\nDEBUG: logger setup done\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s\n     Running `target/wasm32-wasip1/debug/main.wasm`\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "i": 2,
+      "kind": "edited",
+      "workload": {
+        "source": "fn main() {\n    let mut total = 0_u64;\n    for value in 1_u64..=101 {\n        total = total.checked_add(value.checked_mul(value).unwrap()).unwrap();\n    }\n    assert_eq!(total, 348551);\n    println!(\"CARGO_82f2e8b90706_EDIT_348551\");\n}\n",
+        "marker": "CARGO_82f2e8b90706_EDIT_348551",
+        "expected": 348551,
+        "limit": 101,
+        "sha256": "c31826f92468cc7541f39cd2b8624f13f353c62c7d5d4db2da3409e4509f0ac6"
+      },
+      "exitCode": null,
+      "snapshots": [
+        {
+          "atMs": 45731.64499999999,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_2\nCAPTURE_READY_82f2e8b90706_2\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 45762.66500000001,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_2\nCAPTURE_READY_82f2e8b90706_2\n/ $ cargo run --target wa\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 45779.129999999976,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_2\nCAPTURE_READY_82f2e8b90706_2\n/ $ cargo run --target wasm32\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 45795.99999999997,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_2\nCAPTURE_READY_82f2e8b90706_2\n/ $ cargo run --target wasm32-was\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 45812.81999999998,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_2\nCAPTURE_READY_82f2e8b90706_2\n/ $ cargo run --target wasm32-wasip1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 46464.00999999998,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_2\nCAPTURE_READY_82f2e8b90706_2\n/ $ cargo run --target wasm32-wasip1\nCARGO_82f2e8b90706_EDIT_348551\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 46513.304999999964,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_2\nCAPTURE_READY_82f2e8b90706_2\n/ $ cargo run --target wasm32-wasip1\nCARGO_82f2e8b90706_EDIT_348551\nDEBUG: main started\nDEBUG: logger setup done\nLinking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\" \"--export\" \"__main_void\" \"-z\" \"stack-size=1048576\" \"--stack-first\" \"--allo\nw-undefined\" \"--no-demangle\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/self-contained/crt1-command.o\" \"/target/wasm32-wasip1/debug/deps/main-6\n706044ec27f8078.main.b1d74d80b4388a55-cgu.0.rcgu.o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.0oxsw0tdtyxatzoqlabugf3q6.rcgu.o\n\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd-915de2a49f0ab168.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libpanic_abort-a294034b53c49\na57.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libwasi-10065663b6848bc6.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_demangle-0\n856835adec3bb64.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd_detect-ba53d2aa72ef9c55.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/l\nibhashbrown-9c8dafa47b78b34b.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_alloc-d64a451cc35bdca2.rlib\" \"/sysroot/lib\n/rustlib/wasm32-wasip1/lib/libminiz_oxide-a8aeb7d5a1f40cd2.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libadler-5d2bc5cb76b650af.rlib\" \"/s\nysroot/lib/rustlib/wasm32-wasip1/lib/libunwind-2dd503e6e65b9b2c.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcfg_if-e4ab76cb259868a3.rli\nb\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liblibc-05812c69ed546a50.rlib\" \"-l\" \"c\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liballoc-e06f1c1a\neb0883db.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_core-4e237761d66d6cde.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip\n1/lib/libcore-3e70038323b3a06e.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcompiler_builtins-484d0a925ca4c99b.rlib\" \"-L\" \"/sysroot/lib/\nrustlib/wasm32-wasip1/lib/self-contained\" \"-o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.wasm\" \"--gc-sections\" \"-O0\"\n   Compiling main v0.1.0 (/)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.50s\n     Running `target/wasm32-wasip1/debug/main.wasm`\n/ $\n\n\n\n\n\n\n"
+        }
+      ],
+      "sourceRoundtrip": {
+        "method": "public clipboard paste/copy roundtrip",
+        "source": "fn main() {\n    let mut total = 0_u64;\n    for value in 1_u64..=101 {\n        total = total.checked_add(value.checked_mul(value).unwrap()).unwrap();\n    }\n    assert_eq!(total, 348551);\n    println!(\"CARGO_82f2e8b90706_EDIT_348551\");\n}\n"
+      },
+      "preparationQuietMs": 1000.125,
+      "baseline": "/ $ echo CAPTURE_READY_82f2e8b90706_2\nCAPTURE_READY_82f2e8b90706_2\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "baselineCount": 0,
+      "browserStartMs": 45717.06999999998,
+      "status": "observed",
+      "elapsedMs": 813.5324049999981,
+      "captureError": null,
+      "terminal": "/ $ echo CAPTURE_READY_82f2e8b90706_2\nCAPTURE_READY_82f2e8b90706_2\n/ $ cargo run --target wasm32-wasip1\nCARGO_82f2e8b90706_EDIT_348551\nDEBUG: main started\nDEBUG: logger setup done\nLinking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\" \"--export\" \"__main_void\" \"-z\" \"stack-size=1048576\" \"--stack-first\" \"--allo\nw-undefined\" \"--no-demangle\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/self-contained/crt1-command.o\" \"/target/wasm32-wasip1/debug/deps/main-6\n706044ec27f8078.main.b1d74d80b4388a55-cgu.0.rcgu.o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.0oxsw0tdtyxatzoqlabugf3q6.rcgu.o\n\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd-915de2a49f0ab168.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libpanic_abort-a294034b53c49\na57.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libwasi-10065663b6848bc6.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_demangle-0\n856835adec3bb64.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libstd_detect-ba53d2aa72ef9c55.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/l\nibhashbrown-9c8dafa47b78b34b.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_alloc-d64a451cc35bdca2.rlib\" \"/sysroot/lib\n/rustlib/wasm32-wasip1/lib/libminiz_oxide-a8aeb7d5a1f40cd2.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libadler-5d2bc5cb76b650af.rlib\" \"/s\nysroot/lib/rustlib/wasm32-wasip1/lib/libunwind-2dd503e6e65b9b2c.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcfg_if-e4ab76cb259868a3.rli\nb\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liblibc-05812c69ed546a50.rlib\" \"-l\" \"c\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/liballoc-e06f1c1a\neb0883db.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/librustc_std_workspace_core-4e237761d66d6cde.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip\n1/lib/libcore-3e70038323b3a06e.rlib\" \"/sysroot/lib/rustlib/wasm32-wasip1/lib/libcompiler_builtins-484d0a925ca4c99b.rlib\" \"-L\" \"/sysroot/lib/\nrustlib/wasm32-wasip1/lib/self-contained\" \"-o\" \"/target/wasm32-wasip1/debug/deps/main-6706044ec27f8078.wasm\" \"--gc-sections\" \"-O0\"\n   Compiling main v0.1.0 (/)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.50s\n     Running `target/wasm32-wasip1/debug/main.wasm`\n/ $\n\n\n\n\n\n\n"
+    },
+    {
+      "i": 3,
+      "kind": "edited-unchanged",
+      "workload": {
+        "source": "fn main() {\n    let mut total = 0_u64;\n    for value in 1_u64..=101 {\n        total = total.checked_add(value.checked_mul(value).unwrap()).unwrap();\n    }\n    assert_eq!(total, 348551);\n    println!(\"CARGO_82f2e8b90706_EDIT_348551\");\n}\n",
+        "marker": "CARGO_82f2e8b90706_EDIT_348551",
+        "expected": 348551,
+        "limit": 101,
+        "sha256": "c31826f92468cc7541f39cd2b8624f13f353c62c7d5d4db2da3409e4509f0ac6"
+      },
+      "exitCode": null,
+      "snapshots": [
+        {
+          "atMs": 46914.45499999999,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_3\nCAPTURE_READY_82f2e8b90706_3\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 46946.17499999996,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_3\nCAPTURE_READY_82f2e8b90706_3\n/ $ cargo run --target wasm32-wasip1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 48297.08499999999,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_3\nCAPTURE_READY_82f2e8b90706_3\n/ $ cargo run --target wasm32-wasip1\nCARGO_82f2e8b90706_EDIT_348551\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "atMs": 48363.744999999966,
+          "text": "/ $ echo CAPTURE_READY_82f2e8b90706_3\nCAPTURE_READY_82f2e8b90706_3\n/ $ cargo run --target wasm32-wasip1\nCARGO_82f2e8b90706_EDIT_348551\nDEBUG: main started\nDEBUG: logger setup done\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s\n     Running `target/wasm32-wasip1/debug/main.wasm`\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        }
+      ],
+      "baseline": "/ $ echo CAPTURE_READY_82f2e8b90706_3\nCAPTURE_READY_82f2e8b90706_3\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "baselineCount": 0,
+      "browserStartMs": 46899.68499999997,
+      "status": "observed",
+      "elapsedMs": 1480.2345390000046,
+      "captureError": null,
+      "terminal": "/ $ echo CAPTURE_READY_82f2e8b90706_3\nCAPTURE_READY_82f2e8b90706_3\n/ $ cargo run --target wasm32-wasip1\nCARGO_82f2e8b90706_EDIT_348551\nDEBUG: main started\nDEBUG: logger setup done\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s\n     Running `target/wasm32-wasip1/debug/main.wasm`\n/ $\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    }
+  ],
+  "errors": [],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:41161/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-CNC7AqOf.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/languageConfiguration-D6AqCm_2.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/uri-DpF30WeT.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/platformObservableUtils-loEwAqIH.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/editorResolverService-CCPTekUU.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/editor-BGTtSXdO.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/services-Dn3QhQI5.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/standaloneServices-Bm0gmUL-.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/monaco-vscode-extensions-service-override-BXk-Pgkw.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/standaloneCodeEditor-D-i9Sw5U.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/index-CVYKdIRC.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/editorBrowser-Co8yhe9X.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/tools-D1XU4tYJ.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/filesConfigurationService-CXTLeBrM.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/monaco-vscode-files-service-override-jTJsV7Lt.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/jsonErrorMessages-cFRMviLC.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/languageStatusService.service-Cb_B7lbt.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/index-CvACtIBq.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/standaloneServices-Cjm5ivqq.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/extensionFeatures-CRLzLVov.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/extensionManagement.service-CykLDsT9.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/extensionsApiProposals-D-wtRAG2.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/environmentService.service-DLVD5f1r.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/hostColorSchemeService.service-CzzBR16T.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/webWorkerDescriptor-IpM6EHym.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/extensions-Cdb5LkA2.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/languageService-BaNEV_yJ.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/editor.api-D266HvSF.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/editorResolverService-BS_vrCew.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/files-DPx2ybQI.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/services-DMBaC8UY.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/webview-CC0efXto.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/monaco-vscode-theme-defaults-default-extension-DumlT_Ee.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/lsp_protocol-Dieg4Pgx.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/semanticTokensConfig-WVVCiJPs.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/workbenchThemeService.service-DMmrhKho.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/monaco-CvRgfbvY.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/shared_object_channel-Besa5Qq9.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/workspace_sync-BwfNlM32.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/standaloneCodeEditor-V2xk6KrB.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/monaco-vscode-extensions-service-override-CU1vSLgO.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/uri-DaJqKvjy.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/monaco-vscode-files-service-override-De1b3VnB.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/favicon.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/monaco-vscode-textmate-service-override-2aWsC1O6.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/tokenClassificationRegistry-C1goSnHW.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/monaco-vscode-textmate-service-override-COSrdVTJ.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/monaco-vscode-theme-service-override-7cnHHnoB.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/monaco-vscode-languages-service-override-B-z8Z9A3.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/fileCommands-BWjklncq.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/monaco-vscode-editor-service-override-BLUU7RRq.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/editor-D1-R5mL0.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/fileCommands._save-m2RBgZHl.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/monaco-vscode-extensions-service-override-BSlWyvBE.js",
+      "status": 200
+    },
+    {
+      "url": "data:application/json;base64,eyJkaXNwbGF5TmFtZSI6IkRlZmF1bHQgVGhlbWVzIiwiZGVzY3JpcHRpb24iOiJUaGUgZGVmYXVsdCBWaXN1YWwgU3R1ZGlvIGxpZ2h0IGFuZCBkYXJrIHRoZW1lcyIsImRhcmtQbHVzQ29sb3JUaGVtZUxhYmVsIjoiRGFyaysiLCJkYXJrTW9kZXJuVGhlbWVMYWJlbCI6IkRhcmsgTW9kZXJuIiwibGlnaHRQbHVzQ29sb3JUaGVtZUxhYmVsIjoiTGlnaHQrIiwibGlnaHRNb2Rlcm5UaGVtZUxhYmVsIjoiTGlnaHQgTW9kZXJuIiwiZGFya0NvbG9yVGhlbWVMYWJlbCI6IkRhcmsgKFZpc3VhbCBTdHVkaW8pIiwibGlnaHRDb2xvclRoZW1lTGFiZWwiOiJMaWdodCAoVmlzdWFsIFN0dWRpbykiLCJoY0NvbG9yVGhlbWVMYWJlbCI6IkRhcmsgSGlnaCBDb250cmFzdCIsImxpZ2h0SGNDb2xvclRoZW1lTGFiZWwiOiJMaWdodCBIaWdoIENvbnRyYXN0IiwibWluaW1hbEljb25UaGVtZUxhYmVsIjoiTWluaW1hbCAoVmlzdWFsIFN0dWRpbyBDb2RlKSJ9",
+      "status": 200
+    },
+    {
+      "url": "data:application/json;base64,eyJkaXNwbGF5TmFtZSI6IlJ1c3QgTGFuZ3VhZ2UgQmFzaWNzIiwiZGVzY3JpcHRpb24iOiJQcm92aWRlcyBzeW50YXggaGlnaGxpZ2h0aW5nIGFuZCBicmFja2V0IG1hdGNoaW5nIGluIFJ1c3QgZmlsZXMuIn0=",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/light_modern-2Q9DJYhB.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/monaco-vscode-theme-defaults-default-extension-Mz_76Ihk.js",
+      "status": 200
+    },
+    {
+      "url": "data:application/json;base64,eyIkc2NoZW1hIjoidnNjb2RlOi8vc2NoZW1hcy9jb2xvci10aGVtZSIsIm5hbWUiOiJMaWdodCsiLCJpbmNsdWRlIjoiLi9saWdodF92cy5qc29uIiwidG9rZW5Db2xvcnMiOlt7Im5hbWUiOiJGdW5jdGlvbiBkZWNsYXJhdGlvbnMiLCJzY29wZSI6WyJlbnRpdHkubmFtZS5mdW5jdGlvbiIsInN1cHBvcnQuZnVuY3Rpb24iLCJzdXBwb3J0LmNvbnN0YW50LmhhbmRsZWJhcnMiLCJzb3VyY2UucG93ZXJzaGVsbCB2YXJpYWJsZS5vdGhlci5tZW1iZXIiLCJlbnRpdHkubmFtZS5vcGVyYXRvci5jdXN0b20tbGl0ZXJhbCJdLCJzZXR0aW5ncyI6eyJmb3JlZ3JvdW5kIjoiIzc5NUUyNiJ9fSx7Im5hbWUiOiJUeXBlcyBkZWNsYXJhdGlvbiBhbmQgcmVmZXJlbmNlcyIsInNjb3BlIjpbInN1cHBvcnQuY2xhc3MiLCJzdXBwb3J0LnR5cGUiLCJlbnRpdHkubmFtZS50eXBlIiwiZW50aXR5Lm5hbWUubmFtZXNwYWNlIiwiZW50aXR5Lm90aGVyLmF0dHJpYnV0ZSIsImVudGl0eS5uYW1lLnNjb3BlLXJlc29sdXRpb24iLCJlbnRpdHkubmFtZS5jbGFzcyIsInN0b3JhZ2UudHlwZS5udW1lcmljLmdvIiwic3RvcmFnZS50eXBlLmJ5dGUuZ28iLCJzdG9yYWdlLnR5cGUuYm9vbGVhbi5nbyIsInN0b3JhZ2UudHlwZS5zdHJpbmcuZ28iLCJzdG9yYWdlLnR5cGUudWludHB0ci5nbyIsInN0b3JhZ2UudHlwZS5lcnJvci5nbyIsInN0b3JhZ2UudHlwZS5ydW5lLmdvIiwic3RvcmFnZS50eXBlLmNzIiwic3RvcmFnZS50eXBlLmdlbmVyaWMuY3MiLCJzdG9yYWdlLnR5cGUubW9kaWZpZXIuY3MiLCJzdG9yYWdlLnR5cGUudmFyaWFibGUuY3MiLCJzdG9yYWdlLnR5cGUuYW5ub3RhdGlvbi5qYXZhIiwic3RvcmFnZS50eXBlLmdlbmVyaWMuamF2YSIsInN0b3JhZ2UudHlwZS5qYXZhIiwic3RvcmFnZS50eXBlLm9iamVjdC5hcnJheS5qYXZhIiwic3RvcmFnZS50eXBlLnByaW1pdGl2ZS5hcnJheS5qYXZhIiwic3RvcmFnZS50eXBlLnByaW1pdGl2ZS5qYXZhIiwic3RvcmFnZS50eXBlLnRva2VuLmphdmEiLCJzdG9yYWdlLnR5cGUuZ3Jvb3Z5Iiwic3RvcmFnZS50eXBlLmFubm90YXRpb24uZ3Jvb3Z5Iiwic3RvcmFnZS50eXBlLnBhcmFtZXRlcnMuZ3Jvb3Z5Iiwic3RvcmFnZS50eXBlLmdlbmVyaWMuZ3Jvb3Z5Iiwic3RvcmFnZS50eXBlLm9iamVjdC5hcnJheS5ncm9vdnkiLCJzdG9yYWdlLnR5cGUucHJpbWl0aXZlLmFycmF5Lmdyb292eSIsInN0b3JhZ2UudHlwZS5wcmltaXRpdmUuZ3Jvb3Z5Il0sInNldHRpbmdzIjp7ImZvcmVncm91bmQiOiIjMjY3Zjk5In19LHsibmFtZSI6IlR5cGVzIGRlY2xhcmF0aW9uIGFuZCByZWZlcmVuY2VzLCBUUyBncmFtbWFyIHNwZWNpZmljIiwic2NvcGUiOlsibWV0YS50eXBlLmNhc3QuZXhwciIsIm1ldGEudHlwZS5uZXcuZXhwciIsInN1cHBvcnQuY29uc3RhbnQubWF0aCIsInN1cHBvcnQuY29uc3RhbnQuZG9tIiwic3VwcG9ydC5jb25zdGFudC5qc29uIiwiZW50aXR5Lm90aGVyLmluaGVyaXRlZC1jbGFzcyIsInB1bmN0dWF0aW9uLnNlcGFyYXRvci5uYW1lc3BhY2UucnVieSJdLCJzZXR0aW5ncyI6eyJmb3JlZ3JvdW5kIjoiIzI2N2Y5OSJ9fSx7Im5hbWUiOiJDb250cm9sIGZsb3cgLyBTcGVjaWFsIGtleXdvcmRzIiwic2NvcGUiOlsia2V5d29yZC5jb250cm9sIiwic291cmNlLmNwcCBrZXl3b3JkLm9wZXJhdG9yLm5ldyIsInNvdXJjZS5jcHAga2V5d29yZC5vcGVyYXRvci5kZWxldGUiLCJrZXl3b3JkLm90aGVyLnVzaW5nIiwia2V5d29yZC5vdGhlci5kaXJlY3RpdmUudXNpbmciLCJrZXl3b3JkLm90aGVyLm9wZXJhdG9yIiwiZW50aXR5Lm5hbWUub3BlcmF0b3IiXSwic2V0dGluZ3MiOnsiZm9yZWdyb3VuZCI6IiNBRjAwREIifX0seyJuYW1lIjoiVmFyaWFibGUgYW5kIHBhcmFtZXRlciBuYW1lIiwic2NvcGUiOlsidmFyaWFibGUiLCJtZXRhLmRlZmluaXRpb24udmFyaWFibGUubmFtZSIsInN1cHBvcnQudmFyaWFibGUiLCJlbnRpdHkubmFtZS52YXJpYWJsZSIsImNvbnN0YW50Lm90aGVyLnBsYWNlaG9sZGVyIl0sInNldHRpbmdzIjp7ImZvcmVncm91bmQiOiIjMDAxMDgwIn19LHsibmFtZSI6IkNvbnN0YW50cyBhbmQgZW51bXMiLCJzY29wZSI6WyJ2YXJpYWJsZS5vdGhlci5jb25zdGFudCIsInZhcmlhYmxlLm90aGVyLmVudW1tZW1iZXIiXSwic2V0dGluZ3MiOnsiZm9yZWdyb3VuZCI6IiMwMDcwQzEifX0seyJuYW1lIjoiT2JqZWN0IGtleXMsIFRTIGdyYW1tYXIgc3BlY2lmaWMiLCJzY29wZSI6WyJtZXRhLm9iamVjdC1saXRlcmFsLmtleSJdLCJzZXR0aW5ncyI6eyJmb3JlZ3JvdW5kIjoiIzAwMTA4MCJ9fSx7Im5hbWUiOiJDU1MgcHJvcGVydHkgdmFsdWUiLCJzY29wZSI6WyJzdXBwb3J0LmNvbnN0YW50LnByb3BlcnR5LXZhbHVlIiwic3VwcG9ydC5jb25zdGFudC5mb250LW5hbWUiLCJzdXBwb3J0LmNvbnN0YW50Lm1lZGlhLXR5cGUiLCJzdXBwb3J0LmNvbnN0YW50Lm1lZGlhIiwiY29uc3RhbnQub3RoZXIuY29sb3IucmdiLXZhbHVlIiwiY29uc3RhbnQub3RoZXIucmdiLXZhbHVlIiwic3VwcG9ydC5jb25zdGFudC5jb2xvciJdLCJzZXR0aW5ncyI6eyJmb3JlZ3JvdW5kIjoiIzA0NTFhNSJ9fSx7Im5hbWUiOiJSZWd1bGFyIGV4cHJlc3Npb24gZ3JvdXBzIiwic2NvcGUiOlsicHVuY3R1YXRpb24uZGVmaW5pdGlvbi5ncm91cC5yZWdleHAiLCJwdW5jdHVhdGlvbi5kZWZpbml0aW9uLmdyb3VwLmFzc2VydGlvbi5yZWdleHAiLCJwdW5jdHVhdGlvbi5kZWZpbml0aW9uLmNoYXJhY3Rlci1jbGFzcy5yZWdleHAiLCJwdW5jdHVhdGlvbi5jaGFyYWN0ZXIuc2V0LmJlZ2luLnJlZ2V4cCIsInB1bmN0dWF0aW9uLmNoYXJhY3Rlci5zZXQuZW5kLnJlZ2V4cCIsImtleXdvcmQub3BlcmF0b3IubmVnYXRpb24ucmVnZXhwIiwic3VwcG9ydC5vdGhlci5wYXJlbnRoZXNpcy5yZWdleHAiXSwic2V0dGluZ3MiOnsiZm9yZWdyb3VuZCI6IiNkMTY5NjkifX0seyJzY29wZSI6WyJjb25zdGFudC5jaGFyYWN0ZXIuY2hhcmFjdGVyLWNsYXNzLnJlZ2V4cCIsImNvbnN0YW50Lm90aGVyLmNoYXJhY3Rlci1jbGFzcy5zZXQucmVnZXhwIiwiY29uc3RhbnQub3RoZXIuY2hhcmFjdGVyLWNsYXNzLnJlZ2V4cCIsImNvbnN0YW50LmNoYXJhY3Rlci5zZXQucmVnZXhwIl0sInNldHRpbmdzIjp7ImZvcmVncm91bmQiOiIjODExZjNmIn19LHsic2NvcGUiOiJrZXl3b3JkLm9wZXJhdG9yLnF1YW50aWZpZXIucmVnZXhwIiwic2V0dGluZ3MiOnsiZm9yZWdyb3VuZCI6IiMwMDAwMDAifX0seyJzY29wZSI6WyJrZXl3b3JkLm9wZXJhdG9yLm9yLnJlZ2V4cCIsImtleXdvcmQuY29udHJvbC5hbmNob3IucmVnZXhwIl0sInNldHRpbmdzIjp7ImZvcmVncm91bmQiOiIjRUUwMDAwIn19LHsic2NvcGUiOlsiY29uc3RhbnQuY2hhcmFjdGVyIiwiY29uc3RhbnQub3RoZXIub3B0aW9uIl0sInNldHRpbmdzIjp7ImZvcmVncm91bmQiOiIjMDAwMGZmIn19LHsic2NvcGUiOiJjb25zdGFudC5jaGFyYWN0ZXIuZXNjYXBlIiwic2V0dGluZ3MiOnsiZm9yZWdyb3VuZCI6IiNFRTAwMDAifX0seyJzY29wZSI6ImVudGl0eS5uYW1lLmxhYmVsIiwic2V0dGluZ3MiOnsiZm9yZWdyb3VuZCI6IiMwMDAwMDAifX1dLCJzZW1hbnRpY0hpZ2hsaWdodGluZyI6dHJ1ZSwic2VtYW50aWNUb2tlbkNvbG9ycyI6eyJuZXdPcGVyYXRvciI6IiNBRjAwREIiLCJzdHJpbmdMaXRlcmFsIjoiI2EzMTUxNSIsImN1c3RvbUxpdGVyYWwiOiIjNzk1RTI2IiwibnVtYmVyTGl0ZXJhbCI6IiMwOTg2NTgifX0=",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/dist-CwQE33M2.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/light_vs-DwwM7VRG.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/_commonjsHelpers-DMmVv2OA.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/main2-CWVd-Hyp.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/main-DpTlDNPA.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/onig-Du5pRr7Y.wasm",
+      "status": 200
+    },
+    {
+      "url": "data:application/json;base64,eyJjb21tZW50cyI6eyJsaW5lQ29tbWVudCI6Ii8vIiwiYmxvY2tDb21tZW50IjpbIi8qIiwiKi8iXX0sImJyYWNrZXRzIjpbWyJ7IiwifSJdLFsiWyIsIl0iXSxbIigiLCIpIl1dLCJhdXRvQ2xvc2luZ1BhaXJzIjpbWyJ7IiwifSJdLFsiWyIsIl0iXSxbIigiLCIpIl0seyJvcGVuIjoiXCIiLCJjbG9zZSI6IlwiIiwibm90SW4iOlsic3RyaW5nIl19XSwic3Vycm91bmRpbmdQYWlycyI6W1sieyIsIn0iXSxbIlsiLCJdIl0sWyIoIiwiKSJdLFsiXCIiLCJcIiJdLFsiPCIsIj4iXV0sImluZGVudGF0aW9uUnVsZXMiOnsiaW5jcmVhc2VJbmRlbnRQYXR0ZXJuIjoiXi4qXFx7W159XCInXSokfF4uKlxcKFteXFwpXCInXSokIiwiZGVjcmVhc2VJbmRlbnRQYXR0ZXJuIjoiXlxccyooXFxzKlxcL1sqXS4qWypdXFwvXFxzKikqW30pXSJ9LCJmb2xkaW5nIjp7Im1hcmtlcnMiOnsic3RhcnQiOiJeXFxzKi8vXFxzKiM/cmVnaW9uXFxiIiwiZW5kIjoiXlxccyovL1xccyojP2VuZHJlZ2lvblxcYiJ9fSwib25FbnRlclJ1bGVzIjpbeyJiZWZvcmVUZXh0Ijp7InBhdHRlcm4iOiIvLy4qIn0sImFmdGVyVGV4dCI6eyJwYXR0ZXJuIjoiXig/IVxccyokKS4rIn0sImFjdGlvbiI6eyJpbmRlbnQiOiJub25lIiwiYXBwZW5kVGV4dCI6Ii8vICJ9fV19",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/fetch_binary_stream-CRQWu7CQ.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/fetch_with_optional_cache-CRHOc2GQ.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/brotli_stream-BxYd8Fp2.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/util_cmd-F0Xopwmk.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/lifecycle_worker-CZPLsQru.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/brotli_dec_wasm_bg-Dn-Szc7i.wasm?wasm",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/vfs.core-e43574cca67f42dc1d174ac3fd4e7b3055a915b4fef15ee6d55fdeeaec287508.wasm.br.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/brotli_dec_wasm_bg-Dn-Szc7i.wasm?wasm",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rust.tmLanguage-d-ycsaBR.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/editor.worker-SaMjm6gF.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/vfs.core-e43574cca67f42dc1d174ac3fd4e7b3055a915b4fef15ee6d55fdeeaec287508.wasm.br.part-000",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/vfs.core-e43574cca67f42dc1d174ac3fd4e7b3055a915b4fef15ee6d55fdeeaec287508.wasm.br.part-001",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/rust-src.sqfs?v=development&build=0",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/worker-DaAnB4HI.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/main-DpTlDNPA.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/_commonjsHelpers-DMmVv2OA.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/vfs.core-e43574cca67f42dc1d174ac3fd4e7b3055a915b4fef15ee6d55fdeeaec287508.wasm.br.part-002",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/main2-CWVd-Hyp.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/onig-Du5pRr7Y.wasm",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rust.tmLanguage-d-ycsaBR.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/codicon-DtgKx_Ep.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/vfs.core-e43574cca67f42dc1d174ac3fd4e7b3055a915b4fef15ee6d55fdeeaec287508.wasm.br.part-004",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/vfs.core-e43574cca67f42dc1d174ac3fd4e7b3055a915b4fef15ee6d55fdeeaec287508.wasm.br.part-003",
+      "status": 200
+    },
+    {
+      "url": "https://oligamiq.github.io/rust_wasm/v0.2.1/wasm32-wasip1.tar.br",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/worker_background_worker-rC4lQbhG.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/stdlib_cache-CdpFFXzX.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/workspace_sync-b127Ejcu.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/std-cache.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/std-a06b771b1e9a1fe5fe9df679d6866f630433804a4e458b8262c081586f6d79ab.salsa.part-000",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/std-a06b771b1e9a1fe5fe9df679d6866f630433804a4e458b8262c081586f6d79ab.salsa.part-001",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/shared_object_channel-DOTcypqq.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/thread_spawn-C_1WJ4f6.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/rolldown-runtime-Bh1tDfsg.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/child_process_worker-BQCsmsJK.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/child_process_worker-BQCsmsJK.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/child_process_worker-BQCsmsJK.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:41161/assets/child_process_worker-BQCsmsJK.js",
+      "status": 200
+    }
+  ],
+  "harnessFiles": [
+    {
+      "name": "measure_public_ui_cargo.mjs",
+      "sha256": "3eade802032a5a3a12771999cf8c73e55a9232df1014441934b5a61731ce857f"
+    },
+    {
+      "name": "editor_ui_source.mjs",
+      "sha256": "f621d04a5965a9a76315b0322bf51729abeb2dd25fc96b3a6172f7a0e5f4d040"
+    },
+    {
+      "name": "measure_cargo_interactions.mjs",
+      "sha256": "5fe0b3b20d5f208ae78f9c83800d2ca84e22e281dde702536ea2101ff92ab739"
+    }
+  ],
+  "runCount": 4,
+  "readSourceAfterFailure": false,
+  "startedEpochMs": 1796287758813,
+  "memoryGuard": true,
+  "memoryGuardSha256": "971f2a94b26c7aae8f5368148bf1bbc9e6514a27590290385a86459920072de7",
+  "memorySamples": [
+    {
+      "epochMs": 1796287758814,
+      "MemTotal": 16367500,
+      "MemAvailable": 14099120,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287761166,
+      "MemTotal": 16367500,
+      "MemAvailable": 13956412,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287763166,
+      "MemTotal": 16367500,
+      "MemAvailable": 13014092,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287765166,
+      "MemTotal": 16367500,
+      "MemAvailable": 12349140,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287767166,
+      "MemTotal": 16367500,
+      "MemAvailable": 11959232,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287769167,
+      "MemTotal": 16367500,
+      "MemAvailable": 12271712,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287771169,
+      "MemTotal": 16367500,
+      "MemAvailable": 12478968,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287773170,
+      "MemTotal": 16367500,
+      "MemAvailable": 12071764,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287775169,
+      "MemTotal": 16367500,
+      "MemAvailable": 11157040,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287777170,
+      "MemTotal": 16367500,
+      "MemAvailable": 10824268,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287779173,
+      "MemTotal": 16367500,
+      "MemAvailable": 10492880,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287781174,
+      "MemTotal": 16367500,
+      "MemAvailable": 10465292,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287783176,
+      "MemTotal": 16367500,
+      "MemAvailable": 10555224,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287785178,
+      "MemTotal": 16367500,
+      "MemAvailable": 10560664,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287787180,
+      "MemTotal": 16367500,
+      "MemAvailable": 11206836,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287789180,
+      "MemTotal": 16367500,
+      "MemAvailable": 11236736,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287791180,
+      "MemTotal": 16367500,
+      "MemAvailable": 11367364,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287793182,
+      "MemTotal": 16367500,
+      "MemAvailable": 11383424,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287795182,
+      "MemTotal": 16367500,
+      "MemAvailable": 11324024,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287797182,
+      "MemTotal": 16367500,
+      "MemAvailable": 11353904,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287799184,
+      "MemTotal": 16367500,
+      "MemAvailable": 11607912,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287801185,
+      "MemTotal": 16367500,
+      "MemAvailable": 11190640,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287803186,
+      "MemTotal": 16367500,
+      "MemAvailable": 11364392,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287805186,
+      "MemTotal": 16367500,
+      "MemAvailable": 11348136,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    },
+    {
+      "epochMs": 1796287807186,
+      "MemTotal": 16367500,
+      "MemAvailable": 11136464,
+      "SwapTotal": 3145724,
+      "SwapFree": 3145724
+    }
+  ],
+  "url": "http://127.0.0.1:41161/",
+  "root": "/home/runner/work/rubrc/rubrc/rubrc/candidate",
+  "browser": "Chrome/150.0.7871.24",
+  "promptPolicy": "^/[^\\r\\n]* \\$(?: \\[vfs-shell-debug\\] prompt:return tid=ThreadId\\(\\d+\\))?$",
+  "targetBefore": "  External:  cargo, clang, download, llvm, rust-analyzer, rustc\n  Session:   load_src, load_sysroot\necho Hello, World!\nHello, World!\nls -la\ntotal 2\ndr--r--r--   1 user     user            0 Jan 01 00:00 .\ndr--r--r--   1 user     user            0 Jan 01 00:00 ..\ndr--r--r--   1 user     user            0 Jan 01 00:00 .cargo\n-r--r--r--   1 user     user           59 Jan 01 00:00 Cargo.toml\n-r--r--r--   1 user     user          173 Jan 01 00:00 rust-project.json\ndr--r--r--   1 user     user            0 Jan 01 00:00 src\ndr--r--r--   1 user     user            0 Jan 01 00:00 sysroot\ntree\n.\n├── Cargo.toml\n├── rust-project.json\n├── src\n│   └── main.rs\n└── sysroot\n\n2 directories, 3 files\nseq | grep 2 | head -n5\n2\n12\n20\n21\n22\n/ $ Loading Rust source...\n",
+  "targetAfter": "└── sysroot\n\n2 directories, 3 files\nseq | grep 2 | head -n5\n2\n12\n20\n21\n22\n/ $ Loading Rust source...\nLoaded 1684 files (37.3 MB total) - Speed: 62.3 MB/s\nRust source loaded successfully (1684 files, 37.3 MB total) in 0.6s.\nLoading sysroot: wasm32-wasip1 ...\nLoaded 30 files (70.6 MB total) - Speed: 19.5 MB/s\nSysroot 'wasm32-wasip1' loaded successfully (30 files, 70.6 MB total) in 3.6s.\n2026-12-03T08:49:35.307000Z ERROR `cargo metadata` failed on `/sysroot/lib/rustlib/src/rust/library/Cargo.toml` : Failed to run `cd \"/sysroo\nt/lib/rustlib/src/rust/library\" && RUSTUP_AUTO_INSTALL=\"0\" RUSTUP_TOOLCHAIN=\"/sysroot\" __CARGO_TEST_CHANNEL_OVERRIDE_DO_NOT_USE_THIS=\"nightl\ny\" \"/cargo\" \"metadata\" \"--format-version\" \"1\" \"--manifest-path\" \"/sysroot/lib/rustlib/src/rust/library/Cargo.toml\" \"--filter-platform\" \"wasm\n32-wasip1-threads\" \"--locked\"`\n2026-12-03T08:49:36.368000Z ERROR `cargo metadata` failed on `/sysroot/lib/rustlib/src/rust/library/Cargo.toml` : Failed to run `cd \"/sysroo\nt/lib/rustlib/src/rust/library\" && RUSTUP_AUTO_INSTALL=\"0\" RUSTUP_TOOLCHAIN=\"/sysroot\" __CARGO_TEST_CHANNEL_OVERRIDE_DO_NOT_USE_THIS=\"nightl\ny\" \"/cargo\" \"metadata\" \"--format-version\" \"1\" \"--manifest-path\" \"/sysroot/lib/rustlib/src/rust/library/Cargo.toml\" \"--filter-platform\" \"wasm\n32-wasip1-threads\" \"--locked\"`\n2026-12-03T08:49:54.079000Z  WARN overly long loop turn took 266.03ms (event handling took 6.59ms): Response { id: RequestId(I32(10)), error\n: None }\n2026-12-03T08:49:54.148000Z ERROR overly long loop turn took 266.03ms (event handling took 6.59ms): Response { id: RequestId(I32(10)), error\n: None }\necho TARGET_READY_82f2e8b90706\nTARGET_READY_82f2e8b90706\n/ $",
+  "preparationPolicy": "target barrier, no visible Starting rust-analyzer overlay, then 1000ms terminal quiet after source changes",
+  "finishedAt": "2026-12-03T08:50:07.837Z"
+}
