@@ -101,7 +101,7 @@ fn format_size(size: usize) -> String {
     }
 }
 
-pub fn handle_command(args: Vec<String>) {
+pub fn handle_command(context_id: u32, args: Vec<String>) {
     if args.is_empty() {
         return;
     }
@@ -208,13 +208,7 @@ pub fn handle_command(args: Vec<String>) {
         "cargo" => {
             let _run_guard = crate::CARGO_RUN_LOCK.lock();
             set_cargo_opt_args(&args);
-            let (output, _status) = crate::run_cargo_capture_output();
-            if !output.stdout.is_empty() {
-                let _ = crate::shell::write_current_context_output(false, &output.stdout);
-            }
-            if !output.stderr.is_empty() {
-                let _ = crate::shell::write_current_context_output(true, &output.stderr);
-            }
+            crate::run_cargo_streaming(context_id);
         }
         "rust-analyzer" => {
             if LSP_START_ONCE.is_started() {

@@ -241,8 +241,36 @@ thread_local! {
     static CARGO_OUTPUT: RefCell<Option<CargoOutput>> = const { RefCell::new(None) };
     static RUSTC_ACTIVE: Cell<bool> = const { Cell::new(false) };
 }
-static HOST_CARGO_OUTPUT: std::sync::LazyLock<parking_lot::Mutex<Option<CargoOutput>>> =
-    std::sync::LazyLock::new(|| parking_lot::Mutex::new(None));
+// The caller holds CARGO_RUN_LOCK for the invocation. Unlike the shell TLS,
+// this route is also visible to writes made on Cargo's own worker threads.
+enum CargoOutputSink {
+    Capture(CargoOutput),
+    Streaming { context_id: u32, write: ShellWriter },
+}
+static HOST_CARGO_OUTPUT: parking_lot::Mutex<Option<CargoOutputSink>> =
+    parking_lot::Mutex::new(None);
+
+struct CargoRoute;
+
+impl CargoRoute {
+    fn install(sink: CargoOutputSink) -> Self {
+        *HOST_CARGO_OUTPUT.lock() = Some(sink);
+        Self
+    }
+
+    fn finish_capture(self) -> CargoOutput {
+        let Some(CargoOutputSink::Capture(output)) = HOST_CARGO_OUTPUT.lock().take() else {
+            unreachable!("capture route missing")
+        };
+        output
+    }
+}
+
+impl Drop for CargoRoute {
+    fn drop(&mut self) {
+        *HOST_CARGO_OUTPUT.lock() = None;
+    }
+}
 
 pub(crate) static CARGO_RUN_LOCK: parking_lot::Mutex<()> = parking_lot::Mutex::new(());
 pub(crate) static CARGO_EXIT_STATUS: AtomicI32 = AtomicI32::new(0);
@@ -382,10 +410,25 @@ pub(crate) fn run_cargo() {
     debug_trace("cargo:_main:return");
 }
 
+type ShellWriter = fn(u32, bool, &[u8]) -> Result<usize, wasi_virt_layer::__private::wasip1::Errno>;
+
+fn with_interactive_cargo(context_id: u32, write: ShellWriter, run: impl FnOnce()) {
+    let _route = CargoRoute::install(CargoOutputSink::Streaming { context_id, write });
+    run();
+}
+
+pub(crate) fn run_cargo_streaming(context_id: u32) {
+    with_interactive_cargo(context_id, shell::write_context_output, run_cargo);
+}
+
 pub(crate) fn run_cargo_capture_output() -> (CargoOutput, i32) {
-    *HOST_CARGO_OUTPUT.lock() = Some(CargoOutput::default());
-    run_cargo();
-    let output = HOST_CARGO_OUTPUT.lock().take().unwrap_or_default();
+    capture_cargo_run(run_cargo)
+}
+
+fn capture_cargo_run(run: impl FnOnce()) -> (CargoOutput, i32) {
+    let route = CargoRoute::install(CargoOutputSink::Capture(CargoOutput::default()));
+    run();
+    let output = route.finish_capture();
     let status = CARGO_EXIT_STATUS.load(Ordering::SeqCst);
     debug_trace(&format!(
         "host-cargo:capture-return stdout={} stderr={} status={status}",
@@ -443,17 +486,24 @@ fn capture_cargo_output(stderr: bool, buf: &[u8]) -> bool {
     })
 }
 
-fn capture_host_cargo_output(stderr: bool, buf: &[u8]) -> bool {
-    let mut output = HOST_CARGO_OUTPUT.lock();
-    let Some(output) = output.as_mut() else {
-        return false;
+fn route_cargo_output(
+    stderr: bool,
+    buf: &[u8],
+) -> Option<Result<usize, wasi_virt_layer::__private::wasip1::Errno>> {
+    let (id, write) = match HOST_CARGO_OUTPUT.lock().as_mut()? {
+        CargoOutputSink::Capture(output) => {
+            let bytes = if stderr {
+                &mut output.stderr
+            } else {
+                &mut output.stdout
+            };
+            bytes.extend_from_slice(buf);
+            return Some(Ok(buf.len()));
+        }
+        CargoOutputSink::Streaming { context_id, write } => (*context_id, *write),
     };
-    if stderr {
-        output.stderr.extend_from_slice(buf);
-    } else {
-        output.stdout.extend_from_slice(buf);
-    }
-    true
+    // Shell writes can cross into the host; never hold the routing lock there.
+    Some(write(id, stderr, buf))
 }
 
 fn next_debug_invocation_id() -> Option<usize> {
@@ -1372,8 +1422,10 @@ fn route_stdio_output<Wasm: WasmAccess + WasmAccessName + 'static>(
 
     let stderr = matches!(stream, StdioStream::Stderr);
     let wasm_id = TypeId::of::<Wasm>();
-    if wasm_id == TypeId::of::<cargo_opt>() && capture_host_cargo_output(stderr, buf) {
-        return Ok(buf.len());
+    if wasm_id == TypeId::of::<cargo_opt>() {
+        if let Some(result) = route_cargo_output(stderr, buf) {
+            return result;
+        }
     }
     if wasm_id == TypeId::of::<rustc_opt>() && capture_cargo_output(stderr, buf) {
         return Ok(buf.len());
@@ -1385,21 +1437,7 @@ fn route_stdio_output<Wasm: WasmAccess + WasmAccessName + 'static>(
     let session_id = crate::shell::CURRENT_SESSION_ID.with(|id| id.get());
     // Child-process and cargo captures above take precedence over destination routing.
     match stdio_output_target::<Wasm>(stream, id, session_id) {
-        StdioOutputTarget::ShellContext(id) => {
-            let len = buf.len() as u32;
-            let shell_ptr = unsafe { crate::shell::vfs_shell_alloc_buf(len) };
-            vfs_shell::memcpy(shell_ptr as *mut u8, buf);
-            let written = match stream {
-                StdioStream::Stdout => unsafe {
-                    crate::shell::vfs_shell_write_stdout(id, shell_ptr, len)
-                },
-                StdioStream::Stderr => unsafe {
-                    crate::shell::vfs_shell_write_stderr(id, shell_ptr, len)
-                },
-            };
-            unsafe { crate::shell::vfs_shell_free_buf(shell_ptr, len) };
-            return Ok(written as usize);
-        }
+        StdioOutputTarget::ShellContext(id) => return shell::write_context_output(id, stderr, buf),
         StdioOutputTarget::TerminalSession(session_id) => {
             crate::vfs::host::bridge::Terminal::terminal_write(
                 session_id,
@@ -5986,9 +6024,52 @@ mod invocation_state_tests {
     }
 
     #[test]
+    fn interactive_worker_output_reaches_invoking_shell_before_return() {
+        let _run_guard = CARGO_RUN_LOCK.lock();
+        static EVENTS: parking_lot::Mutex<Vec<(u32, bool, Vec<u8>)>> =
+            parking_lot::Mutex::new(Vec::new());
+        with_interactive_cargo(
+            42,
+            |id, stderr, buf| {
+                assert!(HOST_CARGO_OUTPUT.try_lock().is_some());
+                EVENTS.lock().push((id, stderr, buf.to_vec()));
+                Ok(buf.len())
+            },
+            || {
+                std::thread::spawn(|| {
+                    assert_eq!(
+                        route_stdio_output::<cargo_opt>(StdioStream::Stderr, b"progress").unwrap(),
+                        8
+                    );
+                    assert_eq!(
+                        route_stdio_output::<cargo_opt>(StdioStream::Stdout, b"out").unwrap(),
+                        3
+                    );
+                })
+                .join()
+                .unwrap();
+                assert_eq!(
+                    &*EVENTS.lock(),
+                    &[
+                        (42, true, b"progress".to_vec()),
+                        (42, false, b"out".to_vec())
+                    ]
+                );
+            },
+        );
+        assert!(HOST_CARGO_OUTPUT.lock().is_none());
+        let (output, _) = capture_cargo_run(|| {
+            route_stdio_output::<cargo_opt>(StdioStream::Stdout, b"metadata-json").unwrap();
+        });
+        assert_eq!(output.stdout, b"metadata-json");
+        assert_eq!(EVENTS.lock().len(), 2);
+        assert!(HOST_CARGO_OUTPUT.lock().is_none());
+    }
+
+    #[test]
     fn cargo_output_capture_is_visible_across_threads() {
         let _run_guard = CARGO_RUN_LOCK.lock();
-        *HOST_CARGO_OUTPUT.lock() = Some(CargoOutput::default());
+        let route = CargoRoute::install(CargoOutputSink::Capture(CargoOutput::default()));
         let written = std::thread::spawn(|| {
             <ShellVirtualStdIO as wasi_virt_layer::wasi::file::stdio::StdIO>::write::<cargo_opt>(
                 b"metadata-json",
@@ -5997,7 +6078,7 @@ mod invocation_state_tests {
         })
         .join()
         .unwrap();
-        let output = HOST_CARGO_OUTPUT.lock().take().unwrap_or_default();
+        let output = route.finish_capture();
 
         assert_eq!(written, b"metadata-json".len());
         assert_eq!(output.stdout, b"metadata-json");
@@ -6006,7 +6087,7 @@ mod invocation_state_tests {
     #[test]
     fn cargo_output_capture_uses_global_sink_while_child_stdio_has_another_owner() {
         let _run_guard = CARGO_RUN_LOCK.lock();
-        *HOST_CARGO_OUTPUT.lock() = Some(CargoOutput::default());
+        let route = CargoRoute::install(CargoOutputSink::Capture(CargoOutput::default()));
         let _child_reset = ChildProcessStdioReset::install(Some(ChildProcessStdio::new(
             b"/child".to_vec(),
             Vec::new(),
@@ -6021,7 +6102,7 @@ mod invocation_state_tests {
         })
         .join()
         .unwrap();
-        let output = HOST_CARGO_OUTPUT.lock().take().unwrap_or_default();
+        let output = route.finish_capture();
 
         assert_eq!(written, b"metadata-during-rustc".len());
         assert_eq!(output.stdout, b"metadata-during-rustc");
