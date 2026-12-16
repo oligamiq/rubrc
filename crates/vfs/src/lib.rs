@@ -3049,12 +3049,39 @@ fn rustc_root_path_hints(argv: &[String]) -> Vec<Vec<String>> {
     hints
 }
 
-fn cargo_root_path_hints(argv: &[String], cwd: &str) -> Vec<Vec<String>> {
+fn cargo_root_path_hints(argv: &[String], cwd: &str, env: &[String]) -> Vec<Vec<String>> {
     let mut hints = rustc_root_path_hints(argv);
     if let Some(cwd_hint) = normalize_root_path_hint(cwd)
         && !hints.contains(&cwd_hint)
     {
         hints.push(cwd_hint);
+    }
+
+    // WASI strips the preopen prefix from absolute cache paths. Only pin Cargo's
+    // cache entries: a relative .cargo/config.toml still belongs to the project.
+    let get = |prefix: &str| {
+        env.iter()
+            .find_map(|entry| entry.strip_prefix(prefix))
+            .filter(|value| !value.is_empty())
+    };
+    let home = get("CARGO_HOME=")
+        .map(std::path::PathBuf::from)
+        .or_else(|| get("HOME=").map(|home| Path::new(home).join(".cargo")));
+    if let Some(home) = home.filter(|path| path.is_absolute()) {
+        for name in [
+            ".package-cache",
+            ".package-cache-mutate",
+            ".global-cache",
+            ".global-cache-journal",
+            ".global-cache-shm",
+            ".global-cache-wal",
+            "registry",
+            "git",
+        ] {
+            if let Some(hint) = home.join(name).to_str().and_then(normalize_root_path_hint) {
+                hints.push(hint);
+            }
+        }
     }
     hints
 }
@@ -4249,8 +4276,9 @@ pub extern "C" fn host_run_cargo(
                 .get("cwd")
                 .and_then(serde_json::Value::as_str)
                 .unwrap_or_default();
+            let hints = cargo_root_path_hints(&args, cwd, &VIRTUAL_SHELL_ENV.lock().env);
             let cwd_guard = match VIRTUAL_FILE_SYSTEM
-                .enter_target_cwd::<cargo_opt>(cwd.as_bytes(), cargo_root_path_hints(&args, cwd))
+                .enter_target_cwd::<cargo_opt>(cwd.as_bytes(), hints)
             {
                 Ok(guard) => guard,
                 Err(error) => {
@@ -5368,6 +5396,69 @@ mod cwd_aware_fs_tests {
     }
 
     #[test]
+    fn cargo_cache_lock_is_created_at_root_without_making_rust_src_writable() {
+        let f = rust_src_fixture();
+        f.fs.lfs.add_dir(f.fs.root_inode, ".cargo").unwrap();
+        let cwd = "/sysroot/lib/rustlib/src/rust/library";
+        let args = [
+            "/cargo",
+            "metadata",
+            "--manifest-path",
+            &format!("{cwd}/Cargo.toml"),
+        ]
+        .map(str::to_owned);
+        let hints = cargo_root_path_hints(&args, cwd, &["HOME=/".into()]);
+        let _guard =
+            f.fs.enter_target_cwd::<MappedWasm>(cwd.as_bytes(), hints)
+                .unwrap();
+        let create = |path: &[u8]| {
+            f.fs.path_open_raw::<MappedWasm>(
+                f.root_fd,
+                0,
+                path.as_ptr(),
+                path.len(),
+                wasip1::OFLAGS_CREAT,
+                !0,
+                !0,
+                0,
+                &mut 0,
+            )
+        };
+        assert_eq!(create(b".cargo/.package-cache"), wasip1::ERRNO_SUCCESS);
+        assert_eq!(
+            stat_size::<UnmappedWasm>(&f.fs, f.root_fd, b".cargo/.package-cache"),
+            0
+        );
+        assert_eq!(create(b"test.tmp"), wasip1::ERRNO_ROFS);
+    }
+
+    #[test]
+    fn cargo_cache_routing_preserves_project_config_and_relative_cargo_home() {
+        for (env, path, at_root) in [
+            ("HOME=/", ".cargo/registry/index/config.json", true),
+            ("HOME=/", ".cargo/config.toml", false),
+            ("HOME=/user", "user/.cargo/git/db/foo", true),
+            ("CARGO_HOME=/cache", "cache/.package-cache-mutate", true),
+            ("CARGO_HOME=/cache", ".cargo/.package-cache", false),
+            ("CARGO_HOME=local", "local/.package-cache", false),
+            ("CARGO_HOME=local", ".cargo/.package-cache", false),
+            ("CARGO_HOME=", ".cargo/.package-cache", true),
+        ] {
+            let f = fixture();
+            let hints = cargo_root_path_hints(&[], "/cwd", &[env.into(), "HOME=/".into()]);
+            let guard = f.fs.enter_target_cwd::<MappedWasm>(b"/cwd", hints).unwrap();
+            let fd = f.fs.routed_fd::<MappedWasm>(
+                &f.fs.target_cwds.read(),
+                f.root_fd,
+                path.as_ptr(),
+                path.len(),
+            );
+            assert_eq!(fd == f.root_fd, at_root, "{env} {path}");
+            drop(guard);
+        }
+    }
+
+    #[test]
     fn root_path_hint_keeps_stripped_sysroot_path_at_root_with_cwd_collision() {
         let fixture = fixture();
         let _guard = fixture
@@ -5992,7 +6083,7 @@ mod invocation_state_tests {
         ]
         .map(str::to_string);
 
-        let hints = cargo_root_path_hints(&argv, "/sysroot/lib/rustlib/src/rust/library");
+        let hints = cargo_root_path_hints(&argv, "/sysroot/lib/rustlib/src/rust/library", &[]);
         assert!(hints.contains(&vec!["cargo".to_string()]));
         assert!(hints.contains(&vec![
             "sysroot".to_string(),
