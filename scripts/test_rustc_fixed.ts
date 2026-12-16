@@ -52,7 +52,9 @@ const worker = new Worker(
   { type: "module" },
 );
 
-const sourceCode = Deno.readTextFileSync("./test_debug.rs");
+const sourceCode = Deno.readTextFileSync(
+  new URL("./fixtures/test_debug.rs", import.meta.url),
+);
 
 const result = await new Promise<{
   ok: boolean;

@@ -1,4 +1,4 @@
-import { validateTarEntryName } from "./scripts/sysroot_cache.ts";
+import { validateTarEntryName } from "../../../scripts/sysroot_cache.ts";
 try {
   console.log(validateTarEntryName("./"));
 } catch (e) {

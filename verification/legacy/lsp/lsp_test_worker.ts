@@ -1,6 +1,6 @@
 import { WASIFarmAnimal } from "@oligami/browser_wasi_shim-threads";
-import { custom_instantiate } from "./page/src/worker_process/vfs_bindings/inst.ts";
-import { set_fake_worker } from "./page/src/worker_process/vfs_bindings/common.ts";
+import { custom_instantiate } from "../../../page/src/worker_process/vfs_bindings/inst.ts";
+import { set_fake_worker } from "../../../page/src/worker_process/vfs_bindings/common.ts";
 
 await set_fake_worker();
 

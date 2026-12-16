@@ -1,4 +1,4 @@
-import { parseTar } from "./lib/src/parse_tar.ts";
+import { parseTar } from "../../../lib/src/parse_tar.ts";
 const buf = new Uint8Array(1024);
 // Make it a valid tar header. Name = "a". Size = 512 (octal "1000")
 buf[0] = 97; // 'a'

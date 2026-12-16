@@ -1,6 +1,6 @@
 import { ConsoleStdout, File, OpenFile } from "https://esm.sh/@bjorn3/browser_wasi_shim@0.4.2";
 import { WASIFarm } from "https://esm.sh/@oligami/browser_wasi_shim-threads@0.2.3";
-import { set_fake_worker } from "./page/src/worker_process/vfs_bindings/common.ts";
+import { set_fake_worker } from "../../../page/src/worker_process/vfs_bindings/common.ts";
 
 await set_fake_worker();
 
@@ -27,7 +27,7 @@ async function runTest() {
     // that takes our desired command line as input.
     // BUT wait, it's easier to just modify crates/vfs/src/lib.rs to run our test command!
 
-    const workerUrl = new URL("./page/src/worker_process/vfs_bindings/worker.ts", import.meta.url);
+    const workerUrl = new URL("../../../page/src/worker_process/vfs_bindings/worker.ts", import.meta.url);
     const worker = new Worker(workerUrl, { type: "module" });
 
     worker.postMessage({

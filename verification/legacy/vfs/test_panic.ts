@@ -1,5 +1,5 @@
 import { ConsoleStdout, File, OpenFile, PreopenDirectory, WASI } from "https://esm.sh/@bjorn3/browser_wasi_shim@0.3.0";
-import { instantiate } from "./page/src/worker_process/vfs_bindings/vfs.js";
+import { instantiate } from "../../../page/src/worker_process/vfs_bindings/vfs.js";
 
 const wasmPath = "./dist/vfs.core.wasm";
 

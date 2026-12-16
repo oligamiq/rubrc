@@ -1,4 +1,4 @@
-import { parseTar } from "./lib/src/parse_tar.ts";
+import { parseTar } from "../../../lib/src/parse_tar.ts";
 const buf = new Uint8Array(512);
 const name = "a".repeat(100);
 buf.set(new TextEncoder().encode(name), 0);
