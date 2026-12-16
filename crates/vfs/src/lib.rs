@@ -1077,20 +1077,26 @@ impl<'a> VirtualEnv<'a> for VirtualEnvState {
 
 const CARGO_BUILD_TARGET_ENV: &str = "CARGO_BUILD_TARGET=wasm32-wasip1";
 
+fn initial_guest_env() -> parking_lot::Mutex<VirtualEnvState> {
+    parking_lot::Mutex::new(VirtualEnvState {
+        env: vec![
+            "HOME=/".to_string(),
+            "CARGO=/cargo".to_string(),
+            "CARGO_INCREMENTAL=0".to_string(),
+            CARGO_BUILD_TARGET_ENV.to_string(),
+            // "RUST_SRC_PATH=/sysroot/lib/rustlib".to_string(),
+            "SYSROOT=/sysroot".to_string(),
+            "PATH=/bin".to_string(),
+        ],
+    })
+}
+
 pub static VIRTUAL_SHELL_ENV: std::sync::LazyLock<parking_lot::Mutex<VirtualEnvState>> =
-    std::sync::LazyLock::new(|| {
-        parking_lot::Mutex::new(VirtualEnvState {
-            env: vec![
-                "HOME=/".to_string(),
-                "CARGO=/cargo".to_string(),
-                "CARGO_INCREMENTAL=0".to_string(),
-                CARGO_BUILD_TARGET_ENV.to_string(),
-                // "RUST_SRC_PATH=/sysroot/lib/rustlib".to_string(),
-                "SYSROOT=/sysroot".to_string(),
-                "PATH=/bin".to_string(),
-            ],
-        })
-    });
+    std::sync::LazyLock::new(initial_guest_env);
+// Do not snapshot the live shell here: a nested rustc can temporarily replace
+// its entire environment between the analyzer's two WASI environ calls.
+static LSP_ENV: std::sync::LazyLock<parking_lot::Mutex<VirtualEnvState>> =
+    std::sync::LazyLock::new(initial_guest_env);
 
 #[cfg(feature = "stdio-profiling")]
 #[derive(Debug)]
@@ -2686,11 +2692,11 @@ const VIRTUAL_ENV: VirtualEnvEmbeddedState = VirtualEnvEmbeddedState {
     ],
 };
 
+plug_env!(@dynamic, { &mut LSP_ENV.lock() }, lsp_opt);
 plug_env!(
     @dynamic,
     { &mut VIRTUAL_SHELL_ENV.lock() },
     vfs_shell,
-    lsp_opt,
     rustc_opt,
     llvm_opt,
     cargo_opt
