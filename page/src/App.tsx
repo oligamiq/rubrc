@@ -116,6 +116,7 @@ const App = (props: {
   const writeWorkspace = createWorkspaceVfsWriter(({ sessionId, data }) =>
     runtime.inputTerminal(sessionId, data)
   );
+  let stdlibCacheBytes: Uint8Array<ArrayBuffer> | undefined;
   const coordinator = new StartupCoordinator({
     writeEarlyMain: (content) => writeWorkspace("/src/main.rs", content),
     waitForVfsRuntime: async (signal) => {
@@ -170,14 +171,15 @@ const App = (props: {
       );
       if (result.ok === false) throw new Error(result.error);
     },
+    prefetchStdlibCache: async (signal) => {
+      const { fetchStdlibCache } = await import("./stdlib_cache");
+      stdlibCacheBytes = await fetchStdlibCache(import.meta.env.BASE_URL, signal);
+    },
     prepareStdlibCache: async (signal) => {
-      const { fetchStdlibCache, installStdlibCache } = await import(
-        "./stdlib_cache"
-      );
-
-      const bytes = await fetchStdlibCache(import.meta.env.BASE_URL, signal);
-      // Benchmark both modes with identical sequential sysroot-first startup.
-      if (!bytes) return import.meta.env.VITE_RUBRC_STD_CACHE_COMPARE === "1";
+      const { installStdlibCache } = await import("./stdlib_cache");
+      const bytes = stdlibCacheBytes;
+      stdlibCacheBytes = undefined;
+      if (!bytes) return false;
 
       const vfsSharedRef = runtime.lspDependencies.factories
         .createSharedObjectRef(

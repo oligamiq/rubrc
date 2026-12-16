@@ -79,7 +79,7 @@ const immediateDependencies = (
   async installSysroots() {},
 });
 
-Deno.test("coordinator overlaps prefetch with lightweight analyzer startup", async () => {
+Deno.test("coordinator overlaps prefetch with VFS and installs sysroots before analyzer", async () => {
   const order: string[] = [];
   const phases: string[] = [];
   const vfs = deferred<void>();
@@ -129,7 +129,7 @@ Deno.test("coordinator overlaps prefetch with lightweight analyzer startup", asy
 
   vfs.resolve();
   await tick();
-  assert(order.includes("analyzer:start"), "analyzer did not start after VFS");
+  assert(!order.includes("analyzer:start"), "analyzer started before sysroots");
   assert(!order.includes("install:start"), "sysroots installed before inputs");
 
   archives.resolve();
@@ -140,12 +140,14 @@ Deno.test("coordinator overlaps prefetch with lightweight analyzer startup", asy
     "sysroots did not install after inputs",
   );
 
+  assertEquals(coordinator.snapshot().tasks.find((task) => task.id === "analyzer")?.state,
+    "pending", "analyzer shown as done before it started");
   installed.resolve();
   await started;
   assertEquals(coordinator.snapshot().phase, "ready", "startup did not finish");
   assertEquals(
     phases.join(","),
-    "editor-visible,vfs-starting,analyzer-initializing,sysroots-loading,project-activating,semantic-warming,ready",
+    "editor-visible,vfs-starting,sysroots-loading,analyzer-initializing,project-activating,semantic-warming,ready",
     "wrong phase sequence",
   );
 });
@@ -414,14 +416,13 @@ Deno.test("coordinator ignores project progress after abort and generation dispo
 });
 
 Deno.test("coordinator preserves startup failures and disposes the session", async () => {
-  const original = new Error("sysroot installation failed");
+  const original = new Error("project activation failed");
   const order: string[] = [];
-  const session = fakeSession(order);
+  const session = fakeSession(order, { async activateProject() { throw original; } });
   const coordinator = new StartupCoordinator({
     ...immediateDependencies(session),
     async installSysroots() {
       order.push("install");
-      throw original;
     },
   });
 
@@ -452,14 +453,13 @@ Deno.test("unformattable failures cannot bypass analyzer disposal", async () => 
   const coordinator = new StartupCoordinator({
     ...immediateDependencies(
       fakeSession([], {
+        async activateProject() { throw original; },
         async dispose() {
           disposed = true;
         },
       }),
     ),
-    async installSysroots() {
-      throw original;
-    },
+    async installSysroots() {},
   });
 
   let caught: unknown;
@@ -528,10 +528,7 @@ Deno.test("subscriber failures cannot replace errors or skip cleanup", async () 
   const listenerError = new Error("render failed");
   const order: string[] = [];
   const coordinator = new StartupCoordinator({
-    ...immediateDependencies(fakeSession(order)),
-    async installSysroots() {
-      throw original;
-    },
+    ...immediateDependencies(fakeSession(order, { async activateProject() { throw original; } })),
   });
   coordinator.subscribe((snapshot) => {
     if (snapshot.phase === "failed") throw listenerError;
@@ -575,7 +572,7 @@ Deno.test("prefetch rejection is observed immediately and retained", async () =>
   const caught = await started;
 
   assert(caught === original, "prefetch rejection identity was replaced");
-  assertEquals(order.join(","), "analyzer,dispose", "wrong failure cleanup");
+  assertEquals(order.join(","), "", "analyzer or install started after prefetch failure");
 });
 
 Deno.test("late callbacks cannot overwrite a failed snapshot", async () => {
@@ -674,20 +671,16 @@ Deno.test("coordinator checks cancellation after each phase await", async () => 
       await vfsEntered.promise;
     } else {
       vfs.resolve();
-      await analyzerEntered.promise;
-      if (checkpoint === "analyzer") {
-        // Abort while analyzer initialization is still pending.
+      if (checkpoint === "prefetch") {
+        await tick();
       } else {
-        analyzer.resolve(session);
-        if (checkpoint === "prefetch") {
-          await tick();
-        } else {
-          prefetch.resolve();
-          await installEntered.promise;
-          if (checkpoint === "install") {
-            // Abort while sysroot installation is still pending.
-          } else {
-            install.resolve();
+        prefetch.resolve();
+        await installEntered.promise;
+        if (checkpoint !== "install") {
+          install.resolve();
+          await analyzerEntered.promise;
+          if (checkpoint !== "analyzer") {
+            analyzer.resolve(session);
             await activateEntered.promise;
           }
         }
@@ -713,11 +706,11 @@ Deno.test("coordinator checks cancellation after each phase await", async () => 
     await startup;
     await disposal;
 
-    const forbidden = checkpoint === "vfs"
-      ? "analyzer"
-      : checkpoint === "analyzer" || checkpoint === "prefetch"
+    const forbidden = checkpoint === "vfs" || checkpoint === "prefetch"
       ? "install"
       : checkpoint === "install"
+      ? "analyzer"
+      : checkpoint === "analyzer"
       ? "activate"
       : undefined;
     assert(
@@ -846,9 +839,7 @@ Deno.test("dispose reports late session cleanup failure", async () => {
       analyzerEntered.resolve();
       return await analyzer.promise;
     },
-    async installSysroots() {
-      throw new Error("installation must not start after disposal");
-    },
+    async installSysroots() {},
   });
   const startup = coordinator
     .start({ getValue: () => "edited" })
@@ -944,6 +935,69 @@ for (const failure of ["install", "abort", "cache"] as const) {
   });
 }
 
+Deno.test("sysroot installation does not wait for the analyzer cache", async () => {
+  const cache = deferred();
+  let installed = false;
+  let initialized = false;
+  const coordinator = new StartupCoordinator({
+    ...immediateDependencies(),
+    prepareStdlibCache: async () => { await cache.promise; return true; },
+    installSysroots: async () => { installed = true; },
+    initializeAnalyzer: async () => { initialized = true; return fakeSession(); },
+  });
+  const startup = coordinator.start({ getValue: () => "edited" });
+  try {
+    await tick();
+    assert(installed, "sysroot installation is blocked by analyzer cache");
+    assert(!initialized, "analyzer started before cache installation settled");
+    await tick(); // Allow the install acknowledgement to publish its capability.
+    assert(coordinator.executionReady, "installed sysroots were not exposed");
+    assertEquals(coordinator.snapshot().tasks.find((task) => task.id === "target-sysroot")?.state,
+      "complete", "installed sysroot still shown as loading");
+  } finally {
+    cache.resolve();
+    await startup;
+    await coordinator.dispose();
+  }
+});
+
+Deno.test("cache download overlaps VFS but transfer waits for installed sysroots", async () => {
+  const vfs = deferred();
+  const cache = deferred();
+  let downloading = false;
+  let transferred = false;
+  let installed = false;
+  const dependencies = {
+    ...immediateDependencies(),
+    waitForVfsRuntime: () => vfs.promise,
+    prefetchStdlibCache: async () => { downloading = true; await cache.promise; },
+    installSysroots: async () => { installed = true; },
+    prepareStdlibCache: async () => {
+      assert(installed, "cache transfer raced sysroot installation");
+      transferred = true;
+      return true;
+    },
+  };
+  const coordinator = new StartupCoordinator(dependencies);
+  const startup = coordinator.start({ getValue: () => "edited" });
+  try {
+    await tick();
+    assert(downloading, "cache download waited for VFS");
+    assert(!transferred, "cache transfer started before VFS");
+    vfs.resolve();
+    await tick();
+    await tick();
+    assert(installed, "slow cache download blocked sysroots");
+    assert(!transferred, "cache transfer started before download settled");
+  } finally {
+    vfs.resolve();
+    cache.resolve();
+    await startup;
+    await coordinator.dispose();
+  }
+  assert(transferred, "cache was never transferred");
+});
+
 Deno.test("coordinator supports cache-enabled startup ordering", async () => {
   const order: string[] = [];
   const coordinator = new StartupCoordinator({
@@ -974,12 +1028,12 @@ Deno.test("coordinator supports cache-enabled startup ordering", async () => {
   await coordinator.start({ getValue: () => "edited" });
   assertEquals(
     order.join(","),
-    "vfs,prefetch,cache,install,analyzer,activate:start,activate:ready",
+    "vfs,prefetch,install,cache,analyzer,activate:start,activate:ready",
     "cache-enabled startup ordering is incorrect",
   );
 });
 
-Deno.test("coordinator falls back to original order when cache is unavailable", async () => {
+Deno.test("coordinator keeps sysroot-first ordering when cache is unavailable", async () => {
   const order: string[] = [];
   const coordinator = new StartupCoordinator({
     waitForVfsRuntime: async () => {
@@ -1009,7 +1063,7 @@ Deno.test("coordinator falls back to original order when cache is unavailable", 
   await coordinator.start({ getValue: () => "edited" });
   assertEquals(
     order.join(","),
-    "vfs,prefetch,cache-miss,analyzer,install,activate:start,activate:ready",
+    "vfs,prefetch,install,cache-miss,analyzer,activate:start,activate:ready",
     "cache fallback startup ordering is incorrect",
   );
 });

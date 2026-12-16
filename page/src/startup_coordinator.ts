@@ -62,6 +62,7 @@ export type StartupDependencies = {
   ): Promise<StagedAnalyzerSession>;
   installSysroots(signal: AbortSignal): Promise<void>;
   writeEarlyMain?: (content: string) => Promise<void>;
+  prefetchStdlibCache?: (signal: AbortSignal) => Promise<void>;
   prepareStdlibCache?: (signal: AbortSignal) => Promise<boolean>;
 };
 
@@ -112,14 +113,12 @@ const taskStateForPhase = (
         : "pending";
       break;
     case "analyzer-initializing":
-      state = task.id === "editor" ? "complete" : task.id === "analyzer" ||
-          task.id === "rust-src" ||
-          task.id === "target-sysroot"
-        ? "running"
-        : "pending";
+      state = task.id === "analyzer" ? "running" : task.id === "project"
+        ? "pending"
+        : "complete";
       break;
     case "sysroots-loading":
-      state = task.id === "editor" || task.id === "analyzer"
+      state = task.id === "editor"
         ? "complete"
         : task.id === "rust-src" || task.id === "target-sysroot"
         ? "running"
@@ -283,44 +282,32 @@ export class StartupCoordinator {
           signal,
         ))();
       void prefetch.catch(() => undefined);
+      const cacheDownload = (async () =>
+        await this.#dependencies.prefetchStdlibCache?.(signal))();
+      void cacheDownload.catch(() => undefined);
       await vfsRuntime;
       signal.throwIfAborted();
-      let cacheEnabled = false;
+      await prefetch;
+      signal.throwIfAborted();
+      this.#setPhase(generation, "sysroots-loading");
+      await this.#dependencies.installSysroots(signal);
+      signal.throwIfAborted();
+      this.#executionModel = model;
+      // Cargo needs the installed sysroots, not the analyzer's optional cache.
+      // Publish the capability before waiting for that cache.
+      this.#setPhase(generation, "analyzer-initializing");
+      await cacheDownload;
+      signal.throwIfAborted();
       if (this.#dependencies.prepareStdlibCache) {
-        cacheEnabled = await this.#dependencies.prepareStdlibCache(signal);
+        await this.#dependencies.prepareStdlibCache(signal);
       }
       signal.throwIfAborted();
-
-      if (cacheEnabled) {
-        await prefetch;
-        signal.throwIfAborted();
-        this.#setPhase(generation, "sysroots-loading");
-        await this.#dependencies.installSysroots(signal);
-        signal.throwIfAborted();
-        this.#executionModel = model;
-
-        this.#setPhase(generation, "analyzer-initializing");
-        analyzer = await this.#dependencies.initializeAnalyzer(model, signal, {
-          onToolProgress: this.#onToolProgress,
-          sysrootsReady: true,
-        });
-        this.#session = analyzer;
-        signal.throwIfAborted();
-      } else {
-        this.#setPhase(generation, "analyzer-initializing");
-        analyzer = await this.#dependencies.initializeAnalyzer(model, signal, {
-          onToolProgress: this.#onToolProgress,
-          sysrootsReady: false,
-        });
-        this.#session = analyzer;
-        signal.throwIfAborted();
-        await prefetch;
-        signal.throwIfAborted();
-        this.#setPhase(generation, "sysroots-loading");
-        await this.#dependencies.installSysroots(signal);
-        signal.throwIfAborted();
-        this.#executionModel = model;
-      }
+      analyzer = await this.#dependencies.initializeAnalyzer(model, signal, {
+        onToolProgress: this.#onToolProgress,
+        sysrootsReady: true,
+      });
+      this.#session = analyzer;
+      signal.throwIfAborted();
 
       this.#setPhase(generation, "project-activating");
       await analyzer.activateProject(
