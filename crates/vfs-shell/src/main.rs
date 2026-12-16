@@ -1249,6 +1249,8 @@ fn run_session_loop(
                 if !STARTUP_SYSROOTS.begin(kind) {
                     continue;
                 }
+                // Startup output temporarily borrows the active input line.
+                write!(stdout, "\r\x1b[K").unwrap();
                 let command_stdin = CommandStdin {
                     rx: Arc::clone(&rx_arc),
                     deferred_events: Arc::clone(&deferred_events),
@@ -1273,10 +1275,28 @@ fn run_session_loop(
                 if let Some(report) = report {
                     writeln!(stdout, "{report}").unwrap();
                 }
+                redraw_input_line(&mut stdout, &line_reader);
                 STARTUP_SYSROOTS.finish(kind, result);
             }
         }
     }
+}
+
+fn redraw_input_line(stdout: &mut dyn Write, line_reader: &LineEditor) {
+    write!(stdout, "\r").unwrap();
+    print_prompt(stdout);
+    let buffer = line_reader.buffer();
+    write!(stdout, "{}", buffer).unwrap();
+    write!(stdout, "\x1b[K").unwrap();
+
+    let pos = line_reader.cursor_pos();
+    if pos < buffer.len() {
+        let suffix_width = UnicodeWidthStr::width(&buffer[pos..]);
+        if suffix_width > 0 {
+            write!(stdout, "\x1b[{}D", suffix_width).unwrap();
+        }
+    }
+    stdout.flush().unwrap();
 }
 
 fn process_input_char(
@@ -1301,20 +1321,7 @@ fn process_input_char(
     let line = line_reader.input_char_with_handler(c, &mut handler);
 
     if handler.needs_redraw {
-        write!(stdout, "\r").unwrap();
-        print_prompt(stdout);
-        let buffer = line_reader.buffer();
-        write!(stdout, "{}", buffer).unwrap();
-        write!(stdout, "\x1b[K").unwrap();
-
-        let pos = line_reader.cursor_pos();
-        if pos < buffer.len() {
-            let suffix_width = UnicodeWidthStr::width(&buffer[pos..]);
-            if suffix_width > 0 {
-                write!(stdout, "\x1b[{}D", suffix_width).unwrap();
-            }
-        }
-        stdout.flush().unwrap();
+        redraw_input_line(stdout, line_reader);
     } else {
         let pos_after = line_reader.cursor_pos();
         let len_after = line_reader.buffer().len();
