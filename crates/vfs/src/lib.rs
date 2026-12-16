@@ -443,6 +443,26 @@ fn prepare_rustc_output(child: &mut CargoOutput) {
     }
 }
 
+// This rustc guest can emit a fatal JSON diagnostic without calling proc_exit.
+// Its synthesized _main also returns 1 on successful builds. Preserve explicit
+// failures and only correct false success at the rustc -> Cargo boundary.
+fn rustc_spawn_status(status: i32, stderr: &[u8]) -> i32 {
+    if status != 0 {
+        return status;
+    }
+    for line in stderr.split(|&b| b == b'\n') {
+        if !line.starts_with(b"{") {
+            continue;
+        }
+        if let Ok(record) = serde_json::from_slice::<serde_json::Value>(line) {
+            if record["$message_type"] == "diagnostic" && record["level"] == "error" {
+                return 1;
+            }
+        }
+    }
+    status
+}
+
 fn with_interactive_cargo(context_id: u32, write: ShellWriter, run: impl FnOnce(), verbose: bool) {
     let _route = CargoRoute::install(CargoOutputSink::Streaming {
         context_id,
@@ -3317,6 +3337,7 @@ pub extern "C" fn wasi_ext_spawn(
         .collect();
     let (mut child_output, status) =
         run_rustc_invocation(rustc_env, argv, cwd.to_vec(), stdin, run_rustc);
+    let status = rustc_spawn_status(status, &child_output.stderr);
     prepare_rustc_output(&mut child_output);
 
     drop(cwd_guard);
@@ -6120,6 +6141,21 @@ mod invocation_state_tests {
         assert_eq!(output.stdout, b"metadata-json");
         assert_eq!(EVENTS.lock().len(), 2);
         assert!(HOST_CARGO_OUTPUT.lock().is_none());
+    }
+
+    #[test]
+    fn rustc_spawn_status_rejects_stale_build_on_structured_errors() {
+        let stderr = br#"{"$message_type":"artifact","emit":"dep-info"}
+{"$message_type":"diagnostic","message":"mismatched types","code":{"code":"E0308"},"level":"error"}
+"#;
+        assert_eq!(rustc_spawn_status(0, stderr), 1);
+        assert_eq!(rustc_spawn_status(101, stderr), 101);
+        assert_eq!(rustc_spawn_status(0, br#"{"$message_type":"diagnostic","message":"error","level":"warning","children":[{"level":"error"}]}"#), 0);
+        assert_eq!(rustc_spawn_status(0, b"error: not a JSON diagnostic\n"), 0);
+        assert_eq!(
+            rustc_spawn_status(0, br#"{"$message_type":"artifact","level":"error"}"#),
+            0
+        );
     }
 
     #[test]
