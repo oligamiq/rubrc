@@ -245,7 +245,11 @@ thread_local! {
 // this route is also visible to writes made on Cargo's own worker threads.
 enum CargoOutputSink {
     Capture(CargoOutput),
-    Streaming { context_id: u32, write: ShellWriter },
+    Streaming {
+        context_id: u32,
+        write: ShellWriter,
+        verbose: bool,
+    },
 }
 static HOST_CARGO_OUTPUT: parking_lot::Mutex<Option<CargoOutputSink>> =
     parking_lot::Mutex::new(None);
@@ -412,13 +416,49 @@ pub(crate) fn run_cargo() {
 
 type ShellWriter = fn(u32, bool, &[u8]) -> Result<usize, wasi_virt_layer::__private::wasip1::Errno>;
 
-fn with_interactive_cargo(context_id: u32, write: ShellWriter, run: impl FnOnce()) {
-    let _route = CargoRoute::install(CargoOutputSink::Streaming { context_id, write });
+// The bundled rustc emits its internal linker command even in quiet builds.
+// Only trim complete records from that guest's spawn result, never the
+// generated program's streams or analyzer requests.
+fn prepare_rustc_output(child: &mut CargoOutput) {
+    if !matches!(
+        *HOST_CARGO_OUTPUT.lock(),
+        Some(CargoOutputSink::Streaming { verbose: false, .. })
+    ) {
+        return;
+    }
+    const LINK: &[u8] =
+        b"Linking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\"";
+    for bytes in [&mut child.stdout, &mut child.stderr] {
+        let mut pos = 0;
+        while pos < bytes.len() {
+            let Some(end) = bytes[pos..].iter().position(|&b| b == b'\n') else {
+                break;
+            };
+            if bytes[pos..pos + end].starts_with(LINK) {
+                bytes.drain(pos..=pos + end);
+            } else {
+                pos += end + 1;
+            }
+        }
+    }
+}
+
+fn with_interactive_cargo(context_id: u32, write: ShellWriter, run: impl FnOnce(), verbose: bool) {
+    let _route = CargoRoute::install(CargoOutputSink::Streaming {
+        context_id,
+        write,
+        verbose,
+    });
     run();
 }
 
 pub(crate) fn run_cargo_streaming(context_id: u32) {
-    with_interactive_cargo(context_id, shell::write_context_output, run_cargo);
+    with_interactive_cargo(
+        context_id,
+        shell::write_context_output,
+        run_cargo,
+        DEBUG_TERMINAL_CAPTURE.load(Ordering::Relaxed),
+    );
 }
 
 pub(crate) fn run_cargo_capture_output() -> (CargoOutput, i32) {
@@ -500,7 +540,21 @@ fn route_cargo_output(
             bytes.extend_from_slice(buf);
             return Some(Ok(buf.len()));
         }
-        CargoOutputSink::Streaming { context_id, write } => (*context_id, *write),
+        CargoOutputSink::Streaming {
+            context_id,
+            write,
+            verbose,
+        } => {
+            if !*verbose
+                && matches!(
+                    buf,
+                    b"DEBUG: main started\n" | b"DEBUG: logger setup done\n"
+                )
+            {
+                return Some(Ok(buf.len()));
+            }
+            (*context_id, *write)
+        }
     };
     // Shell writes can cross into the host; never hold the routing lock there.
     Some(write(id, stderr, buf))
@@ -3261,8 +3315,9 @@ pub extern "C" fn wasi_ext_spawn(
         .filter(|entry| !entry.is_empty())
         .map(|entry| String::from_utf8_lossy(entry).into_owned())
         .collect();
-    let (child_output, status) =
+    let (mut child_output, status) =
         run_rustc_invocation(rustc_env, argv, cwd.to_vec(), stdin, run_rustc);
+    prepare_rustc_output(&mut child_output);
 
     drop(cwd_guard);
 
@@ -6056,6 +6111,7 @@ mod invocation_state_tests {
                     ]
                 );
             },
+            false,
         );
         assert!(HOST_CARGO_OUTPUT.lock().is_none());
         let (output, _) = capture_cargo_run(|| {
@@ -6064,6 +6120,60 @@ mod invocation_state_tests {
         assert_eq!(output.stdout, b"metadata-json");
         assert_eq!(EVENTS.lock().len(), 2);
         assert!(HOST_CARGO_OUTPUT.lock().is_none());
+    }
+
+    #[test]
+    fn guest_trace_policy_keeps_user_diagnostics_and_internal_bytes() {
+        let _run_guard = CARGO_RUN_LOCK.lock();
+        static VISIBLE: parking_lot::Mutex<Vec<u8>> = parking_lot::Mutex::new(Vec::new());
+        const START: &[u8] = b"DEBUG: main started\n";
+        const LOGGER: &[u8] = b"DEBUG: logger setup done\n";
+        let link = b"Linking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\"\n";
+        for verbose in [false, true] {
+            VISIBLE.lock().clear();
+            with_interactive_cargo(
+                42,
+                |_, _, bytes| {
+                    VISIBLE.lock().extend_from_slice(bytes);
+                    Ok(bytes.len())
+                },
+                || {
+                    for buf in [START, LOGGER, b"error: example\n"] {
+                        assert_eq!(
+                            route_stdio_output::<cargo_opt>(StdioStream::Stderr, buf).unwrap(),
+                            buf.len()
+                        );
+                    }
+                    let mut child = CargoOutput {
+                        stdout: [link.as_slice(), b"warning: keep\n"].concat(),
+                        stderr: b"note: Linking using another linker\n".to_vec(),
+                    };
+                    prepare_rustc_output(&mut child);
+                    assert_eq!(
+                        child.stdout,
+                        if verbose {
+                            [link.as_slice(), b"warning: keep\n"].concat()
+                        } else {
+                            b"warning: keep\n".to_vec()
+                        }
+                    );
+                    assert_eq!(child.stderr, b"note: Linking using another linker\n");
+                },
+                verbose,
+            );
+            assert_eq!(
+                *VISIBLE.lock(),
+                if verbose {
+                    [START, LOGGER, b"error: example\n"].concat()
+                } else {
+                    b"error: example\n".to_vec()
+                }
+            );
+        }
+        let (output, _) = capture_cargo_run(|| {
+            route_stdio_output::<cargo_opt>(StdioStream::Stderr, START).unwrap();
+        });
+        assert_eq!(output.stderr, START);
     }
 
     #[test]
