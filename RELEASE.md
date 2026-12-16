@@ -1,5 +1,12 @@
 # Release notes
 
+## v2.0.0-beta.2 (2026-12-16)
+
+- **Startup:** Run the current edit with `cargo r` or Compile and Run as soon as the target sysroot is installed, while rust-analyzer continues initializing. The analyzer loads the bundled sysroot graph without a separate Cargo metadata request for that graph.
+- **Terminal:** Startup logs no longer overwrite the prompt. The shell restores the current input and cursor after loading. Interactive Cargo progress now appears before the program's output, with internal tool traces kept out of the normal display.
+- **Build errors:** When the embedded compiler reports a structured error despite returning success, Cargo now stops instead of running a previous Wasm binary. The terminal shows the compiler's rendered diagnostic.
+- **Demo:** The [public build metadata](https://rubrc.pages.dev/rubrc-version.json) identifies the tested application and Wasm core. The [legacy v1 demo](https://rubrc.pages.dev/v1/) is unchanged.
+
 ## v2.0.0-beta.1 (2026-12-16)
 
 Changes since the July preview:
