@@ -1068,36 +1068,43 @@ Deno.test("coordinator keeps sysroot-first ordering when cache is unavailable", 
   );
 });
 
-Deno.test("compiler handoff waits for post-graph fetch, not semantic readiness", async () => {
-  const project = deferred();
-  const finish = deferred();
-  let progress!: (token: string, kind: string) => void;
+Deno.test("compiler dispatch starts at sysroot acknowledgement before cache or analyzer", async () => {
+  const install = deferred();
+  const cache = deferred();
   const coordinator = new StartupCoordinator({
     ...immediateDependencies(),
-    prepareStdlibCache: async () => true,
-    async initializeAnalyzer(_model, _signal, context) {
-      progress = context.onToolProgress!;
-      return fakeSession([], {
-        async activateProject() { project.resolve(); await finish.promise; },
-      });
-    },
+    installSysroots: () => install.promise,
+    prefetchStdlibCache: () => cache.promise,
   });
+  let dispatched = 0;
+  const run = coordinator.waitForCompiler().then(() => { dispatched++; });
   const startup = coordinator.start({ getValue: () => "edited" });
-  await project.promise;
-  let dispatched = false;
-  const run = coordinator.waitForCompiler().then(() => { dispatched = true; });
-  progress("rustAnalyzer/Fetching", "begin");
-  progress("rustAnalyzer/Fetching", "end");
-  progress("rustAnalyzer/Building CrateGraph", "end");
-  progress("rustAnalyzer/Fetching", "begin");
-  progress("rustAnalyzer/Roots Scanned", "end");
-  await tick();
-  assert(!dispatched, "initial fetch released compiler too soon");
-  progress("rustAnalyzer/Fetching", "end");
-  await run;
-  assertEquals(coordinator.snapshot().phase, "project-activating", "startup bypassed");
-  finish.resolve();
-  await startup;
+  try {
+    await tick();
+    assertEquals(dispatched, 0, "command ran before installation");
+    install.resolve();
+    await tick();
+    await tick();
+    assertEquals(dispatched, 1, "command held until analyzer progress");
+    await coordinator.waitForCompiler();
+    assertEquals(coordinator.snapshot().phase, "analyzer-initializing", "semantic readiness bypassed");
+  } finally {
+    install.resolve();
+    cache.resolve();
+    await startup;
+    await run;
+    await coordinator.dispose();
+  }
+});
+
+Deno.test("failed sysroot install rejects a queued compiler command", async () => {
+  const coordinator = new StartupCoordinator({
+    ...immediateDependencies(),
+    async installSysroots() { throw new Error("install failed"); },
+  });
+  const dispatched = coordinator.waitForCompiler().then(() => true, () => false);
+  await coordinator.start({ getValue: () => "" }).catch(() => {});
+  assertEquals(await dispatched, false, "command ran without sysroots");
   await coordinator.dispose();
 });
 

@@ -46,7 +46,6 @@ export type StagedAnalyzerSession = {
 // A sequencing capability, not proof that rust-analyzer accepted a semantic cache.
 export type AnalyzerInitializationContext = {
   readonly sysrootsReady: boolean;
-  readonly onToolProgress?: (token: string, kind: string) => void;
 };
 
 export type StartupDependencies = {
@@ -165,8 +164,6 @@ export class StartupCoordinator {
   #generation = 0;
   #snapshot = freezeSnapshot(0, "editor-visible", INITIAL_TASKS);
   #executionModel: StartupModel | undefined;
-  #graphBuilt = false;
-  #fetching = false;
   #releaseCompiler!: () => void;
   readonly #compiler = new Promise<void>((resolve) => {
     this.#releaseCompiler = resolve;
@@ -203,22 +200,6 @@ export class StartupCoordinator {
   get executionReady(): boolean {
     return this.#executionModel !== undefined && !this.#controller.signal.aborted;
   }
-
-  // The analyzer invokes the shared rustc again after building its initial
-  // graph. Running a user build before that probe can trap the Wasm worker.
-  // This is only a compiler handoff, never evidence of semantic readiness.
-  readonly #onToolProgress = (token: string, kind: string) => {
-    if (token === "rustAnalyzer/Building CrateGraph" && kind === "end") {
-      this.#graphBuilt = true;
-    }
-    if (token !== "rustAnalyzer/Fetching") return;
-    if (kind === "begin") this.#fetching = true;
-    if (kind !== "end" || !this.#fetching) return;
-    this.#fetching = false;
-    if (this.#executionModel && (this.#graphBuilt || this.#snapshot.phase === "semantic-warming")) {
-      this.#releaseCompiler();
-    }
-  };
 
   async waitForCompiler(): Promise<void> {
     await this.#compiler;
@@ -293,6 +274,7 @@ export class StartupCoordinator {
       await this.#dependencies.installSysroots(signal);
       signal.throwIfAborted();
       this.#executionModel = model;
+      this.#releaseCompiler();
       // Cargo needs the installed sysroots, not the analyzer's optional cache.
       // Publish the capability before waiting for that cache.
       this.#setPhase(generation, "analyzer-initializing");
@@ -303,7 +285,6 @@ export class StartupCoordinator {
       }
       signal.throwIfAborted();
       analyzer = await this.#dependencies.initializeAnalyzer(model, signal, {
-        onToolProgress: this.#onToolProgress,
         sysrootsReady: true,
       });
       this.#session = analyzer;
@@ -400,11 +381,7 @@ export class StartupCoordinator {
 
   #publish(snapshot: StartupSnapshot): void {
     this.#snapshot = snapshot;
-    // Fallback for servers without the post-graph progress sequence.
-    if (snapshot.phase === "failed" || snapshot.phase === "ready" ||
-      (snapshot.phase === "semantic-warming" && !this.#fetching)) {
-      this.#releaseCompiler();
-    }
+    if (snapshot.phase === "failed") this.#releaseCompiler();
     for (const listener of [...this.#listeners]) {
       try {
         listener(snapshot);
