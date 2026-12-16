@@ -72,12 +72,14 @@ Deno.test("signed LSP output routes away from terminal", () => {
     [1, 2],
     () => calls.push("lsp"),
     () => calls.push("terminal"),
+    () => calls.push("stderr"),
   );
   routeTerminalWrite(
     7,
     [3],
     () => calls.push("lsp"),
     () => calls.push("terminal"),
+    () => calls.push("stderr"),
   );
   assert(calls.join(",") === "lsp,terminal", `wrong routing: ${calls}`);
 });
@@ -89,6 +91,7 @@ Deno.test("spawned terminal writes reach LSP transport and preserve terminals", 
         args: { session_id: number; data: unknown },
         lsp: (message: { data: unknown }) => void,
         terminal: (sessionId: number, data: unknown) => void,
+        analyzerConsole: (data: Uint8Array) => void,
       ) => void;
     }
   ).routeWasiTerminalWrite;
@@ -102,16 +105,53 @@ Deno.test("spawned terminal writes reach LSP transport and preserve terminals", 
     { session_id: -1, data: [1, 2] },
     ({ data }) => calls.push(`lsp:${data}`),
     (sessionId, data) => calls.push(`terminal:${sessionId}:${data}`),
+    () => calls.push("stderr"),
   );
   routeWasiTerminalWrite(
     { session_id: 7, data: [3] },
     ({ data }) => calls.push(`lsp:${data}`),
     (sessionId, data) => calls.push(`terminal:${sessionId}:${data}`),
+    () => calls.push("stderr"),
   );
 
   assert(
     calls.join("|") === "lsp:1,2|terminal:7:3",
     `wrong spawned terminal routing: ${calls}`,
+  );
+});
+
+Deno.test("analyzer stderr never reaches LSP or visible terminals on either path", () => {
+  const log: string[] = [];
+  const other: string[] = [];
+  const lsp = () => other.push("protocol");
+  const terminal = (id: number) => other.push(`terminal:${id}`);
+  const receive = (data: Uint8Array) =>
+    log.push(new TextDecoder().decode(data));
+  const data = new TextEncoder().encode("same text");
+  routeTerminalWrite(-2, data, lsp, terminal, receive);
+  lspDispatch.routeWasiTerminalWrite(
+    { session_id: 0xffff_fffe, data: Array.from(data) },
+    lsp,
+    terminal,
+    receive,
+  );
+  routeTerminalWrite(0, data, lsp, terminal, receive);
+  routeTerminalWrite(-1, data, lsp, terminal, receive);
+  assert(other.join() === "terminal:0,protocol", `wrong destination: ${other}`);
+  assert(log.join() === "same text,same text", `wrong stderr: ${log}`);
+});
+
+Deno.test("analyzer console decodes split UTF-8 and isolates runtime generations", () => {
+  const log: string[] = [];
+  const first = lspDispatch.createAnalyzerConsole((s) => log.push(s));
+  const second = lspDispatch.createAnalyzerConsole((s) => log.push(s));
+  const bytes = new TextEncoder().encode("解析\n");
+  first(bytes.slice(0, 1));
+  second(new TextEncoder().encode("new\n"));
+  first(bytes.slice(1));
+  assert(
+    log.join() === "[rust-analyzer] new,[rust-analyzer] 解析",
+    `wrong log: ${log}`,
   );
 });
 

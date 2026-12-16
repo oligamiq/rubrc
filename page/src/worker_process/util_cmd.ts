@@ -33,7 +33,11 @@ import worker_background_worker_url from "./vfs_bindings/worker_background_worke
 
 await set_fake_worker();
 
-import { dispatchSpecialInput, routeTerminalWrite } from "./lsp_dispatch.ts";
+import {
+  createAnalyzerConsole,
+  dispatchSpecialInput,
+  routeTerminalWrite,
+} from "./lsp_dispatch.ts";
 
 const shared: SharedObject[] = [];
 let stopMemoryMeasurements: (() => void) | undefined;
@@ -494,6 +498,7 @@ async function startUtilityGuest(
   const sharedMemory = animal.get_share_memory();
   prebindWasiMemory(animal, sharedMemory.memory);
   let diagnosticExports: WebAssembly.Exports | undefined;
+  const analyzerConsole = createAnalyzerConsole();
   const vfs_root = await custom_instantiate(
     vfs_wasm,
     animal.wasiImport as any,
@@ -513,6 +518,7 @@ async function startUtilityGuest(
               console.error,
             );
           },
+          analyzerConsole,
         );
       }
       return animal.call_unknown_fn(idx, unknown);

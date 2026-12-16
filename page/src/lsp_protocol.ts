@@ -1,4 +1,6 @@
 export const LSP_SESSION_ID = 0xffff_ffff;
+// Output only; matches the VFS stdio router, not an LSP input channel.
+export const LSP_STDERR_SESSION_ID = 0xffff_fffe;
 export const VFS_SYNC_SESSION_ID = 0xeeee_eeee;
 export const STDLIB_CACHE_SESSION_ID = 0xeeee_eeed;
 

@@ -1,6 +1,7 @@
 import {
   isLspSession,
   LSP_SESSION_ID,
+  LSP_STDERR_SESSION_ID,
   STDLIB_CACHE_SESSION_ID,
   toLspBytes,
   VFS_SYNC_SESSION_ID,
@@ -17,12 +18,31 @@ type Root = {
   freeBuf(ptr: number, length: number): void;
 };
 
+// A write may end in the middle of a UTF-8 code point. Keep decoder state
+// local to this runtime and emit unterminated messages without waiting for EOF.
+export function createAnalyzerConsole(
+  log: (message: string) => void = (message) => console.warn(message),
+) {
+  const decoder = new TextDecoder();
+  return (data: Uint8Array) => {
+    const text = decoder.decode(data, { stream: true });
+    for (const line of text.split(/\r?\n/)) {
+      if (line) log(`[rust-analyzer] ${line}`);
+    }
+  };
+}
+
 export function routeTerminalWrite(
   sessionId: number,
   data: unknown,
   lsp: (data: unknown) => void,
   terminal: (sessionId: number, data: unknown) => void,
+  analyzerConsole: (data: Uint8Array) => void,
 ): void {
+  if ((sessionId >>> 0) === LSP_STDERR_SESSION_ID) {
+    analyzerConsole(toLspBytes(data));
+    return;
+  }
   if (isLspSession(sessionId)) lsp(data);
   else terminal(sessionId, data);
 }
@@ -31,12 +51,14 @@ export function routeWasiTerminalWrite(
   args: { session_id: number; data: unknown },
   lsp: (message: { data: unknown }) => void,
   terminal: (sessionId: number, data: unknown) => void,
+  analyzerConsole: (data: Uint8Array) => void,
 ): void {
   routeTerminalWrite(
     args.session_id,
     args.data,
     (data) => lsp({ data }),
     terminal,
+    analyzerConsole,
   );
 }
 

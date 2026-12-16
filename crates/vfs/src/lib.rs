@@ -30,6 +30,8 @@ wit_bindgen::generate!({
 });
 
 const LSP_SESSION_ID: u32 = 0xFFFFFFFF;
+// Output only. Keep in sync with LSP_STDERR_SESSION_ID in page/src/lsp_protocol.ts.
+const LSP_STDERR_SESSION_ID: u32 = 0xffff_fffe;
 const EVENT_TYPE_LSP: u32 = 6;
 const EVENT_TYPE_WRITE_FILE: u32 = 7;
 const EVENT_TYPE_BOOTSTRAP_RUST_SRC: u32 = 8;
@@ -1278,7 +1280,7 @@ fn stdio_output_target<Wasm: 'static>(
     if is_lsp_wasm::<Wasm>() {
         match stream {
             StdioStream::Stdout => StdioOutputTarget::TerminalSession(LSP_SESSION_ID),
-            StdioStream::Stderr => StdioOutputTarget::Default,
+            StdioStream::Stderr => StdioOutputTarget::TerminalSession(LSP_STDERR_SESSION_ID),
         }
     } else if context_id != 0 {
         StdioOutputTarget::ShellContext(context_id)
@@ -1304,7 +1306,7 @@ mod stdio_routing_tests {
                 );
                 assert_eq!(
                     stdio_output_target::<lsp_opt>(StdioStream::Stderr, context, session),
-                    StdioOutputTarget::Default,
+                    StdioOutputTarget::TerminalSession(0xffff_fffe),
                     "LSP stderr: context={context}, session={session}",
                 );
             }
@@ -1314,6 +1316,10 @@ mod stdio_routing_tests {
     #[test]
     fn non_lsp_stdio_preserves_context_session_and_default_routing() {
         for stream in [StdioStream::Stdout, StdioStream::Stderr] {
+            assert_eq!(
+                stdio_output_target::<cargo_opt>(stream, 42, 7),
+                StdioOutputTarget::ShellContext(42),
+            );
             assert_eq!(
                 stdio_output_target::<rustc_opt>(stream, 42, 7),
                 StdioOutputTarget::ShellContext(42),
