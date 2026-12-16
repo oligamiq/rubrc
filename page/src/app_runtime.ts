@@ -1,3 +1,4 @@
+import type { MemorySelection } from "./wasm_memory.ts";
 import { runAcceptedTargetExtraction } from "./app_startup_lifecycle.ts";
 import type { Ctx } from "./ctx.ts";
 import type {
@@ -52,6 +53,7 @@ export type AppRuntimeLifecycleEvent =
 
 export type AppRuntimeState = Readonly<{
   phase: AppRuntimePhase;
+  memory?: MemorySelection;
   operation: AppRuntimeOperation;
   selectedTarget?: string;
   activeTarget?: string;
@@ -158,6 +160,7 @@ export interface AppRuntimeDependencies<
     generation: string;
     utilityWorker: RuntimeWorkerEndpoint;
     lifecycleWorker: RuntimeWorkerEndpoint;
+    onMemorySelected?(selection: MemorySelection): void;
     onFatalError(error: Error): void;
   }): RuntimeWorkerHandshake;
   targetEndpoint?: (request: AdditionalSysrootRequest) => Promise<number>;
@@ -815,6 +818,9 @@ export class AppRuntime<
         generation: this.generation,
         utilityWorker,
         lifecycleWorker,
+        onMemorySelected: (memory) => {
+          if (!this.disposing) this.#transition({memory});
+        },
         onFatalError: (error) => {
           if (this.disposing) return;
           if (this.#workerHandshake === undefined) {

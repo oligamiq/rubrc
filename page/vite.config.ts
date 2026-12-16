@@ -1,3 +1,4 @@
+import { join, resolve } from "node:path";
 import { Buffer } from "node:buffer";
 import { open, readFile } from "node:fs/promises";
 import { pipeline } from "node:stream/promises";
@@ -7,7 +8,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, type Plugin } from "vite";
 import solidPlugin from "vite-plugin-solid";
 import { handleLocalCratesProxyRequest } from "../scripts/local_crates_proxy.mjs";
-import { digest } from "../scripts/finalize_vfs_asset.mjs";
+import { digest, publishCores } from "../scripts/finalize_vfs_asset.mjs";
 
 const crossOriginIsolationHeaders = {
   "Cross-Origin-Embedder-Policy": "require-corp",
@@ -190,21 +191,57 @@ export default defineConfig(async ({ command, isPreview }) => {
   const productionSourceRevision = process.env.SOURCE_SHA ?? "development";
   const sourceRevision = developmentRustSrcAsset?.sha256 ??
     productionSourceRevision;
-  const vfsHash = command === "build"
-    ? await digest(fileURLToPath(
-      new URL(
-        "./src/worker_process/vfs_bindings/vfs.core.wasm",
-        import.meta.url,
-      ),
-    ))
-    : "development";
+  const pair = process.env.RUBRC_VFS_PAIR === "1" && command === "build";
+  const stage = pair ? (await readFile(fileURLToPath(
+    new URL("../target/vfs-pair/current", import.meta.url),
+  ), "utf8")).trim() : undefined;
+  const legacySource = fileURLToPath(new URL(
+    "./src/worker_process/vfs_bindings/vfs.core.wasm", import.meta.url,
+  ));
+  const modes = stage ? ["single", "multi"] : ["single"];
+  const cores = await Promise.all(modes.map(async mode => {
+    const source = stage ? join(stage, mode, "vfs.core.wasm") : legacySource;
+    const hash = command === "build" ? await digest(source) : "development";
+    const file = `vfs.core-${stage ? `${mode}-` : ""}${hash}.wasm`;
+    const memories = stage ? JSON.parse(await readFile(join(stage, mode, "memories.json"), "utf8")) : undefined;
+    return {mode, source, file, memories};
+  }));
   const assetFileNames = (asset: { names: readonly string[] }) =>
     asset.names.includes("vfs.core.wasm")
-      ? `assets/vfs.core-${vfsHash}.wasm`
+      ? `assets/${cores[0].file}`
       : "assets/[name]-[hash].[ext]";
+  const bindingsPlugin: Plugin = {
+    name: "rubrc-paired-bindings",
+    enforce: "pre",
+    transform(code, id) {
+      if (stage && id.endsWith("/worker_process/util_cmd.ts")) {
+        return code.replace('new URL("./vfs_bindings/vfs.core.wasm", import.meta.url).href', '""');
+      }
+      // WVL's unused default loader contains a dynamic URL. Without this hint
+      // Vite globs the whole output directory, including a second raw 400MB core.
+      if (stage && id === join(stage, "single/vfs.js")) {
+        return code.replace('new URL(`./${name}`, import.meta.url)',
+          'new URL(/* @vite-ignore */ `./${name}`, import.meta.url)');
+      }
+    },
+    resolveId(id, importer) {
+      if (stage && id === "./vfs.js" && importer?.endsWith("/vfs_bindings/inst.ts")) {
+        return join(stage, "single/vfs.js");
+      }
+    },
+  };
+  const publishPlugin: Plugin = {
+    name: "rubrc-paired-cores",
+    async writeBundle(output) {
+      if (stage) await publishCores(cores, resolve(output.dir!));
+    },
+  };
 
   return {
     define: {
+      __RUBRC_VFS_CORES__: JSON.stringify(stage ? Object.fromEntries(
+        cores.map(({mode, file, memories}) => [mode, {file, memories}]),
+      ) : null),
       __RUBRC_SOURCE_REVISION__: JSON.stringify(sourceRevision),
       __RUBRC_BUILD_EPOCH__: JSON.stringify(process.env.BUILD_EPOCH ?? "0"),
     },
@@ -226,6 +263,7 @@ export default defineConfig(async ({ command, isPreview }) => {
       ...(isDevelopmentServer
         ? [localCratesProxyPlugin(), wasiThreadShimCacheGuardPlugin()]
         : []),
+      bindingsPlugin, publishPlugin,
       solidPlugin(),
       tailwindcss(),
     ],
@@ -254,6 +292,7 @@ export default defineConfig(async ({ command, isPreview }) => {
       minify: process.env.NODE_ENV === "production" ? true : false,
     },
     worker: {
+      plugins: () => [bindingsPlugin],
       format: "es",
       rolldownOptions: { output: { assetFileNames } },
     },

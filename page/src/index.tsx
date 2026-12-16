@@ -6,6 +6,7 @@ import "@codingame/monaco-vscode-theme-defaults-default-extension";
 import "@codingame/monaco-vscode-rust-default-extension";
 import { registerWorkspaceFileProvider } from "./workspace_file_provider";
 import { workspaceFileSystem } from "./workspace_fs.ts";
+import { canRetrySingle, memoryRequest } from "./wasm_memory.ts";
 import { RuntimeSupervisor } from "./app_runtime.ts";
 import { createProductionRuntimeDependencies } from "./production_runtime.ts";
 import { mountRuntimeApplication } from "./runtime_entrypoint.ts";
@@ -63,9 +64,12 @@ if (!(root instanceof HTMLElement)) {
   throw new Error("Root element not found");
 }
 
+const requestedMemory = memoryRequest(location.search);
+let fallback: string | undefined;
 const runtimeSupervisor = new RuntimeSupervisor(
   createProductionRuntimeDependencies({
     workspaceFileSystem,
+    memory: () => fallback ? {memory: "single", fallback} : {memory: requestedMemory},
     utilityWorkerUrl: UtilityWorkerPath,
     lifecycleWorkerUrl: LifecycleWorkerPath,
     childProcessWorkerUrl: ChildProcessWorkerPath,
@@ -102,6 +106,15 @@ const mountGeneration = () =>
       () => (
         <App
           runtime={runtime}
+          onStartupFailure={(error) => {
+            // start() rejects with the original error only after clean teardown;
+            // unsafe cleanup returns an AggregateError or quarantines this generation.
+            if (mountedRuntime === runtime && canRetrySingle(error, runtime.phase, fallback !== undefined)) {
+              fallback = error.message;
+              console.warn("Retrying with single memory:", fallback);
+              void remountRuntime().catch(console.error);
+            } else console.error("Runtime startup failed:", error);
+          }}
           registerRemountPreparation={(prepare) => {
             prepareMountedAppForRemount = prepare;
           }}
@@ -163,7 +176,7 @@ const remountRuntime = (): Promise<void> => {
         try {
           await runtime.dispose();
         } catch (error) {
-          recordRuntimeRemountDisposalFailure(error);
+          if (!canRetrySingle(error, runtime.phase, false)) recordRuntimeRemountDisposalFailure(error);
           // Supervisor admission below exposes quarantine as reload-required.
         }
       }

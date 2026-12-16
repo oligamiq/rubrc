@@ -1,5 +1,6 @@
 import { createSignal, For, lazy, onCleanup, Suspense } from "solid-js";
 import * as monaco from "monaco-editor";
+import { MultiStartupError } from "./wasm_memory.ts";
 import { SetupMyTerminal } from "./xterm";
 import { DownloadButton, RunButton } from "./btn";
 import { triples } from "./sysroot";
@@ -71,6 +72,7 @@ const App = (props: {
     model: monaco.editor.ITextModel,
     context: AnalyzerInitializationContext,
   ) => Promise<StagedAnalyzerSession>;
+  onStartupFailure?: (error: unknown) => void;
   registerRemountPreparation?: (
     prepare: (() => Promise<void>) | undefined,
   ) => void;
@@ -278,13 +280,15 @@ const App = (props: {
     recordRuntimeTestState(testApiGeneration, runtime, runtime.state);
     recordStartupTestState(testApiGeneration, coordinator.snapshot());
     const runtimeStartup = runtime.start();
-    void runtimeStartup.catch((error) =>
-      console.error("Runtime startup failed:", error)
-    );
+    void runtimeStartup.catch((error) => {
+      if (props.onStartupFailure) props.onStartupFailure(error);
+      else console.error("Runtime startup failed:", error);
+    });
     const stagedStartup = coordinator.start(model);
-    void stagedStartup.catch((error) =>
-      console.error("Staged startup failed:", error)
-    );
+    void stagedStartup.catch((error) => {
+      // The runtime startup handler reports multi failures and owns fallback.
+      if (!(error instanceof MultiStartupError)) console.error("Staged startup failed:", error);
+    });
   };
 
   const [panes, setPanes] = createSignal<Pane[]>([
@@ -315,7 +319,10 @@ const App = (props: {
     const runtimeDisposal = runtime.dispose();
     void runtimeDisposal
       .catch((error) => {
-        console.error("Runtime cleanup failed:", error);
+        // Clean disposal rethrows the original startup error, not a cleanup error.
+        if (!(error instanceof MultiStartupError && runtime.phase === "disposed")) {
+          console.error("Runtime cleanup failed:", error);
+        }
       })
       .finally(() => {
         generation?.dispose();
@@ -451,7 +458,7 @@ const App = (props: {
               )}
           />
         </Suspense>
-        {startup().phase !== "ready" && <StartupOverlay state={startup()} />}
+        {startup().phase !== "ready" && <StartupOverlay state={startup()} memory={runtimeState().memory} />}
       </div>
 
       <div class="flex-1 flex flex-col min-h-0 bg-black border-t border-gray-700">

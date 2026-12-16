@@ -2446,6 +2446,27 @@ impl Wasip1FileSystem for CwdAwareFileSystem<StandardDynamicFileSystem<LFS>> {
         iovs_len: usize,
         nread: *mut Size,
     ) -> wasip1::Errno {
+        // WVL's multi-memory LFS calls StdIO::read with WasmAccessFaker,
+        // losing the guest identity required to route LSP protocol frames.
+        // Read once (a short read is valid) so a second iovec cannot block
+        // waiting for the next request while the client awaits our response.
+        if fd == wasip1::FD_STDIN && is_lsp_wasm::<Wasm>() {
+            let mut count = 0;
+            for iov in Wasm::as_array(iovs_ptr, iovs_len) {
+                if iov.buf_len == 0 {
+                    continue;
+                }
+                let mut buffer = vec![0; iov.buf_len.min(64 * 1024)];
+                count = match route_stdio_read::<Wasm>(&mut buffer) {
+                    Ok(size) => size,
+                    Err(errno) => return errno,
+                };
+                Wasm::memcpy(iov.buf as *mut u8, &buffer[..count]);
+                break;
+            }
+            Wasm::store_le(nread, count as Size);
+            return wasip1::ERRNO_SUCCESS;
+        }
         if fd <= 2 || !self.rust_src_fd_is_mounted(fd) {
             return self
                 .inner

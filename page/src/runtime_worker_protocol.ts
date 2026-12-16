@@ -1,3 +1,4 @@
+import { MultiStartupError, type MemoryRequest, type MemorySelection } from "./wasm_memory.ts";
 import type {
   DestroyerHandleObject,
   WASIFarmRefObject,
@@ -11,6 +12,8 @@ export type UtilityWorkerInbound =
     generation: RuntimeGeneration;
     wasiRef: WASIFarmRefObject;
     ctx: Ctx;
+    memory?: MemoryRequest;
+    fallback?: string;
   }
   | { type: "destroyer-adopted"; generation: RuntimeGeneration }
   | { type: "cancel-before-destroyer"; generation: RuntimeGeneration }
@@ -27,6 +30,8 @@ export type UtilityWorkerOutbound =
     handle: DestroyerHandleObject;
   }
   | { type: "cancelled-before-destroyer"; generation: RuntimeGeneration }
+  | { type: "memory-selected"; generation: RuntimeGeneration; mode: "single" | "multi"; warning: string }
+  | { type: "multi-failed"; generation: RuntimeGeneration; message: string }
   | { type: "ready"; generation: RuntimeGeneration }
   | { type: "control-fatal"; message: string }
   | { type: "fatal"; generation: RuntimeGeneration; message: string };
@@ -82,7 +87,12 @@ export function isUtilityWorkerInbound(
   if (!isRecord(value) || !isGeneration(value.generation)) return false;
   if (value.type === "initialize") {
     return (
-      hasExactKeys(value, ["type", "generation", "wasiRef", "ctx"]) &&
+      hasExactKeys(value, ["type", "generation", "wasiRef", "ctx",
+        ...("memory" in value ? ["memory"] : []),
+        ...("fallback" in value ? ["fallback"] : []),
+      ]) &&
+      (!("memory" in value) || value.memory === "auto" || value.memory === "single" || value.memory === "multi") &&
+      (!("fallback" in value) || (value.memory === "single" && typeof value.fallback === "string")) &&
       isCloneableObject(value.wasiRef) &&
       isCloneableObject(value.ctx)
     );
@@ -117,6 +127,10 @@ export function isUtilityWorkerOutbound(
       isCloneableObject(value.handle)
     );
   }
+  if (value.type === "memory-selected") {
+    return hasExactKeys(value, ["type", "generation", "mode", "warning"]) &&
+      (value.mode === "single" || value.mode === "multi") && typeof value.warning === "string";
+  }
   if (value.type === "ready") {
     return hasExactKeys(value, ["type", "generation"]);
   }
@@ -124,7 +138,7 @@ export function isUtilityWorkerOutbound(
     return hasExactKeys(value, ["type", "generation"]);
   }
   return (
-    value.type === "fatal" &&
+    (value.type === "fatal" || value.type === "multi-failed") &&
     hasExactKeys(value, ["type", "generation", "message"]) &&
     typeof value.message === "string"
   );
@@ -313,7 +327,7 @@ export function createUtilityWorkerStateMachine<
         );
       }
       dependencies.postMessage({
-        type: "fatal",
+        type: reportedError instanceof MultiStartupError ? "multi-failed" : "fatal",
         generation: message.generation,
         message: toErrorMessage(reportedError),
       });
@@ -481,10 +495,14 @@ export function createRuntimeWorkerHandshake(options: {
   generation: RuntimeGeneration;
   utilityWorker: RuntimeWorkerEndpoint;
   lifecycleWorker: RuntimeWorkerEndpoint;
+  memory?: MemoryRequest;
+  fallback?: string;
+  onMemorySelected?: (selection: MemorySelection) => void;
   createToken?: () => string;
   onFatalError?: (error: Error) => void;
 }): RuntimeWorkerHandshake {
   let initialized = false;
+  let selection: MemorySelection | undefined;
   let destroyerReceived = false;
   let adopted = false;
   let ready = false;
@@ -619,6 +637,30 @@ export function createRuntimeWorkerHandshake(options: {
       return;
     }
     if (message.generation !== options.generation || terminal) return;
+    if (message.type === "memory-selected") {
+      if (disposeRequested) return;
+      if (selection || destroyerReceived || !initialized || (options.memory === "single" && message.mode !== "single")) {
+        beginFailureDisposal(new Error("unexpected memory selection"));
+        return;
+      }
+      selection = {mode: message.mode, warning: message.warning || undefined};
+      options.onMemorySelected?.(selection);
+      return;
+    }
+    if (message.type === "multi-failed") {
+      if (disposeRequested) return;
+      if (selection?.mode !== "multi" || ready || (destroyerReceived && !adopted)) {
+        beginFailureDisposal(new Error("invalid multi-memory failure"));
+        return;
+      }
+      // Startup failed, but disposal itself can still succeed. Only a clean
+      // destruction acknowledgement permits the caller to create a fresh generation.
+      rejectStartup(new MultiStartupError(message.message));
+      disposeRequested = true;
+      if (adopted) requestDestroy();
+      else completeDisposal();
+      return;
+    }
     if (message.type === "cancelled-before-destroyer") {
       if (!disposeRequested || destroyerReceived) {
         failImmediately(
@@ -761,6 +803,8 @@ export function createRuntimeWorkerHandshake(options: {
           generation: options.generation,
           wasiRef,
           ctx,
+          ...(options.memory ? {memory: options.memory} : {}),
+          ...(options.fallback ? {fallback: options.fallback} : {}),
         } satisfies UtilityWorkerInbound,
       );
       return startup;

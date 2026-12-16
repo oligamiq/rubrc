@@ -1,3 +1,4 @@
+import type { MemoryRequest } from "./wasm_memory.ts";
 import { Fd } from "@bjorn3/browser_wasi_shim";
 import {
   wait_async_polyfill,
@@ -126,6 +127,7 @@ export function writeFarmTerminal(
 
 export function createProductionRuntimeDependencies(options: {
   workspaceFileSystem: WorkspaceFileSystem;
+  memory?: () => {memory: MemoryRequest; fallback?: string};
   utilityWorkerUrl: string;
   lifecycleWorkerUrl: string;
   childProcessWorkerUrl: string;
@@ -370,7 +372,7 @@ export function createProductionRuntimeDependencies(options: {
       new Worker(options.lifecycleWorkerUrl, { type: "module" }),
     createWorkerHandshake: (workerOptions) => {
       const handshake = wrapRuntimeWorkerHandshakeForTest(
-        createRuntimeWorkerHandshake(workerOptions),
+        createRuntimeWorkerHandshake({...workerOptions, ...options.memory?.()}),
       );
       return {
         async initialize(wasiRef, ctx) {
