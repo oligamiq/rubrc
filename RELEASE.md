@@ -1,6 +1,6 @@
 # Release notes
 
-## v2.0.0-beta.3 (unreleased)
+## v2.0.0-beta.3 (2026-12-17)
 - load time optimization
 47s -> 21s (single -> multi, one local run each in Chrome 157)
 Use wasm multi-memory on supported browsers.
