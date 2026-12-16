@@ -419,12 +419,32 @@ type ShellWriter = fn(u32, bool, &[u8]) -> Result<usize, wasi_virt_layer::__priv
 // The bundled rustc emits its internal linker command even in quiet builds.
 // Only trim complete records from that guest's spawn result, never the
 // generated program's streams or analyzer requests.
-fn prepare_rustc_output(child: &mut CargoOutput) {
+fn prepare_rustc_output(child: &mut CargoOutput, status: i32) {
     if !matches!(
         *HOST_CARGO_OUTPUT.lock(),
         Some(CargoOutputSink::Streaming { verbose: false, .. })
     ) {
         return;
+    }
+    // On failure the bundled Cargo prints the child's stderr verbatim instead
+    // of processing its JSON messages. Use rustc's own human-readable text.
+    if status != 0 {
+        let mut rendered = Vec::new();
+        for line in child.stderr.split_inclusive(|&b| b == b'\n') {
+            if let Ok(record) = serde_json::from_slice::<serde_json::Value>(line) {
+                if record["$message_type"] == "artifact" {
+                    continue;
+                }
+                if record["$message_type"] == "diagnostic" {
+                    if let Some(text) = record["rendered"].as_str().filter(|s| !s.is_empty()) {
+                        rendered.extend_from_slice(text.as_bytes());
+                        continue;
+                    }
+                }
+            }
+            rendered.extend_from_slice(line);
+        }
+        child.stderr = rendered;
     }
     const LINK: &[u8] =
         b"Linking using LC_ALL=\"C\" VSLANG=\"1033\" \"wasm-ld\" \"-flavor\" \"wasm\"";
@@ -3338,7 +3358,7 @@ pub extern "C" fn wasi_ext_spawn(
     let (mut child_output, status) =
         run_rustc_invocation(rustc_env, argv, cwd.to_vec(), stdin, run_rustc);
     let status = rustc_spawn_status(status, &child_output.stderr);
-    prepare_rustc_output(&mut child_output);
+    prepare_rustc_output(&mut child_output, status);
 
     drop(cwd_guard);
 
@@ -6159,6 +6179,41 @@ mod invocation_state_tests {
     }
 
     #[test]
+    fn interactive_compile_error_uses_rendered_diagnostics_not_internal_json() {
+        let _run_guard = CARGO_RUN_LOCK.lock();
+        let bytes = br#"{"$message_type":"artifact","emit":"dep-info"}
+{"$message_type":"diagnostic","level":"error","rendered":"error[E0308]: mismatch\n"}
+plain note
+{"$message_type":"diagnostic","level":"note","rendered":null,"message":"keep"}
+"#;
+        let mut child = CargoOutput {
+            stderr: bytes.to_vec(),
+            ..Default::default()
+        };
+        with_interactive_cargo(
+            42,
+            |_, _, _| unreachable!(),
+            || {
+                prepare_rustc_output(&mut child, 1);
+            },
+            false,
+        );
+        assert_eq!(child.stderr, b"error[E0308]: mismatch\nplain note\n{\"$message_type\":\"diagnostic\",\"level\":\"note\",\"rendered\":null,\"message\":\"keep\"}\n");
+        for status in [0, 1] {
+            child.stderr = bytes.to_vec();
+            with_interactive_cargo(
+                42,
+                |_, _, _| unreachable!(),
+                || {
+                    prepare_rustc_output(&mut child, status);
+                },
+                status != 0,
+            );
+            assert_eq!(child.stderr, bytes);
+        }
+    }
+
+    #[test]
     fn guest_trace_policy_keeps_user_diagnostics_and_internal_bytes() {
         let _run_guard = CARGO_RUN_LOCK.lock();
         static VISIBLE: parking_lot::Mutex<Vec<u8>> = parking_lot::Mutex::new(Vec::new());
@@ -6184,7 +6239,7 @@ mod invocation_state_tests {
                         stdout: [link.as_slice(), b"warning: keep\n"].concat(),
                         stderr: b"note: Linking using another linker\n".to_vec(),
                     };
-                    prepare_rustc_output(&mut child);
+                    prepare_rustc_output(&mut child, 0);
                     assert_eq!(
                         child.stdout,
                         if verbose {
