@@ -2,17 +2,17 @@
 
 Rubrc runs a WebAssembly-hosted Rust toolchain directly inside a browser worker.
 
-> **Pre-release:** Rubrc v2.0.0-beta.2 is under active development and is not yet ready for general production use. See the [release notes](RELEASE.md) for changes and performance measurements.
+> **Pre-release:** Rubrc v2.0.0-beta.3 is under active development and is not yet ready for general production use. See the [release notes](RELEASE.md) for changes and performance measurements.
 
 **Live Demo:** [Rubrc](https://rubrc.pages.dev/) (v1 is available at [Rubrc v1](https://rubrc.pages.dev/v1/))
 
 ## Public demo and `main`
 
-The live demo and `main` currently use the same application code (v2.0.0-beta.2).
-The public demo is deployed separately from `main`.
+On v2 builds with both Wasm cores, Rubrc uses multi-memory by default if your browser supports it. To use single memory instead, add `?memory=single` to the URL, e.g. `https://rubrc.pages.dev/?memory=single`. See [all `memory` query parameter values](#wasm-memory-selection).
 
-現在、公開版と `main` のアプリケーションコードは同じです（v2.0.0-beta.2）。
-公開ページの更新と `main` へのマージは別々に行われます。
+両方の Wasm コアを含む v2 では、対応ブラウザで自動的にマルチメモリを使います。URL 末尾のクエリパラメータで `?memory=single`（従来版）、`?memory=multi`（マルチメモリ優先）、`?memory=auto`（自動判定）に切り替えられます。
+
+The public demo is deployed separately from `main`. These options do not apply to v1.
 
 The [memory-lock verification guide](verification/CI.md) documents the pinned source, scope, evidence, and limitations. The `Memory lock verification gate` check runs on every pull request targeting `main` (including documentation-only changes), without path filters. It is a bounded regression gate, not a full application proof.
 
@@ -26,6 +26,18 @@ The [memory-lock verification guide](verification/CI.md) documents the pinned so
 - **Monaco-based Rust Editor**: Includes an embedded `rust-analyzer` language server for LSP functionality and diagnostics. Changes in the editor are synchronized into the virtual filesystem at `/src/main.rs`.
 - **Advanced Terminal**: `xterm.js` terminal supporting pipes, multiple sessions, panels, and terminal paste support (Ctrl+V).
 - **Custom VFS & Browser Bridge**: A Rust-based Virtual File System bridges the gap to the web. Includes a native `download` command to extract files from the VFS to your local machine, and supports dynamic target sysroot loading.
+
+## Wasm memory selection
+
+| URL query | Startup behavior |
+| --- | --- |
+| Omitted or `?memory=auto` | Probe native shared multi-memory in the utility worker; use single memory if unsupported. |
+| `?memory=single` | Skip the probe and load only the single-memory core. |
+| `?memory=multi` | Request multi-memory; warn and use single memory if unavailable. |
+
+Use `&memory=single` if the URL already has a query. Empty, unknown or repeated values mean `auto`. Reload to change modes. Nothing is saved as a preference. The startup overlay and terminal show the selected mode. Both modes still require cross-origin isolation and shared memory.
+
+The native core imports six shared memories (VFS and five guests). The single core uses WVL's relocation and locking instead. Normal startup fetches only the selected core. If multi-specific setup fails before guest execution, Rubrc can retry once in a fresh runtime after clean teardown. No command is replayed. If a problem occurs later, explicitly reopen with `?memory=single`.
 
 ## Supported Targets
 Executable files can currently be generated for the following tested targets:
@@ -77,16 +89,17 @@ Before changing startup or benchmarking Cargo, see the [regression checklist and
    ```bash
    bun install
    ```
-2. **Compose VFS & Generate Bindings**:
-   Compose the VFS runtime with the prebuilt toolchain modules and generate the TypeScript bindings used by the browser worker:
+2. **Build both v2 cores and the frontend** (Linux, Rust nightly with `rust-src` and `wasm32-wasip1-threads`, Binaryen, wasm-tools, Deno and Brotli). Point `WVL_ROOT` to an existing WVL source directory at the revision in `.github/stdlib-cache-wvl-revision`:
    ```bash
-   bun run vfs:build
+   export WVL_ROOT=/absolute/path/to/wasi_virt_layer
+   cargo +nightly build --locked --release --manifest-path "$WVL_ROOT/Cargo.toml" -p wasi_virt_layer-cli
+   bun run build:prod
+   VFS_BROTLI_QUALITY=4 bun run vfs:prepare:prod
+   bun run rust-src:prepare-asset
+   node scripts/verify-vfs-asset.mjs page/dist
    ```
-3. **Build the Application**:
-   ```bash
-   bun run build          # Development build (includes debug logging)
-   bun run build:prod     # Production build
-   ```
+   `bun run vfs:build:pair` stages both cores under `target/vfs-pair/` without replacing checked-in bindings. To rebuild just the paired frontend, use `RUBRC_VFS_PAIR=1 bun run --cwd page build`, then repeat packaging. The build checks memory imports and matching JS and thread bindings. Serve the packaged site with the isolation headers above.
+3. **Single-only diagnostics**: `bun run build` (debug logging), `bun run build:prod:single` and the existing std-cache generation pipeline use legacy generated bindings; they do not exercise the paired loader.
 
 ## Special Thanks
 

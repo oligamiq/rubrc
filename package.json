@@ -1,6 +1,6 @@
 {
   "name": "rubrc",
-  "version": "2.0.0-beta.2",
+  "version": "2.0.0-beta.3",
   "description": "rubrc root",
   "private": true,
   "directories": {
@@ -13,6 +13,7 @@
   "scripts": {
     "vfs:prepare-mocks": "cd crates/vfs && wasm32-wasip1-clang++ --target=wasm32-wasip1 -o llvm_mock.wasm mock_llvm.cpp -mthread-model single -mno-atomics -mno-bulk-memory && cargo build --target wasm32-wasip1-threads -p rustc_mock_crate -p vfs-shell -r && cp ../../target/wasm32-wasip1-threads/release/rustc_mock_crate.wasm ./rustc_mock.wasm && cp ../../target/wasm32-wasip1-threads/release/vfs-shell.wasm ./vfs_shell.wasm",
     "vfs:build": "RUSTC=\"$(rustup which rustc --toolchain nightly)\" wasi_virt_layer build -p vfs crates/vfs/llvm_opt.wasm crates/vfs/rustc_opt.wasm crates/vfs/lsp_opt.wasm crates/vfs/cargo_opt.wasm vfs-shell --features debug-log --dev --own-memory --vfs-unwind && node scripts/copy_vfs_bindings.mjs && cd page/src/worker_process/vfs_bindings && bun i",
+    "vfs:build:pair": "bash scripts/build_vfs_pair.sh",
     "vfs:build:prod": "RUSTC=\"$(rustup which rustc --toolchain nightly)\" wasi_virt_layer build -p vfs crates/vfs/llvm_opt.wasm crates/vfs/rustc_opt.wasm crates/vfs/lsp_opt.wasm crates/vfs/cargo_opt.wasm vfs-shell --own-memory --vfs-unwind && node scripts/copy_vfs_bindings.mjs && cd page/src/worker_process/vfs_bindings && bun i",
     "vfs:build:prod:no-opt": "RUSTC=\"$(rustup which rustc --toolchain nightly)\" wasi_virt_layer build -p vfs crates/vfs/llvm_opt.wasm crates/vfs/rustc_opt.wasm crates/vfs/lsp_opt.wasm crates/vfs/cargo_opt.wasm vfs-shell --dev --own-memory --vfs-unwind && node scripts/copy_vfs_bindings.mjs && cd page/src/worker_process/vfs_bindings && bun i",
     "vfs:build-debug": "RUSTC=\"$(rustup which rustc --toolchain nightly)\" wasi_virt_layer build -p vfs --features debugging crates/vfs/llvm_opt.wasm crates/vfs/rustc_opt.wasm crates/vfs/lsp_opt.wasm crates/vfs/cargo_opt.wasm vfs-shell --features debug-log --dev --own-memory --vfs-unwind && node scripts/copy_vfs_bindings.mjs && cd page/src/worker_process/vfs_bindings && bun i",
@@ -23,8 +24,9 @@
     "vfs:debug-rustc-fixed": "deno run --no-lock -A scripts/test_rustc_fixed.ts",
     "vfs:clean": "cd crates/vfs && rm -rf dist target llvm_mock.wasm rustc_mock.wasm",
     "build": "bun run vfs:build && bun run --cwd lib build && bun run --cwd page build",
-    "build:prod": "bun run vfs:build:prod && bun run --cwd lib build && bun run --cwd page build",
-    "build:prod:std-cache": "bun run lsp:build && bun run build:prod && bun run std-cache:generate && bun run std-cache:prepare-asset target/std.salsa page/dist",
+    "build:prod:single": "bun run vfs:build:prod && bun run --cwd lib build && bun run --cwd page build",
+    "build:prod": "bun run vfs:build:pair && bun run --cwd lib build && RUBRC_VFS_PAIR=1 bun run --cwd page build",
+    "build:prod:std-cache": "bun run lsp:build && bun run build:prod:single && bun run std-cache:generate && bun run std-cache:prepare-asset target/std.salsa page/dist",
     "build:prod:no-opt": "bun run vfs:build:prod:no-opt && bun run --cwd lib build && bun run --cwd page build",
     "vfs:prepare:prod": "node scripts/prepare-vfs-asset.mjs page/dist",
     "rust-src:prepare-asset": "deno run --no-lock --allow-read --allow-write --allow-net --allow-run=mksquashfs,unsquashfs,gensquashfs,rdsquashfs scripts/prepare_rust_src_asset.ts",

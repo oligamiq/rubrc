@@ -1,8 +1,8 @@
 import { File, OpenFile, WASI, PreopenDirectory, Directory } from "@bjorn3/browser_wasi_shim";
 import { WASIFarm, wait_async_polyfill } from "@oligami/browser_wasi_shim-threads";
 import { SharedObject, SharedObjectRef } from "@oligami/shared-object";
-import { gen_ctx } from "./page/src/ctx.ts";
-import { set_fake_worker } from "./page/src/worker_process/vfs_bindings/common.ts";
+import { gen_ctx } from "../../../page/src/ctx.ts";
+import { set_fake_worker } from "../../../page/src/worker_process/vfs_bindings/common.ts";
 
 await set_fake_worker();
 wait_async_polyfill();
@@ -66,7 +66,7 @@ async function runLspIntegrationTest() {
 
     // 3. Start Worker Chain
     console.log("[Test] Starting Worker chain...");
-    const workerUrl = new URL("./page/src/worker_process/worker.ts", import.meta.url).href;
+    const workerUrl = new URL("../../../page/src/worker_process/worker.ts", import.meta.url).href;
     const worker = new Worker(workerUrl, { type: "module" });
 
     worker.postMessage({ ctx });

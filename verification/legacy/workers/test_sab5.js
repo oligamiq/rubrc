@@ -1,5 +1,5 @@
 import { writeFileSync } from "fs";
-writeFileSync("test_sab5_worker.ts", `
+writeFileSync(new URL("test_sab5_worker.ts", import.meta.url), `
 self.onmessage = e => {
   postMessage(e.data + " world");
 }

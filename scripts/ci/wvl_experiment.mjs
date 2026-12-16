@@ -71,7 +71,9 @@ export function validateResolution(metadata, wvlRoot, mode) {
 }
 
 async function configure(wvlRoot, mode) {
-  assert.equal(process.env.GITHUB_ACTIONS, 'true', 'experimental override requires CI checkout');
+  if (process.env.GITHUB_ACTIONS !== 'true') {
+    assert.match(process.cwd(), /\/target\/vfs-pair\/build\.[a-zA-Z0-9]+$/, 'only configure an isolated pair build directory');
+  }
   const features = vfsFeatures(mode);
   const expected = (await readFile('.github/stdlib-cache-wvl-revision', 'utf8')).trim();
   assert.match(expected, /^[a-f0-9]{40}$/);

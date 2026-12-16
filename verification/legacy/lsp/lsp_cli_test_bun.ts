@@ -1,9 +1,9 @@
 import { File, OpenFile, WASI } from "@bjorn3/browser_wasi_shim";
-import { custom_instantiate } from "./page/src/worker_process/vfs_bindings/inst.ts";
+import { custom_instantiate } from "../../../page/src/worker_process/vfs_bindings/inst.ts";
 import { thread_spawn_on_worker, WASIFarmAnimal } from "@oligami/browser_wasi_shim-threads";
-import thread_spawn_path from "./page/src/worker_process/vfs_bindings/thread_spawn.ts?worker&url";
-import worker_background_worker_url from "./page/src/worker_process/vfs_bindings/worker_background_worker.ts?worker&url";
-import { set_fake_worker } from "./page/src/worker_process/vfs_bindings/common.ts";
+import thread_spawn_path from "../../../page/src/worker_process/vfs_bindings/thread_spawn.ts?worker&url";
+import worker_background_worker_url from "../../../page/src/worker_process/vfs_bindings/worker_background_worker.ts?worker&url";
+import { set_fake_worker } from "../../../page/src/worker_process/vfs_bindings/common.ts";
 
 const wasmPath = "./page/src/worker_process/vfs_bindings/vfs.core.wasm";
 const LSP_SESSION_ID = 0xFFFFFFFF;

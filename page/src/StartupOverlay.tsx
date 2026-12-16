@@ -1,3 +1,4 @@
+import type { MemorySelection } from "./wasm_memory.ts";
 import { For, Show } from "solid-js";
 import type { StartupSnapshot } from "./startup_coordinator";
 import { presentProjectProgress } from "./startup_overlay_progress.ts";
@@ -6,7 +7,7 @@ import {
   presentRustAnalyzerParallelism,
 } from "./runtime_parallelism.ts";
 
-export type StartupOverlayProps = { state: StartupSnapshot };
+export type StartupOverlayProps = { state: StartupSnapshot; memory?: MemorySelection };
 
 export const StartupOverlay = (props: StartupOverlayProps) => {
   const state = () => props.state;
@@ -27,6 +28,12 @@ export const StartupOverlay = (props: StartupOverlayProps) => {
         >
           {parallelism}
         </div>
+        <Show when={props.memory}>{memory => (
+          <div class="mb-2" data-wasm-memory={memory().mode}>
+            Wasm memory: {memory().mode}
+            <Show when={memory().warning}>{warning => <span class="text-amber-400"> — {warning()}</span>}</Show>
+          </div>
+        )}</Show>
         <div class="space-y-1.5">
           <For each={state().tasks}>
             {(task) => {

@@ -1,6 +1,6 @@
 import { ConsoleStdout, File, OpenFile, PreopenDirectory, WASI } from "https://esm.sh/@bjorn3/browser_wasi_shim@0.3.0";
 import { join } from "https://deno.land/std@0.224.0/path/mod.ts";
-import { instantiate } from "./page/src/worker_process/vfs_bindings/vfs.js";
+import { instantiate } from "../../../page/src/worker_process/vfs_bindings/vfs.js";
 
 const wasmPath = "./target/wasm32-wasip1/debug/vfs.wasm";
 

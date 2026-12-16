@@ -1,3 +1,4 @@
+import { checkCoreSet, verifyCoreBytes } from './vfs_core_set.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -23,7 +24,7 @@ async function verify() {
   const allV2Files = allDeploymentFiles.filter(f => !f.startsWith(v1Path));
 
   const CF_LIMIT = 26214400; // 25 MiB
-  for (const file of allV2Files) {
+  for (const file of allDeploymentFiles) {
     const stats = await fs.promises.stat(file);
     if (stats.size > CF_LIMIT) {
       console.error(`Error: File ${file} exceeds Cloudflare Pages absolute limit of 25 MiB. Size is ${stats.size}`);
@@ -40,12 +41,50 @@ async function verify() {
 
   // Find manifest
   const manifestFiles = allV2Files.filter(f => path.basename(f).match(/^vfs\.core-.*\.wasm\.br\.json$/));
-  if (manifestFiles.length !== 1) {
-    console.error(`Error: Expected exactly 1 manifest, found ${manifestFiles.length}`);
+  checkCoreSet(manifestFiles);
+  const expectedPartPaths = new Set();
+  for (const manifestPath of manifestFiles) {
+    for (const file of await verifyManifest(manifestPath)) expectedPartPaths.add(file);
+  }
+
+  // Check for orphan parts (ANY vfs.core-*.wasm.br.part-* across allV2Files)
+  const actualVfsPartFiles = allV2Files.filter((file) => {
+    const base = path.basename(file);
+    return base.startsWith("vfs.core-") && base.includes(".wasm.br.part-");
+  });
+
+  const actualPartPaths = new Set(
+    actualVfsPartFiles.map((file) => path.resolve(file))
+  );
+
+  if (
+    actualVfsPartFiles.length !== expectedPartPaths.size ||
+    actualPartPaths.size !== expectedPartPaths.size ||
+    [...actualPartPaths].some((file) => !expectedPartPaths.has(file))
+  ) {
+    const orphans = actualVfsPartFiles.filter(
+      (file) => !expectedPartPaths.has(path.resolve(file))
+    );
+
+    throw new Error(
+      `VFS part file set does not match manifest: ${orphans.join(", ")}`
+    );
+  }
+
+  // Check v1 exists
+  const v1Index = path.join(DIST_DIR, 'v1', 'index.html');
+  try {
+    const st = await fs.promises.stat(v1Index);
+    if (!st.isFile()) throw new Error("Not a file");
+  } catch (e) {
+    console.error(`Error: v1 snapshot missing at ${v1Index}`);
     process.exit(1);
   }
 
-  const manifestPath = manifestFiles[0];
+  console.log("Verification passed successfully.");
+}
+
+async function verifyManifest(manifestPath) {
   const manifestDir = path.dirname(manifestPath);
   const manifestContent = await fs.promises.readFile(manifestPath, 'utf-8');
   const manifest = JSON.parse(manifestContent);
@@ -130,45 +169,9 @@ async function verify() {
     process.exit(1);
   }
 
-  // Check for orphan parts (ANY vfs.core-*.wasm.br.part-* across allV2Files)
-  const actualVfsPartFiles = allV2Files.filter((file) => {
-    const base = path.basename(file);
-    return base.startsWith("vfs.core-") && base.includes(".wasm.br.part-");
-  });
-
-  const expectedPartPaths = new Set(
-    manifest.parts.map((part) => path.resolve(manifestDir, part.file))
-  );
-
-  const actualPartPaths = new Set(
-    actualVfsPartFiles.map((file) => path.resolve(file))
-  );
-
-  if (
-    actualVfsPartFiles.length !== expectedPartPaths.size ||
-    actualPartPaths.size !== expectedPartPaths.size ||
-    [...actualPartPaths].some((file) => !expectedPartPaths.has(file))
-  ) {
-    const orphans = actualVfsPartFiles.filter(
-      (file) => !expectedPartPaths.has(path.resolve(file))
-    );
-
-    throw new Error(
-      `VFS part file set does not match manifest: ${orphans.join(", ")}`
-    );
-  }
-
-  // Check v1 exists
-  const v1Index = path.join(DIST_DIR, 'v1', 'index.html');
-  try {
-    const st = await fs.promises.stat(v1Index);
-    if (!st.isFile()) throw new Error("Not a file");
-  } catch (e) {
-    console.error(`Error: v1 snapshot missing at ${v1Index}`);
-    process.exit(1);
-  }
-
-  console.log("Verification passed successfully.");
+  const parts = manifest.parts.map(part => path.resolve(manifestDir, part.file));
+  await verifyCoreBytes(manifest, parts);
+  return parts;
 }
 
 verify().catch(err => {

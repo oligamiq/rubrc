@@ -2237,3 +2237,48 @@ Deno.test("runtime imports the utility worker directly and removes the forwardin
     "No such file",
   );
 });
+
+Deno.test("memory selection is strict and failed multi waits for adopted cleanup", async () => {
+  const initialize = {type: "initialize", generation, wasiRef, ctx, memory: "multi"};
+  assert(isUtilityWorkerInbound(initialize));
+  assert(!isUtilityWorkerInbound({...initialize, memory:"other"}));
+  const status = {type:"memory-selected", generation, mode:"multi", warning:""};
+  assert(isUtilityWorkerOutbound(status));
+  assert(!isUtilityWorkerOutbound({...status, extra:true}));
+  const {runtime, utility, lifecycle} = runtimeHandshake();
+  const startup = runtime.initialize(wasiRef, ctx);
+  utility.message(status);
+  utility.message({type:"destroyer", generation, handle:destroyerHandle});
+  lifecycle.message({type:"adopted", generation});
+  utility.message({type:"multi-failed", generation, message:"link"});
+  await assertRejects(() => startup, "link");
+  const disposed = runtime.dispose();
+  assertEquals(utility.terminateCalls, 0);
+  lifecycle.message({type:"destroyed", generation, token:"destroy-1"});
+  await disposed;
+  assertEquals(utility.terminateCalls, 1);
+});
+
+Deno.test("multi failure cannot turn failed destruction into a successful disposal", async () => {
+  const {runtime, utility, lifecycle} = runtimeHandshake();
+  const startup = runtime.initialize(wasiRef, ctx);
+  utility.message({type:"memory-selected", generation, mode:"multi", warning:""});
+  utility.message({type:"destroyer", generation, handle:destroyerHandle});
+  lifecycle.message({type:"adopted", generation});
+  utility.message({type:"multi-failed", generation, message:"link"});
+  await assertRejects(() => startup, "link");
+  const disposed = runtime.dispose();
+  lifecycle.message({type:"fatal", generation, token:"destroy-1", message:"unsafe"});
+  await assertRejects(() => disposed, "unsafe");
+});
+
+Deno.test("cancellation wins over a concurrent multi failure", async () => {
+  const {runtime, utility} = runtimeHandshake();
+  const startup = runtime.initialize(wasiRef, ctx);
+  utility.message({type:"memory-selected", generation, mode:"multi", warning:""});
+  const disposed = runtime.dispose();
+  utility.message({type:"multi-failed", generation, message:"link"});
+  utility.message({type:"cancelled-before-destroyer", generation});
+  await assertRejects(() => startup, "disposed");
+  await disposed;
+});

@@ -1,3 +1,4 @@
+import { checkCoreSet } from './vfs_core_set.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -178,19 +179,21 @@ async function main() {
   // Generate _headers file
   const headersPath = path.join(TARGET_DIR, '_headers');
   const headersContent = `/*\n  Cross-Origin-Opener-Policy: same-origin\n  Cross-Origin-Embedder-Policy: require-corp\n`;
-  await fs.promises.writeFile(headersPath, headersContent);
+  const writeHeaders = () => fs.promises.writeFile(headersPath, headersContent);
 
   const wasmFiles = await findVfsWasm(TARGET_DIR);
-  
+
   if (wasmFiles.length === 0) {
     let manifests = [];
     try { manifests = await findVfsManifests(TARGET_DIR); } catch (e) {}
 
     if (manifests.length > 0) {
+      checkCoreSet(manifests);
+      await writeHeaders();
       console.log("Already processed (WASM file already removed, .br.json exists). Skipping.");
       process.exit(0);
     }
-    
+
     let brFiles = [];
     try { brFiles = await findVfsBr(TARGET_DIR); } catch (e) {}
     if (brFiles.length > 0) {
@@ -200,27 +203,48 @@ async function main() {
 
     console.error("Error: Expected exactly 1 vfs.core wasm file, but found 0");
     process.exit(1);
-  } else if (wasmFiles.length > 1) {
-    console.error(`Error: Expected exactly 1 vfs.core wasm file, but found ${wasmFiles.length}`);
-    process.exit(1);
   }
+  const existing = await findVfsManifests(TARGET_DIR);
+  const cores = new Set([...wasmFiles, ...existing.map(file => file.slice(0, -'.br.json'.length))]);
+  checkCoreSet([...cores]);
+  for (const file of wasmFiles) await compressCore(file);
 
-  const wasmFile = wasmFiles[0];
+  await writeHeaders();
+  // Fetch v1 snapshot from git
+  const v1Dir = path.join(TARGET_DIR, 'v1');
+  if (!fs.existsSync(v1Dir)) {
+    console.log(`Fetching v1 snapshot from git (origin/v1-dist)...`);
+    await fs.promises.mkdir(v1Dir, { recursive: true });
+
+    const { exec } = await import('node:child_process');
+    const util = await import('node:util');
+    const execPromise = util.promisify(exec);
+
+    try {
+      await execPromise('git fetch --quiet --no-tags --depth=1 origin refs/heads/v1-dist');
+      await execPromise(`git archive --format=tar FETCH_HEAD | tar -xf - -C "${v1Dir}"`);
+      const v1Index = path.join(v1Dir, 'index.html');
+      const st = await fs.promises.stat(v1Index).catch(() => null);
+      if (!st || !st.isFile()) {
+        throw new Error("v1 snapshot is missing index.html");
+      }
+      console.log(`Successfully extracted v1-dist to v1/`);
+    } catch (error) {
+      console.error(`Failed to fetch and extract v1-dist: ${error.message}`);
+      process.exit(1);
+    }
+  }
+}
+
+async function compressCore(wasmFile) {
   const outDir = path.dirname(wasmFile);
   const baseName = path.basename(wasmFile);
-
-  const finalManifestPath = path.join(outDir, `${baseName}.br.json`);
-  if (fs.existsSync(finalManifestPath)) {
-    console.log(`Already compressed (${baseName}.br.json exists). Skipping.`);
-    await fs.promises.unlink(wasmFile);
-    process.exit(0);
-  }
 
   const stats = await fs.promises.stat(wasmFile);
   const originalSize = stats.size;
 
   const splitter = new SplitterStream(baseName, outDir);
-  
+
   const manifestName = `${baseName}.br.json`;
   const manifestPath = path.join(outDir, manifestName);
   const manifestTmpPath = `${manifestPath}.tmp`;
@@ -228,7 +252,7 @@ async function main() {
   const publishedFiles = [];
   try {
     const cachedBrPath = path.join(outDir, `${baseName}.br`);
-    
+
     if (fs.existsSync(cachedBrPath)) {
       console.log(`Found cached ${baseName}.br. Using it for splitting...`);
       const brStats = await fs.promises.stat(cachedBrPath);
@@ -349,31 +373,6 @@ async function main() {
     }
     process.exit(1);
   }
-
-  // Fetch v1 snapshot from git
-  const v1Dir = path.join(TARGET_DIR, 'v1');
-  if (!fs.existsSync(v1Dir)) {
-    console.log(`Fetching v1 snapshot from git (origin/v1-dist)...`);
-    await fs.promises.mkdir(v1Dir, { recursive: true });
-    
-    const { exec } = await import('node:child_process');
-    const util = await import('node:util');
-    const execPromise = util.promisify(exec);
-    
-    try {
-      await execPromise('git fetch --quiet --no-tags --depth=1 origin refs/heads/v1-dist');
-      await execPromise(`git archive --format=tar FETCH_HEAD | tar -xf - -C "${v1Dir}"`);
-      const v1Index = path.join(v1Dir, 'index.html');
-      const st = await fs.promises.stat(v1Index).catch(() => null);
-      if (!st || !st.isFile()) {
-        throw new Error("v1 snapshot is missing index.html");
-      }
-      console.log(`Successfully extracted v1-dist to v1/`);
-    } catch (error) {
-      console.error(`Failed to fetch and extract v1-dist: ${error.message}`);
-      process.exit(1);
-    }
-  }
 }
 
-main();
+await main();

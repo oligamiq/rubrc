@@ -1,3 +1,10 @@
+import { allocateMemories, type CoreAsset, type MemoryMode, MultiStartupError, selectMemory } from "../wasm_memory.ts";
+declare const __RUBRC_VFS_CORES__: Record<MemoryMode, CoreAsset> | null;
+type PreparedCore = {
+  threadSpawnModule: WebAssembly.Module;
+  memories: Record<string, WebAssembly.Memory>;
+  mode: MemoryMode;
+};
 import { enableMeasurementTrace } from "../measurement_trace_policy.ts";
 import { SharedObject, SharedObjectRef } from "@oligami/shared-object";
 import { WASIFarmAnimal } from "@oligami/browser_wasi_shim-threads";
@@ -68,13 +75,41 @@ globalThis.addEventListener("message", (event) => {
 async function prepareUtilityAnimal(
   message: Extract<UtilityWorkerInbound, { type: "initialize" }>,
   signal: AbortSignal,
-): Promise<WebAssembly.Module> {
+): Promise<PreparedCore> {
+  const cores = __RUBRC_VFS_CORES__;
+  const selection = selectMemory(message.memory ?? "auto", Object.keys(cores?.multi.memories ?? {}).length);
+  const { mode } = selection;
+  const warning = message.fallback ?? selection.warning ?? "";
+  globalThis.postMessage({type: "memory-selected", generation: message.generation, mode, warning});
+  const asset = cores?.[mode];
+  const descriptors = asset?.memories ?? {
+    memory: { initial: VFS_INITIAL_MEMORY_PAGES, maximum: 32775, shared: true },
+  };
   const { ctx }: { ctx: Ctx } = message;
   console.log("loading virtualized vfs component");
 
-  const terminal = new SharedObjectRef(ctx.terminal_id).proxy<
+  const writeTerminal = new SharedObjectRef(ctx.terminal_id).proxy<
     (args: { sessionId: number; data: Uint8Array }) => Promise<void>
   >();
+
+  // A failed shared service (terminal RPC or Brotli initialization) is not
+  // evidence against the selected core. Never restart the runtime for it.
+  let commonFailure = false;
+  const sharedService = async <T>(operation: () => Promise<T>): Promise<T> => {
+    try {
+      return await operation();
+    } catch (error) {
+      commonFailure = true;
+      throw error;
+    }
+  };
+  const terminal = (args: { sessionId: number; data: Uint8Array }) =>
+    sharedService(() => writeTerminal(args));
+
+  const status = `[VFS] Wasm memory: ${mode} (${Object.keys(descriptors).length} shared)${warning ? ` — warning: ${warning}; using single` : ""}`;
+  if (warning) console.warn(status);
+  else console.info(status);
+  await terminal({sessionId: 0, data: new TextEncoder().encode(`${status}\r\n`)});
 
   async function getCachedWasm(
     key: string,
@@ -135,8 +170,9 @@ async function prepareUtilityAnimal(
     });
   }
 
-  const vfs_wasm_path = new URL("./vfs_bindings/vfs.core.wasm", import.meta.url)
-    .href;
+  const vfs_wasm_path = asset
+    ? new URL(asset.file, import.meta.url).href
+    : new URL("./vfs_bindings/vfs.core.wasm", import.meta.url).href;
   let vfs_wasm: WebAssembly.Module | null = null;
   let disposeCoreDecoder: (() => void) | undefined;
 
@@ -229,10 +265,10 @@ async function prepareUtilityAnimal(
       } else {
         const total = manifest.compressedSize;
         const bounded = import.meta.env?.VITE_RUBRC_BOUNDED_CORE_BROTLI === "1"
-          ? await createBoundedCoreDecoder()
+          ? await sharedService(() => createBoundedCoreDecoder())
           : undefined;
         disposeCoreDecoder = bounded?.dispose;
-        const decompressStream = bounded?.stream ?? await get_brotli_decompress_stream();
+        const decompressStream = bounded?.stream ?? await sharedService(() => get_brotli_decompress_stream());
 
         let loaded = 0;
         let reportedLoaded = 0;
@@ -429,7 +465,16 @@ async function prepareUtilityAnimal(
         });
       }
     }
+    if (!vfs_wasm) throw new Error("VFS module was not loaded");
+    signal.throwIfAborted();
+    const memories = allocateMemories(vfs_wasm, descriptors);
+    return {threadSpawnModule: vfs_wasm, memories, mode};
   } catch (err) {
+    signal.throwIfAborted();
+    if (mode === "multi" && !commonFailure && !(err instanceof Error && err.name === "AbortError") &&
+        typeof SharedArrayBuffer !== "undefined" && globalThis.crossOriginIsolated && navigator.onLine !== false) {
+      throw new MultiStartupError(`multi core preparation failed: ${err}`);
+    }
     await terminal({
       sessionId: 0,
       data: new TextEncoder().encode(
@@ -441,13 +486,11 @@ async function prepareUtilityAnimal(
     disposeCoreDecoder?.();
   }
 
-  if (!vfs_wasm) throw new Error("VFS module was not loaded");
-  return vfs_wasm;
 }
 
 function createUtilityAnimal(
   message: Extract<UtilityWorkerInbound, { type: "initialize" }>,
-  threadSpawnModule: WebAssembly.Module,
+  {threadSpawnModule, memories}: PreparedCore,
 ): WASIFarmAnimal {
   const vfs_threads = VFS_THREAD_INITIAL_CAPACITY;
   return new WASIFarmAnimal(
@@ -462,13 +505,7 @@ function createUtilityAnimal(
         worker_background_worker_url,
         import.meta.url,
       ).href,
-      share_memory: {
-        memory: new WebAssembly.Memory({
-          initial: VFS_INITIAL_MEMORY_PAGES,
-          maximum: 32775,
-          shared: true,
-        }),
-      },
+      share_memory: memories,
     },
   );
 }
@@ -476,7 +513,7 @@ function createUtilityAnimal(
 async function startUtilityGuest(
   animal: WASIFarmAnimal,
   message: Extract<UtilityWorkerInbound, { type: "initialize" }>,
-  vfs_wasm: WebAssembly.Module,
+  {threadSpawnModule: vfs_wasm, mode}: PreparedCore,
 ): Promise<void> {
   const { ctx }: { ctx: Ctx } = message;
   await animal.wait_worker_background_worker();
@@ -523,8 +560,14 @@ async function startUtilityGuest(
       }
       return animal.call_unknown_fn(idx, unknown);
     },
-    debugTraceEnabled ? (exports) => { diagnosticExports = exports; } : undefined,
-  );
+    debugTraceEnabled && mode === "single" ? (exports) => { diagnosticExports = exports; } : undefined,
+  ).catch((error) => {
+    if (mode === "multi" && (error instanceof WebAssembly.LinkError ||
+        error instanceof WebAssembly.RuntimeError || error instanceof RangeError)) {
+      throw new MultiStartupError(`multi instantiation failed: ${error}`);
+    }
+    throw error;
+  });
   stopMemoryMeasurements?.();
   stopMemoryMeasurements = undefined;
   const reportMemory = (stage: string) => {

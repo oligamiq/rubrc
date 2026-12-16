@@ -17,7 +17,8 @@ try {
   result.browser = await browser.version();
   const page = await browser.newPage();
   page.on('pageerror', e => result.errors.push(String(e)));
-  await page.setViewport({ width: 1280, height: 900 });
+  // Keep all demo commands in xterm's visible rows, including the initial help.
+  await page.setViewport({ width: 1280, height: 2800 });
   await page.goto(`http://127.0.0.1:${server.address().port}/`, { waitUntil: 'domcontentloaded' });
   await page.evaluate(() => {
     window.rows = () => [...document.querySelectorAll('.xterm-rows>div')]
@@ -35,6 +36,14 @@ try {
   assert(index >= 0);
   assert.deepEqual(result.before.slice(index + 1), ['/ $']);
   assert(!result.before.some(row => /\$ Loading (Rust source|sysroot)/.test(row)));
+  assert.deepEqual(result.before.filter(row => row.startsWith('/ $ ')), [
+    '/ $ help',
+    '/ $ echo Hello, World!',
+    '/ $ ls -la',
+    '/ $ tree',
+    '/ $ seq | grep 2 | head -n5',
+  ]);
+  assert.equal(result.before[result.before.indexOf('/ $ echo Hello, World!') + 1], 'Hello, World!');
   await page.click('.xterm-helper-textarea');
   await page.keyboard.type('echo PROMPT_OK');
   await page.keyboard.press('Enter');

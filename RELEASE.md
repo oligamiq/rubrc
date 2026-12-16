@@ -1,5 +1,13 @@
 # Release notes
 
+## v2.0.0-beta.3 (2026-12-17)
+- load time optimization
+47s -> 21s (single -> multi, one local run each in Chrome 157)
+Use wasm multi-memory on supported browsers.
+Reduced brotli compressed wasm size from 82 MB to 70 MB.
+- switch memory modes with the [`memory` query parameter](README.md#wasm-memory-selection)
+- show `/ $` before commands run at startup
+
 ## v2.0.0-beta.2 (2026-12-16)
 
 - **Startup:** Run the current edit with `cargo r` or Compile and Run as soon as the target sysroot is installed, while rust-analyzer continues initializing. The analyzer loads the bundled sysroot graph without a separate Cargo metadata request for that graph.

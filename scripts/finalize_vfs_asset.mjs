@@ -1,5 +1,19 @@
 import { createReadStream } from "node:fs";
-import { copyFile, readdir, rename, rm } from "node:fs/promises";
+import { copyFile, mkdir, readdir, rename, rm } from "node:fs/promises";
+import { checkCoreSet } from './vfs_core_set.mjs';
+
+// Dual builds bypass bundler buffers, including for the second (unselected) core.
+export async function publishCores(cores, dist) {
+  checkCoreSet(cores.map(core => core.file));
+  const assets = join(dist, 'assets');
+  await mkdir(assets, { recursive: true });
+  for (const {source, file} of cores) {
+    if (!/^vfs\.core-(single|multi)-[0-9a-f]{64}\.wasm$/.test(file)) throw Error('Invalid core filename');
+    const destination = join(assets, file);
+    await copyFile(source, destination);
+    if (!file.endsWith(`-${await digest(destination)}.wasm`)) throw Error(`SHA-256 mismatch: ${file}`);
+  }
+}
 import { createHash } from "node:crypto";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -37,6 +51,7 @@ export async function finalizeVfsAsset({ source, dist }) {
 }
 
 if (
+  process.env.RUBRC_VFS_PAIR !== "1" &&
   process.argv[1] &&
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {

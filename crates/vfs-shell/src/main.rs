@@ -1009,13 +1009,17 @@ impl Write for SessionStdout {
     }
 }
 
+fn write_prompt_prefix(writer: &mut dyn Write) {
+    let cwd = env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
+    write!(writer, "{} $ ", cwd.display().to_string().cyan()).unwrap();
+}
+
 fn print_prompt(writer: &mut dyn Write) {
     debug_log!(
         "[vfs-shell-debug] prompt:enter tid={:?}",
         std::thread::current().id()
     );
-    let cwd = env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
-    write!(writer, "{} $ ", cwd.display().to_string().cyan()).unwrap();
+    write_prompt_prefix(writer);
     writer.flush().unwrap();
     debug_log!(
         "[vfs-shell-debug] prompt:return tid={:?}",
@@ -1147,6 +1151,7 @@ fn run_session_loop(
         ];
 
         for line in pre_lines {
+            write_prompt_prefix(&mut stdout);
             writeln!(stdout, "{}", line).unwrap();
 
             let cmd_stdin = CommandStdin {
