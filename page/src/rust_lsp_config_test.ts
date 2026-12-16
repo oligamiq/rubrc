@@ -30,8 +30,10 @@ Deno.test("lightweight rust-analyzer options have the exact startup shape", () =
 });
 
 Deno.test("full rust-analyzer settings preserve the validated project shape", () => {
+  const settings = createRustAnalyzerProjectSettings();
+  const { sysroot_project, ...project } = settings.linkedProjects[0];
   assertEquals(
-    createRustAnalyzerProjectSettings(),
+    { ...settings, linkedProjects: [project] },
     {
       linkedProjects: [
         {
@@ -60,16 +62,57 @@ Deno.test("full rust-analyzer settings preserve the validated project shape", ()
     "full project settings differ from the validated integration",
   );
 
-  const project = createRustAnalyzerProjectSettings().linkedProjects[0] as
-    & Record<string, unknown>
-    & { sysroot_src: string };
-  if ("sysroot_project" in project) {
-    throw new Error(
-      "full project still overrides rust-analyzer sysroot discovery",
+  const crates = sysroot_project.crates;
+  const expected: Record<string, string[]> = {
+    alloc: ["core"],
+    backtrace: [],
+    core: [],
+    panic_abort: [],
+    panic_unwind: [],
+    proc_macro: ["std", "core"],
+    profiler_builtins: [],
+    std: [
+      "backtrace",
+      "alloc",
+      "panic_unwind",
+      "panic_abort",
+      "core",
+      "profiler_builtins",
+      "unwind",
+      "std_detect",
+      "test",
+    ],
+    std_detect: [],
+    test: [],
+    unwind: [],
+  };
+  assertEquals(
+    crates.map((c) => c.display_name).sort(),
+    Object.keys(expected).sort(),
+    "missing bundled sysroot crates",
+  );
+  for (const c of crates) {
+    const name = c.display_name;
+    const dir = name === "std_detect" ? "stdarch/crates/std_detect" : name;
+    assertEquals(c.root_module, `${dir}/src/lib.rs`, `wrong root for ${name}`);
+    assertEquals(c.is_workspace_member, false, `${name} treated as user code`);
+    assertEquals(
+      c.source,
+      { include_dirs: ["."], exclude_dirs: [] },
+      `${name} split out of the cached rust-src source root`,
     );
-  }
-  if (project.sysroot_src !== "/sysroot/lib/rustlib/src/rust/library") {
-    throw new Error("full project lost the installed rust-src root");
+    assertEquals(
+      c.deps.map((d) => d.name),
+      expected[name],
+      `wrong dependencies for ${name}`,
+    );
+    for (const dep of c.deps) {
+      assertEquals(
+        crates[dep.crate]?.display_name,
+        dep.name,
+        `invalid index for ${dep.name}`,
+      );
+    }
   }
 });
 

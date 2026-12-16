@@ -20,10 +20,64 @@ export function createRustAnalyzerLightweightOptions(
   };
 }
 
+// Match rust-analyzer's stitched sysroot without first running Cargo against
+// read-only rust-src. Root modules here are relative to sysroot_src, not `/`.
+const sysrootDeps = {
+  alloc: ["core"],
+  backtrace: [],
+  core: [],
+  panic_abort: [],
+  panic_unwind: [],
+  proc_macro: ["std", "core"],
+  profiler_builtins: [],
+  std: [
+    // std includes backtrace by path. Keep its cached root reachable when
+    // rust-analyzer prunes unreferenced crates from JSON sysroots.
+    "backtrace",
+    "alloc",
+    "panic_unwind",
+    "panic_abort",
+    "core",
+    "profiler_builtins",
+    "unwind",
+    "std_detect",
+    "test",
+  ],
+  std_detect: [],
+  test: [],
+  unwind: [],
+} as const;
+
+type SysrootCrate = keyof typeof sysrootDeps;
+
+function createSysrootProject() {
+  const names = Object.keys(sysrootDeps) as SysrootCrate[];
+  return {
+    crates: names.map((display_name) => {
+      const dir = display_name === "std_detect"
+        ? "stdarch/crates/std_detect"
+        : display_name;
+      return {
+        display_name,
+        root_module: `${dir}/src/lib.rs`,
+        edition: "2024",
+        is_workspace_member: false,
+        // Preserve the shared source root used by the bundled Salsa cache.
+        source: { include_dirs: ["."], exclude_dirs: [] },
+        deps: sysrootDeps[display_name].map((name) => ({
+          name,
+          crate: names.indexOf(name),
+        })),
+      };
+    }),
+  };
+}
+
 export function createRustAnalyzerProjectJson() {
   return {
     sysroot: "/sysroot" as const,
     sysroot_src: "/sysroot/lib/rustlib/src/rust/library" as const,
+    sysroot_project: createSysrootProject(),
     crates: [
       {
         display_name: "rubrc-main",

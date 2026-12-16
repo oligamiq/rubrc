@@ -28,7 +28,7 @@ Deno.test("workspace initializes the WASI project tree once", () => {
   );
 });
 
-Deno.test("workspace rust-project uses the same sysroot discovery settings as activation", () => {
+Deno.test("workspace rust-project includes the same offline sysroot as activation", () => {
   const workspace = new WorkspaceFileSystem("fn main() {}\n");
   const project = JSON.parse(decode(workspace.readFile("/rust-project.json")));
   assert(
@@ -41,8 +41,10 @@ Deno.test("workspace rust-project uses the same sysroot discovery settings as ac
     "startup rust-project omitted the installed sysroot discovery paths",
   );
   assert(
-    !("sysroot_project" in project),
-    "startup rust-project overrides rust-analyzer sysroot discovery",
+    project.sysroot_project?.crates.some((c: { root_module: string }) =>
+      c.root_module === "core/src/lib.rs"
+    ),
+    "startup rust-project would fall back to Cargo discovery",
   );
 });
 
