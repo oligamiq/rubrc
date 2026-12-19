@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# New production pair only, never the intermediate native-exit-only experiment.
+set -euo pipefail
+[[ ${GITHUB_ACTIONS:-} == true && ${RUBRC_HOSTED_MULTI:-} == 1 && ${GITHUB_SHA:-} == "$(git rev-parse HEAD)" ]]
+export RUBRC_NATIVE_EXIT=1 RUBRC_PAIR_SELECT=0 RUBRC_LIFECYCLE=b
+[[ $(node scripts/ci/wvl_experiment.mjs lifecycle) == b ]]
+[[ ! -e target/vfs-pair/current && ! -e beta3 && ! -e beta4 && ! -e inputs.json ]]
+root=$(pwd -P)
+export WVL_ROOT=$(realpath ../wasi_virt_layer)
+[[ $(git -C "$WVL_ROOT" rev-parse HEAD) == "$(<.github/stdlib-cache-wvl-revision)" ]]
+[[ $(git -C ../rust-analyzer rev-parse HEAD) == "$(<.github/stdlib-cache-analyzer-revision)" ]]
+[[ $(rustc -Vv | sed -n 's/^commit-hash: //p') == 2c3183f9cef74f42992e26affac98c07c2e24ac2 ]]
+rustc -Vv; node -v; deno --version; bun -v; wasm-opt --version; wasm-tools --version; df -h .
+node scripts/ci/beta4_inputs.mjs download
+bun install --cwd page/src/worker_process/vfs_bindings --frozen-lockfile
+bun run shell:build
+# Same checked-in analyzer as the public source tag, not a workstation override.
+export RUBRC_LSP_WASM=$root/crates/vfs/lsp_opt.wasm
+sha256sum "$RUBRC_LSP_WASM" scripts/ci/wvl_native_exit.patch page/public/shell-guest.wasm
+bash scripts/build_vfs_pair.sh | tee ci-logs/pair.log
+stage=$(sed -n 's/^stage=//p' ci-logs/pair.log)
+[[ $stage == "$root"/target/vfs-pair/build.* && ! -e target/vfs-pair/current ]]
+[[ $(sed -n 's/^lifecycle=//p' ci-logs/pair.log) == b ]]
+cp "$stage/guests.sha256" "$stage/lifecycle-inputs.txt" ci-logs/
+for mode in single multi; do
+  cp "$stage/$mode/memories.json" "ci-logs/$mode-memory.json"
+  grep -Fq '[static]child-process.guest-drain' "$stage/$mode/vfs.js"
+done
+node scripts/ci/guest_random_buffers.mjs "$stage/multi" | tee ci-logs/random.json
+cache=$(mktemp -d "$root/target/b4-cache.XXXXXXXX")
+git archive HEAD scripts lib page package.json | tar -C "$cache" -xf -
+bindings=page/src/worker_process/vfs_bindings
+[[ $(realpath "$cache/$bindings") == "$cache/$bindings" ]]
+VFS_BINDINGS_SOURCE_DIR="$stage/single" VFS_BINDINGS_TARGET_DIR="$cache/$bindings" node scripts/copy_vfs_bindings.mjs
+for dir in . page "$bindings"; do ln -s "$root/$dir/node_modules" "$cache/$dir/node_modules"; done
+(
+  cd "$cache"
+  deno run --no-lock -A scripts/generate_std_cache.ts std.salsa
+  deno run --no-lock -A scripts/prepare_rust_src_asset.ts assets/rust-src.sqfs
+  deno run --no-lock --allow-read --allow-write scripts/prepare_std_cache_asset.ts std.salsa assets
+  sha256sum std.salsa assets/*
+  cp .rubrc-cache/sysroot/rust_wasm/v0.2.1/wasm32-wasip1.tar.br "$root/target.vfsbr"
+)
+export BUILD_EPOCH=$(date +%s) SOURCE_SHA=$GITHUB_SHA NODE_ENV=production RUBRC_VFS_PAIR=1 VITE_RUBRC_RA_SINGLE_PROJECT_INIT=1
+export VITE_RUBRC_MEASUREMENT_TRACE=0 VITE_RUBRC_LSP_TEST=0 VITE_RUBRC_SHELL_KILL=1 VITE_RUBRC_STD_CACHE_AUDIT=0 VITE_RUBRC_STD_CACHE_COMPARE=0 VITE_RUBRC_RA_DEFER_INITIAL_DOCUMENT=0 VITE_RUBRC_SYSROOT_BASE64=0 VITE_RUBRC_BOUNDED_CORE_BROTLI=0
+ui=$(mktemp -d "$root/target/b4-ui.XXXXXXXX")
+git archive HEAD page lib scripts package.json | tar -C "$ui" -xf -
+for dir in . page "$bindings"; do ln -s "$root/$dir/node_modules" "$ui/$dir/node_modules"; done
+mkdir -p "$ui/target/vfs-pair"
+printf '%s\n' "$stage" > "$ui/target/vfs-pair/current"
+cp page/public/shell-guest.wasm "$ui/page/public/"
+(cd "$ui"; node node_modules/vite/bin/vite.js build page)
+cp -r "$ui/page/dist" beta4
+cp -r beta3/{v1,_headers} "$cache"/assets/* beta4/
+VFS_BROTLI_QUALITY=4 node scripts/prepare-vfs-asset.mjs beta4
+node scripts/ci/beta4_inputs.mjs build "$stage"
+node scripts/verify-vfs-asset.mjs beta4
+node scripts/ci/beta4_inputs.mjs verify inputs.json
+cp inputs.json ci-logs/
+tar -cf beta4-pair.tar beta3 beta4 target.vfsbr inputs.json
+sha256sum beta4-pair.tar | tee ci-logs/bundle.sha256
+df -h .
