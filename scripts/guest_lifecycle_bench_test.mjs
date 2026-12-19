@@ -5,6 +5,17 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {readBuild} from './guest_lifecycle_bench.mjs';
+import * as bench from './guest_lifecycle_bench.mjs';
+
+test('failure snapshot preserves allocation size and stderr when UI suffix is truncated',()=>{
+  assert.equal(typeof bench.failureDetails,'function');
+  const error='memory allocation of 1048576 bytes (aligned to 1 byte) failed';
+  const runtime={phase:'reload-required',terminal:{out:()=>'/ $ ',error:()=>error}};
+  const detail=bench.failureDetails({__guestRuntime:runtime},error+'x'.repeat(240));
+  assert.equal(detail.stderr,error);
+  assert.ok(detail.ui.includes(error));
+  assert.equal(bench.failureDetails({},'').ui,'');
+});
 import {assess, analyze, summarize, intervals, schedule, checkBuilds, verifyOutput, completeReport} from './guest_lifecycle_bench.mjs';
 
 const repeated = (a,b) => Array.from({length:30},()=>[a,b]);

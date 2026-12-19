@@ -1,4 +1,16 @@
 import { guardGuestThread } from "./guest_trap.ts";
+import * as trap from "./guest_trap.ts";
+
+Deno.test("failure-only snapshot distinguishes grown memories and keeps the trap stack", () => {
+  const memory = new WebAssembly.Memory({initial: 1, maximum: 4, shared: true});
+  const memory_3 = new WebAssembly.Memory({initial: 2, maximum: 7, shared: true});
+  memory_3.grow(1);
+  const error = new WebAssembly.RuntimeError("unreachable");
+  const details = trap.trapDetails(error, {memory, memory_3});
+  if (details.pages.memory !== 1 || details.pages.memory_3 !== 3 || !details.reason.includes("unreachable")) {
+    throw new Error(JSON.stringify(details));
+  }
+});
 
 Deno.test("only lifecycle cores retain a trapped worker before coordinator teardown", () => {
   const trap = new WebAssembly.RuntimeError("out of bounds");

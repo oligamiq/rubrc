@@ -235,11 +235,27 @@ async function edit(page,stage) {
     .some(w=>w.path==='/src/main.rs' && w.content===content),{timeout:20000},content,index);
 }
 
+// Called only after the original gate has already failed. Keep stderr separate
+// from stdout, including the byte count immediately before an allocator panic.
+export function failureDetails(host=window,ui=document.body.innerText) {
+  const runtime=host.__guestRuntime;
+  return {tail:host.__timing?.text.slice(-560),phase:runtime?.phase,
+    startup:host.__rubrcLspTest?.startup,terminal:runtime?.terminal?.out(0)?.slice(-480),
+    stderr:runtime?.terminal?.error?.(0)?.slice(-3000),ui:ui.slice(-1800)};
+}
+
 export async function session(dist,mode,command,record,expectedCore) {
   assert.ok(commands.includes(command) && ['single','multi'].includes(mode));
   const {default:puppeteer}=await import('puppeteer');
   const server=await startBrowserStaticServer({rootDirectory:resolve(dist),port:0});
-  const errors=[], requests=[], samples={};
+  const errors=[], requests=[], samples={}, startupLog=[];
+  const onStartup=m=>{
+    const text=m.text();
+    if (m.type()==='error' || /stdlib-cache|panicked|allocation|guest trap/i.test(text)) {
+      if (startupLog.length===24) startupLog.shift();
+      startupLog.push(text.slice(-2048));
+    }
+  };
   let browser,page,stage='startup';
   try {
     browser=await puppeteer.launch({headless:true,protocolTimeout:180000,
@@ -260,8 +276,10 @@ export async function session(dist,mode,command,record,expectedCore) {
       const fetch=window.fetch.bind(window);
       window.fetch=(url,init)=>fetch(String(url).endsWith('/v0.2.1/wasm32-wasip1.tar.br')?'/local-target.vfsbr':url,init);
     });
+    page.on('console',onStartup);
     await page.goto(`http://127.0.0.1:${server.address().port}/?memory=${mode}`,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>window.__rubrcLspTest?.ready && window.__guestRuntime?.phase==='ready',{timeout:120000});
+    page.off('console',onStartup);
     const info=await page.evaluate(installTimer);
     await record({event:'ready',...info,browser:await browser.version(),requests});
     assert.ok(info.layout?.includes(`${mode} (${mode==='single'?1:6} shared)`) && !info.layout.includes('warning:'),'layout fallback');
@@ -289,10 +307,8 @@ export async function session(dist,mode,command,record,expectedCore) {
     }
     return samples;
   } catch (error) {
-    const details=await page?.evaluate(()=>({tail:window.__timing?.text.slice(-560),
-      phase:window.__guestRuntime?.phase,startup:window.__rubrcLspTest?.startup,
-      terminal:window.__guestRuntime?.terminal.out(0).slice(-480),ui:document.body.innerText.slice(-200)})).catch(()=>undefined);
-    await record({event:'failed',stage,reason:String(error),errors,requests,details});
+    const details=await page?.evaluate(failureDetails).catch(()=>undefined);
+    await record({event:'failed',stage,reason:String(error),errors,requests,details,startupLog});
     throw error;
   } finally {
     try { await browser?.close(); } finally { await closeBrowserStaticServer(server); }

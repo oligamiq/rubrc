@@ -9,7 +9,7 @@ import { decodeSysrootChunk, sysrootReadArgs } from "../../sysroot_wire.ts";
 import { traceVfsHostCall } from "../../vfs_debug_trace.ts";
 import { createChildProcessImports } from "./child_process_import.ts";
 import { createHttpImports } from "./http_import.ts";
-import { guardGuestThread } from "./guest_trap.ts";
+import { guardGuestThread, trapDetails } from "./guest_trap.ts";
 import { failGuestAlarm, type GuestAlarm } from "../../guest_alarm.ts";
 import { type ImportObject, type Root, instantiate } from "./vfs.js";
 
@@ -279,8 +279,11 @@ export const custom_instantiate = async (
 				root.virtualFileSystemWasip1ThreadsExport.wasiThreadStart(tid, arg);
 			}, (error) => {
 				failGuestAlarm(alarm);
-				call_unknown_fn(0, { name: "guestTrap" });
-				console.error("Unsafe VFS thread retained", error);
+				try {
+					console.error("guest trap", JSON.stringify(trapDetails(error, memory)));
+				} finally {
+					call_unknown_fn(0, { name: "guestTrap" });
+				}
 			}),
 		},
 	} as VfsInstance;

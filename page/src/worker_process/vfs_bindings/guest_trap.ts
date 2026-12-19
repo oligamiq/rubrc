@@ -1,5 +1,13 @@
 type ThreadStart = (tid: number, arg: number) => void;
 
+// Measurement branch only. Read capacities after failure, not on normal calls.
+export function trapDetails(error: unknown, memories: Record<string, WebAssembly.Memory>) {
+  const pages = Object.fromEntries(Object.entries(memories).map(([key, value]) =>
+    [key, value.buffer.byteLength / 65536]));
+  const reason = error instanceof Error ? error.stack ?? error.message : String(error);
+  return { pages, reason: reason.slice(0, 1450) };
+}
+
 function retainWorker(): never {
   // The coordinator interprets an uncaught exception as a request to destroy
   // all registered workers. Do not return either: that would report `done`.
