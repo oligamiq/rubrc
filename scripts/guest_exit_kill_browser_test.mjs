@@ -67,7 +67,7 @@ try {
   page.on("console", (m) => {
     if (
       m.type() === "error" ||
-      /Wasm memory:|startup-sysroot|startup-memory|panic|trap|Failed|unreachable/i
+      /Wasm memory:|stdlib-cache|startup-sysroot|startup-memory|panic|trap|Failed|unreachable/i
         .test(m.text())
     ) log("console", { text: m.text().slice(0, 800) });
   });

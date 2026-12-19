@@ -8,7 +8,7 @@ on:
       mode:
         description: Validation, preview build, or replay measurements/profiling/optimization
         type: choice
-        options: [validation, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic, cargo-lifecycle-build, coherent-batching-pair, release-startup-candidate, startup-checkpoint-build, graph-poll-diagnostic, protocol-trace-diagnostic, provider-gate-diagnostic, lowering-replay-diagnostic, final-candidate-cargo, optimized-semantic-profile, original-global-batching, block-entry-batching, block-relocation-gate, impl-index-cache-probe, inherent-persistence-probe, impl-index-sysroot-probe, impl-index-startup-candidate, wvl-determinism-gate, native-startup-query-profile, native-restored-request-audit, lang-item-cache-probe, lang-owner-startup-candidate]
+        options: [validation, guest-lifecycle-multi, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic, cargo-lifecycle-build, coherent-batching-pair, release-startup-candidate, startup-checkpoint-build, graph-poll-diagnostic, protocol-trace-diagnostic, provider-gate-diagnostic, lowering-replay-diagnostic, final-candidate-cargo, optimized-semantic-profile, original-global-batching, block-entry-batching, block-relocation-gate, impl-index-cache-probe, inherent-persistence-probe, impl-index-sysroot-probe, impl-index-startup-candidate, wvl-determinism-gate, native-startup-query-profile, native-restored-request-audit, lang-item-cache-probe, lang-owner-startup-candidate]
         default: validation
       startup_optimized:
         description: Private startup candidate production O3 experiment (no deployment)
@@ -67,6 +67,64 @@ defaults:
     working-directory: rubrc
 
 jobs:
+  guest-lifecycle-multi:
+    if: >-
+      github.repository == 'oligamiq/rubrc' && github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/perf/guest-lifecycle-multi-20261219' && inputs.mode == 'guest-lifecycle-multi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: read
+    env:
+      RA_TOOLCHAIN: nightly-2026-12-16
+      RUSTUP_TOOLCHAIN: nightly-2026-12-16
+      RUBRC_HOSTED_MULTI: '1'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      RAYON_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: rubrc
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check source and read WVL pin
+        id: pin
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir ci-logs
+          pin=$(<.github/stdlib-cache-wvl-revision)
+          [[ "$pin" =~ ^[0-9a-f]{40}$ ]]
+          echo "revision=$pin" >> "$GITHUB_OUTPUT"
+      - uses: ./rubrc/.github/actions/stdlib-cache-setup
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.2
+      - uses: actions/checkout@v4
+        with:
+          repository: oligamiq/wasi_virt_layer
+          ref: ${{ steps.pin.outputs.revision }}
+          path: wasi_virt_layer
+          persist-credentials: false
+      - name: Install pinned optimizers and shell target
+        run: |
+          rustup target add --toolchain "$RA_TOOLCHAIN" wasm32-wasip1
+          bash scripts/ci/stdlib_cache.sh optimizer-tools
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends squashfs-tools squashfs-tools-ng
+          bunx puppeteer browsers install chrome
+      - name: Build both arms and verify cache, isolation and inputs
+        timeout-minutes: 165
+        run: bash scripts/ci/guest_lifecycle_multi.sh build 2>&1 | tee ci-logs/build.log
+      - name: Measure 160 matched multi pairs without retries
+        timeout-minutes: 285
+        run: bash scripts/ci/guest_lifecycle_multi.sh measure 2>&1 | tee ci-logs/measure.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guest-multi-${{ github.run_id }}-${{ github.run_attempt }}
+          path: rubrc/ci-logs
+          retention-days: 14
+          if-no-files-found: warn
   lang-item-cache-probe:
     if: github.repository == 'oligamiq/rubrc' && inputs.mode == 'lang-item-cache-probe'
     uses: ./.github/workflows/native-restored-request-audit.yml
@@ -194,7 +252,7 @@ jobs:
       gate_run: ${{ inputs.memory_lock_gate_run }}
       checkpoint_run: ${{ inputs.memory_lock_checkpoint_run }}
   checks:
-    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison' && inputs.mode != 'cargo-stall-diagnostic' && inputs.mode != 'cargo-lifecycle-build' && inputs.mode != 'coherent-batching-pair' && inputs.mode != 'release-startup-candidate' && inputs.mode != 'startup-checkpoint-build' && inputs.mode != 'graph-poll-diagnostic' && inputs.mode != 'protocol-trace-diagnostic' && inputs.mode != 'provider-gate-diagnostic' && inputs.mode != 'lowering-replay-diagnostic' && inputs.mode != 'final-candidate-cargo' && inputs.mode != 'optimized-semantic-profile' && inputs.mode != 'original-global-batching' && inputs.mode != 'block-entry-batching' && inputs.mode != 'block-relocation-gate' && inputs.mode != 'impl-index-cache-probe' && inputs.mode != 'inherent-persistence-probe' && inputs.mode != 'impl-index-sysroot-probe' && inputs.mode != 'impl-index-startup-candidate' && inputs.mode != 'wvl-determinism-gate' && inputs.mode != 'native-startup-query-profile' && inputs.mode != 'native-restored-request-audit' && inputs.mode != 'lang-item-cache-probe' && inputs.mode != 'lang-owner-startup-candidate'
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'guest-lifecycle-multi' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison' && inputs.mode != 'cargo-stall-diagnostic' && inputs.mode != 'cargo-lifecycle-build' && inputs.mode != 'coherent-batching-pair' && inputs.mode != 'release-startup-candidate' && inputs.mode != 'startup-checkpoint-build' && inputs.mode != 'graph-poll-diagnostic' && inputs.mode != 'protocol-trace-diagnostic' && inputs.mode != 'provider-gate-diagnostic' && inputs.mode != 'lowering-replay-diagnostic' && inputs.mode != 'final-candidate-cargo' && inputs.mode != 'optimized-semantic-profile' && inputs.mode != 'original-global-batching' && inputs.mode != 'block-entry-batching' && inputs.mode != 'block-relocation-gate' && inputs.mode != 'impl-index-cache-probe' && inputs.mode != 'inherent-persistence-probe' && inputs.mode != 'impl-index-sysroot-probe' && inputs.mode != 'impl-index-startup-candidate' && inputs.mode != 'wvl-determinism-gate' && inputs.mode != 'native-startup-query-profile' && inputs.mode != 'native-restored-request-audit' && inputs.mode != 'lang-item-cache-probe' && inputs.mode != 'lang-owner-startup-candidate'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
