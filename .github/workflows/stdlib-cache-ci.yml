@@ -82,11 +82,15 @@ jobs:
       CARGO_PROFILE_DEV_DEBUG: '0'
       RAYON_NUM_THREADS: '2'
     steps:
-      - uses: actions/checkout@v4
-        with:
-          path: rubrc
-          ref: ${{ github.sha }}
-          persist-credentials: false
+      # Use the existing validation checkout: the test_repo gitlink has no .gitmodules entry.
+      - name: Checkout exact measurement source
+        working-directory: ${{ github.workspace }}
+        run: |
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
       - name: Check source and read WVL pin
         id: pin
         run: |
