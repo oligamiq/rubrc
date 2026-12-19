@@ -58,6 +58,7 @@ for arm in off b; do
   cp "$stage/guests.sha256" "$logs/$arm-guests.sha256"
   cp "$stage/multi/memories.json" "$logs/$arm-memories.json"
   cmp "$RUBRC_LSP_WASM" "$stage/crates/vfs/lsp_opt.wasm"
+  node scripts/ci/guest_random_buffers.mjs "$stage/multi" | tee "$logs/$arm-random.json"
   node --input-type=module - "$stage/multi/vfs.core.wasm" "$arm" <<'JS'
 import fs from 'node:fs';
 import assert from 'node:assert/strict';

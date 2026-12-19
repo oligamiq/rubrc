@@ -1740,3 +1740,33 @@ index dd44059..292c059 100644
 +            WAIT_MAP.insert(key_b, Box::new(WaitWord::default()));
 +            WAIT_MAP.insert(key_c, Box::new(WaitWord::default()));
              assert_eq!(WAIT_MAP.len(), 3);
+diff --git a/wasi_virt_layer/src/wasi/random.rs b/wasi_virt_layer/src/wasi/random.rs
+--- a/wasi_virt_layer/src/wasi/random.rs
++++ b/wasi_virt_layer/src/wasi/random.rs
+@@ -33,6 +33,23 @@ impl Random for StandardRandom {
+             {
+-                match unsafe { non_recursive_random_get(buf, buf_len) } {
+-                    Ok(_) => wasip1::ERRNO_SUCCESS,
+-                    Err(e) => e,
++                // The host WASI import only sees memory 0. A guest offset is
++                // not a host pointer. Keep the normal small request on stack
++                // and transfer exactly the initialized bytes via its own ABI.
++                if buf_len > 0 && (buf as usize).checked_add(buf_len - 1).is_none() {
++                    return wasip1::ERRNO_FAULT;
++                }
++                let mut scratch = [0u8; 256];
++                let mut pos = 0;
++                loop {
++                    let count = (buf_len - pos).min(scratch.len());
++                    if let Err(e) = unsafe { non_recursive_random_get(scratch.as_mut_ptr(), count) } {
++                        return e;
++                    }
++                    if count != 0 {
++                        Wasm::memcpy(buf.wrapping_add(pos), &scratch[..count]);
++                    }
++                    pos += count;
++                    if pos == buf_len {
++                        return wasip1::ERRNO_SUCCESS;
++                    }
+                 }
+             }
