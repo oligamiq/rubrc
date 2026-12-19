@@ -253,7 +253,7 @@ export async function session(dist,mode,command,record,expectedCore) {
     const text=m.text();
     if (m.type()==='error' || /stdlib-cache|panicked|allocation|guest trap/i.test(text)) {
       if (startupLog.length===24) startupLog.shift();
-      startupLog.push(text.slice(-2048));
+      startupLog.push(text.slice(-8192));
     }
   };
   let browser,page,stage='startup';

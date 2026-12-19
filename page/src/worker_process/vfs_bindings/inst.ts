@@ -267,6 +267,7 @@ export const custom_instantiate = async (
   // Rust-to-JS host callback. Diagnostic callers only retain the export handles.
   onCoreExports?.(coreExports);
 
+	const logTrap = (error: unknown) => console.error("guest trap", JSON.stringify(trapDetails(error, memory)));
 	const fake = {
 		exports: {
 			memory: coreExports.memory,
@@ -280,11 +281,11 @@ export const custom_instantiate = async (
 			}, (error) => {
 				failGuestAlarm(alarm);
 				try {
-					console.error("guest trap", JSON.stringify(trapDetails(error, memory)));
+					logTrap(error);
 				} finally {
 					call_unknown_fn(0, { name: "guestTrap" });
 				}
-			}),
+			}, undefined, logTrap),
 		},
 	} as VfsInstance;
 

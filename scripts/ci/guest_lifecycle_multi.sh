@@ -14,7 +14,13 @@ if [[ $1 == measure ]]; then
   [[ $(<"$work/verified") == "$GITHUB_SHA" && ! -e $logs/formal ]]
   off=$(<"$work/off.dist")
   b=$(<"$work/b.dist")
-  node "$out/blocks-27.mjs" "$off" "$b" multi "$logs/formal" 160
+  node "$out/blocks-27.mjs" "$off" "$b" multi "$logs/formal" 160 || {
+    status=$?
+    for arm in off b; do
+      node scripts/ci/guest_symbols.mjs "$(<"$work/$arm.stage")" > "$logs/$arm-symbols.json" || echo "No verified $arm symbols" >&2
+    done
+    exit "$status"
+  }
   node "$out/measure-30.mjs" "$logs/formal/multi.summary.json" "$logs/formal/multi.jsonl" > "$logs/intervals.md"
   sha256sum "$logs/formal/"* "$logs/intervals.md"
   exit 0
