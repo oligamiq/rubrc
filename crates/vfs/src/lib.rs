@@ -151,6 +151,20 @@ impl ChildProcessStdio {
     fn is_owner(&self) -> bool {
         self.owner == std::thread::current().id()
     }
+
+    fn captures_output<Wasm: 'static>(&self) -> bool {
+        // Only run_rustc_invocation installs this pipe. Under B, RUSTC_RUN_LOCK
+        // and the drain barrier exclude all other rustc epochs until it is
+        // collected. The guest type, not the physical thread, owns its writes.
+        #[cfg(feature = "guest-lifecycle")]
+        {
+            TypeId::of::<Wasm>() == TypeId::of::<rustc_opt>()
+        }
+        #[cfg(not(feature = "guest-lifecycle"))]
+        {
+            self.is_owner()
+        }
+    }
 }
 
 static CHILD_PROCESS_STDIO: std::sync::LazyLock<parking_lot::Mutex<Option<ChildProcessStdio>>> =
@@ -246,6 +260,8 @@ thread_local! {
 enum CargoOutputSink {
     Capture(CargoOutput),
     Streaming {
+        session_id: u32,
+        run_id: u32,
         context_id: u32,
         write: ShellWriter,
         verbose: bool,
@@ -313,6 +329,34 @@ impl Drop for RustcInvocationState {
     }
 }
 
+// This exact guest prints its version and then aborts while looking for
+// current_dll_path, even with --sysroot. Answer Cargo/RA identity queries from
+// its pinned metadata *before* spawning. Never rewrite an actual abort/status.
+#[cfg(feature = "native-guest-exit")]
+fn bundled_version(args: &[String]) -> Option<&'static [u8]> {
+    if env!("RUBRC_RUSTC_ID") != "1ceaffc2692e32d695c52ff71af4c5a1548a2deebb213b6cd3cb04dac6dcc44b" {
+        return None;
+    }
+    let mut version = false;
+    let mut verbose = false;
+    for arg in args.iter().skip(1) {
+        match arg.as_str() {
+            "-V" | "--version" if !version => version = true,
+            "-v" | "--verbose" if !verbose => verbose = true,
+            "-vV" | "-Vv" if !version && !verbose => (version, verbose) = (true, true),
+            _ => return None,
+        }
+    }
+    if !version {
+        return None;
+    }
+    Some(if verbose {
+        b"rustc 1.83.0-dev\nbinary: rustc\ncommit-hash: unknown\ncommit-date: unknown\nhost: wasm32-wasip1-threads\nrelease: 1.83.0-dev\n"
+    } else {
+        b"rustc 1.83.0-dev\n"
+    })
+}
+
 fn run_rustc_invocation(
     env: Vec<String>,
     args: Vec<String>,
@@ -377,7 +421,7 @@ impl Drop for RustcActiveGuard {
     }
 }
 
-pub(crate) fn run_cargo() {
+pub(crate) fn run_cargo(_admission: process::Admission) {
     let debug_invocation_id = next_debug_invocation_id();
     if let Some(invocation_id) = debug_invocation_id {
         with_debug_state(|state| {
@@ -406,6 +450,11 @@ pub(crate) fn run_cargo() {
             state.push_event(&format!("wait=cargo-main id={invocation_id}"));
         });
     }
+    #[cfg(feature = "guest-lifecycle")]
+    CARGO_EXIT_STATUS.store(_admission.invoke(|| { cargo_opt::_main(); }).shell_status(), Ordering::SeqCst);
+    #[cfg(all(feature = "native-guest-exit", not(feature = "guest-lifecycle")))]
+    CARGO_EXIT_STATUS.store(process::CARGO.invoke(|| { cargo_opt::_main(); }).shell_status(), Ordering::SeqCst);
+    #[cfg(not(feature = "native-guest-exit"))]
     cargo_opt::_main();
     debug_trace(&format!(
         "cargo:memory:after-main pages={}",
@@ -485,6 +534,8 @@ fn rustc_spawn_status(status: i32, stderr: &[u8]) -> i32 {
 
 fn with_interactive_cargo(context_id: u32, write: ShellWriter, run: impl FnOnce(), verbose: bool) {
     let _route = CargoRoute::install(CargoOutputSink::Streaming {
+        session_id: shell::CURRENT_SESSION_ID.get(),
+        run_id: shell::CURRENT_RUN_ID.get(),
         context_id,
         write,
         verbose,
@@ -492,17 +543,18 @@ fn with_interactive_cargo(context_id: u32, write: ShellWriter, run: impl FnOnce(
     run();
 }
 
-pub(crate) fn run_cargo_streaming(context_id: u32) {
+pub(crate) fn run_cargo_streaming(context_id: u32, admission: process::Admission) -> i32 {
     with_interactive_cargo(
         context_id,
         shell::write_context_output,
-        run_cargo,
+        || run_cargo(admission),
         DEBUG_TERMINAL_CAPTURE.load(Ordering::Relaxed),
     );
+    CARGO_EXIT_STATUS.load(Ordering::SeqCst)
 }
 
-pub(crate) fn run_cargo_capture_output() -> (CargoOutput, i32) {
-    capture_cargo_run(run_cargo)
+pub(crate) fn run_cargo_capture_output(admission: process::Admission) -> (CargoOutput, i32) {
+    capture_cargo_run(|| run_cargo(admission))
 }
 
 fn capture_cargo_run(run: impl FnOnce()) -> (CargoOutput, i32) {
@@ -518,7 +570,7 @@ fn capture_cargo_run(run: impl FnOnce()) -> (CargoOutput, i32) {
     (output, status)
 }
 
-pub(crate) fn run_rustc() {
+pub(crate) fn run_rustc(_admission: process::Admission) {
     RUSTC_EXIT_STATUS.store(0, Ordering::SeqCst);
     if RUSTC_ACTIVE.with(|active| active.replace(true)) {
         debug_trace("rustc:already-running");
@@ -543,6 +595,11 @@ pub(crate) fn run_rustc() {
     ));
     debug_trace("rustc:_reset:return");
     debug_trace("rustc:_main:enter");
+    #[cfg(feature = "guest-lifecycle")]
+    RUSTC_EXIT_STATUS.store(_admission.invoke(|| { rustc_opt::_main(); }).shell_status(), Ordering::SeqCst);
+    #[cfg(all(feature = "native-guest-exit", not(feature = "guest-lifecycle")))]
+    RUSTC_EXIT_STATUS.store(process::RUSTC.invoke(|| { rustc_opt::_main(); }).shell_status(), Ordering::SeqCst);
+    #[cfg(not(feature = "native-guest-exit"))]
     rustc_opt::_main();
     debug_trace(&format!(
         "rustc:memory:after-main pages={}",
@@ -584,6 +641,7 @@ fn route_cargo_output(
             context_id,
             write,
             verbose,
+            ..
         } => {
             if !*verbose
                 && matches!(
@@ -1081,6 +1139,7 @@ impl Guest for Wit {
             std::thread::spawn(move || {
                 let _tool_guard = crate::CARGO_RUN_LOCK.lock();
                 let _rustc_guard = crate::RUSTC_RUN_LOCK.lock();
+                let Ok(admission) = crate::process::admit_rustc() else { return; };
                 crate::debug_trace(&format!(
                     "debug-rustc:memory:before-ensure pages={}",
                     crate::memory_size::<rustc_opt>()
@@ -1092,7 +1151,7 @@ impl Guest for Wit {
                 ));
                 crate::command::set_rustc_opt_args(fixed_args);
                 crate::shell::vfs_set_current_session_id(1);
-                crate::run_rustc();
+                crate::run_rustc(admission);
                 crate::debug_trace(&format!("debug-rustc:return run={run_marker}"));
             })
             .join()
@@ -1493,7 +1552,7 @@ fn route_stdio_output<Wasm: WasmAccess + WasmAccessName + 'static>(
     {
         let mut process = CHILD_PROCESS_STDIO.lock();
         if let Some(process) = process.as_mut() {
-            if process.is_owner() {
+            if process.captures_output::<Wasm>() {
                 let (written, pipe_kind, buffered_len) = match stream {
                     StdioStream::Stdout => {
                         let written = process.stdout.write(buf);
@@ -2801,6 +2860,9 @@ fn initialized_lfs_root() -> usize {
 }
 
 pub mod command;
+#[cfg(any(test, feature = "guest-lifecycle"))]
+mod guest_lifecycle;
+mod guest_outcome;
 pub mod process;
 pub mod shell;
 
@@ -2868,7 +2930,7 @@ plug_random!(
 
 plug_poll!(WaitPoll, rustc_opt, llvm_opt, vfs_shell, lsp_opt, cargo_opt);
 
-#[cfg(feature = "rustc-worker-entry-reset")]
+#[cfg(any(feature = "rustc-worker-entry-reset", feature = "native-guest-exit"))]
 mod reused_guest_thread;
 #[cfg(feature = "workspace-write-mtime")]
 mod workspace_file_write;
@@ -2897,14 +2959,15 @@ fn mutable_file_now() -> u64 {
         .unwrap_or_default().as_nanos().min(u64::MAX as u128) as u64
 }
 
-#[cfg(not(feature = "rustc-worker-entry-reset"))]
+#[cfg(not(any(feature = "rustc-worker-entry-reset", feature = "native-guest-exit")))]
 static THREAD_POOL: VirtualThreadPool<ThreadAccessor> = unsafe { VirtualThreadPool::new_const(8) };
-#[cfg(feature = "rustc-worker-entry-reset")]
+#[cfg(any(feature = "rustc-worker-entry-reset", feature = "native-guest-exit"))]
 static THREAD_POOL: reused_guest_thread::CleanGuestPool<ThreadAccessor> =
     reused_guest_thread::CleanGuestPool(unsafe { VirtualThreadPool::new_const(8) });
-#[cfg(feature = "rustc-worker-entry-reset")]
+#[cfg(any(feature = "rustc-worker-entry-reset", feature = "native-guest-exit"))]
 impl reused_guest_thread::ResetGuestEntry for ThreadAccessor {
     fn reset_entry_flag(&self) {
+        #[cfg(not(feature = "native-guest-exit"))]
         if matches!(self, Self::rustc_opt) {
             process::WrapUnreachableRustcOpt::set_flag(0);
         }
@@ -3323,7 +3386,25 @@ pub extern "C" fn wasi_ext_spawn(
         return 0;
     }
 
+    #[cfg(feature = "native-guest-exit")]
+    if let Some(version) = bundled_version(&argv) {
+        write_cargo_owned_spawn_result(
+            version.to_vec(), Vec::new(), 0, out_exit_code, out_stdout_ptr,
+            out_stdout_len, out_stderr_ptr, out_stderr_len,
+        );
+        return 0;
+    }
     let _rustc_guard = RUSTC_RUN_LOCK.lock();
+    let admission = match process::admit_rustc() {
+        Ok(admission) => admission,
+        Err(error) => {
+            write_cargo_owned_spawn_result(
+                Vec::new(), b"embedded rustc unavailable".to_vec(), error.shell_status(),
+                out_exit_code, out_stdout_ptr, out_stdout_len, out_stderr_ptr, out_stderr_len,
+            );
+            return 0;
+        }
+    };
 
     let mut is_wasm32_target = true;
     let mut expect_target = false;
@@ -3377,7 +3458,7 @@ pub extern "C" fn wasi_ext_spawn(
         .map(|entry| String::from_utf8_lossy(entry).into_owned())
         .collect();
     let (mut child_output, status) =
-        run_rustc_invocation(rustc_env, argv, cwd.to_vec(), stdin, run_rustc);
+        run_rustc_invocation(rustc_env, argv, cwd.to_vec(), stdin, || run_rustc(admission));
     let status = rustc_spawn_status(status, &child_output.stderr);
     prepare_rustc_output(&mut child_output, status);
 
@@ -3402,7 +3483,7 @@ const MAX_CHILD_MODULE_BYTES: usize = 16 * 1024 * 1024;
 const MAX_CHILD_MODULE_CHUNK_BYTES: usize = 256 * 1024;
 const MAX_CHILD_ERROR_BYTES: usize = 64 * 1024;
 const RUSTC_CWD_ERROR_STATUS: i32 = 1;
-const RUSTC_PANIC_STATUS: i32 = 101;
+const RUSTC_PANIC_STATUS: i32 = guest_outcome::GuestOutcome::Panicked.shell_status();
 const CHILD_STATE_UPLOADING: u32 = 1;
 const CHILD_STATE_RUNNING: u32 = 2;
 const CHILD_STATE_COMPLETED: u32 = 3;
@@ -3641,6 +3722,22 @@ where
     Ok((stderr, status))
 }
 
+fn child_outcome(status: u32, reason: u32) -> Result<guest_outcome::GuestOutcome, String> {
+    use guest_outcome::GuestOutcome::*;
+    match reason {
+        0 => Ok(Returned(status as i32)),
+        1 => Ok(Exited(status)),
+        2 => Ok(Cancelled),
+        3 => Ok(TimedOut),
+        4 => Ok(RuntimeFailure),
+        _ => Err("invalid child termination reason".into()),
+    }
+}
+
+fn may_import_child(state:u32, reason:u32, commit:u32) -> bool {
+    state == CHILD_STATE_COMPLETED && reason <= 1 && commit == 1
+}
+
 fn run_wasi_child(program: &str, args: &[u8], env: &[u8], cwd: &[u8]) -> (Vec<u8>, i32) {
     use crate::vfs::host::bridge::ChildProcess;
 
@@ -3676,6 +3773,10 @@ fn run_wasi_child(program: &str, args: &[u8], env: &[u8], cwd: &[u8]) -> (Vec<u8
         )
         .map_err(|error| format!("failed to prepare child filesystem: {error}"))?;
 
+        let (session_id, run_id) = match HOST_CARGO_OUTPUT.lock().as_ref() {
+            Some(CargoOutputSink::Streaming {session_id,run_id,..}) => (*session_id,*run_id),
+            _ => (0,0), // Headless compiler requests are not foreground shell commands.
+        };
         let mut request_id = 0u32;
         if ChildProcess::request_start(
             argv_bytes.as_ptr() as i32,
@@ -3684,6 +3785,8 @@ fn run_wasi_child(program: &str, args: &[u8], env: &[u8], cwd: &[u8]) -> (Vec<u8
             env_bytes.len() as i32,
             module.len() as i32,
             (&mut request_id as *mut u32) as i32,
+            session_id,
+            run_id,
         ) != 0
         {
             return Err("failed to start child process request".to_string());
@@ -3692,25 +3795,31 @@ fn run_wasi_child(program: &str, args: &[u8], env: &[u8], cwd: &[u8]) -> (Vec<u8
         let mut request = RequestGuard::new(request_id, ChildProcess::request_end);
 
         for chunk in module.chunks(MAX_CHILD_MODULE_CHUNK_BYTES) {
-            if ChildProcess::request_write(request_id, chunk.as_ptr() as i32, chunk.len() as i32)
-                != 0
-            {
-                return Err("failed to upload child module".to_string());
+            match ChildProcess::request_write(request_id, chunk.as_ptr() as i32, chunk.len() as i32) {
+                0 => (),
+                2 => break, // already terminal; collect the result without starting a Worker
+                _ => return Err("failed to upload child module".to_string()),
             }
         }
 
         let mut status = 0u32;
         let mut error_len = 0u32;
+        let mut reason = 0u32;
+        let mut commit = 0u32;
         if ChildProcess::request_run(
             request_id,
             (&mut status as *mut u32) as i32,
             (&mut error_len as *mut u32) as i32,
+            (&mut reason as *mut u32) as i32,
+            (&mut commit as *mut u32) as i32,
         ) != 0
         {
             return Err("failed to run child process".to_string());
         }
 
-        let graceful = error_len == 0;
+        let outcome = child_outcome(status,reason)?;
+        let status = outcome.shell_status();
+        let graceful = may_import_child(CHILD_STATE_COMPLETED, reason, commit);
         if graceful {
             request.retain_on_drop();
         }
@@ -3735,7 +3844,7 @@ fn run_wasi_child(program: &str, args: &[u8], env: &[u8], cwd: &[u8]) -> (Vec<u8
         };
 
         if graceful {
-            return finish_child_request(request, child_error, status as i32, || {
+            return finish_child_request(request, child_error, status, || {
                 filesystem_sync::sync_host_to_vfs(
                     &VIRTUAL_FILE_SYSTEM.lfs,
                     root,
@@ -3748,7 +3857,7 @@ fn run_wasi_child(program: &str, args: &[u8], env: &[u8], cwd: &[u8]) -> (Vec<u8
         }
         request.finish()?;
         child_error.truncate(MAX_CHILD_ERROR_BYTES);
-        Ok((child_error, status as i32))
+        Ok((child_error, status))
     })();
 
     bounded_child_result(result)
@@ -3785,16 +3894,21 @@ fn recover_child_process() -> Result<(), String> {
             let mut state = 0u32;
             let mut status = 0u32;
             let mut error_len = 0u32;
+            let mut reason = 0u32;
+            let mut commit = 0u32;
             if ChildProcess::request_recover(
                 (&mut request_id as *mut u32) as i32,
                 (&mut state as *mut u32) as i32,
                 (&mut status as *mut u32) as i32,
                 (&mut error_len as *mut u32) as i32,
+                (&mut reason as *mut u32) as i32,
+                (&mut commit as *mut u32) as i32,
             ) != 0
             {
                 return Err("failed to recover child process request".to_string());
             }
-            Ok((request_id != 0).then_some((request_id, state)))
+            let import = may_import_child(state,reason,commit);
+            Ok((request_id != 0).then_some((request_id, if import {state} else {0})))
         },
         || {
             let root = initialized_lfs_root();
@@ -4415,7 +4529,26 @@ pub extern "C" fn host_run_cargo(
             out_status,
         );
     };
+    #[cfg(feature = "native-guest-exit")]
+    if matches!(program, LspHostProgram::Rustc) && let Some(version) = bundled_version(&args) {
+        return write_cargo_result(
+            debug_invocation_id, version.to_vec(), Vec::new(), 0,
+            out_stdout_ptr, out_stdout_len, out_stderr_ptr, out_stderr_len, out_status,
+        );
+    }
     let _run_guard = CARGO_RUN_LOCK.lock();
+    let _rustc_guard = matches!(program, LspHostProgram::Rustc).then(|| RUSTC_RUN_LOCK.lock());
+    let admitted = match program {
+        LspHostProgram::Cargo => process::admit_cargo(),
+        LspHostProgram::Rustc => process::admit_rustc(),
+    };
+    let admission = match admitted {
+        Ok(admission) => admission,
+        Err(error) => return write_cargo_result(
+            debug_invocation_id, Vec::new(), b"embedded tool unavailable".to_vec(),
+            error.shell_status(), out_stdout_ptr, out_stdout_len, out_stderr_ptr, out_stderr_len, out_status,
+        ),
+    };
     let old_env = {
         let mut env = VIRTUAL_SHELL_ENV.lock();
         let old = env.env.clone();
@@ -4460,14 +4593,12 @@ pub extern "C" fn host_run_cargo(
 
             command::set_cargo_opt_args(&args);
             trace_host_run_cargo(debug_invocation_id, "cargo:run_cargo");
-            let (output, status) = run_cargo_capture_output();
+            let (output, status) = run_cargo_capture_output(admission);
             trace_host_run_cargo(debug_invocation_id, "cargo:run_cargo completed");
             drop(cwd_guard);
             (output, status)
         }
         LspHostProgram::Rustc => {
-            trace_host_run_cargo(debug_invocation_id, "rustc:waiting for RUSTC_RUN_LOCK");
-            let _rustc_guard = RUSTC_RUN_LOCK.lock();
             trace_host_run_cargo(debug_invocation_id, "rustc:acquired RUSTC_RUN_LOCK");
             let mut args = args;
             if !args
@@ -4485,7 +4616,7 @@ pub extern "C" fn host_run_cargo(
                 .unwrap_or_default()
                 .as_bytes()
                 .to_vec();
-            run_rustc_invocation(env, args, cwd, Vec::new(), run_rustc)
+            run_rustc_invocation(env, args, cwd, Vec::new(), || run_rustc(admission))
         }
     };
     VIRTUAL_SHELL_ENV.lock().env = old_env;
@@ -6184,6 +6315,19 @@ mod invocation_state_tests {
         assert!(HOST_CARGO_OUTPUT.lock().is_none());
     }
 
+    #[cfg(feature = "native-guest-exit")]
+    #[test]
+    fn bundled_compiler_probe_is_version_only() {
+        let probe = |args: &[&str]| bundled_version(&args.iter().map(|s| s.to_string()).collect::<Vec<_>>());
+        let version = probe(&["rustc", "-vV"]).unwrap();
+        assert!(version.starts_with(b"rustc 1.83.0-dev\n"));
+        assert!(version.ends_with(b"release: 1.83.0-dev\n"));
+        assert!(probe(&["rustc", "-vV", "other.rs"]).is_none());
+        assert!(probe(&["rustc", "--print=sysroot"]).is_none());
+        assert!(probe(&["rustc", "--version", "--verbose"]).is_some());
+        assert!(probe(&["rustc", "-V"]).is_some());
+    }
+
     #[test]
     fn rustc_spawn_status_rejects_stale_build_on_structured_errors() {
         let stderr = br#"{"$message_type":"artifact","emit":"dep-info"}
@@ -6445,6 +6589,376 @@ plain note
         assert_eq!(RUSTC_PANIC_STATUS, 101);
         assert_eq!(stderr.len(), MAX_CHILD_ERROR_BYTES);
         assert!(stderr.starts_with(b"embedded rustc panicked: "));
+    }
+
+    #[test]
+    fn nested_rustc_routes() {
+        use guest_lifecycle::{GuestSlot, Origin, Tool};
+        use guest_outcome::{GuestOutcome::*, current_epoch};
+        let _parent_lock = CARGO_RUN_LOCK.lock();
+        let _child_lock = RUSTC_RUN_LOCK.lock();
+        let _reset = ChildProcessStdioReset::install(None);
+        let parent = GuestSlot::new(Tool::Cargo);
+        let child = GuestSlot::new(Tool::Rustc);
+        let old = RUSTC_EXIT_STATUS.load(Ordering::SeqCst);
+        let route = CargoRoute::install(CargoOutputSink::Capture(CargoOutput::default()));
+        let session = shell::CURRENT_SESSION_ID.get();
+        let result = parent.admit().unwrap().invoke(|| {
+            let epoch = current_epoch();
+            let admission = child.admit().unwrap();
+            let (output, status) = run_rustc_invocation(
+                vec!["VAR=1".into()], vec!["rustc".into()], b"/child".to_vec(), Vec::new(), || {
+                    let status = admission.invoke(|| {
+                        assert_eq!(CHILD_PROCESS_STDIO.lock().as_ref().unwrap().cwd, b"/child");
+                        assert!(child.admit().is_err());
+                        std::thread::scope(|scope| {
+                            scope.spawn(|| {
+                                <ShellVirtualStdIO as wasi_virt_layer::wasi::file::stdio::StdIO>::write::<cargo_opt>(b"parent").unwrap();
+                            });
+                        });
+                        route_stdio_output::<rustc_opt>(StdioStream::Stdout, b"child").unwrap();
+                        child.notify(1, 999, Origin::Main);
+                    });
+                    RUSTC_EXIT_STATUS.store(status.shell_status(), Ordering::SeqCst);
+                });
+            assert_eq!((output.stdout, status), (b"child".to_vec(), 999));
+            assert!(CHILD_PROCESS_STDIO.lock().is_none());
+            assert_eq!(current_epoch(), epoch);
+            assert_eq!(shell::CURRENT_SESSION_ID.get(), session);
+            parent.notify(0, 17, Origin::Main);
+        });
+        RUSTC_EXIT_STATUS.store(old, Ordering::SeqCst);
+        assert_eq!(route.finish_capture().stdout, b"parent");
+        assert_eq!(result, Returned(17));
+    }
+
+    #[cfg(all(feature = "guest-lifecycle", not(target_family = "wasm")))]
+    #[test]
+    fn nested_rustc_unwind_retains_invocation_and_parent() {
+        use guest_lifecycle::{CARGO, Origin, RUSTC};
+        use guest_outcome::current_epoch;
+        use reused_guest_thread::CleanGuestAccessor;
+        use std::sync::mpsc::channel;
+        use std::time::{Duration, Instant};
+        use wasi_virt_layer::thread::ThreadAccess;
+        use wasi_virt_layer::wasi::file::stdio::StdIO;
+
+        // Each intentional quarantine owns the globals until its test process exits.
+        const FAULT: &str = "RUBRC_NESTED_UNWIND_CHILD";
+        let Ok(origin) = std::env::var(FAULT) else {
+            for origin in ["main", "helper"] {
+                let child = std::process::Command::new(std::env::current_exe().unwrap())
+                    .args([
+                        "--exact",
+                        "invocation_state_tests::nested_rustc_unwind_retains_invocation_and_parent",
+                    ])
+                    .env(FAULT, origin)
+                    .output()
+                    .unwrap();
+                let stdout = String::from_utf8_lossy(&child.stdout);
+                assert!(
+                    child.status.success() && stdout.contains("1 passed"),
+                    "{origin} quarantine failed: {stdout}{}",
+                    String::from_utf8_lossy(&child.stderr),
+                );
+            }
+            return;
+        };
+        let helper = match origin.as_str() {
+            "main" => false,
+            "helper" => true,
+            _ => panic!("unknown unwind case"),
+        };
+        let fs = &*VIRTUAL_FILE_SYSTEM;
+        let project = fs.lfs.add_dir(fs.root_inode, "project").unwrap();
+        let (started, ready) = channel();
+        let (resumed, resumed_rx) = channel();
+        let caller = std::thread::spawn(move || {
+            let _parent = CARGO_RUN_LOCK.lock();
+            let cargo = process::admit_cargo().unwrap();
+            let _project = fs
+                .enter_target_cwd::<cargo_opt>(b"/project", vec![])
+                .unwrap();
+            shell::CURRENT_SESSION_ID.set(42);
+            shell::CURRENT_RUN_ID.set(73);
+            with_interactive_cargo(
+                95,
+                shell::write_context_output,
+                || {
+                    cargo.invoke(|| {
+                        let _child = RUSTC_RUN_LOCK.lock();
+                        let rustc = process::admit_rustc().unwrap();
+                        let _cwd = VIRTUAL_FILE_SYSTEM
+                            .enter_target_cwd::<rustc_opt>(b"/bin", vec![])
+                            .unwrap();
+                        let (_, status) = run_rustc_invocation(
+                            vec!["INNER=1".into()],
+                            vec!["rustc".into(), "inner.rs".into()],
+                            b"/bin".to_vec(),
+                            b"input".to_vec(),
+                            || {
+                                rustc.invoke(|| {
+                                    let access = CleanGuestAccessor::<ThreadAccessor>::from_usize(
+                                        (current_epoch() << 4)
+                                            | ThreadAccessor::rustc_opt.as_usize(),
+                                    );
+                                    assert!(access.try_reserve());
+                                    let (release, wait) = channel();
+                                    let (entered, running) = channel();
+                                    let worker = std::thread::spawn(move || {
+                                        access.with_run(|| {
+                                            entered.send(()).unwrap();
+                                            wait.recv().unwrap();
+                                            if helper {
+                                                panic!("diagnostic helper unwind");
+                                            }
+                                        });
+                                        access.end_run();
+                                    });
+                                    running.recv().unwrap();
+                                    ShellVirtualStdIO::write::<rustc_opt>(b"child").unwrap();
+                                    RUSTC.notify(1, 999, Origin::Main);
+                                    started.send((worker, release)).unwrap();
+                                    if !helper {
+                                        panic!("diagnostic main unwind");
+                                    }
+                                });
+                            },
+                        );
+                        resumed.send(status).unwrap();
+                        CARGO.notify(0, 17, Origin::Main);
+                    });
+                },
+                false,
+            );
+        });
+        let timeout = Duration::from_secs(3);
+        let (worker, release) = ready.recv_timeout(timeout).unwrap();
+        if helper {
+            release.send(()).unwrap();
+        }
+        let deadline = Instant::now() + timeout;
+        while !RUSTC.is_quarantined() {
+            assert!(!worker.is_finished(), "helper escaped containment");
+            assert!(
+                !caller.is_finished(),
+                "caller returned: {:?}",
+                resumed_rx.try_recv()
+            );
+            assert!(Instant::now() < deadline, "rustc was not quarantined");
+            std::thread::yield_now();
+        }
+        assert!(!worker.is_finished() && !caller.is_finished());
+        if !helper {
+            // Even a clean retirement after main's unwind must not restore the routes.
+            release.send(()).unwrap();
+            while !worker.is_finished() {
+                assert!(Instant::now() < deadline, "helper did not retire");
+                std::thread::yield_now();
+            }
+            worker.join().unwrap();
+            assert!(RUSTC.is_quarantined());
+        }
+        assert!(matches!(
+            resumed_rx.try_recv(),
+            Err(std::sync::mpsc::TryRecvError::Empty)
+        ));
+        assert!(CARGO_RUN_LOCK.try_lock().is_none() && RUSTC_RUN_LOCK.try_lock().is_none());
+        assert!(CARGO.admit().is_err() && RUSTC.admit().is_err());
+        assert!(matches!(
+            *HOST_CARGO_OUTPUT.lock(),
+            Some(CargoOutputSink::Streaming {
+                session_id: 42,
+                run_id: 73,
+                context_id: 95,
+                ..
+            })
+        ));
+        assert_eq!(VIRTUAL_SHELL_ENV.lock().env, ["INNER=1"]);
+        assert_eq!(command::VIRTUAL_ARGS.lock().args, ["rustc", "inner.rs"]);
+        let map = fs.target_cwds.read();
+        let parent_fd = map[&TypeId::of::<cargo_opt>()].cwd_fd;
+        let child_fd = map[&TypeId::of::<rustc_opt>()].cwd_fd;
+        assert_eq!(fs.inode_for_fd(parent_fd), Some(project));
+        assert_ne!(child_fd, parent_fd);
+        assert!(fs.inode_for_fd(child_fd).is_some());
+        let pipe = CHILD_PROCESS_STDIO.lock();
+        let child = pipe.as_ref().unwrap();
+        assert_eq!(child.cwd, b"/bin");
+        assert_eq!(child.stdin.buffer, b"input");
+        assert_eq!(child.stdout.buffer, b"child");
+    }
+
+    #[cfg(feature = "guest-lifecycle")]
+    #[test]
+    fn nested_rustc_routes_keep_interactive_owner_and_cwd() {
+        use guest_lifecycle::{GuestSlot, Origin, Tool};
+        use guest_outcome::{GuestOutcome, current_epoch};
+        use wasi_virt_layer::wasi::file::stdio::StdIO;
+
+        type Write = (u32, u32, u32, bool, Vec<u8>);
+        static WRITES: parking_lot::Mutex<Vec<Write>> = parking_lot::Mutex::new(Vec::new());
+        let _parent_lock = CARGO_RUN_LOCK.lock();
+        let _child_lock = RUSTC_RUN_LOCK.lock();
+        let _reset = ChildProcessStdioReset::install(None);
+        let parent = GuestSlot::new(Tool::Cargo);
+        let child = GuestSlot::new(Tool::Rustc);
+        drop(child.admit().unwrap()); // Distinguish parent epoch 1 from child epoch 2.
+        let lfs = LFS::new();
+        let root = lfs.add_preopen(".");
+        let project = lfs.add_dir(root, "project").unwrap();
+        let source = lfs.add_dir(project, "src").unwrap();
+        let inner = StandardDynamicFileSystem::new(lfs);
+        let root_fd = inner.add_fd(root, !0, !0);
+        let fs = CwdAwareFileSystem::new(inner, root, root_fd);
+        let cwd = |id| {
+            let map = fs.target_cwds.read();
+            map.get(&id).and_then(|entry| fs.inode_for_fd(entry.cwd_fd))
+        };
+        let dirs = || (cwd(TypeId::of::<cargo_opt>()), cwd(TypeId::of::<rustc_opt>()));
+        let admission = parent.admit().unwrap();
+        let project_guard = fs.enter_target_cwd::<cargo_opt>(b"/project", vec![]).unwrap();
+        let old_session = shell::CURRENT_SESSION_ID.replace(42);
+        let old_run = shell::CURRENT_RUN_ID.replace(73);
+        let old_status = RUSTC_EXIT_STATUS.load(Ordering::SeqCst);
+        let mut epochs = [0; 3];
+        let mut during = None;
+        let mut after = None;
+        let mut child_result = None;
+        let mut parent_result = None;
+        with_interactive_cargo(
+            95,
+            |context, stderr, buf| {
+                let owner = match HOST_CARGO_OUTPUT.try_lock().as_deref() {
+                    Some(Some(CargoOutputSink::Streaming { session_id, run_id, .. })) => {
+                        (*session_id, *run_id)
+                    }
+                    _ => (0, 0),
+                };
+                WRITES.lock().push((owner.0, owner.1, context, stderr, buf.to_vec()));
+                Ok(buf.len())
+            },
+            || {
+                parent_result = Some(admission.invoke(|| {
+                    epochs[0] = current_epoch();
+                    let rustc = child.admit().unwrap();
+                    let guard = fs.enter_target_cwd::<rustc_opt>(b"/project/src", vec![]).unwrap();
+                    child_result = Some(run_rustc_invocation(
+                        vec![], vec!["rustc".into()], b"/project/src".to_vec(), vec![], || {
+                            let outcome = rustc.invoke(|| {
+                                epochs[1] = current_epoch();
+                                child.notify(1, 999, Origin::Main);
+                                // Interleave both guest identities on the pipe owner's thread.
+                                ShellVirtualStdIO::write::<cargo_opt>(b"parent").unwrap();
+                                ShellVirtualStdIO::write::<rustc_opt>(b"child").unwrap();
+                                during = Some(std::thread::scope(|scope| {
+                                    scope.spawn(|| {
+                                        ShellVirtualStdIO::ewrite::<cargo_opt>(b"progress").unwrap();
+                                        dirs()
+                                    }).join().unwrap()
+                                }));
+                            });
+                            RUSTC_EXIT_STATUS.store(outcome.shell_status(), Ordering::SeqCst);
+                        },
+                    ));
+                    drop(guard);
+                    after = Some(dirs());
+                    epochs[2] = current_epoch();
+                    ShellVirtualStdIO::write::<cargo_opt>(b"done").unwrap();
+                    parent.notify(0, 17, Origin::Main);
+                }));
+            },
+            false,
+        );
+        drop(project_guard);
+        let session = shell::CURRENT_SESSION_ID.replace(old_session);
+        let run = shell::CURRENT_RUN_ID.replace(old_run);
+        RUSTC_EXIT_STATUS.store(old_status, Ordering::SeqCst);
+        assert_eq!((session, run), (42, 73));
+        assert_eq!(epochs, [1, 2, 1]);
+        assert_eq!(during, Some((Some(project), Some(source))));
+        assert_eq!(after, Some((Some(project), None)));
+        assert_eq!(dirs(), (None, None));
+        assert_eq!(parent_result, Some(GuestOutcome::Returned(17)));
+        let (output, status) = child_result.unwrap();
+        assert_eq!(status, 999);
+        assert_eq!(output.stdout, b"child");
+        assert!(output.stderr.is_empty());
+        assert_eq!(
+            std::mem::take(&mut *WRITES.lock()),
+            [
+                (42, 73, 95, false, b"parent".to_vec()),
+                (42, 73, 95, true, b"progress".to_vec()),
+                (42, 73, 95, false, b"done".to_vec()),
+            ]
+        );
+        assert!(HOST_CARGO_OUTPUT.lock().is_none());
+        assert!(CHILD_PROCESS_STDIO.lock().is_none());
+    }
+
+    #[cfg(feature = "guest-lifecycle")]
+    #[test]
+    fn nested_rustc_routes_helper_bytes_during_close() {
+        use guest_lifecycle::{GuestKey, GuestSlot, Origin, Tool};
+        use guest_outcome::{current_epoch, with_epoch};
+        use wasi_virt_layer::wasi::file::stdio::StdIO;
+
+        let _parent_lock = CARGO_RUN_LOCK.lock();
+        let _child_lock = RUSTC_RUN_LOCK.lock();
+        let _reset = ChildProcessStdioReset::install(None);
+        let route = CargoRoute::install(CargoOutputSink::Capture(CargoOutput::default()));
+        let child = GuestSlot::new(Tool::Rustc);
+        let old = RUSTC_EXIT_STATUS.load(Ordering::SeqCst);
+        let mut escaped = None;
+        let (output, status) = std::thread::scope(|scope| {
+            run_rustc_invocation(
+                vec![],
+                vec!["rustc".into()],
+                b"/nested".to_vec(),
+                vec![],
+                || {
+                    let result = child.admit().unwrap().invoke(|| {
+                        let key = GuestKey {
+                            tool: Tool::Rustc,
+                            epoch: current_epoch(),
+                        };
+                        assert!(child.reserve(key));
+                        let (release, ready) = std::sync::mpsc::channel();
+                        let slot = &child;
+                        let leak = &mut escaped;
+                        scope.spawn(move || {
+                            // Trap any bytes sent to a reused worker's TLS fallback.
+                            CARGO_OUTPUT.with(|o| o.replace(Some(CargoOutput::default())));
+                            let sent = std::panic::catch_unwind(move || {
+                                with_epoch(key.epoch, || {
+                                    ready.recv().unwrap();
+                                    ShellVirtualStdIO::write::<cargo_opt>(b"parent").unwrap();
+                                    ShellVirtualStdIO::write::<rustc_opt>(b"child").unwrap();
+                                    ShellVirtualStdIO::ewrite::<rustc_opt>(b"diagnostic").unwrap();
+                                });
+                            });
+                            *leak = CARGO_OUTPUT.with(|o| o.take());
+                            // Keep this host test bounded even if a routing assertion fails.
+                            slot.retire(key);
+                            sent.unwrap();
+                        });
+                        child.notify(1, 999, Origin::Main);
+                        release.send(()).unwrap();
+                    });
+                    RUSTC_EXIT_STATUS.store(result.shell_status(), Ordering::SeqCst);
+                },
+            )
+        });
+        RUSTC_EXIT_STATUS.store(old, Ordering::SeqCst);
+        let parent = route.finish_capture();
+        let escaped = escaped.unwrap();
+        assert_eq!(status, 999);
+        assert_eq!(parent.stdout, b"parent");
+        assert!(parent.stderr.is_empty());
+        assert_eq!(output.stdout, b"child");
+        assert_eq!(output.stderr, b"diagnostic");
+        assert!(escaped.stdout.is_empty() && escaped.stderr.is_empty());
+        assert!(CHILD_PROCESS_STDIO.lock().is_none());
     }
 
     #[test]
@@ -6793,6 +7307,17 @@ mod http_tests {
         );
         assert!(checked_child_module_size((MAX_CHILD_MODULE_BYTES + 1) as u64).is_err());
         assert!(checked_child_module_size(u64::MAX).is_err());
+    }
+
+    #[test]
+    fn recovery_does_not_import_cancelled_or_failed_results() {
+        assert_eq!(super::child_outcome(130, 2).unwrap(), super::guest_outcome::GuestOutcome::Cancelled);
+        assert_eq!(super::child_outcome(130, 1).unwrap(), super::guest_outcome::GuestOutcome::Exited(130));
+        assert_eq!(super::child_outcome(0, 3).unwrap().shell_status(),124);
+        assert!(super::child_outcome(0, 5).is_err());
+        for (state, reason, commit, expected) in [(3, 1, 1, true), (3, 2, 0, false), (3, 3, 1, false), (1, 0, 0, false)] {
+            assert_eq!(super::may_import_child(state, reason, commit), expected);
+        }
     }
 
     #[test]

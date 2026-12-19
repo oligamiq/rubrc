@@ -21,7 +21,16 @@ fn initial_heap_link_arg(
 
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
+    // Only the isolated pair manifest can opt into the patched WVL API.
+    println!("cargo:rustc-check-cfg=cfg(feature, values(\"guest-lifecycle\"))");
     println!("cargo:rerun-if-env-changed=RUBRC_VFS_INITIAL_HEAP_BYTES");
+    if std::env::var_os("CARGO_FEATURE_NATIVE_GUEST_EXIT").is_some() {
+        println!("cargo:rerun-if-changed=rustc_opt.wasm");
+        let mut hash = blake3::Hasher::new();
+        hash.update_reader(std::fs::File::open("rustc_opt.wasm").unwrap())
+            .unwrap();
+        println!("cargo:rustc-env=RUBRC_RUSTC_ID={}", hash.finalize());
+    }
     let target = std::env::var("TARGET").expect("Cargo must provide TARGET");
     let configured = std::env::var("RUBRC_VFS_INITIAL_HEAP_BYTES").ok();
     match initial_heap_link_arg(&target, configured.as_deref()) {

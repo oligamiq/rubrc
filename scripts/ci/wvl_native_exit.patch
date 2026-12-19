@@ -1,0 +1,1742 @@
+diff --git a/wasi_virt_layer-cli/src/generator/mod.rs b/wasi_virt_layer-cli/src/generator/mod.rs
+index d1b5883..c5666db 100644
+--- a/wasi_virt_layer-cli/src/generator/mod.rs
++++ b/wasi_virt_layer-cli/src/generator/mod.rs
+@@ -553,2 +553,4 @@ impl GeneratorRunner {
+         println!("Adjusting VFS Wasm...");
++        let drain = matches!(std::env::var("RUBRC_LIFECYCLE").as_deref(), Ok("b" | "b-probe"));
++        let mut native_callbacks = std::collections::HashSet::new();
+         let skip_vfs_opt = self.vfs_build_opts.no_opt > 0 || self.vfs_build_opts.no_opt_all > 0;
+@@ -566,2 +568,5 @@ impl GeneratorRunner {
+                         if let Ok(e) = e {
++                            if let Some(suffix) = e.name.strip_prefix("__wasip1_virt_layer_") {
++                                native_callbacks.insert(suffix.to_owned());
++                            }
+                             if e.name == "_start" {
+@@ -586,2 +591,19 @@ impl GeneratorRunner {
+             }
++            eyre::ensure!(native_callbacks.contains("guest_drain_v1") == drain, "guest drain VFS/CLI ABI mismatch");
++            if drain {
++                eyre::ensure!(self.ctx.threads && !self.ctx.detect_deadlock, "unsupported guest drain settings");
++                for (index, name) in [(0,"llvm_opt"),(1,"rustc_opt"),(3,"cargo_opt")] {
++                    eyre::ensure!(self.ctx.target_names.get(index).is_some_and(|n| n.as_ref() == name)
++                        && wrap_unreachable_targets.contains(name) && native_callbacks.contains(&format!("{name}_native_main")),
++                        "guest drain target mismatch: {name}");
++                }
++            }
++            for target in &wrap_unreachable_targets {
++                let main = native_callbacks.contains(&format!("{target}_native_main"));
++                let thread = native_callbacks.contains(&format!("{target}_native_thread"));
++                let enabled = std::env::var("RUBRC_NATIVE_EXIT").as_deref() == Ok("1")
++                    && matches!(target.as_str(), "rustc_opt" | "cargo_opt" | "llvm_opt");
++                eyre::ensure!(main == enabled && thread == enabled,
++                    "{target}: RUBRC_NATIVE_EXIT and native-guest-exit VFS callbacks must agree");
++            }
+             self.ctx.vfs_is_library = vfs_is_library;
+@@ -715,4 +737,5 @@ impl GeneratorRunner {
+                         is_synthesized.clone(),
+-                    )));
++                    ).with_command_start(drain && target_name.as_ref() == "llvm_opt")));
+
++                    let guest_drain = drain && native_callbacks.contains(&format!("{target_name}_native_main"));
+                     let is_opted_in = _cloned_ctx.wrap_unreachable_targets.contains(&target_name.to_string());
+@@ -721,3 +744,3 @@ impl GeneratorRunner {
+                         is_opted_in,
+-                    )));
++                    ).with_native_exit(native_callbacks.contains(&format!("{target_name}_native_main"))).with_guest_drain(guest_drain)));
+                     pipeline.add_pass(Box::new(
+@@ -769,3 +792,3 @@ impl GeneratorRunner {
+                         _cloned_ctx.detect_deadlock,
+-                    )));
++                    ).with_guest_drain(guest_drain)));
+
+diff --git a/wasi_virt_layer-cli/src/wasm_stream/passes/atomic_patch.rs b/wasi_virt_layer-cli/src/wasm_stream/passes/atomic_patch.rs
+index 352f1e8..e3a5916 100644
+--- a/wasi_virt_layer-cli/src/wasm_stream/passes/atomic_patch.rs
++++ b/wasi_virt_layer-cli/src/wasm_stream/passes/atomic_patch.rs
+@@ -19,2 +19,3 @@ pub struct AtomicPatchStreamPass {
+     pub detect_deadlock: bool,
++    drain: bool,
+ }
+@@ -169,4 +170,10 @@ impl AtomicPatchStreamPass {
+             detect_deadlock,
++            drain: false,
+         }
+     }
++    /// Native exit appends the private drain tag last, prior to this pass.
++    pub fn with_guest_drain(mut self, drain: bool) -> Self {
++        self.drain = drain;
++        self
++    }
+ }
+@@ -312,4 +319,47 @@ fn emit_observe_write(
+
++// Virtual waits and notify no longer execute a native guest atomic instruction.
++// Preserve its address traps before entering Rust, including when already closing.
++fn emit_atomic_address(func: &mut Function, offset: u64, width: i32, drain: bool) -> Result<()> {
++    if drain {
++        // For wasm32 the last byte can exceed 4 GiB even though both inputs fit.
++        // memory.size is rebound to this target's logical pages in both layouts.
++        let offset = u32::try_from(offset)?;
++        func.instruction(&Instruction::LocalGet(0))
++            .instruction(&Instruction::I64ExtendI32U)
++            .instruction(&Instruction::I64Const(
++                i64::from(offset) + i64::from(width) - 1,
++            ))
++            .instruction(&Instruction::I64Add)
++            .instruction(&Instruction::I64Const(16))
++            .instruction(&Instruction::I64ShrU)
++            .instruction(&Instruction::I32WrapI64)
++            .instruction(&Instruction::MemorySize(0))
++            .instruction(&Instruction::I32GeU);
++    }
++    func.instruction(&Instruction::LocalGet(0));
++    if offset != 0 {
++        func.instruction(&Instruction::I32Const(offset as i32))
++            .instruction(&Instruction::I32Add);
++    }
++    if drain {
++        // Check effective alignment, not the unadjusted address. This pass runs
++        // after native EH wrapping, so unreachable here remains a real trap.
++        func.instruction(&Instruction::LocalTee(0))
++            .instruction(&Instruction::I32Const(width - 1))
++            .instruction(&Instruction::I32And)
++            .instruction(&Instruction::I32Or)
++            .instruction(&Instruction::If(wasm_encoder::BlockType::Empty))
++            .instruction(&Instruction::Unreachable)
++            .instruction(&Instruction::End)
++            .instruction(&Instruction::LocalGet(0));
++    }
++    Ok(())
++}
++
+ impl StreamPass for AtomicPatchStreamPass {
+     fn run(&mut self, input_wasm: &[u8]) -> Result<Vec<u8>> {
++        eyre::ensure!(
++            !self.drain || (self.threads && !self.detect_deadlock),
++            "guest drain requires threads without deadlock instrumentation"
++        );
+         if !self.threads {
+@@ -327,2 +377,4 @@ impl StreamPass for AtomicPatchStreamPass {
+         let mut thread_id_global = None;
++        let mut tags = 0;
++        let mut defined_tags = 0;
+
+@@ -346,2 +398,5 @@ impl StreamPass for AtomicPatchStreamPass {
+                             let (_, import) = import?;
++                            if matches!(import.ty, TypeRef::Tag(_)) {
++                                tags += 1;
++                            }
+                             if let wasmparser::TypeRef::Func(f) = import.ty {
+@@ -353,2 +408,6 @@ impl StreamPass for AtomicPatchStreamPass {
+                 }
++                Payload::TagSection(s) => {
++                    defined_tags = s.count();
++                    tags += s.count();
++                }
+                 Payload::CodeSectionStart { range, .. } => {
+@@ -365,2 +424,6 @@ impl StreamPass for AtomicPatchStreamPass {
+                                 wasmparser::Operator::MemoryAtomicWait32 { memarg } => {
++                                    eyre::ensure!(
++                                        !self.drain || memarg.memory == 0,
++                                        "guest drain requires source memory zero"
++                                    );
+                                     wait32_offsets.insert(memarg.offset);
+@@ -368,2 +431,6 @@ impl StreamPass for AtomicPatchStreamPass {
+                                 wasmparser::Operator::MemoryAtomicWait64 { memarg } => {
++                                    eyre::ensure!(
++                                        !self.drain || memarg.memory == 0,
++                                        "guest drain requires source memory zero"
++                                    );
+                                     wait64_offsets.insert(memarg.offset);
+@@ -371,2 +438,6 @@ impl StreamPass for AtomicPatchStreamPass {
+                                 wasmparser::Operator::MemoryAtomicNotify { memarg } => {
++                                    eyre::ensure!(
++                                        !self.drain || memarg.memory == 0,
++                                        "guest drain requires source memory zero"
++                                    );
+                                     notify_offsets.insert(memarg.offset);
+@@ -396,2 +467,6 @@ impl StreamPass for AtomicPatchStreamPass {
+
++        eyre::ensure!(
++            !self.drain || defined_tags >= 3,
++            "missing private drain tag"
++        );
+         if wait32_offsets.is_empty()
+@@ -1006,3 +1081,7 @@ impl StreamPass for AtomicPatchStreamPass {
+                     for offset in &wait32_offsets {
+-                        let mut func = Function::new(Vec::new());
++                        let mut func = Function::new(if self.drain {
++                            vec![(1, ValType::I32)]
++                        } else {
++                            Vec::new()
++                        });
+                         if let Some(global) = thread_id_global {
+@@ -1011,7 +1090,3 @@ impl StreamPass for AtomicPatchStreamPass {
+                         func.instruction(&Instruction::I32Const(target_id));
+-                        func.instruction(&Instruction::LocalGet(0));
+-                        if *offset > 0 {
+-                            func.instruction(&Instruction::I32Const(*offset as i32));
+-                            func.instruction(&Instruction::I32Add);
+-                        }
++                        emit_atomic_address(&mut func, *offset, 4, self.drain)?;
+                         func.instruction(&Instruction::LocalGet(1));
+@@ -1019,2 +1094,11 @@ impl StreamPass for AtomicPatchStreamPass {
+                         func.instruction(&Instruction::Call(wait32_import_idx.unwrap()));
++                        if self.drain {
++                            func.instruction(&Instruction::LocalTee(3))
++                                .instruction(&Instruction::I32Const(3))
++                                .instruction(&Instruction::I32Eq)
++                                .instruction(&Instruction::If(wasm_encoder::BlockType::Empty))
++                                .instruction(&Instruction::Throw(tags - 1))
++                                .instruction(&Instruction::End)
++                                .instruction(&Instruction::LocalGet(3));
++                        }
+                         func.instruction(&Instruction::End);
+@@ -1023,3 +1107,7 @@ impl StreamPass for AtomicPatchStreamPass {
+                     for offset in &wait64_offsets {
+-                        let mut func = Function::new(Vec::new());
++                        let mut func = Function::new(if self.drain {
++                            vec![(1, ValType::I32)]
++                        } else {
++                            Vec::new()
++                        });
+                         if let Some(global) = thread_id_global {
+@@ -1028,7 +1116,3 @@ impl StreamPass for AtomicPatchStreamPass {
+                         func.instruction(&Instruction::I32Const(target_id));
+-                        func.instruction(&Instruction::LocalGet(0));
+-                        if *offset > 0 {
+-                            func.instruction(&Instruction::I32Const(*offset as i32));
+-                            func.instruction(&Instruction::I32Add);
+-                        }
++                        emit_atomic_address(&mut func, *offset, 8, self.drain)?;
+                         func.instruction(&Instruction::LocalGet(1));
+@@ -1036,2 +1120,11 @@ impl StreamPass for AtomicPatchStreamPass {
+                         func.instruction(&Instruction::Call(wait64_import_idx.unwrap()));
++                        if self.drain {
++                            func.instruction(&Instruction::LocalTee(3))
++                                .instruction(&Instruction::I32Const(3))
++                                .instruction(&Instruction::I32Eq)
++                                .instruction(&Instruction::If(wasm_encoder::BlockType::Empty))
++                                .instruction(&Instruction::Throw(tags - 1))
++                                .instruction(&Instruction::End)
++                                .instruction(&Instruction::LocalGet(3));
++                        }
+                         func.instruction(&Instruction::End);
+@@ -1045,7 +1138,3 @@ impl StreamPass for AtomicPatchStreamPass {
+                         func.instruction(&Instruction::I32Const(target_id));
+-                        func.instruction(&Instruction::LocalGet(0));
+-                        if *offset > 0 {
+-                            func.instruction(&Instruction::I32Const(*offset as i32));
+-                            func.instruction(&Instruction::I32Add);
+-                        }
++                        emit_atomic_address(&mut func, *offset, 4, self.drain)?;
+                         func.instruction(&Instruction::LocalGet(1));
+diff --git a/wasi_virt_layer-cli/src/wasm_stream/passes/mod.rs b/wasi_virt_layer-cli/src/wasm_stream/passes/mod.rs
+index c4bdc72..890289a 100644
+--- a/wasi_virt_layer-cli/src/wasm_stream/passes/mod.rs
++++ b/wasi_virt_layer-cli/src/wasm_stream/passes/mod.rs
+@@ -8,2 +8,3 @@ pub mod memory_lock_batching;
+ pub mod multi_memory_lowering;
++mod native_exit;
+ pub mod patch_component;
+diff --git a/wasi_virt_layer-cli/src/wasm_stream/passes/native_exit.rs b/wasi_virt_layer-cli/src/wasm_stream/passes/native_exit.rs
+new file mode 100644
+index 0000000..dffbd72
+--- /dev/null
++++ b/wasi_virt_layer-cli/src/wasm_stream/passes/native_exit.rs
+@@ -0,0 +1,398 @@
++//! Rubrc exit backend. All tag indices are private to the transformed guest.
++use wasm_encoder::{
++    self as enc, Instruction as I,
++    ValType::I32,
++    reencode::{Error, Reencode, utils},
++};
++use wasmparser::{self as wp, Payload, TypeRef};
++
++type Result<T = ()> = std::result::Result<T, Error<&'static str>>;
++
++struct Guest<'a> {
++    name: &'a str,
++    imports: u32,
++    exit: Option<u32>,
++    tag: u32,
++    types: u32,
++    defs: Vec<u32>,
++    results: Vec<Option<wp::BlockType>>,
++    current: usize,
++    entries: Vec<(u32, bool)>,
++    added_tags: bool,
++    drain: bool,
++}
++
++pub(super) fn transform(name: &str, bytes: &[u8], drain: bool) -> eyre::Result<Vec<u8>> {
++    let mut g = Guest {
++        name,
++        imports: 0,
++        exit: None,
++        tag: 0,
++        types: 0,
++        defs: vec![],
++        results: vec![],
++        current: 0,
++        entries: vec![],
++        added_tags: false,
++        drain,
++    };
++    for p in wp::Parser::new(0).parse_all(bytes) {
++        match p? {
++            Payload::TypeSection(s) => {
++                for group in s {
++                    for ty in group?.into_types() {
++                        g.types += 1;
++                        g.results.push(match ty.composite_type.inner {
++                            wp::CompositeInnerType::Func(f) => match f.results() {
++                                [] => Some(wp::BlockType::Empty),
++                                [v] => Some(wp::BlockType::Type(*v)),
++                                _ => None,
++                            },
++                            _ => None,
++                        });
++                    }
++                }
++            }
++            Payload::ImportSection(s) => {
++                for import in s.into_imports() {
++                    let i = import?;
++                    match i.ty {
++                        TypeRef::Func(_) | TypeRef::FuncExact(_) => {
++                            if i.module == "wasi_snapshot_preview1" && i.name == "proc_exit" {
++                                eyre::ensure!(
++                                    g.exit.replace(g.imports).is_none(),
++                                    "duplicate WASI proc_exit"
++                                );
++                            }
++                            g.imports += 1;
++                        }
++                        TypeRef::Tag(_) => g.tag += 1,
++                        _ => {}
++                    }
++                }
++            }
++            Payload::FunctionSection(s) => g.defs = s.into_iter().collect::<wp::Result<_>>()?,
++            Payload::TagSection(s) => g.tag += s.count(),
++            Payload::ExportSection(s) => {
++                for e in s {
++                    let e = e?;
++                    if e.kind != wp::ExternalKind::Func {
++                        continue;
++                    }
++                    let thread = e.name == format!("__wasip1_vfs_{name}_wasi_thread_start")
++                        || e.name == "wasi_thread_start";
++                    if thread
++                        || e.name == format!("__wasip1_vfs_{name}___main_void")
++                        || e.name == "__main_void"
++                    {
++                        eyre::ensure!(e.index >= g.imports, "guest entry cannot be an import");
++                        g.entries.push((e.index, thread));
++                    }
++                }
++            }
++            _ => {}
++        }
++    }
++    eyre::ensure!(!g.entries.is_empty(), "{name}: no supported guest entry");
++    let mut module = enc::Module::new();
++    g.parse_core_module(&mut module, wp::Parser::new(0), bytes)
++        .map_err(|e| eyre::eyre!("{name}: {e}"))?;
++    Ok(module.finish())
++}
++
++impl Guest<'_> {
++    fn callback(&self, thread: bool) -> u32 {
++        self.imports - u32::from(self.exit.is_some()) + u32::from(thread)
++    }
++    fn first_extra(&self) -> u32 {
++        self.callback(false) + 2 + self.defs.len() as u32
++    }
++    fn add_callbacks(&self, s: &mut enc::ImportSection) {
++        for (i, entry) in ["main", "thread"].iter().enumerate() {
++            s.import(
++                "__wasip1_virt_layer",
++                &format!("__wasip1_virt_layer_{}_native_{entry}", self.name),
++                enc::EntityType::Function(self.types + 2 + i as u32),
++            );
++        }
++    }
++    fn add_tags(&mut self, s: &mut enc::TagSection) {
++        for func_type_idx in [self.types, self.types + 1]
++            .into_iter()
++            .chain(self.drain.then_some(self.types + 1))
++        {
++            s.tag(enc::TagType {
++                kind: enc::TagKind::Exception,
++                func_type_idx,
++            });
++        }
++        self.added_tags = true;
++    }
++    fn wrapper(&mut self, original: u32, thread: bool) -> Result<enc::Function> {
++        let mut f = enc::Function::new([(1, I32)]);
++        let local = if thread { 2 } else { 0 };
++        let callback = self.callback(thread);
++        if self.drain {
++            f.instruction(&I::Block(enc::BlockType::Empty));
++        }
++        // Catch labels refer to the enclosing blocks, outside try_table.
++        f.instruction(&I::Block(enc::BlockType::Empty));
++        f.instruction(&I::Block(enc::BlockType::Result(I32)));
++        f.instruction(&I::TryTable(
++            enc::BlockType::Empty,
++            std::borrow::Cow::Owned(Vec::from_iter(
++                [
++                    enc::Catch::One {
++                        tag: self.tag,
++                        label: 0,
++                    },
++                    enc::Catch::One {
++                        tag: self.tag + 1,
++                        label: 1,
++                    },
++                ]
++                .into_iter()
++                .chain(self.drain.then_some(enc::Catch::One {
++                    tag: self.tag + 2,
++                    label: 2,
++                })),
++            )),
++        ));
++        if thread {
++            f.instruction(&I::LocalGet(0)).instruction(&I::LocalGet(1));
++        }
++        f.instruction(&I::Call(self.function_index(original)?));
++        if !thread {
++            f.instruction(&I::LocalSet(local))
++                .instruction(&I::I32Const(0))
++                .instruction(&I::LocalGet(local))
++                .instruction(&I::Call(callback));
++        }
++        f.instruction(&I::Return)
++            .instruction(&I::End)
++            .instruction(&I::Unreachable)
++            .instruction(&I::End);
++        f.instruction(&I::LocalSet(local))
++            .instruction(&I::I32Const(1))
++            .instruction(&I::LocalGet(local))
++            .instruction(&I::Call(callback))
++            .instruction(&I::Return)
++            .instruction(&I::End);
++        f.instruction(&I::I32Const(2))
++            .instruction(&I::I32Const(134))
++            .instruction(&I::Call(callback));
++        if self.drain {
++            f.instruction(&I::Return).instruction(&I::End);
++            // A peer has already established the outcome. Do not notify again.
++            if !thread {
++                f.instruction(&I::I32Const(0));
++            }
++        }
++        f.instruction(&I::End);
++        Ok(f)
++    }
++}
++
++impl Reencode for Guest<'_> {
++    type Error = &'static str;
++    fn function_index(&mut self, i: u32) -> Result<u32> {
++        if Some(i) == self.exit {
++            return Ok(self.first_extra());
++        }
++        Ok(i - u32::from(self.exit.is_some_and(|n| i > n)) + if i >= self.imports { 2 } else { 0 })
++    }
++    fn parse_type_section(
++        &mut self,
++        s: &mut enc::TypeSection,
++        r: wp::TypeSectionReader<'_>,
++    ) -> Result {
++        utils::parse_type_section(self, s, r)?;
++        s.ty().function([I32], []);
++        s.ty().function([], []);
++        s.ty().function([I32, I32], [I32]);
++        s.ty().function([I32, I32], []);
++        Ok(())
++    }
++    fn parse_import_section(
++        &mut self,
++        s: &mut enc::ImportSection,
++        r: wp::ImportSectionReader<'_>,
++    ) -> Result {
++        for i in r.into_imports() {
++            let i = i?;
++            if i.module != "wasi_snapshot_preview1" || i.name != "proc_exit" {
++                self.parse_import(s, i)?;
++            }
++        }
++        self.add_callbacks(s);
++        Ok(())
++    }
++    fn parse_tag_section(
++        &mut self,
++        s: &mut enc::TagSection,
++        r: wp::TagSectionReader<'_>,
++    ) -> Result {
++        utils::parse_tag_section(self, s, r)?;
++        self.add_tags(s);
++        Ok(())
++    }
++    fn intersperse_section_hook(
++        &mut self,
++        m: &mut enc::Module,
++        after: Option<enc::SectionId>,
++        before: Option<enc::SectionId>,
++    ) -> Result {
++        use enc::SectionId::*;
++        if after == Some(Type) && before != Some(Import) {
++            let mut s = enc::ImportSection::new();
++            self.add_callbacks(&mut s);
++            m.section(&s);
++        }
++        if !self.added_tags
++            && matches!(
++                before,
++                Some(Global | Export | Start | Element | DataCount | Code)
++            )
++        {
++            let mut s = enc::TagSection::new();
++            self.add_tags(&mut s);
++            m.section(&s);
++        }
++        Ok(())
++    }
++    fn parse_function_section(
++        &mut self,
++        s: &mut enc::FunctionSection,
++        r: wp::FunctionSectionReader<'_>,
++    ) -> Result {
++        utils::parse_function_section(self, s, r)?;
++        if self.exit.is_some() {
++            s.function(self.types);
++        }
++        for (original, _) in &self.entries {
++            s.function(self.defs[(original - self.imports) as usize]);
++        }
++        Ok(())
++    }
++    fn parse_export(&mut self, s: &mut enc::ExportSection, e: wp::Export<'_>) -> Result {
++        if e.kind == wp::ExternalKind::Func
++            && let Some(i) = self.entries.iter().position(|(n, _)| *n == e.index)
++        {
++            s.export(
++                e.name,
++                enc::ExportKind::Func,
++                self.first_extra() + u32::from(self.exit.is_some()) + i as u32,
++            );
++            return Ok(());
++        }
++        utils::parse_export(self, s, e)
++    }
++    fn instruction<'a>(&mut self, op: wp::Operator<'a>) -> Result<I<'a>> {
++        match &op {
++            wp::Operator::Unreachable => return Ok(I::Throw(self.tag + 1)),
++            wp::Operator::CatchAll | wp::Operator::Try { .. } => {
++                return Err(Error::UserError("native exit: legacy EH unsupported"));
++            }
++            _ => {}
++        }
++        utils::instruction(self, op)
++    }
++    // A catch_all in guest code must still catch foreign exceptions, but not
++    // process termination. Branch past ALL guest handlers, then rethrow. The
++    // innermost block preserves branches targeting the original function label.
++    fn parse_function_body(
++        &mut self,
++        s: &mut enc::CodeSection,
++        body: wp::FunctionBody<'_>,
++    ) -> Result {
++        use wp::Operator as O;
++        let ty = self.defs[self.current];
++        self.current += 1;
++        let catches_all = |t: &wp::TryTable| {
++            t.catches
++                .iter()
++                .any(|c| matches!(c, wp::Catch::All { .. } | wp::Catch::AllRef { .. }))
++        };
++        if !body
++            .get_operators_reader()?
++            .into_iter()
++            .any(|op| matches!(op,Ok(O::TryTable{try_table}) if catches_all(&try_table)))
++        {
++            return utils::parse_function_body(self, s, body);
++        }
++        let result = self.results[ty as usize].ok_or(Error::UserError(
++            "unsupported multi-result function with catch_all",
++        ))?;
++        let mut f = self.new_function_with_parsed_locals(&body)?;
++        if self.drain {
++            f.instruction(&I::Block(enc::BlockType::Empty));
++        }
++        f.instruction(&I::Block(enc::BlockType::Empty))
++            .instruction(&I::Block(enc::BlockType::Result(I32)))
++            .instruction(&I::Block(self.block_type(result)?));
++        let mut depth = 1u32;
++        for op in body.get_operators_reader()? {
++            let mut op = op?;
++            match &mut op {
++                O::TryTable { try_table } => {
++                    if catches_all(try_table) {
++                        try_table.catches.splice(
++                            0..0,
++                            [
++                                wp::Catch::One {
++                                    tag: self.tag,
++                                    label: depth,
++                                },
++                                wp::Catch::One {
++                                    tag: self.tag + 1,
++                                    label: depth + 1,
++                                },
++                            ]
++                            .into_iter()
++                            .chain(self.drain.then_some(
++                                wp::Catch::One {
++                                    tag: self.tag + 2,
++                                    label: depth + 2,
++                                },
++                            )),
++                        );
++                    }
++                    depth += 1;
++                }
++                O::Block { .. } | O::Loop { .. } | O::If { .. } => depth += 1,
++                O::End => depth -= 1,
++                _ => {}
++            }
++            f.instruction(&self.instruction(op)?);
++        }
++        f.instruction(&I::Return)
++            .instruction(&I::End)
++            .instruction(&I::Throw(self.tag))
++            .instruction(&I::End)
++            .instruction(&I::Throw(self.tag + 1));
++        if self.drain {
++            f.instruction(&I::End).instruction(&I::Throw(self.tag + 2));
++        }
++        f.instruction(&I::End);
++        s.function(&f);
++        Ok(())
++    }
++    fn parse_code_section(
++        &mut self,
++        s: &mut enc::CodeSection,
++        r: wp::CodeSectionReader<'_>,
++    ) -> Result {
++        utils::parse_code_section(self, s, r)?;
++        if self.exit.is_some() {
++            let mut f = enc::Function::new([]);
++            f.instruction(&I::LocalGet(0))
++                .instruction(&I::Throw(self.tag))
++                .instruction(&I::End);
++            s.function(&f);
++        }
++        for (original, thread) in self.entries.clone() {
++            s.function(&self.wrapper(original, thread)?);
++        }
++        Ok(())
++    }
++}
+diff --git a/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs b/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs
+index 1ea18d5..48c3566 100644
+--- a/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs
++++ b/wasi_virt_layer-cli/src/wasm_stream/passes/post_combine.rs
+@@ -1517,2 +1517,4 @@ impl StreamPass for PostCombineStreamPass {
+             } else if let Some(value) = detector_helper_stub_i32(name) {
++                eyre::ensure!(!matches!(std::env::var("RUBRC_LIFECYCLE").as_deref(), Ok("b" | "b-probe")),
++                    "guest drain cannot use unresolved atomic stub: {name}");
+                 func.instruction(&wasm_encoder::Instruction::I32Const(value));
+diff --git a/wasi_virt_layer-cli/src/wasm_stream/passes/special_func.rs b/wasi_virt_layer-cli/src/wasm_stream/passes/special_func.rs
+index 952f88c..1255747 100644
+--- a/wasi_virt_layer-cli/src/wasm_stream/passes/special_func.rs
++++ b/wasi_virt_layer-cli/src/wasm_stream/passes/special_func.rs
+@@ -11,2 +11,3 @@ pub struct SpecialFuncPreTargetStreamPass {
+     pub is_synthesized: Arc<Mutex<bool>>,
++    command_start: bool,
+ }
+@@ -18,4 +19,11 @@ impl SpecialFuncPreTargetStreamPass {
+             is_synthesized,
++            command_start: false,
+         }
+     }
++
++    /// Run both parts of an LLVM command inside the same native EH wrapper.
++    pub fn with_command_start(mut self, enabled: bool) -> Self {
++        self.command_start = enabled;
++        self
++    }
+ }
+@@ -25,3 +33,3 @@ impl StreamPass for SpecialFuncPreTargetStreamPass {
+         let mut start_func_idx = None;
+-        let mut has_main_void = false;
++        let mut existing_main = None;
+
+@@ -103,3 +111,3 @@ impl StreamPass for SpecialFuncPreTargetStreamPass {
+                             if let wasmparser::ExternalKind::Func = export.kind {
+-                                has_main_void = true;
++                                existing_main = Some(export.index);
+                             }
+@@ -112,4 +120,5 @@ impl StreamPass for SpecialFuncPreTargetStreamPass {
+
+-        let synthesize_main_void = !has_main_void && start_func_idx.is_some();
+-        if synthesize_main_void {
++        let synthesize_main_void =
++            start_func_idx.is_some() && (existing_main.is_none() || self.command_start);
++        if synthesize_main_void && existing_main.is_none() {
+             *self.is_synthesized.lock().unwrap() = true;
+@@ -145,2 +154,13 @@ impl StreamPass for SpecialFuncPreTargetStreamPass {
+
++        let command = || {
++            let mut func = Function::new([]);
++            func.instruction(&Instruction::Call(start_func_idx.unwrap()));
++            if let Some(main) = existing_main {
++                func.instruction(&Instruction::Call(main));
++            } else {
++                func.instruction(&Instruction::I32Const(0));
++            }
++            func.instruction(&Instruction::End);
++            func
++        };
+         let mut codes = CodeSection::new();
+@@ -195,2 +215,5 @@ impl StreamPass for SpecialFuncPreTargetStreamPass {
+                         } else if name == "__main_void" {
++                            if synthesize_main_void {
++                                continue;
++                            }
+                             name = format!("__wasip1_vfs_{target_name}___main_void");
+@@ -235,7 +258,3 @@ impl StreamPass for SpecialFuncPreTargetStreamPass {
+                             if synthesize_main_void {
+-                                let mut func = Function::new([]);
+-                                func.instruction(&Instruction::Call(start_func_idx.unwrap()));
+-                                func.instruction(&Instruction::I32Const(0));
+-                                func.instruction(&Instruction::End);
+-                                codes.function(&func);
++                                codes.function(&command());
+                             }
+@@ -269,7 +288,3 @@ impl StreamPass for SpecialFuncPreTargetStreamPass {
+             if synthesize_main_void {
+-                let mut func = Function::new([]);
+-                func.instruction(&Instruction::Call(start_func_idx.unwrap()));
+-                func.instruction(&Instruction::I32Const(0));
+-                func.instruction(&Instruction::End);
+-                codes.function(&func);
++                codes.function(&command());
+             }
+diff --git a/wasi_virt_layer-cli/src/wasm_stream/passes/wrap_unreachable.rs b/wasi_virt_layer-cli/src/wasm_stream/passes/wrap_unreachable.rs
+index a1493be..71c9112 100644
+--- a/wasi_virt_layer-cli/src/wasm_stream/passes/wrap_unreachable.rs
++++ b/wasi_virt_layer-cli/src/wasm_stream/passes/wrap_unreachable.rs
+@@ -22,2 +22,4 @@ pub struct WrapUnreachablePreTargetStreamPass {
+     is_opted_in: bool,
++    native: bool,
++    drain: bool,
+ }
+@@ -30,4 +32,18 @@ impl WrapUnreachablePreTargetStreamPass {
+             is_opted_in,
++            native: false,
++            drain: false,
+         }
+     }
++
++    /// Enable the private guest wait escape only with matching atomic lowering.
++    pub fn with_guest_drain(mut self, drain: bool) -> Self {
++        self.drain = drain;
++        self
++    }
++
++    /// Only select native exit when the corresponding VFS exports are present.
++    pub fn with_native_exit(mut self, native: bool) -> Self {
++        self.native = native;
++        self
++    }
+ }
+@@ -76,2 +92,6 @@ impl StreamPass for WrapUnreachablePreTargetStreamPass {
+
++        if self.native {
++            return super::native_exit::transform(&self.target_name, input_wasm, self.drain);
++        }
++
+         println!(
+diff --git a/wasi_virt_layer-cli/tests/guest_drain.rs b/wasi_virt_layer-cli/tests/guest_drain.rs
+new file mode 100644
+index 0000000..eb4ef12
+--- /dev/null
++++ b/wasi_virt_layer-cli/tests/guest_drain.rs
+@@ -0,0 +1,152 @@
++use wasi_virt_layer_cli::wasm_stream::{
++    passes::{
++        atomic_patch::AtomicPatchStreamPass, wrap_unreachable::WrapUnreachablePreTargetStreamPass,
++    },
++    pipeline::StreamPass,
++};
++
++#[test]
++fn llvm_start_is_inside_the_boundary_exactly_once() -> eyre::Result<()> {
++    use wasi_virt_layer_cli::wasm_stream::passes::special_func::SpecialFuncPreTargetStreamPass;
++    for main in [
++        "",
++        r#"(func (export "__main_void") (result i32) i32.const 17)"#,
++    ] {
++        let input = wat::parse_str(format!(
++            r#"(module
++          (import "wasi_snapshot_preview1" "proc_exit" (func $exit (param i32)))
++          (global $n (export "n") (mut i32) (i32.const 0))
++          (func (export "_start") global.get $n i32.const 1 i32.add global.set $n
++            i32.const 999 call $exit unreachable) {main})"#
++        ))?;
++        let prepared = SpecialFuncPreTargetStreamPass::new("llvm_opt".into(), Default::default())
++            .with_command_start(true)
++            .run(&input)?;
++        let bytes = WrapUnreachablePreTargetStreamPass::new("llvm_opt".into(), true)
++            .with_native_exit(true)
++            .with_guest_drain(true)
++            .run(&prepared)?;
++        wasmparser::validate(&bytes)?;
++        let temp = tempfile::NamedTempFile::new()?;
++        std::fs::write(temp.path(), &bytes)?;
++        assert!(
++            std::process::Command::new("node")
++                .args([
++                    "-e",
++                    r#"
++            const assert=require('node:assert/strict'); const seen=[];
++            const m=new WebAssembly.Module(require('node:fs').readFileSync(process.argv[1]));
++            const e=new WebAssembly.Instance(m,{__wasip1_virt_layer:{
++                __wasip1_virt_layer_llvm_opt_native_main:(kind,n)=>{seen.push([kind,n]);return n},
++                __wasip1_virt_layer_llvm_opt_native_thread:()=>assert.fail()}}).exports;
++            assert.equal(e.__wasip1_vfs_llvm_opt___main_void(),999);
++            assert.equal(e.n.value,1); assert.deepEqual(seen,[[1,999]]);
++        "#
++                ])
++                .arg(temp.path())
++                .status()?
++                .success()
++        );
++    }
++    Ok(())
++}
++
++#[test]
++fn invalid_atomic_addresses_trap_before_entering_the_vfs() -> eyre::Result<()> {
++    let input = wat::parse_str(
++        r#"(module
++          (memory (export "mem") 1 2 shared)
++          (func (export "__main_void") (result i32) i32.const 0)
++          (func (export "w32") (param i32) (result i32)
++            local.get 0 i32.const 1 i64.const 0 memory.atomic.wait32 offset=8)
++          (func (export "w64") (param i32) (result i32)
++            local.get 0 i64.const 1 i64.const 0 memory.atomic.wait64 offset=8)
++          (func (export "notify") (param i32) (result i32)
++            local.get 0 i32.const 1 memory.atomic.notify offset=8)
++          (func (export "odd") (param i32) (result i32)
++            local.get 0 i32.const 1 memory.atomic.notify offset=1)
++          (func (export "huge") (param i32) (result i32)
++            local.get 0 i32.const 1 memory.atomic.notify offset=4294967295))"#,
++    )?;
++    let wrapped = WrapUnreachablePreTargetStreamPass::new("test".into(), true)
++        .with_native_exit(true)
++        .with_guest_drain(true)
++        .run(&input)?;
++    let bytes = AtomicPatchStreamPass::new(true, 3, false)
++        .with_guest_drain(true)
++        .run(&wrapped)?;
++    wasmparser::validate(&bytes)?;
++    let temp = tempfile::NamedTempFile::new()?;
++    std::fs::write(temp.path(), &bytes)?;
++    assert!(std::process::Command::new("node").args(["-e",r#"
++        const assert=require('node:assert/strict'), calls=[], missed=[];
++        const record=name=>(id,addr)=>{calls.push([name,id,addr]);return 1};
++        const m=new WebAssembly.Module(require('node:fs').readFileSync(process.argv[1]));
++        const e=new WebAssembly.Instance(m,{
++          __wasip1_virt_layer:{__wasip1_virt_layer_test_native_main:()=>assert.fail(),
++            __wasip1_virt_layer_test_native_thread:()=>assert.fail()},
++          wasi_snapshot_preview1:{__vfs_atomic_wait32:record('w32'),__vfs_atomic_wait64:record('w64'),
++            __vfs_atomic_notify:record('notify')}}).exports;
++        function invalid(name,addr) {
++          let trapped=false;
++          try { e[name](addr); } catch(err) { assert(err instanceof WebAssembly.RuntimeError); trapped=true; }
++          if(!trapped || calls.length) missed.push([name,addr,calls.splice(0)]);
++        }
++        function valid(name,addr,want) {
++          assert.equal(e[name](addr),1);
++          assert.deepEqual(calls.splice(0),[[name==='odd'?'notify':name,3,want]]);
++        }
++        for(const name of ['w32','w64','notify']) {
++          invalid(name,-8); invalid(name,1); invalid(name,65528);
++          valid(name,65520,65528);
++        }
++        invalid('w64',4); invalid('huge',1); invalid('odd',0);
++        valid('odd',3,4); valid('notify',65524,65532); valid('w32',65524,65532);
++        assert.equal(e.mem.grow(1),1);
++        for(const name of ['w32','w64','notify']) valid(name,65528,65536);
++        assert.deepEqual(missed,[]);
++    "#]).arg(temp.path()).status()?.success());
++    Ok(())
++}
++
++#[test]
++fn private_drain_bypasses_catch_all() -> eyre::Result<()> {
++    let input = wat::parse_str(
++        r#"(module
++        (memory 1 1 shared)
++        (tag $foreign (export "foreign"))
++        (global $sentinel (export "sentinel") (mut i32) (i32.const 0))
++        (func (export "__main_void") (result i32)
++          (block (try_table (catch_all 0)
++            i32.const 56 i32.const 0 i64.const -1 memory.atomic.wait32 offset=8 return))
++          i32.const 23)
++        (func (export "wasi_thread_start") (param i32 i32)
++          (block (try_table (catch_all 0)
++            i32.const 64 i64.const 0 i64.const -1 memory.atomic.wait64 offset=8 drop))
++          i32.const 23 global.set $sentinel))"#,
++    )?;
++    let wrapped = WrapUnreachablePreTargetStreamPass::new("test".into(), true)
++        .with_native_exit(true)
++        .with_guest_drain(true)
++        .run(&input)?;
++    let bytes = AtomicPatchStreamPass::new(true, 3, false)
++        .with_guest_drain(true)
++        .run(&wrapped)?;
++    wasmparser::validate(&bytes)?;
++    let temp = tempfile::NamedTempFile::new()?;
++    std::fs::write(temp.path(), &bytes)?;
++    assert!(std::process::Command::new("node").args(["-e",r#"
++        const assert=require('node:assert/strict');
++        let result=3, calls=0; const seen=[];
++        const m=new WebAssembly.Module(require('node:fs').readFileSync(process.argv[1]));
++        const e=new WebAssembly.Instance(m,{
++          __wasip1_virt_layer:{__wasip1_virt_layer_test_native_main:(kind,n)=>{seen.push([kind,n]);return n},
++            __wasip1_virt_layer_test_native_thread:()=>assert.fail('synthetic exit')},
++          wasi_snapshot_preview1:{__vfs_atomic_wait32:(id,addr)=>{assert.deepEqual([id,addr],[3,64]);calls++;return result},
++            __vfs_atomic_wait64:(id,addr)=>{assert.deepEqual([id,addr],[3,72]);calls++;return result}}}).exports;
++        e.wasi_thread_start(1,0); assert.equal(e.sentinel.value,0);
++        e.__main_void(); assert.deepEqual(seen,[]); assert.equal(calls,2);
++        for(result of [0,1,2]) {assert.equal(e.__main_void(),result);assert.deepEqual(seen.splice(0),[[0,result]])}
++    "#]).arg(temp.path()).status()?.success());
++    Ok(())
++}
+diff --git a/wasi_virt_layer-cli/tests/native_exit.rs b/wasi_virt_layer-cli/tests/native_exit.rs
+new file mode 100644
+index 0000000..b7670ee
+--- /dev/null
++++ b/wasi_virt_layer-cli/tests/native_exit.rs
+@@ -0,0 +1,96 @@
++use wasi_virt_layer_cli::wasm_stream::{
++    passes::wrap_unreachable::WrapUnreachablePreTargetStreamPass, pipeline::StreamPass,
++};
++
++#[test]
++#[ignore = "provide RUBRC_GUEST_DIR pointing to prebuilt Rubrc inputs"]
++fn actual_rubrc_inputs_validate() -> eyre::Result<()> {
++    use wasi_virt_layer_cli::wasm_stream::passes::special_func::SpecialFuncPreTargetStreamPass;
++    for name in ["cargo_opt", "llvm_opt", "rustc_opt"] {
++        let bytes = std::fs::read(
++            std::path::Path::new(&std::env::var("RUBRC_GUEST_DIR")?).join(format!("{name}.wasm")),
++        )?;
++        let mut prepare = SpecialFuncPreTargetStreamPass::new(name.into(), Default::default());
++        let input = prepare.run(&bytes)?;
++        let output = WrapUnreachablePreTargetStreamPass::new(name.into(), true)
++            .with_native_exit(true)
++            .run(&input)?;
++        wasmparser::validate(&output)?;
++        eprintln!("{name}: source {} native {}", input.len(), output.len());
++    }
++    Ok(())
++}
++
++#[test]
++fn native_exit_preserves_codes_and_foreign_exceptions() -> eyre::Result<()> {
++    for extra in ["", "(memory 1)"] {
++        let wasm = wat::parse_str(format!(
++            r#"(module
++          (type $exit (func (param i32)))
++          (import "wasi_snapshot_preview1" "proc_exit" (func $exit (type $exit)))
++          (import "test" "code" (func $code (result i32)))
++          (memory 1) {extra}
++          (tag $other (export "other"))
++          (global i32 (i32.const 0))
++          (table 1 funcref) (elem (i32.const 0) $exit)
++          (func $go (param $c i32) (result i32)
++            local.get $c i32.const -1 i32.eq if unreachable end
++            local.get $c i32.const -2 i32.eq if throw $other end
++            local.get $c i32.const -5 i32.eq if throw $other end
++            local.get $c i32.const -3 i32.eq if i32.const -1 i32.load return end
++            local.get $c i32.const -4 i32.eq if i32.const 17 return end
++            local.get $c i32.const 101 i32.eq if local.get $c call $exit unreachable end
++            local.get $c i32.const 0 call_indirect (type $exit) unreachable)
++          (func $guard (param i32) (result i32)
++            (block (try_table (catch_all 0) local.get 0 call $go return)) i32.const 23)
++          (func (export "__wasip1_vfs_test___main_void") (result i32)
++            call $code i32.const -2 i32.eq if i32.const -2 call $go return end
++            call $code call $guard)
++          (func (export "__wasip1_vfs_test_wasi_thread_start") (param i32 i32) local.get 1 call $go drop))"#
++        ))?;
++        let output = WrapUnreachablePreTargetStreamPass::new("test".into(), true)
++            .with_native_exit(true)
++            .run(&wasm)?;
++        wasmparser::validate(&output)?;
++        let file = tempfile::NamedTempFile::new()?;
++        std::fs::write(file.path(), &output)?;
++        assert!(
++            std::process::Command::new("wasm-tools")
++                .args(["validate", "--features", "all"])
++                .arg(file.path())
++                .status()?
++                .success()
++        );
++        let status = std::process::Command::new("deno").args(["eval", "--no-config", r#"
++          import assert from 'node:assert/strict';
++          let code; const seen=[];
++          const {instance:{exports:e}}=await WebAssembly.instantiate(await Deno.readFile(Deno.args[0]), {
++            test:{code:()=>code}, wasi_snapshot_preview1:{proc_exit:()=>assert.fail('unlowered exit')},
++            __wasip1_virt_layer:{
++              __wasip1_virt_layer_test_native_main:(kind,n)=>{seen.push([kind,n]);return n},
++              __wasip1_virt_layer_test_native_thread:(kind,n)=>seen.push([kind,n]),
++              __wasip1_virt_layer_test_fix_main_raw_exit_code:n=>n,
++              __wasip1_virt_layer_test_handle_thread_exit:()=>{},
++            }});
++          for(const [input,kind,out] of [[0,1,0],[1,1,1],[101,1,101],[130,1,130],[999,1,999],[-1,2,134],[-4,0,17],[0,1,0]]){
++            code=input; assert.equal(e.__wasip1_vfs_test___main_void(),out);
++            assert.deepEqual(seen.splice(0),[[kind,out]]);
++            e.__wasip1_vfs_test_wasi_thread_start(1,input);
++            assert.deepEqual(seen.splice(0),kind===0?[]:[[kind,out]]);
++          }
++          code=-5;assert.equal(e.__wasip1_vfs_test___main_void(),23);assert.deepEqual(seen.splice(0),[[0,23]]);
++          code=-2;assert.throws(()=>e.__wasip1_vfs_test___main_void(),err=>err.is(e.other));
++          code=-3;assert.throws(()=>e.__wasip1_vfs_test___main_void(), WebAssembly.RuntimeError);
++          assert.deepEqual(seen,[]);
++        "#]).arg(file.path()).status()?;
++        assert!(status.success());
++        for payload in wasmparser::Parser::new(0).parse_all(&output) {
++            if let wasmparser::Payload::CodeSectionEntry(body) = payload? {
++                for op in body.get_operators_reader()? {
++                    assert!(!matches!(op?, wasmparser::Operator::GlobalGet { .. }));
++                }
++            }
++        }
++    }
++    Ok(())
++}
+diff --git a/wasi_virt_layer-cli/tests/native_parallel.mjs b/wasi_virt_layer-cli/tests/native_parallel.mjs
+new file mode 100644
+index 0000000..9c17f83
+--- /dev/null
++++ b/wasi_virt_layer-cli/tests/native_parallel.mjs
+@@ -0,0 +1,103 @@
++import assert from "node:assert/strict";
++import { once } from "node:events";
++import { readFile } from "node:fs/promises";
++import {
++  isMainThread,
++  parentPort,
++  Worker,
++  workerData,
++} from "node:worker_threads";
++
++if (!isMainThread) {
++  const { memory, module } = workerData;
++  const events = [];
++  const { exports: guest } = await WebAssembly.instantiate(module, {
++    env: { memory },
++    __wasip1_virt_layer: {
++      __wasip1_virt_layer_test_native_main(kind, code) {
++        events.push(["main", kind, code]);
++        return code;
++      },
++      __wasip1_virt_layer_test_native_thread(kind, code) {
++        events.push(["thread", kind, code]);
++      },
++    },
++  });
++  parentPort.on("message", (input) => {
++    if (input === "end") return parentPort.close();
++    const value = input === "main"
++      ? guest.__main_void()
++      : guest.wasi_thread_start(1, input);
++    parentPort.postMessage({ value, events: events.splice(0) });
++  });
++} else {
++  const module = await WebAssembly.compile(await readFile(process.argv[2]));
++  const memory = new WebAssembly.Memory({
++    initial: 1,
++    maximum: 1,
++    shared: true,
++  });
++  const words = new Int32Array(memory.buffer);
++  const worker = () =>
++    new Worker(new URL(import.meta.url), { workerData: { module, memory } });
++  const main = worker(), helper = worker();
++  const call = async (w, input) => {
++    const reply = once(w, "message", { signal: AbortSignal.timeout(8000) });
++    w.postMessage(input);
++    return (await reply)[0];
++  };
++  const startWait = (w, input) => {
++    words.fill(0, 0, 3);
++    const result = call(w, input);
++    assert.notEqual(Atomics.wait(words, 1, 0, 3000), "timed-out");
++    return result;
++  };
++  const release = () => {
++    // This is a fixture-owned join word, NOT a production guest workaround.
++    assert.equal(Atomics.compareExchange(words, 0, 0, 23), 0);
++    const woken = Atomics.notify(words, 0);
++    assert.equal(woken, 1, "peer was no longer in the Wasm join wait");
++  };
++  try {
++    for (const code of [0, 1, 999, -1]) {
++      const joined = startWait(main, "main");
++      const exit = await call(helper, code);
++      assert.deepEqual(exit.events, [[
++        "thread",
++        code === -1 ? 2 : 1,
++        code === -1 ? 134 : code,
++      ]]);
++      release();
++      assert.deepEqual(await joined, { value: 23, events: [["main", 0, 23]] });
++      console.log(
++        process.argv[3],
++        code === -1 ? "helper abort" : "helper exit",
++        code === -1 ? 134 : code,
++        "main still waiting; released by fixture",
++      );
++    }
++    const sibling = startWait(helper, -3);
++    Atomics.store(words, 2, 1);
++    assert.deepEqual(await call(main, "main"), {
++      value: 999,
++      events: [["main", 1, 999]],
++    });
++    // A sentinel for a hypothetical next invocation. The old sibling can
++    // still write shared memory even after the main export has returned.
++    Atomics.store(words, 3, 77);
++    release();
++    assert.deepEqual((await sibling).events, []);
++    assert.equal(Atomics.load(words, 3), 23);
++    console.log(
++      process.argv[3],
++      "main exit 999: sibling still waiting; wrote 77 -> 23 after fixture release",
++    );
++    // Reuse both physical workers in the opposite roles, after both calls returned.
++    const next = startWait(helper, "main");
++    assert.deepEqual((await call(main, -2)).events, []);
++    assert.deepEqual(await next, { value: 17, events: [["main", 0, 17]] });
++    console.log(process.argv[3], "normal join after reuse: 17");
++  } finally {
++    for (const w of [main, helper]) w.postMessage("end");
++  }
++}
+diff --git a/wasi_virt_layer-cli/tests/native_parallel.rs b/wasi_virt_layer-cli/tests/native_parallel.rs
+new file mode 100644
+index 0000000..7e162c6
+--- /dev/null
++++ b/wasi_virt_layer-cli/tests/native_parallel.rs
+@@ -0,0 +1,52 @@
++use wasi_virt_layer_cli::wasm_stream::{
++    passes::wrap_unreachable::WrapUnreachablePreTargetStreamPass, pipeline::StreamPass,
++};
++
++/// Two actual worker threads, not two calls on a single JS stack. The fixture
++/// models a guest join word at byte 0. An exit skips the guest's normal signal.
++#[test]
++fn parallel_guest_exit_boundaries() -> eyre::Result<()> {
++    for extra in ["", "(memory 1 1 shared)"] {
++        let wasm = wat::parse_str(format!(
++            r#"(module
++          (import "wasi_snapshot_preview1" "proc_exit" (func $exit (param i32)))
++          (import "env" "memory" (memory 1 1 shared))
++          {extra}
++          (func $signal (param i32)
++            i32.const 0 local.get 0 i32.atomic.store
++            i32.const 0 i32.const 1 memory.atomic.notify drop)
++          (func $wait (result i32)
++            i32.const 4 i32.const 1 i32.atomic.store
++            i32.const 4 i32.const 1 memory.atomic.notify drop
++            i32.const 0 i32.const 0 i64.const 5000000000 memory.atomic.wait32
++            i32.const 2 i32.eq if unreachable end
++            i32.const 0 i32.atomic.load)
++          (func (export "__main_void") (result i32)
++            i32.const 8 i32.atomic.load if i32.const 999 call $exit unreachable end
++            call $wait)
++          (func (export "wasi_thread_start") (param i32 i32)
++            local.get 1 i32.const -3 i32.eq if
++              i32.const 12 call $wait i32.atomic.store return
++            end
++            local.get 1 i32.const -2 i32.eq if i32.const 17 call $signal return end
++            local.get 1 i32.const -1 i32.eq if unreachable end
++            local.get 1 call $exit unreachable))"#
++        ))?;
++        let output = WrapUnreachablePreTargetStreamPass::new("test".into(), true)
++            .with_native_exit(true)
++            .run(&wasm)?;
++        wasmparser::validate(&output)?;
++        let file = tempfile::NamedTempFile::new()?;
++        std::fs::write(file.path(), output)?;
++        let status = std::process::Command::new("node")
++            .arg(concat!(
++                env!("CARGO_MANIFEST_DIR"),
++                "/tests/native_parallel.mjs"
++            ))
++            .arg(file.path())
++            .arg(if extra.is_empty() { "one" } else { "two" })
++            .status()?;
++        assert!(status.success());
++    }
++    Ok(())
++}
+diff --git a/wasi_virt_layer/Cargo.toml b/wasi_virt_layer/Cargo.toml
+index ad52e24..7185ee7 100644
+--- a/wasi_virt_layer/Cargo.toml
++++ b/wasi_virt_layer/Cargo.toml
+@@ -39,2 +39,3 @@ detect-wasi-reentrancy = ["std"]
+ detect-deadlock = ["threads"]
++guest-drain = ["threads"]
+ # this is unstable
+diff --git a/wasi_virt_layer/src/wasi/thread.rs b/wasi_virt_layer/src/wasi/thread.rs
+index dd44059..292c059 100644
+--- a/wasi_virt_layer/src/wasi/thread.rs
++++ b/wasi_virt_layer/src/wasi/thread.rs
+@@ -219,2 +219,15 @@ impl ThreadRunner {
+ pub trait ThreadAccess: Send + 'static + Copy {
++    /// Reserve one logical run before publication. Refusal prevents queueing.
++    fn try_reserve(&self) -> bool {
++        true
++    }
++    /// Install logical context around both reuse initialization and execution.
++    /// A closing guest may skip the closure entirely.
++    fn with_run(&self, run: impl FnOnce()) {
++        run();
++    }
++    /// Retire only after returning normally from the entire run scope.
++    fn end_run(&self) {}
++    /// Roll back a reservation that was definitely never published.
++    fn cancel_unqueued(&self) {}
+     /// Calls the `wasi_thread_start` exported function in the WASM module.
+@@ -355,10 +368,15 @@ impl<ThreadAccessor: ThreadAccess> VirtualThreadPoolMessage<ThreadAccessor> {
+                 // worker is being reused and needs start-section reinitialization.
+-                WORKER_HAS_RUN_BEFORE.with(|flag| {
+-                    if flag.get() {
+-                        accessor.call_thread_start_init();
+-                    }
+-                    flag.set(true);
+-                });
+                 let _in_flight_guard = in_flight_guard;
+-                accessor.call_wasi_thread_start(runner, Some(thread_id));
++                accessor.with_run(|| {
++                    WORKER_HAS_RUN_BEFORE.with(|flag| {
++                        if flag.get() {
++                            accessor.call_thread_start_init();
++                        }
++                        flag.set(true);
++                    });
++                    accessor.call_wasi_thread_start(runner, Some(thread_id));
++                });
++                // No Drop-based certification: an unwind, lost message or trap is
++                // not evidence that this guest can safely reset its memory.
++                accessor.end_run();
+                 #[cfg(feature = "trace-thread")]
+@@ -653,2 +671,17 @@ impl<ThreadAccessor: ThreadAccess, Generator: ThreadIdGenerator>
+     pub fn run(&self, accessor: ThreadAccessor, runner: ThreadRunner, thread_id: NonZero<u32>) {
++        assert!(
++            self.try_run(accessor, runner, thread_id),
++            "thread pool refused Run"
++        );
++    }
++
++    fn try_run(
++        &self,
++        accessor: ThreadAccessor,
++        runner: ThreadRunner,
++        thread_id: NonZero<u32>,
++    ) -> bool {
++        if !accessor.try_reserve() {
++            return false;
++        }
+         let in_flight_runs = unsafe { self.in_flight_runs.get() }.clone();
+@@ -662,3 +695,3 @@ impl<ThreadAccessor: ThreadAccess, Generator: ThreadIdGenerator>
+
+-            sender
++            if sender
+                 .send(VirtualThreadPoolMessage::Run(
+@@ -669,3 +702,8 @@ impl<ThreadAccessor: ThreadAccess, Generator: ThreadIdGenerator>
+                 ))
+-                .unwrap();
++                .is_err()
++            {
++                drop(sender_lock);
++                accessor.cancel_unqueued();
++                return false;
++            }
+
+@@ -704,2 +742,3 @@ impl<ThreadAccessor: ThreadAccess, Generator: ThreadIdGenerator>
+         }
++        true
+     }
+@@ -742,2 +781,124 @@ mod tests {
+
++    mod guest_reservation {
++        use super::*;
++        use std::cell::Cell;
++        thread_local! {
++            static LIVE: Cell<usize> = const { Cell::new(0) };
++            static EPOCH: Cell<usize> = const { Cell::new(0) };
++            static INIT: Cell<usize> = const { Cell::new(0) };
++            static STARTS: Cell<usize> = const { Cell::new(0) };
++            static CLOSING: Cell<bool> = const { Cell::new(false) };
++        }
++        #[derive(Clone, Copy)]
++        struct Guest(usize);
++        impl ThreadAccess for Guest {
++            fn try_reserve(&self) -> bool {
++                if CLOSING.get() {
++                    return false;
++                }
++                LIVE.set(LIVE.get() + 1);
++                true
++            }
++            fn with_run(&self, run: impl FnOnce()) {
++                if CLOSING.get() {
++                    return;
++                }
++                let previous = EPOCH.replace(self.0);
++                run();
++                EPOCH.set(previous);
++            }
++            fn end_run(&self) {
++                LIVE.set(LIVE.get().checked_sub(1).unwrap());
++            }
++            fn cancel_unqueued(&self) {
++                self.end_run();
++            }
++            fn call_wasi_thread_start(&self, runner: ThreadRunner, id: Option<NonZero<u32>>) {
++                STARTS.set(STARTS.get() + 1);
++                TestThreadAccessor.call_wasi_thread_start(runner, id);
++            }
++            fn call_thread_start_init(&self) {
++                INIT.set(EPOCH.get());
++            }
++            fn as_name(&self) -> &'static str {
++                "guest"
++            }
++            fn as_usize(&self) -> usize {
++                self.0
++            }
++            fn from_usize(v: usize) -> Self {
++                Guest(v)
++            }
++        }
++        fn pool() -> VirtualThreadPool<Guest> {
++            let pool = unsafe { VirtualThreadPool::new_const(8) };
++            unsafe { pool.init() };
++            // Consume Run manually to schedule close precisely between send and start.
++            pool.read_kept_workers_pool_size.store(8, Ordering::SeqCst);
++            pool
++        }
++        fn turn(pool: &VirtualThreadPool<Guest>) {
++            let queue = unsafe { pool.queue_receiver.get() };
++            queue.try_recv().unwrap().use_(queue);
++        }
++        #[test]
++        fn queued_before_close() {
++            let pool = pool();
++            let ptr = test_runner(|| panic!("late guest entry")).inner();
++            assert!(
++                pool.new_thread(Guest(7), ThreadRunner::__new(ptr))
++                    .is_some()
++            );
++            assert_eq!(LIVE.get(), 1);
++            CLOSING.set(true);
++            turn(&pool);
++            assert_eq!((LIVE.get(), STARTS.get()), (0, 0));
++            assert!(
++                pool.new_thread(Guest(7), ThreadRunner::__new(ptr))
++                    .is_none()
++            );
++            unsafe { drop(Box::from_raw(ptr)) };
++        }
++        #[test]
++        fn failed_send_returns_reservation() {
++            let pool = pool();
++            let (tx, rx) = flume::unbounded();
++            drop(rx);
++            *pool.queue.lock() = Some(tx);
++            let ptr = test_runner(|| {}).inner();
++            assert!(
++                pool.new_thread(Guest(7), ThreadRunner::__new(ptr))
++                    .is_none()
++            );
++            assert_eq!(LIVE.get(), 0);
++            assert_eq!(
++                unsafe { pool.in_flight_runs.get() }.load(Ordering::SeqCst),
++                0
++            );
++            unsafe { drop(Box::from_raw(ptr)) };
++        }
++        #[test]
++        fn nested_spawn_before_init() {
++            let pool = Arc::new(pool());
++            WORKER_HAS_RUN_BEFORE.set(true);
++            let p = pool.clone();
++            let parent = test_runner(move || {
++                assert_eq!((INIT.get(), EPOCH.get()), (7, 7));
++                assert!(
++                    p.new_thread(
++                        Guest(EPOCH.get()),
++                        test_runner(|| assert_eq!(EPOCH.get(), 7))
++                    )
++                    .is_some()
++                );
++                assert_eq!(LIVE.get(), 2);
++            });
++            assert!(pool.new_thread(Guest(7), parent).is_some());
++            turn(&pool);
++            assert_eq!((LIVE.get(), EPOCH.get()), (1, 0));
++            turn(&pool);
++            assert_eq!((LIVE.get(), EPOCH.get(), STARTS.get()), (0, 0, 2));
++        }
++    }
++
+     #[test]
+@@ -965,5 +1126,4 @@ impl<ThreadAccessor: ThreadAccess, Generator: ThreadIdGenerator> VirtualThread<T
+
+-        self.run(accessor, runner, thread_id_nz);
+-
+-        Some(thread_id_nz)
++        self.try_run(accessor, runner, thread_id_nz)
++            .then_some(thread_id_nz)
+     }
+@@ -1454,3 +1614,3 @@ mod reset_on_thread {
+
+-#[cfg(target_os = "wasi")]
++#[cfg(any(target_os = "wasi", all(test, feature = "guest-drain")))]
+ pub mod vfs_atomic {
+@@ -1483,2 +1643,110 @@ pub mod vfs_atomic {
+
++    #[cfg(all(test, not(target_os = "wasi")))]
++    #[allow(non_snake_case)]
++    mod park_test {
++        use super::*;
++        use std::sync::atomic::{AtomicU32, Ordering::SeqCst};
++        use std::sync::{Condvar, Mutex};
++        use std::time::Duration;
++        pub(super) static SERIAL: Mutex<()> = Mutex::new(());
++        static PARKED: Mutex<(usize, usize)> = Mutex::new((0, 0));
++        static READY: Condvar = Condvar::new();
++        static WAKE: Condvar = Condvar::new();
++        pub(super) unsafe fn __wvl_atomic_load32_target(_: u32, _: *const u32) -> u32 {
++            7
++        }
++        pub(super) unsafe fn __wvl_atomic_load64_target(_: u32, _: *const u64) -> u64 {
++            (1u64 << 32) + 7
++        }
++        pub(super) unsafe fn __wvl_atomic_wait32_vfs(
++            ptr: *const u32,
++            expected: u32,
++            timeout: i64,
++        ) -> i32 {
++            if timeout == -2 {
++                close_target(1);
++            }
++            let mut p = PARKED.lock().unwrap();
++            if unsafe { AtomicU32::from_ptr(ptr.cast_mut()) }.load(SeqCst) != expected {
++                return 1;
++            }
++            if timeout == 0 {
++                return 2;
++            }
++            p.0 += 1;
++            READY.notify_all();
++            let (mut p, timed) = WAKE
++                .wait_timeout_while(p, Duration::from_secs(3), |p| p.1 == 0)
++                .unwrap();
++            p.0 -= 1;
++            if timed.timed_out() {
++                return 2;
++            }
++            p.1 -= 1;
++            READY.notify_all();
++            0
++        }
++        pub(super) unsafe fn __wvl_atomic_notify_vfs(_: *const u32, count: u32) -> i32 {
++            let mut p = PARKED.lock().unwrap();
++            let n = (count as usize).min(p.0 - p.1);
++            p.1 += n;
++            WAKE.notify_all();
++            n as i32
++        }
++        #[test]
++        fn close_before_registration() {
++            let _guard = SERIAL.lock().unwrap();
++            close_target(1);
++            unsafe {
++                assert_eq!(__vfs_atomic_wait32(1, 64, 7, 0), 3);
++                assert_eq!(__vfs_atomic_wait32(3, 64, 7, 0), 2);
++                open_target(1);
++                assert_eq!(__vfs_atomic_wait64(1, 64, 7, 0), 1);
++                assert_eq!(__vfs_atomic_wait32(1, 64, 7, 0), 2);
++            }
++        }
++        #[test]
++        fn close_before_park() {
++            let _guard = SERIAL.lock().unwrap();
++            open_target(1);
++            assert_eq!(unsafe { __vfs_atomic_wait32(1, 64, 7, -2) }, 3);
++            open_target(1);
++        }
++        #[test]
++        fn mixed_width_count_one() {
++            let _guard = SERIAL.lock().unwrap();
++            open_target(1);
++            WAIT_MAP.clear();
++            let a = std::thread::spawn(|| unsafe { __vfs_atomic_wait32(1, 64, 7, -1) });
++            let b =
++                std::thread::spawn(|| unsafe { __vfs_atomic_wait64(1, 64, (1u64 << 32) + 7, -1) });
++            let (tx, rx) = std::sync::mpsc::channel();
++            let first = std::thread::spawn(move || tx.send(a.join().unwrap()).unwrap());
++            let (p, _) = READY
++                .wait_timeout_while(PARKED.lock().unwrap(), Duration::from_secs(2), |p| p.0 != 2)
++                .unwrap();
++            assert_eq!(p.0, 2);
++            drop(p);
++            assert_eq!(WAIT_MAP.len(), 1);
++            assert_eq!(unsafe { __vfs_atomic_notify(1, 64, 1) }, 1);
++            let (p, _) = READY
++                .wait_timeout_while(PARKED.lock().unwrap(), Duration::from_secs(2), |p| p.0 != 1)
++                .unwrap();
++            assert_eq!(p.0, 1);
++            drop(p);
++            let deadline = std::time::Instant::now() + Duration::from_secs(1);
++            while !first.is_finished() && !b.is_finished() && std::time::Instant::now() < deadline {
++                std::thread::yield_now();
++            }
++            close_target(1);
++            let mut results = [rx.recv().unwrap(), b.join().unwrap()];
++            first.join().unwrap();
++            results.sort();
++            assert_eq!(results, [0, 3]);
++            open_target(1);
++        }
++    }
++    #[cfg(all(test, not(target_os = "wasi")))]
++    use park_test::*;
++    #[cfg(target_os = "wasi")]
+     #[link(wasm_import_module = "wvl_atomic")]
+@@ -1512,3 +1780,51 @@ pub mod vfs_atomic {
+
+-    static WAIT_MAP: LazyLock<DashMap<u64, Box<u32>, BuildHasherDefault<FxHasher>>> =
++    #[cfg(all(feature = "guest-drain", feature = "detect-deadlock"))]
++    compile_error!("guest drain is incompatible with detect-deadlock");
++    #[cfg(feature = "guest-drain")]
++    use std::sync::atomic::{AtomicU32 as WaitWord, Ordering::SeqCst};
++    #[cfg(not(feature = "guest-drain"))]
++    type WaitWord = u32;
++    fn word_ptr(word: &WaitWord) -> *const u32 {
++        #[cfg(feature = "guest-drain")]
++        {
++            word.as_ptr()
++        }
++        #[cfg(not(feature = "guest-drain"))]
++        {
++            word
++        }
++    }
++    #[cfg(feature = "guest-drain")]
++    static CLOSING: WaitWord = WaitWord::new(0);
++    #[cfg(feature = "guest-drain")]
++    fn closing(target: u32) -> bool {
++        matches!(target, 0 | 1 | 3) && CLOSING.load(SeqCst) & (1 << target) != 0
++    }
++    /// Called after admission and before entering a new guest generation.
++    #[cfg(feature = "guest-drain")]
++    pub fn open_target(target: u32) {
++        assert!(matches!(target, 0 | 1 | 3));
++        CLOSING.fetch_and(!(1 << target), SeqCst);
++    }
++    /// Publication precedes the walk. Waiters either see the flag under the
++    /// shard lock, observe a changed value at park, or receive the notification.
++    /// The caller owns the wake until this returns; reset cannot reclaim cells.
++    #[cfg(feature = "guest-drain")]
++    pub fn close_target(target: u32) {
++        assert!(matches!(target, 0 | 1 | 3));
++        CLOSING.fetch_or(1 << target, SeqCst);
++        for entry in WAIT_MAP.iter() {
++            if (*entry.key() >> 32) as u32 == target {
++                entry.value().fetch_add(1, SeqCst);
++                unsafe {
++                    __wvl_atomic_notify_vfs(word_ptr(entry.value()), u32::MAX);
++                }
++            }
++        }
++    }
++    #[cfg(feature = "guest-drain")]
++    #[unsafe(no_mangle)]
++    pub extern "C" fn __wasip1_virt_layer_guest_drain_v1() {}
++
++    static WAIT_MAP: LazyLock<DashMap<u64, Box<WaitWord>, BuildHasherDefault<FxHasher>>> =
+         LazyLock::new(DashMap::default);
+@@ -1525,3 +1841,9 @@ pub mod vfs_atomic {
+         let (ptr, vfs_expected) = {
+-            let entry = WAIT_MAP.entry(key).or_insert_with(|| Box::new(0));
++            let entry = WAIT_MAP
++                .entry(key)
++                .or_insert_with(|| Box::new(WaitWord::default()));
++            #[cfg(feature = "guest-drain")]
++            if closing(wasm_id) {
++                return 3;
++            }
+             unsafe {
+@@ -1531,3 +1853,6 @@ pub mod vfs_atomic {
+                 }
+-                let ptr = &**entry.value() as *const u32;
++                let ptr = word_ptr(entry.value());
++                #[cfg(feature = "guest-drain")]
++                let vfs_expected = entry.value().load(SeqCst);
++                #[cfg(not(feature = "guest-drain"))]
+                 let vfs_expected = *ptr;
+@@ -1536,3 +1861,8 @@ pub mod vfs_atomic {
+         };
+-        unsafe { __wvl_atomic_wait32_vfs(ptr, vfs_expected, timeout) }
++        let result = unsafe { __wvl_atomic_wait32_vfs(ptr, vfs_expected, timeout) };
++        #[cfg(feature = "guest-drain")]
++        if closing(wasm_id) {
++            return 3;
++        }
++        result
+     }
+@@ -1551,3 +1881,9 @@ pub mod vfs_atomic {
+         let (ptr, vfs_expected) = {
+-            let entry = WAIT_MAP.entry(key).or_insert_with(|| Box::new(0));
++            let entry = WAIT_MAP
++                .entry(key)
++                .or_insert_with(|| Box::new(WaitWord::default()));
++            #[cfg(feature = "guest-drain")]
++            if closing(wasm_id) {
++                return 3;
++            }
+             unsafe {
+@@ -1557,3 +1893,6 @@ pub mod vfs_atomic {
+                 }
+-                let ptr = &**entry.value() as *const u32;
++                let ptr = word_ptr(entry.value());
++                #[cfg(feature = "guest-drain")]
++                let vfs_expected = entry.value().load(SeqCst);
++                #[cfg(not(feature = "guest-drain"))]
+                 let vfs_expected = *ptr;
+@@ -1582,3 +1921,9 @@ pub mod vfs_atomic {
+         let (ptr, vfs_expected) = {
+-            let entry = WAIT_MAP.entry(key).or_insert_with(|| Box::new(0));
++            let entry = WAIT_MAP
++                .entry(key)
++                .or_insert_with(|| Box::new(WaitWord::default()));
++            #[cfg(feature = "guest-drain")]
++            if closing(wasm_id) {
++                return 3;
++            }
+             unsafe {
+@@ -1588,3 +1933,6 @@ pub mod vfs_atomic {
+                 }
+-                let ptr = &**entry.value() as *const u32;
++                let ptr = word_ptr(entry.value());
++                #[cfg(feature = "guest-drain")]
++                let vfs_expected = entry.value().load(SeqCst);
++                #[cfg(not(feature = "guest-drain"))]
+                 let vfs_expected = *ptr;
+@@ -1593,3 +1941,8 @@ pub mod vfs_atomic {
+         };
+-        unsafe { __wvl_atomic_wait32_vfs(ptr, vfs_expected, timeout) }
++        let result = unsafe { __wvl_atomic_wait32_vfs(ptr, vfs_expected, timeout) };
++        #[cfg(feature = "guest-drain")]
++        if closing(wasm_id) {
++            return 3;
++        }
++        result
+     }
+@@ -1608,3 +1961,9 @@ pub mod vfs_atomic {
+         let (ptr, vfs_expected) = {
+-            let entry = WAIT_MAP.entry(key).or_insert_with(|| Box::new(0));
++            let entry = WAIT_MAP
++                .entry(key)
++                .or_insert_with(|| Box::new(WaitWord::default()));
++            #[cfg(feature = "guest-drain")]
++            if closing(wasm_id) {
++                return 3;
++            }
+             unsafe {
+@@ -1614,3 +1973,6 @@ pub mod vfs_atomic {
+                 }
+-                let ptr = &**entry.value() as *const u32;
++                let ptr = word_ptr(entry.value());
++                #[cfg(feature = "guest-drain")]
++                let vfs_expected = entry.value().load(SeqCst);
++                #[cfg(not(feature = "guest-drain"))]
+                 let vfs_expected = *ptr;
+@@ -1664,6 +2026,17 @@ pub mod vfs_atomic {
+         let ptr = {
+-            let mut entry = WAIT_MAP.entry(key).or_insert_with(|| Box::new(0));
+-            let val_mut = entry.value_mut().as_mut();
+-            *val_mut = val_mut.wrapping_add(1);
+-            val_mut as *const u32
++            #[allow(unused_mut)]
++            let mut entry = WAIT_MAP
++                .entry(key)
++                .or_insert_with(|| Box::new(WaitWord::default()));
++            #[cfg(feature = "guest-drain")]
++            {
++                entry.value().fetch_add(1, SeqCst);
++                word_ptr(entry.value())
++            }
++            #[cfg(not(feature = "guest-drain"))]
++            {
++                let val_mut = entry.value_mut().as_mut();
++                *val_mut = val_mut.wrapping_add(1);
++                val_mut as *const u32
++            }
+         };
+@@ -1699,6 +2072,17 @@ pub mod vfs_atomic {
+         let ptr = {
+-            let mut entry = WAIT_MAP.entry(key).or_insert_with(|| Box::new(0));
+-            let val_mut = entry.value_mut().as_mut();
+-            *val_mut = val_mut.wrapping_add(1);
+-            val_mut as *const u32
++            #[allow(unused_mut)]
++            let mut entry = WAIT_MAP
++                .entry(key)
++                .or_insert_with(|| Box::new(WaitWord::default()));
++            #[cfg(feature = "guest-drain")]
++            {
++                entry.value().fetch_add(1, SeqCst);
++                word_ptr(entry.value())
++            }
++            #[cfg(not(feature = "guest-drain"))]
++            {
++                let val_mut = entry.value_mut().as_mut();
++                *val_mut = val_mut.wrapping_add(1);
++                val_mut as *const u32
++            }
+         };
+@@ -1745,3 +2129,3 @@ pub mod vfs_atomic {
+             .filter(|e| (*e.key() >> 32) as u32 == wasm_id)
+-            .map(|e| (*e.key(), &**e.value() as *const u32))
++            .map(|e| (*e.key(), word_ptr(e.value())))
+             .collect();
+@@ -1763,2 +2147,4 @@ pub mod vfs_atomic {
+         fn reset_target_removes_only_matching_wasm_id_entries() {
++            #[cfg(not(target_os = "wasi"))]
++            let _guard = SERIAL.lock().unwrap();
+             WAIT_MAP.clear();
+@@ -1767,5 +2153,5 @@ pub mod vfs_atomic {
+             let key_c = (2u64 << 32) | 0x100;
+-            WAIT_MAP.insert(key_a, Box::new(0));
+-            WAIT_MAP.insert(key_b, Box::new(0));
+-            WAIT_MAP.insert(key_c, Box::new(0));
++            WAIT_MAP.insert(key_a, Box::new(WaitWord::default()));
++            WAIT_MAP.insert(key_b, Box::new(WaitWord::default()));
++            WAIT_MAP.insert(key_c, Box::new(WaitWord::default()));
+             assert_eq!(WAIT_MAP.len(), 3);

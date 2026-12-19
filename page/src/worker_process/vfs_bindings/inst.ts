@@ -9,7 +9,17 @@ import { decodeSysrootChunk, sysrootReadArgs } from "../../sysroot_wire.ts";
 import { traceVfsHostCall } from "../../vfs_debug_trace.ts";
 import { createChildProcessImports } from "./child_process_import.ts";
 import { createHttpImports } from "./http_import.ts";
-import { type ImportObject, type Root, instantiate } from "./vfs.js";function snakeToCamel(snakeCaseString: string) {
+import { guardGuestThread } from "./guest_trap.ts";
+import { failGuestAlarm, type GuestAlarm } from "../../guest_alarm.ts";
+import { type ImportObject, type Root, instantiate } from "./vfs.js";
+
+// Only this binding is Worker-local; the underlying words are generation-wide.
+let threadAlarm: GuestAlarm | undefined;
+export function bindThreadAlarm(alarm: GuestAlarm) {
+  threadAlarm = alarm;
+}
+
+function snakeToCamel(snakeCaseString: string) {
 	return snakeCaseString
 		.toLowerCase()
 		.replace(/_([a-z])/g, (_match: string, letter: string) => letter.toUpperCase());
@@ -66,6 +76,7 @@ export const custom_instantiate = async (
     console.warn("call_unknown_fn is not set", idx, unknown);
   },
   onCoreExports?: (exports: WebAssembly.Exports) => void,
+  alarm = threadAlarm,
 ): Promise<VfsInstance> => {
   const debugTraceEnabled = enableMeasurementTrace(import.meta.env?.VITE_RUBRC_LSP_TEST, import.meta.env?.VITE_RUBRC_MEASUREMENT_TRACE);
   let hostCallId = 0;
@@ -102,6 +113,7 @@ export const custom_instantiate = async (
 	};
 
 	let inst: WebAssembly.Instance | undefined = undefined;
+	let coreImports: WebAssembly.Imports = {};
 
 	const root = await instantiate(
 		(_path) => {
@@ -179,7 +191,7 @@ export const custom_instantiate = async (
             view8.set(chunk_bytes, data_ptr >>> 0);
           },
         },
-        ChildProcess: createChildProcessImports(memory, call_unknown_fn),
+        ChildProcess: createChildProcessImports(memory, call_unknown_fn, alarm),
         Http: createHttpImports(memory, call_unknown_fn),
         Terminal: {
           terminalWrite: (session_id: number, data_ptr: number, data_len: number) => {
@@ -238,6 +250,7 @@ export const custom_instantiate = async (
 				...memory,
 			};
 
+			coreImports = imports;
 			inst = await WebAssembly.instantiate(module, imports);
 			return inst;
 		},
@@ -261,10 +274,14 @@ export const custom_instantiate = async (
 				root.main();
 				console.log("[WASI main] done.");
 			},
-			wasi_thread_start: (tid: number, arg: number) => {
+			wasi_thread_start: guardGuestThread(coreImports, (tid, arg) => {
 				console.log("[WASI wasi_thread_start] tid", tid, "arg", arg);
 				root.virtualFileSystemWasip1ThreadsExport.wasiThreadStart(tid, arg);
-			},
+			}, (error) => {
+				failGuestAlarm(alarm);
+				call_unknown_fn(0, { name: "guestTrap" });
+				console.error("Unsafe VFS thread retained", error);
+			}),
 		},
 	} as VfsInstance;
 

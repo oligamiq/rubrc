@@ -11,10 +11,14 @@ debugging = ["wasi_virt_layer/trace"]
 stdio-profiling = []
 # Scoped Cargo lifecycle experiments; keep disabled until merged-core validation.
 rustc-worker-entry-reset = []
+native-guest-exit = []
 workspace-write-mtime = []
 # In-progress coherent clock integration; not for preview/release use yet.
 mutable-file-clock = []
 default = []
+
+[build-dependencies]
+blake3 = { version = "1.8.7", default-features = false, features = ["std", "pure"] }
 
 [dependencies]
 am-fs-core = "=0.2.3"

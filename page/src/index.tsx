@@ -22,6 +22,7 @@ import {
 import App from "./App.tsx";
 import UtilityWorkerPath from "./worker_process/util_cmd.ts?worker&url";
 import LifecycleWorkerPath from "./worker_process/lifecycle_worker.ts?worker&url";
+import BuiltinWorkerPath from "./worker_process/builtin_worker.ts?worker&url";
 import ChildProcessWorkerPath from "./worker_process/vfs_bindings/child_process_worker.ts?worker&url";
 import "./monaco_worker";
 
@@ -73,6 +74,8 @@ const runtimeSupervisor = new RuntimeSupervisor(
     utilityWorkerUrl: UtilityWorkerPath,
     lifecycleWorkerUrl: LifecycleWorkerPath,
     childProcessWorkerUrl: ChildProcessWorkerPath,
+    builtinWorkerUrl: BuiltinWorkerPath,
+    builtinAssetUrl: `${import.meta.env.BASE_URL}shell-guest.wasm`,
   }),
 );
 

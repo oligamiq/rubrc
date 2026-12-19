@@ -1,3 +1,6 @@
+mod isolated_builtin;
+mod stage_inputs;
+use stage_inputs::StageInputs;
 mod startup_sysroot_bootstrap;
 mod sysroot_extraction;
 
@@ -128,7 +131,11 @@ static NEXT_ID: AtomicU32 = AtomicU32::new(1);
 
 // Buffer for passing command args from vfs-shell to vfs.
 // vfs-shell writes here; vfs reads via vfs_shell::memcpy_to.
-static CMD_ARGS: Mutex<Vec<u8>> = Mutex::new(Vec::new());
+// Both scalar imports are synchronous on the calling logical thread. A
+// process-wide Vec could be replaced between the pointer and length reads.
+thread_local! {
+    static CMD_ARGS: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
+}
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(u32)]
@@ -346,13 +353,13 @@ pub extern "C" fn vfs_shell_additional_sysroot_release(request_id: u32) -> u32 {
 /// Returns the pointer to cmd args buffer in vfs-shell's memory (as u32 scalar).
 #[unsafe(no_mangle)]
 pub extern "C" fn vfs_shell_get_cmd_args_ptr() -> u32 {
-    CMD_ARGS.lock().unwrap().as_ptr() as u32
+    CMD_ARGS.with_borrow(|args| args.as_ptr() as u32)
 }
 
 /// Returns the length of cmd args buffer.
 #[unsafe(no_mangle)]
 pub extern "C" fn vfs_shell_get_cmd_args_len() -> u32 {
-    CMD_ARGS.lock().unwrap().len() as u32
+    CMD_ARGS.with_borrow(|args| args.len() as u32)
 }
 
 // ----------------------------------------------------------
@@ -467,11 +474,12 @@ unsafe extern "C" {
 #[cfg(not(test))]
 #[link(wasm_import_module = "__wasip1_vfs-host")]
 unsafe extern "C" {
-    fn vfs_execute_command(context_id: u32) -> i32;
+    fn vfs_execute_command(context_id: u32, run_id: u32) -> i32;
+    fn vfs_shell_execution(session_id: u32, run_id: u32, active: u32);
 }
 
 #[cfg(test)]
-unsafe fn vfs_execute_command(_context_id: u32) -> i32 {
+unsafe fn vfs_execute_command(_context_id: u32, _run_id: u32) -> i32 {
     0
 }
 
@@ -518,7 +526,7 @@ fn print_available_commands(io: &mut IoContext) {
     writeln!(io.stdout, "  Session:   {}", session_cmds.join(", ")).unwrap();
 }
 
-fn create_session_registry(session_id: u32) -> Arc<CommandRegistry> {
+fn create_session_registry(session_id: u32) -> CommandRegistry {
     let mut reg = CommandRegistry::new();
 
     // Register session-aware wrappers for ALL built-in commands so that
@@ -529,7 +537,8 @@ fn create_session_registry(session_id: u32) -> Arc<CommandRegistry> {
         let sid = session_id;
         reg.register(cmd.to_string(), move |args, io| {
             unsafe { vfs_set_current_session_id(sid) };
-            (**BUILTIN_REGISTRY).execute(args, io)
+            isolated_builtin::run(sid, current_run(sid), args, io)
+                .unwrap_or_else(|| (**BUILTIN_REGISTRY).execute(args, io))
         });
     }
 
@@ -773,7 +782,7 @@ fn create_session_registry(session_id: u32) -> Arc<CommandRegistry> {
             let args_str = args.join("\0");
             let context_id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
 
-            *CMD_ARGS.lock().unwrap() = args_str.into_bytes();
+            CMD_ARGS.replace(args_str.into_bytes());
 
             IO_REGISTRY.insert(
                 context_id,
@@ -789,7 +798,7 @@ fn create_session_registry(session_id: u32) -> Arc<CommandRegistry> {
                 std::thread::current().id(),
                 context_id
             );
-            let status = unsafe { vfs_execute_command(context_id) };
+            let status = unsafe { vfs_execute_command(context_id, current_run(sid)) };
             debug_log!(
                 "[vfs-shell-debug] fallback:vfs_execute_command:return sid={} tid={:?} context_id={} status={}",
                 sid,
@@ -811,7 +820,7 @@ fn create_session_registry(session_id: u32) -> Arc<CommandRegistry> {
             Ok(())
         }
     });
-    Arc::new(reg)
+    reg
 }
 
 #[derive(Debug, FromRepr)]
@@ -861,9 +870,56 @@ impl SessionEvent {
     }
 }
 
+static NEXT_RUN: AtomicU32 = AtomicU32::new(1);
+
+fn current_run(sid:u32) -> u32 {
+    SESSIONS.get(&sid).map_or(0, |s| *s.run_id.lock().unwrap())
+}
+
+struct ForegroundRun(u32,u32);
+impl ForegroundRun {
+    fn begin(sid:u32) -> Option<Self> {
+        let id = NEXT_RUN.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|id| id.checked_add(1)).ok()?;
+        {
+            let session = SESSIONS.get(&sid)?;
+            let mut active = session.run_id.lock().unwrap();
+            session.cancellation_token.reset();
+            *active = id;
+        }
+        #[cfg(not(test))]
+        unsafe { vfs_shell_execution(sid,id,1) };
+        Some(Self(sid,id))
+    }
+}
+impl Drop for ForegroundRun {
+    fn drop(&mut self) {
+        if let Some(session) = SESSIONS.get(&self.0) {
+            let mut active = session.run_id.lock().unwrap();
+            if *active == self.1 { *active = 0; }
+        }
+        #[cfg(not(test))]
+        unsafe { vfs_shell_execution(self.0,self.1,0) };
+    }
+}
+
 struct SessionState {
+    inputs: StageInputs,
+    run_id: Mutex<u32>,
     sender: mpsc::Sender<SessionEvent>,
     cancellation_token: wasibox_core::CancellationToken,
+}
+
+impl SessionState {
+    fn interrupt(&self, requested: u32) {
+        let current = self.run_id.lock().unwrap();
+        if requested == 0 || requested == *current {
+            self.cancellation_token.cancel();
+            self.inputs.disconnect();
+            // Wake a CommandStdin already sleeping in recv(). A stale wake is
+            // ignored after the next invocation resets the token.
+            let _ = self.sender.send(SessionEvent::Interrupt);
+        }
+    }
 }
 
 static SESSIONS: LazyLock<DashMap<u32, SessionState>> = LazyLock::new(|| DashMap::new());
@@ -957,13 +1013,16 @@ pub extern "C" fn vfs_shell_dispatch(session_id: u32, event_type: u32, arg1: u32
         // println!("[Shell] Creating session {}", session_id);
         let (tx, rx) = mpsc::channel();
         let cancellation_token = wasibox_core::CancellationToken::new();
+        let inputs = StageInputs::default();
         let state = SessionState {
+            inputs: inputs.clone(),
+            run_id: Mutex::new(0),
             sender: tx,
             cancellation_token: cancellation_token.clone(),
         };
         SESSIONS.insert(session_id, state);
         std::thread::spawn(move || {
-            run_session_loop(session_id, rx, cancellation_token);
+            run_session_loop(session_id, rx, cancellation_token, inputs);
         });
         return;
     }
@@ -971,10 +1030,10 @@ pub extern "C" fn vfs_shell_dispatch(session_id: u32, event_type: u32, arg1: u32
     if let Some(session) = SESSIONS.get(&session_id) {
         if let SessionEvent::Interrupt = event {
             // println!("[Shell] Interrupting session {}", session_id);
-            session.cancellation_token.cancel();
+            session.interrupt(arg1);
         } else if let SessionEvent::CloseSession = event {
             // println!("[Shell] Closing session {}", session_id);
-            session.cancellation_token.cancel();
+            session.interrupt(0);
             drop(session);
             SESSIONS.remove(&session_id);
         } else {
@@ -1099,8 +1158,7 @@ impl Read for CommandStdin {
                     return Ok(len);
                 }
                 SessionEvent::Interrupt => {
-                    self.cancellation_token.cancel();
-                    return Ok(0);
+                    if self.cancellation_token.is_cancelled() { return Ok(0); }
                 }
                 SessionEvent::CloseSession => {
                     return Ok(0);
@@ -1124,6 +1182,7 @@ fn run_session_loop(
     session_id: u32,
     rx: mpsc::Receiver<SessionEvent>,
     cancellation_token: wasibox_core::CancellationToken,
+    inputs: StageInputs,
 ) {
     unsafe { vfs_set_current_session_id(session_id) };
     CANCELLATION_TOKEN.with(|t| *t.borrow_mut() = Some(cancellation_token.clone()));
@@ -1132,7 +1191,7 @@ fn run_session_loop(
     let deferred_events = Arc::new(Mutex::new(VecDeque::new()));
     let mut line_reader = LineEditor::new(20);
     let mut stdout = SessionStdout::new(session_id);
-    let session_reg = create_session_registry(session_id);
+    let session_reg = Arc::new(inputs.wrap(create_session_registry(session_id)));
 
     writeln!(stdout, "{}", "Welcome to WASI-Shell!".green().bold()).unwrap();
     writeln!(
@@ -1223,9 +1282,7 @@ fn run_session_loop(
                 }
             }
             SessionEvent::Resize(_cols, _rows) => {}
-            SessionEvent::Interrupt => {
-                cancellation_token.cancel();
-            }
+            SessionEvent::Interrupt => {}
             SessionEvent::CreateSession => unreachable!(),
             SessionEvent::CloseSession => {
                 break;
@@ -1351,7 +1408,7 @@ fn process_input_char(
             return;
         }
 
-        cancellation_token.reset();
+        let Some(run) = ForegroundRun::begin(_session_id) else { return; };
 
         let cmd_stdin = CommandStdin {
             rx: Arc::clone(rx_arc),
@@ -1378,6 +1435,7 @@ fn process_input_char(
             results.len()
         );
 
+        drop(run);
         for res in results {
             if let Err(e) = res {
                 writeln!(stdout, "{}", e.red()).unwrap();
@@ -1409,6 +1467,52 @@ fn main() {
 mod tests {
     use super::*;
     use crate::startup_sysroot_bootstrap::LoadState;
+
+    #[test]
+    fn isolate_parsed_stream_commands_but_not_compilers_or_session_state() {
+        for line in ["yes", "echo", "grep needle", "cat file", "head -n 1", "seq 5", "wc"] {
+            let args = line.split_whitespace().map(String::from).collect::<Vec<_>>();
+            assert!(isolated_builtin::eligible(&args), "{line}");
+        }
+        for line in ["cd", "cargo", "rustc", "clang", "llvm", "rm", "load_src", "cat a b", "grep needle file"] {
+            let args = line.split_whitespace().map(String::from).collect::<Vec<_>>();
+            assert!(!isolated_builtin::eligible(&args), "{line}");
+        }
+    }
+
+    #[test]
+    fn interrupt_releases_blocked_command_input() {
+        let (sender, rx) = mpsc::channel();
+        let session = SessionState { inputs: StageInputs::default(), sender, cancellation_token: wasibox_core::CancellationToken::new(), run_id: Mutex::new(9) };
+        session.interrupt(8);
+        assert!(rx.try_recv().is_err());
+        session.interrupt(9);
+        assert!(matches!(rx.try_recv(), Ok(SessionEvent::Interrupt)));
+    }
+
+    #[test]
+    fn delayed_interrupt_cannot_cancel_a_later_command() {
+        let token = wasibox_core::CancellationToken::new();
+        let session = SessionState {
+            inputs: StageInputs::default(),
+            sender: mpsc::channel().0,
+            cancellation_token: token.clone(),
+            run_id: Mutex::new(2),
+        };
+        session.interrupt(1);
+        assert!(!token.is_cancelled());
+        session.interrupt(2);
+        assert!(token.is_cancelled());
+    }
+
+    #[test]
+    fn concurrent_external_commands_keep_their_own_arguments() {
+        CMD_ARGS.replace(b"cargo".to_vec());
+        std::thread::spawn(|| {
+            CMD_ARGS.replace(b"rustc --version".to_vec());
+        }).join().unwrap();
+        assert_eq!(vfs_shell_get_cmd_args_len(), 5);
+    }
 
     #[test]
     fn additional_sysroot_requests_are_bounded_and_reusable() {
@@ -1635,7 +1739,7 @@ mod tests {
         let (sender, receiver) = mpsc::channel();
         sender.send(SessionEvent::BootstrapRustSrc).unwrap();
         sender.send(SessionEvent::BootstrapTarget).unwrap();
-        sender.send(SessionEvent::Interrupt).unwrap();
+        sender.send(SessionEvent::CloseSession).unwrap();
         let deferred_events = Arc::new(Mutex::new(VecDeque::new()));
         let mut stdin = CommandStdin {
             rx: Arc::new(Mutex::new(receiver)),

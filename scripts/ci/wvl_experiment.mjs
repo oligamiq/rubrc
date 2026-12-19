@@ -8,16 +8,48 @@ import {createHash} from 'node:crypto';
 import {STRONG_PROFILE} from './optimization_settings.mjs';
 
 const exec = promisify(execFile);
-export function experimentalVfsManifest(manifest) {
+// A probe must never silently become the current pair or run with legacy exits.
+export function lifecycleMode(env) {
+  const mode = env.RUBRC_LIFECYCLE ?? 'off';
+  assert.ok(['off', 'probe', 'b', 'b-probe'].includes(mode), 'invalid RUBRC_LIFECYCLE');
+  assert.ok(['0', '1'].includes(env.RUBRC_PAIR_SELECT ?? '1'), 'invalid RUBRC_PAIR_SELECT');
+  if (mode !== 'off') {
+    assert.equal(env.RUBRC_NATIVE_EXIT, '1', 'lifecycle requires RUBRC_NATIVE_EXIT=1');
+    assert.equal(env.RUBRC_PAIR_SELECT, '0', 'lifecycle requires RUBRC_PAIR_SELECT=0');
+    if (env.GITHUB_ACTIONS === 'true') {
+      assert.equal(mode, 'b', 'no probes in Actions');
+      assert.equal(env.RUBRC_HOSTED_MULTI, '1');
+      assert.equal(env.GITHUB_EVENT_NAME, 'workflow_dispatch');
+      assert.equal(env.GITHUB_REPOSITORY, 'oligamiq/rubrc');
+      assert.equal(env.GITHUB_REF, 'refs/heads/perf/guest-lifecycle-multi-20261219');
+    }
+  }
+  const fixture = env.RUBRC_LIFECYCLE_FIXTURE ?? '0';
+  assert.ok(fixture === '0' || (fixture === '1' && mode.endsWith('probe')),
+    'RUBRC_LIFECYCLE_FIXTURE=1 requires a probe');
+  return mode;
+}
+
+const drains = mode => mode === 'b' || mode === 'b-probe';
+
+export function experimentalVfsManifest(manifest, lifecycle = 'off') {
   assert.ok(!manifest.includes('waiter-aware-memory-lock'), 'experimental feature already configured');
   assert.match(manifest, /^\[features\]$/m, 'VFS features section missing');
   return manifest.replace(/^\[features\]$/m,
-    '[features]\nwaiter-aware-memory-lock = ["wasi_virt_layer/waiter-aware-memory-lock"]');
+    '[features]\nwaiter-aware-memory-lock = ["wasi_virt_layer/waiter-aware-memory-lock"]' +
+    (drains(lifecycle) ? '\nguest-lifecycle = ["native-guest-exit", "wasi_virt_layer/guest-drain"]' : ''));
 }
 
-export function vfsFeatures(mode) {
+export function vfsFeatures(mode, native = process.env.RUBRC_NATIVE_EXIT ?? '0', lifecycle = lifecycleMode(process.env)) {
   assert.ok(['baseline', 'waiter-aware', 'batching-off', 'batching-on'].includes(mode), 'invalid memory lock mode');
-  return mode === 'baseline' ? [] : ['--features', 'waiter-aware-memory-lock'];
+  assert.ok(['0', '1'].includes(native), 'RUBRC_NATIVE_EXIT must be 0 or 1');
+  const features = mode === 'baseline' ? [] : ['waiter-aware-memory-lock'];
+  if (native === '1') features.push('native-guest-exit');
+  if (drains(lifecycle)) {
+    assert.equal(native, '1');
+    features.push('guest-lifecycle');
+  }
+  return features.length ? ['--features', features.join(',')] : [];
 }
 
 export function batchingSetting(mode) {
@@ -68,6 +100,7 @@ export function validateResolution(metadata, wvlRoot, mode) {
   const features = metadata.resolve.nodes.find(node => node.id === library.id)?.features;
   assert.ok(features?.includes('threads') && features.includes('own-memory'), 'required VFS features missing');
   assert.equal(features.includes('waiter-aware-memory-lock'), mode !== 'baseline', 'resolved lock feature mismatch');
+  assert.equal(features.includes('guest-drain'), drains(lifecycleMode(process.env)), 'resolved drain feature mismatch');
 }
 
 async function configure(wvlRoot, mode) {
@@ -79,13 +112,27 @@ async function configure(wvlRoot, mode) {
   assert.match(expected, /^[a-f0-9]{40}$/);
   const {stdout: actual} = await exec('git', ['-C', wvlRoot, 'rev-parse', 'HEAD']);
   assert.equal(actual.trim(), expected, 'checked-out WVL revision mismatch');
+  if (process.env.RUBRC_NATIVE_EXIT === '1') {
+    const patch = resolve('scripts/ci/wvl_native_exit.patch');
+    await exec('git', ['-C', wvlRoot, 'apply', '--check', patch]);
+    await exec('git', ['-C', wvlRoot, 'apply', patch]);
+  }
   const manifest = await readFile('Cargo.toml', 'utf8');
   assert.ok(!manifest.includes('[patch.crates-io]'), 'refusing to replace an existing dependency override');
   // Cargo validates dependency feature references even when disabled. Keep
   // this forwarding feature out of the normal manifest that uses registry 0.10.
-  const vfsManifest = experimentalVfsManifest(await readFile('crates/vfs/Cargo.toml', 'utf8'));
+  const vfsManifest = experimentalVfsManifest(await readFile('crates/vfs/Cargo.toml', 'utf8'), lifecycleMode(process.env));
   await writeFile('Cargo.toml', `${manifest}\n[patch.crates-io]\nwasi_virt_layer = { path = ${JSON.stringify(join(resolve(wvlRoot), 'wasi_virt_layer'))} }\n`);
   await writeFile('crates/vfs/Cargo.toml', vfsManifest);
+  // The ordinary package's generated JS ABI must not gain a lifecycle import.
+  if (drains(lifecycleMode(process.env))) {
+    const wit = 'crates/vfs/wit/vfs-host.wit';
+    const source = await readFile(wit, 'utf8');
+    const marker = '  resource child-process {';
+    assert.equal(source.split(marker).length, 2);
+    await writeFile(wit, source.replace(marker, `${marker}
+    guest-drain: static func(tool: u32, epoch: u32, phase: u32) -> u32;`));
+  }
   const args = ['metadata', '--format-version', '1', '--manifest-path', 'crates/vfs/Cargo.toml',
     '--filter-platform', 'wasm32-wasip1-threads', ...features];
   const {stdout, stderr} = await exec('cargo', args, {maxBuffer: 32 * 1024 * 1024, timeout: 300000});
@@ -110,6 +157,9 @@ async function packageMetadata(mode) {
     vfsMemoryTelemetry: 1, vfsInitialHeapBytes: Number(process.env.RUBRC_VFS_INITIAL_HEAP_BYTES),
   };
   for (const key of ['sourceSha', 'analyzerSha']) assert.match(metadata[key] ?? '', /^[a-f0-9]{40}$/);
+  if (process.env.RUBRC_NATIVE_EXIT === '1') {
+    metadata.nativeExitPatchSha256 = createHash('sha256').update(await readFile('scripts/ci/wvl_native_exit.patch')).digest('hex');
+  }
   const strong = process.env.RUBRC_OPTIMIZATION_PROFILE === STRONG_PROFILE.name;
   const level = strong ? STRONG_PROFILE.finalCore : 'O1';
   assert.equal(metadata.coreOptimizationRequested, level);
@@ -139,7 +189,9 @@ async function packageMetadata(mode) {
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const [action, ...args] = process.argv.slice(2);
-  if (action === 'features' && args.length === 1) {
+  if (action === 'lifecycle' && args.length === 0) {
+    console.log(lifecycleMode(process.env));
+  } else if (action === 'features' && args.length === 1) {
     for (const value of vfsFeatures(args[0])) console.log(value);
   } else if (action === 'batching' && args.length === 1) {
     console.log(batchingSetting(args[0]));

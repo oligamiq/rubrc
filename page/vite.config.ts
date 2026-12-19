@@ -242,6 +242,8 @@ export default defineConfig(async ({ command, isPreview }) => {
       __RUBRC_VFS_CORES__: JSON.stringify(stage ? Object.fromEntries(
         cores.map(({mode, file, memories}) => [mode, {file, memories}]),
       ) : null),
+      __RUBRC_GUEST_ALARM__: Boolean(stage && (await readFile(join(stage, "single/vfs.js"), "utf8"))
+        .includes("[static]child-process.guest-drain")),
       __RUBRC_SOURCE_REVISION__: JSON.stringify(sourceRevision),
       __RUBRC_BUILD_EPOCH__: JSON.stringify(process.env.BUILD_EPOCH ?? "0"),
     },

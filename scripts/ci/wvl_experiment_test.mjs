@@ -32,6 +32,54 @@ test('VFS feature arguments are explicit and reject unknown modes', () => {
   assert.throws(() => vfsFeatures('enabled'), /mode/);
 });
 
+test('native guest exits explicitly pair the experiment with the VFS feature', () => {
+  assert.deepEqual(vfsFeatures('baseline', '1'), ['--features', 'native-guest-exit']);
+  assert.deepEqual(vfsFeatures('batching-on', '1'), ['--features', 'waiter-aware-memory-lock,native-guest-exit']);
+  assert.deepEqual(vfsFeatures('baseline', '0'), []);
+  assert.throws(() => vfsFeatures('baseline', 'maybe'), /RUBRC_NATIVE_EXIT/);
+});
+
+test('isolated lifecycle modes cannot select a pair or silently fall back to legacy', async () => {
+  const {lifecycleMode} = await import('./wvl_experiment.mjs');
+  const isolated = {RUBRC_NATIVE_EXIT: '1', RUBRC_PAIR_SELECT: '0'};
+  assert.equal(lifecycleMode({}), 'off');
+  assert.equal(lifecycleMode({...isolated, RUBRC_LIFECYCLE: 'probe'}), 'probe');
+  assert.throws(() => lifecycleMode({RUBRC_LIFECYCLE: 'b'}), /NATIVE_EXIT/);
+  assert.throws(() => lifecycleMode({...isolated, RUBRC_LIFECYCLE: 'other'}), /LIFECYCLE/);
+  assert.throws(() => lifecycleMode({...isolated, RUBRC_LIFECYCLE: 'probe', RUBRC_PAIR_SELECT: '1'}), /PAIR_SELECT/);
+  assert.throws(() => lifecycleMode({...isolated, RUBRC_LIFECYCLE_FIXTURE: '1'}), /FIXTURE/);
+  for (const mode of ['b', 'b-probe']) {
+    assert.equal(lifecycleMode({...isolated, RUBRC_LIFECYCLE: mode}), mode);
+    assert.throws(() => lifecycleMode({...isolated, RUBRC_LIFECYCLE: mode, RUBRC_PAIR_SELECT:'1'}), /PAIR_SELECT/);
+    assert.deepEqual(vfsFeatures('baseline', '1', mode), ['--features', 'native-guest-exit,guest-lifecycle']);
+    assert.match(experimentalVfsManifest('[features]\n', mode), /guest-lifecycle = \["native-guest-exit", "wasi_virt_layer\/guest-drain"\]/);
+  }
+  assert.doesNotMatch(experimentalVfsManifest('[features]\n', 'off'), /guest-drain/);
+  assert.throws(() => lifecycleMode({...isolated, RUBRC_LIFECYCLE: 'b', RUBRC_LIFECYCLE_FIXTURE: '1'}), /FIXTURE/);
+  assert.throws(() => lifecycleMode({RUBRC_PAIR_SELECT: 'typo'}), /PAIR_SELECT/);
+});
+
+test('hosted B is exclusive to the approved manual comparison', async () => {
+  const {lifecycleMode} = await import('./wvl_experiment.mjs');
+  const ci = {GITHUB_ACTIONS:'true', GITHUB_REPOSITORY:'oligamiq/rubrc',
+    GITHUB_REF:'refs/heads/perf/guest-lifecycle-multi-20261219', GITHUB_EVENT_NAME:'workflow_dispatch',
+    RUBRC_HOSTED_MULTI:'1', RUBRC_NATIVE_EXIT:'1', RUBRC_PAIR_SELECT:'0', RUBRC_LIFECYCLE:'b'};
+  assert.equal(lifecycleMode(ci), 'b');
+  assert.equal(lifecycleMode({...ci, RUBRC_LIFECYCLE:'off'}), 'off');
+  for (const change of [{GITHUB_REF:'refs/heads/main'}, {GITHUB_EVENT_NAME:'push'},
+    {GITHUB_REPOSITORY:'other/rubrc'}, {RUBRC_HOSTED_MULTI:undefined}, {RUBRC_NATIVE_EXIT:'0'},
+    {RUBRC_PAIR_SELECT:'1'}, {RUBRC_LIFECYCLE:'probe'}, {RUBRC_LIFECYCLE:'b-probe'},
+    {RUBRC_LIFECYCLE_FIXTURE:'1'}]) assert.throws(() => lifecycleMode({...ci, ...change}));
+});
+
+test('local native pair prepares a separate patched CLI before both builds', async () => {
+  const script = await readFile(new URL('../build_vfs_pair.sh', import.meta.url), 'utf8');
+  assert.match(script, /git clone .*"\$wvl"/);
+  assert.match(script, /scripts\/ci\/wvl_native_exit\.patch/);
+  assert.match(script, /configure "\$wvl"[\s\S]*cargo build .*wasi_virt_layer-cli[\s\S]*for mode in single multi/);
+  assert.match(script, /features\+=\(--features native-guest-exit\)/);
+});
+
 test('gate must be a successful WVL lock run at the pinned revision', () => {
   const revision = 'a'.repeat(40);
   const run = {head_sha: revision, event: 'push', conclusion: 'success', path: '.github/workflows/memory-lock.yml',

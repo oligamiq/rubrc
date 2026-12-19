@@ -1,3 +1,5 @@
+import { beginGuestReport, endGuestReport, type GuestAlarm } from "../../guest_alarm.ts";
+
 type MemoryImport = { [key: string]: WebAssembly.Memory };
 type CallUnknownFn = (index: number, message: unknown) => unknown;
 
@@ -51,6 +53,7 @@ function toBytes(value: unknown): Uint8Array {
 export function createChildProcessImports(
   memory: MemoryImport,
   callUnknownFn: CallUnknownFn,
+  alarm?: GuestAlarm,
 ) {
   const toU32 = (value: unknown) => {
     if (
@@ -126,7 +129,80 @@ export function createChildProcessImports(
     ];
   };
 
+  const termination = (response: Record<string, unknown> | undefined) => {
+    if (!response || typeof response.commit !== "boolean") {
+      throw Error("missing child commit flag");
+    }
+    const reason = toU32(response.reason);
+    if (reason > 4 || (response.commit && reason > 1)) {
+      throw Error("invalid child termination");
+    }
+    return [reason, Number(response.commit)];
+  };
+
   return {
+    builtinExchange: (
+      sessionId: number,
+      runId: number,
+      stageId: number,
+      action: number,
+      ptr: number,
+      len: number,
+    ) => {
+      try {
+        if (len > 8192 || action > 3) return -1;
+        checkedRange(ptr >>> 0, 8192);
+        const reply = callUnknownFn(0, {
+          name: "childProcessBuiltin",
+          args: {
+            sessionId,
+            runId,
+            stageId,
+            action,
+            bytes: copyInput(ptr >>> 0, len),
+          },
+        }) as { kind: number; value: number; bytes?: number[] };
+        const kind = toU32(reply.kind), value = toU32(reply.value);
+        if (kind > 4 || value > 8192 || (kind === 0 && value !== 0)) return -1;
+        if (kind === 2 || kind === 3) {
+          if (reply.bytes?.length !== value) return -1;
+          new Uint8Array(memory.memory.buffer, ptr >>> 0, value).set(
+            toBytes(reply.bytes),
+          );
+        }
+        return (kind << 16) | value;
+      } catch {
+        return -1;
+      }
+    },
+    guestDrain: (tool: number, epoch: number, phase: number) => {
+      if (alarm) beginGuestReport(alarm, tool, epoch, phase);
+      let accepted = false;
+      try {
+        accepted = callUnknownFn(0, { name: "guestDrain", args: { tool, epoch, phase } }) === 1;
+      } catch {
+        // A transport error is not an acknowledgement.
+      }
+      if (alarm) accepted = endGuestReport(alarm, tool, phase, accepted);
+      if (accepted) return 1;
+      if (phase === 2) {
+        // Finished may already have disarmed the host timer. Rust will retain
+        // this invocation, but its Unsafe event looks stale behind that tombstone.
+        // Report the failed synchronous handoff on this generation's trap path.
+        try {
+          callUnknownFn(0, { name: "guestTrap" });
+        } catch {
+          // Even if the farm is unreachable, Rust must not release the guards.
+        }
+      }
+      return 0;
+    },
+    shellExecution: (session_id: number, run_id: number, active: number) => {
+      callUnknownFn(0, {
+        name: "childProcessExecution",
+        args: { session_id, run_id, active },
+      });
+    },
     requestStart: (
       argvPointer: number,
       argvLength: number,
@@ -134,6 +210,8 @@ export function createChildProcessImports(
       envLength: number,
       moduleLength: number,
       outRequestId: number,
+      sessionId?: number,
+      runId?: number,
     ) => {
       let startedRequestId: number | undefined;
       try {
@@ -141,7 +219,14 @@ export function createChildProcessImports(
         const env = copyInput(envPointer, envLength);
         const response = callUnknownFn(0, {
           name: "childProcessStart",
-          args: { argv, env, module_len: toU32(moduleLength) },
+          args: {
+            argv,
+            env,
+            module_len: toU32(moduleLength),
+            ...(sessionId === undefined
+              ? {}
+              : { session_id: toU32(sessionId), run_id: toU32(runId) }),
+          },
         }) as Record<string, unknown> | undefined;
         if (!response) return 1;
         startedRequestId = requestId(response.request_id);
@@ -179,8 +264,8 @@ export function createChildProcessImports(
           args: { request_id: validId, chunk },
         }) as Record<string, unknown> | undefined;
         if (!response || requestId(response.request_id) !== validId) return 1;
-        stateMetadata(response);
-        return 0;
+        const [state] = stateMetadata(response);
+        return state === CHILD_PROCESS_STATE.Completed ? 2 : 0;
       } catch {
         return 1;
       }
@@ -189,6 +274,8 @@ export function createChildProcessImports(
       id: number,
       outStatus: number,
       outErrorLength: number,
+      outReason?: number,
+      outCommit?: number,
     ) => {
       try {
         const validId = requestId(id);
@@ -197,7 +284,16 @@ export function createChildProcessImports(
           args: { request_id: validId },
         }) as Record<string, unknown> | undefined;
         const [, status, errorLength] = stateMetadata(response);
-        writeMetadata([outStatus, outErrorLength], [status, errorLength]);
+        if (outReason !== undefined && outCommit !== undefined) {
+          writeMetadata([outStatus, outErrorLength, outReason, outCommit], [
+            status,
+            errorLength,
+            ...termination(response),
+          ]);
+        } else {writeMetadata([outStatus, outErrorLength], [
+            status,
+            errorLength,
+          ]);}
         return 0;
       } catch {
         return 1;
@@ -229,6 +325,8 @@ export function createChildProcessImports(
       outState: number,
       outStatus: number,
       outErrorLength: number,
+      outReason?: number,
+      outCommit?: number,
     ) => {
       try {
         const response = callUnknownFn(0, {
@@ -238,10 +336,12 @@ export function createChildProcessImports(
         if (!response) return 1;
         const recoveredId = toU32(response.request_id);
         const values = [recoveredId, ...stateMetadata(response)];
-        writeMetadata(
-          [outRequestId, outState, outStatus, outErrorLength],
-          values,
-        );
+        const pointers = [outRequestId, outState, outStatus, outErrorLength];
+        if (outReason !== undefined && outCommit !== undefined) {
+          pointers.push(outReason, outCommit);
+          values.push(...(recoveredId ? termination(response) : [0, 0]));
+        }
+        writeMetadata(pointers, values);
         return 0;
       } catch {
         return 1;

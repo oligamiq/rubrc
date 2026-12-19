@@ -11,6 +11,7 @@
     "start": "vite",
     "predev": "bun run --cwd .. rust-src:prepare-dev-asset",
     "dev": "vite",
+    "prebuild": "if [ \"$VITE_RUBRC_SHELL_KILL\" = 1 ]; then bun run --cwd .. shell:build; fi",
     "build": "vite build && node ../scripts/finalize_vfs_asset.mjs",
     "serve": "vite preview",
     "fmt": "biome format --write ."

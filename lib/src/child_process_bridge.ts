@@ -1,3 +1,6 @@
+import type { BuiltinBridge, Exchange, Reply } from "./builtin_bridge.ts";
+import type { ExecutionKey, ExecutionOwner } from "./execution_owner.ts";
+import { applyChanges, type Delta, type Image } from "./isolated_filesystem.ts";
 import { Directory, File, type Inode } from "@bjorn3/browser_wasi_shim";
 
 const MAX_MODULE_BYTES = 16 * 1024 * 1024;
@@ -11,6 +14,8 @@ const decoder = new TextDecoder("utf-8", { fatal: true });
 const encoder = new TextEncoder();
 
 export const CHILD_PROCESS_MESSAGE_NAMES = [
+  "childProcessBuiltin",
+  "childProcessExecution",
   "childProcessStart",
   "childProcessWrite",
   "childProcessRun",
@@ -30,10 +35,12 @@ export interface ChildProcessStateMetadata {
   state: number;
   status: number;
   error_len: number;
+  /** 0 return, 1 proc_exit, 2 cancelled, 3 timeout, 4 runtime failure. */
+  reason?: number;
+  commit?: boolean;
 }
 
-export interface ChildProcessRequestMetadata
-  extends ChildProcessStateMetadata {
+export interface ChildProcessRequestMetadata extends ChildProcessStateMetadata {
   request_id: number;
 }
 
@@ -44,6 +51,7 @@ export interface ChildProcessErrorChunk {
 export type ChildProcessBridgeResponse =
   | ChildProcessRequestMetadata
   | ChildProcessStateMetadata
+  | Reply
   | ChildProcessErrorChunk
   | Record<string, never>
   | undefined;
@@ -82,7 +90,10 @@ interface ChildProcessTimers {
 }
 
 export interface ChildProcessBridgeOptions {
-  getWasiRef: () => unknown;
+  getWasiRef?: () => unknown;
+  executions?: ExecutionOwner;
+  builtins?: BuiltinBridge;
+  write?: (session: number, bytes: Uint8Array, stderr: boolean) => void;
   workerUrl: string | URL;
   filesystemRoot: Directory;
   uploadTimeoutMs: number;
@@ -120,6 +131,8 @@ interface ExcludedSnapshot {
 type SnapshotEntry = FileSnapshot | DirectorySnapshot | ExcludedSnapshot;
 
 interface WorkerResult {
+  reason?: number;
+  delta?: Delta;
   status: number;
   error?: string;
   graceful: boolean;
@@ -134,6 +147,9 @@ interface RequestState {
   module: Uint8Array<ArrayBuffer>;
   uploadedModuleBytes: number;
   baseline: DirectorySnapshot;
+  typed: boolean;
+  isolated?: { image: Image; versions: Map<string, Inode>; sessionId: number };
+  unregister?: () => void;
   timer?: TimerHandle;
   worker?: ChildWorker;
   result?: WorkerResult;
@@ -275,6 +291,27 @@ function snapshotFilesystem(root: Directory): DirectorySnapshot {
   return rootSnapshot;
 }
 
+function isolate(snapshot: DirectorySnapshot, sessionId: number) {
+  const image: Image = new Map();
+  const versions = new Map<string, Inode>();
+  const queue: [string, DirectorySnapshot][] = [["", snapshot]];
+  for (const [prefix, parent] of queue) {
+    for (const [name, child] of parent.entries) {
+      if (child.kind === "excluded") continue;
+      if (!name || name.includes("/") || name === "." || name === "..") {
+        throw Error("invalid child file name");
+      }
+      const path = prefix + name;
+      versions.set(path, child.inode);
+      if (child.kind === "directory") {
+        queue.push([path + "/", child]);
+        image.set(path, {});
+      } else image.set(path, { data: child.data, readonly: child.readonly });
+    }
+  }
+  return { image, versions, sessionId };
+}
+
 function restoreFilesystem(root: Directory, snapshot: DirectorySnapshot) {
   const pending: Array<[Directory, DirectorySnapshot]> = [[root, snapshot]];
   while (pending.length > 0) {
@@ -299,6 +336,12 @@ function stateMetadata(request: RequestState): StateMetadata {
     state: request.state,
     status: request.result?.status ?? 0,
     error_len: request.errorBytes?.length ?? 0,
+    ...(request.typed
+      ? {
+        reason: request.result?.reason ?? 0,
+        commit: request.result?.graceful ?? false,
+      }
+      : {}),
   };
 }
 
@@ -324,6 +367,8 @@ function normalizeWorkerResult(value: unknown): WorkerResult {
     status: status as number,
     error: error as string | undefined,
     graceful,
+    reason: graceful ? ((value as WorkerResult).reason === 0 ? 0 : 1) : 4,
+    delta: (value as WorkerResult).delta,
   };
 }
 
@@ -364,7 +409,9 @@ export function createChildProcessBridgeOwner(
 
   const track = <T>(operation: Promise<T>): Promise<T> => {
     active.add(operation);
-    void operation.catch(() => undefined).finally(() => active.delete(operation));
+    void operation.catch(() => undefined).finally(() =>
+      active.delete(operation)
+    );
     return operation;
   };
 
@@ -381,6 +428,7 @@ export function createChildProcessBridgeOwner(
   };
 
   const restore = (current: RequestState) => {
+    if (current.isolated) return;
     current.restoreRequired = true;
     if (current.restored) return;
     restoreFilesystem(options.filesystemRoot, current.baseline);
@@ -424,6 +472,8 @@ export function createChildProcessBridgeOwner(
     errors: unknown[],
     acquiredWorker?: ChildWorker,
   ) => {
+    current.unregister?.();
+    current.unregister = undefined;
     if (acquiredWorker) current.worker = acquiredWorker;
     attemptCleanup(errors, () => clearTimer(current));
 
@@ -545,6 +595,10 @@ export function createChildProcessBridgeOwner(
         if (
           request !== current || current.state !== 1 || current.recovery
         ) return;
+        if (current.isolated) {
+          complete(current, { status: 124, reason: 3, graceful: false });
+          return;
+        }
         const errors: unknown[] = [];
         attemptCleanup(errors, () => restore(current));
         request = undefined;
@@ -563,11 +617,36 @@ export function createChildProcessBridgeOwner(
   };
 
   const complete = (current: RequestState, result: WorkerResult) => {
-    if (request !== current || current.state !== 2 || current.recovery) return;
+    if (request !== current || current.state === 3 || current.recovery) return;
+    if (current.isolated) {
+      // Claim the terminal state before cleanup callbacks can re-enter us.
+      current.state = 3;
+      if (result.graceful && result.delta !== undefined) {
+        try {
+          applyChanges(
+            options.filesystemRoot,
+            current.isolated.image,
+            current.isolated.versions,
+            result.delta,
+          );
+        } catch (error) {
+          result = {
+            status: 126,
+            reason: 4,
+            graceful: false,
+            error: errorMessage(error),
+          };
+        }
+      }
+    }
     const errors: unknown[] = [];
     cleanupResources(current, errors);
     if (!result.graceful) attemptCleanup(errors, () => restore(current));
-    current.result = { status: result.status, graceful: result.graceful };
+    current.result = {
+      status: result.status,
+      graceful: result.graceful,
+      reason: result.reason ?? 4,
+    };
     const errorBytes = result.error === undefined
       ? new Uint8Array()
       : encoder.encode(result.error);
@@ -626,6 +705,26 @@ export function createChildProcessBridgeOwner(
     message: ChildProcessMessage,
   ): Promise<ChildProcessBridgeResponse> => {
     const { args } = message;
+    if (message.name === "childProcessBuiltin") {
+      return options.builtins?.exchange(args as Exchange) ??
+        { kind: 0, value: 0 };
+    }
+    if (message.name === "childProcessExecution") {
+      const executions = options.executions;
+      if (executions) {
+        const sessionId = u32Arg(args, "session_id");
+        const runId = u32Arg(args, "run_id");
+        if (args.active === 1) executions.begin(sessionId, runId);
+        else if (args.active === 0) {
+          executions.end({
+            generation: executions.generation,
+            sessionId,
+            runId,
+          });
+        } else throw Error("invalid execution phase");
+      }
+      return {};
+    }
     if (message.name === "childProcessStart") {
       if (request) {
         throw new RangeError("A child process request is already active");
@@ -639,6 +738,13 @@ export function createChildProcessBridgeOwner(
       }
       const decodedArgs = decodeList(args.argv, "argv");
       const decodedEnv = decodeList(args.env, "env");
+      const sessionId = options.executions ? u32Arg(args, "session_id") : 0;
+      const runId = options.executions ? u32Arg(args, "run_id") : 0;
+      let key: ExecutionKey | undefined;
+      if (options.executions && runId) {
+        key = options.executions.current(sessionId);
+        if (!key || key.runId !== runId) throw Error("stale child execution");
+      }
       const baseline = snapshotFilesystem(options.filesystemRoot);
       const id = nextRequestId++;
       const current: RequestState = {
@@ -650,16 +756,26 @@ export function createChildProcessBridgeOwner(
         module: new Uint8Array(expectedModuleBytes),
         uploadedModuleBytes: 0,
         baseline,
+        typed: args.session_id !== undefined,
+        isolated: options.executions ? isolate(baseline, sessionId) : undefined,
         errorOffset: 0,
       };
       request = current;
       childRequests.set(id, current);
-      refreshUploadTimer(current);
+      if (key) {
+        current.unregister = options.executions!.register(key, () => {
+          complete(current, { status: 130, graceful: false, reason: 2 });
+        });
+      }
+      if (current.state === 1) refreshUploadTimer(current);
       return { request_id: id, ...stateMetadata(current) };
     }
 
     if (message.name === "childProcessWrite") {
       const current = requestFor(args);
+      if (current.isolated && current.state === 3) {
+        return { request_id: current.id, ...stateMetadata(current) };
+      }
       if (current.state !== 1 || current.recovery) {
         throw new Error("child process is not uploading");
       }
@@ -691,6 +807,9 @@ export function createChildProcessBridgeOwner(
 
     if (message.name === "childProcessRun") {
       const current = requestFor(args);
+      if (current.isolated && current.state === 3) {
+        return stateMetadata(current);
+      }
       if (current.state !== 1 || current.recovery) {
         throw new Error("child process is not uploading");
       }
@@ -720,8 +839,29 @@ export function createChildProcessBridgeOwner(
         current.workerSetup = true;
         current.workerTerminated = false;
         throwIfAborted(current, worker);
+        const credit = current.isolated
+          ? new Int32Array(new SharedArrayBuffer(4))
+          : undefined;
         worker.onmessage = (event) => {
           try {
+            if (
+              request !== current || current.state !== 2 || current.recovery ||
+              controller.signal.aborted
+            ) return;
+            if (current.isolated && event.data && "stream" in event.data) {
+              const { stream, stderr } = event.data as unknown as {
+                stream: Uint8Array;
+                stderr: boolean;
+              };
+              if (
+                !(stream instanceof Uint8Array) || stream.length > 65536 ||
+                typeof stderr !== "boolean"
+              ) throw Error("invalid child output");
+              options.write?.(current.isolated.sessionId, stream, stderr);
+              Atomics.store(credit!, 0, 1);
+              Atomics.notify(credit!, 0);
+              return;
+            }
             complete(current, normalizeWorkerResult(event.data));
           } catch (error) {
             complete(current, {
@@ -753,18 +893,21 @@ export function createChildProcessBridgeOwner(
           current.timer = undefined;
           complete(current, {
             status: 124,
+            reason: 3,
             error: `child execution exceeded ${options.executionTimeoutMs} ms`,
             graceful: false,
           });
         }, options.executionTimeoutMs);
         current.timer = timer;
         throwIfAborted(current, worker);
-        const wasiRef = options.getWasiRef();
+        const filesystem = current.isolated
+          ? { image: current.isolated.image, credit }
+          : { wasiRef: options.getWasiRef!() };
         throwIfAborted(current, worker);
         worker.postMessage(
           {
             module: module.buffer,
-            wasiRef,
+            ...filesystem,
             args: current.args,
             env: current.env,
           },

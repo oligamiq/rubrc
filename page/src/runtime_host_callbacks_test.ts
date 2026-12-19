@@ -4,10 +4,11 @@ import {
   createChildProcessBridgeOwner,
 } from "../../lib/src/child_process_bridge.ts";
 import {
-  type HttpBridgeOwner,
   createHttpBridgeOwner,
+  type HttpBridgeOwner,
 } from "../../lib/src/http_bridge.ts";
 import { createRuntimeHostCallbackOwner } from "./runtime_host_callbacks.ts";
+import { createChildProcessImports } from "./worker_process/vfs_bindings/child_process_import.ts";
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -32,7 +33,9 @@ function idleHttpOwner(): HttpBridgeOwner {
 
 function idleChildOwner(): ChildProcessBridgeOwner {
   return {
-    handle: (() => Promise.resolve({})) as unknown as ChildProcessBridgeOwner["handle"],
+    handle: (() => Promise.resolve({})) as unknown as ChildProcessBridgeOwner[
+      "handle"
+    ],
     abort: () => {},
     settle: () => Promise.resolve(),
     dispose: () => Promise.resolve(),
@@ -57,6 +60,70 @@ function realDependencies(fetchImpl: typeof fetch = fetch) {
     }),
   };
 }
+
+Deno.test("guest drain is generation-bound, synchronous and fails closed", () => {
+  const seen: unknown[] = [];
+  const owner = createRuntimeHostCallbackOwner({
+    signal: new AbortController().signal,
+    http: idleHttpOwner(), child: idleChildOwner(),
+    sysroot: () => undefined,
+    handleSynchronousMessage: () => { throw new Error("unexpected fallback"); },
+    guest: {
+      generation: "current",
+      observeGuestDrain(event) { seen.push(event); return seen.length === 1; },
+      unsafeGuestTrap() { seen.push("trap"); },
+    },
+  });
+  const bridge = createChildProcessImports({}, (_, message) => owner.handle(message));
+  assertEquals(bridge.guestDrain(3, 11, 0), 1, "closing was rejected");
+  assertEquals(JSON.stringify(seen[0]), JSON.stringify({ generation: "current", tool: "cargo", epoch: 11, phase: "closing" }), "wrong generation");
+  assertEquals(bridge.guestDrain(3, 11, 2), 0, "unsafe finish was accepted");
+  assertEquals(seen[2], "trap", "unconfirmed finish did not retain the farm");
+  assertEquals(bridge.guestDrain(2, 11, 0), 0, "LSP was accepted");
+  assertEquals(seen[3], "trap", "invalid event was ignored");
+  assertEquals(owner.handle({ name: "guestTrap" }), 0, "trap was accepted");
+  assertEquals(seen[4], "trap", "trap not propagated");
+});
+
+Deno.test("a missing finish acknowledgement retains the farm even after the host recorded completion", () => {
+  for (const response of [0, undefined, true, new Error("reply lost"), 1]) {
+    const events: string[] = [];
+    let retained = false;
+    const owner = createRuntimeHostCallbackOwner({
+      signal: new AbortController().signal,
+      http: idleHttpOwner(), child: idleChildOwner(),
+      sysroot: () => undefined,
+      handleSynchronousMessage: () => { throw new Error("unexpected fallback"); },
+      guest: {
+        generation: "current",
+        observeGuestDrain(event) { events.push(event.phase); return true; },
+        unsafeGuestTrap() { retained = true; events.push("retained"); },
+      },
+    });
+    const bridge = createChildProcessImports({}, (_, message) => {
+      const ack = owner.handle(message);
+      if ((message as { args?: { phase: number } }).args?.phase !== 2) return ack;
+      if (response instanceof Error) throw response;
+      return response;
+    });
+    assertEquals(bridge.guestDrain(0, 8, 0), 1, "closing failed");
+    assertEquals(bridge.guestDrain(0, 8, 1), 1, "progress failed");
+    assertEquals(bridge.guestDrain(0, 8, 2), response === 1 ? 1 : 0, "wrong finish reply");
+    assertEquals(retained, response !== 1, "finish delivery and Rust release diverged");
+    assertEquals(events.join(), response === 1 ? "closing,progress,finished" :
+      "closing,progress,finished,retained", "unexpected host calls");
+  }
+});
+
+Deno.test("broken retention transport still refuses guest release without retrying", () => {
+  const calls: string[] = [];
+  const bridge = createChildProcessImports({}, (_, message) => {
+    calls.push((message as { name: string }).name);
+    throw new Error("disconnected");
+  });
+  assertEquals(bridge.guestDrain(1, 4, 2), 0, "unconfirmed release");
+  assertEquals(calls.join(), "guestDrain,guestTrap", "expected one fallback");
+});
 
 Deno.test("runtime host owner keeps sysroot and app callbacks synchronous", () => {
   const sysrootResponse = { has_archive: true, data_len: 4 };
@@ -315,9 +382,7 @@ Deno.test("runtime owner observes dependency disposal rejection", async () => {
 
 Deno.test("runtime host owner preserves a synchronous app delegate throw", async () => {
   const thrown = { app: "failed" };
-  const dependencies = realDependencies(() =>
-    Promise.resolve(new Response())
-  );
+  const dependencies = realDependencies(() => Promise.resolve(new Response()));
   const owner = createRuntimeHostCallbackOwner({
     signal: new AbortController().signal,
     sysroot: () => undefined,
@@ -335,4 +400,33 @@ Deno.test("runtime host owner preserves a synchronous app delegate throw", async
   }
   assert(caught === thrown, "synchronous delegate throw was changed");
   await owner.dispose();
+});
+
+import { ExecutionOwner } from "../../lib/src/execution_owner.ts";
+Deno.test("an interrupt synchronously settles disposable stages but never aborts the runtime", async () => {
+  const executions = new ExecutionOwner("g");
+  const one = executions.begin(1, 1);
+  const two = executions.begin(2, 2);
+  const stopped: number[] = [];
+  executions.register(one, () => stopped.push(1));
+  executions.register(two, () => stopped.push(2));
+  const owner = createRuntimeHostCallbackOwner({
+    signal: new AbortController().signal,
+    executions,
+    sysroot: () => undefined,
+    http: idleHttpOwner(),
+    child: idleChildOwner(),
+    handleSynchronousMessage: () => 42,
+  });
+  assertEquals(
+    owner.interrupt?.(3),
+    0xffff_ffff,
+    "idle interrupt could race the next command",
+  );
+  assertEquals(owner.interrupt?.(1), 1, "interrupt lost run id");
+  assertEquals(owner.interrupt?.(1), 1, "duplicate lost run id");
+  assertEquals(stopped.join(","), "1", "other session stopped");
+  assertEquals(owner.handle({}), 42, "host was aborted");
+  await owner.dispose();
+  assertEquals(stopped.join(","), "1,2", "disposal leaked a stage");
 });

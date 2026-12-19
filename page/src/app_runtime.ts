@@ -1,3 +1,4 @@
+import { failedGuestAlarm, failGuestAlarm, type GuestAlarm, pendingGuestAlarm, watchGuestAlarm } from "./guest_alarm.ts";
 import type { MemorySelection } from "./wasm_memory.ts";
 import { runAcceptedTargetExtraction } from "./app_startup_lifecycle.ts";
 import type { Ctx } from "./ctx.ts";
@@ -13,6 +14,7 @@ import type {
   TerminalView,
 } from "./runtime_terminal_service.ts";
 import type {
+  GuestDrainEvent,
   RuntimeWorkerEndpoint,
   RuntimeWorkerHandshake,
 } from "./runtime_worker_protocol.ts";
@@ -97,6 +99,7 @@ export interface RuntimeFarmOwner {
 }
 
 export interface RuntimeFarmResources {
+  guestAlarm?: GuestAlarm;
   farm: RuntimeFarmOwner;
   wasiRef: Parameters<RuntimeWorkerHandshake["initialize"]>[0];
   detachDataPlane(): void;
@@ -125,6 +128,7 @@ export interface AppRuntimeDependencies<
   TArchiveStore extends RuntimeArchiveStore = RuntimeArchiveStore,
 > {
   teardownTimeoutMs?: number;
+  scheduleDrainCheck?(callback: () => void, ms: number): () => void;
   workspaceFileSystem?: unknown;
   createGeneration(): string;
   createCtx(): Ctx;
@@ -142,6 +146,8 @@ export interface AppRuntimeDependencies<
     terminal: RuntimeTerminalOwner;
     channels: RuntimeChannelOwner;
     workspaceFileSystem?: unknown;
+    observeGuestDrain(event: GuestDrainEvent): boolean;
+    unsafeGuestTrap(): void;
     registerConstructionCleanup(cleanup: Promise<void>): void;
   }): RuntimeHostCallbackOwner;
   createFarm(options: {
@@ -161,6 +167,7 @@ export interface AppRuntimeDependencies<
     utilityWorker: RuntimeWorkerEndpoint;
     lifecycleWorker: RuntimeWorkerEndpoint;
     onMemorySelected?(selection: MemorySelection): void;
+    retainUnsafeGuest?(): boolean;
     onFatalError(error: Error): void;
   }): RuntimeWorkerHandshake;
   targetEndpoint?: (request: AdditionalSysrootRequest) => Promise<number>;
@@ -382,9 +389,15 @@ export class AppRuntime<
     farmCallbacks: 0,
   });
   #primaryError: unknown;
+  readonly #drains = new Map<GuestDrainEvent["tool"], {
+    epoch: number;
+    cancel?: () => void;
+  }>();
   #disposePromise: Promise<void> | undefined;
   #hostCallbacks: RuntimeHostCallbackOwner | undefined;
   #farmResources: RuntimeFarmResources | undefined;
+  #stopGuestAlarm?: () => void;
+  #rejectGuestStartup?: (reason: ReloadRequiredError) => void;
   #farmDataPlaneDetached = false;
   #utilityWorker: RuntimeWorkerEndpoint | undefined;
   #lifecycleWorker: RuntimeWorkerEndpoint | undefined;
@@ -398,7 +411,7 @@ export class AppRuntime<
       }): Promise<void>;
       inputChar(args: { sessionId: number; c: number }): Promise<void>;
       inputString(args: { sessionId: number; data: string }): Promise<void>;
-      interrupt(args: { sessionId: number }): Promise<void>;
+      interrupt(args: { sessionId: number; runId?: number }): Promise<void>;
       createSession(args: { sessionId: number }): Promise<void>;
       closeSession(args: { sessionId: number }): Promise<void>;
     }
@@ -615,6 +628,7 @@ export class AppRuntime<
   }
 
   attachTerminal(sessionId: number, view: TerminalView): RuntimeDisposable {
+    this.#checkGuestAlarm();
     if (this.disposing) throw this.#abortController.signal.reason;
     const attachment = this.terminal.attach(sessionId, view);
     if (!this.#createdTerminalSessions.has(sessionId)) {
@@ -639,6 +653,8 @@ export class AppRuntime<
   }
 
   inputTerminal(sessionId: number, data: string | number): Promise<void> {
+    this.#checkGuestAlarm();
+    if (this.disposing) return observedRejection(this.#primaryError ?? this.signal.reason);
     const endpoints = this.#getTerminalEndpoints();
     return this.trackOperation(
       typeof data === "number"
@@ -649,13 +665,19 @@ export class AppRuntime<
   }
 
   interruptTerminal(sessionId: number): Promise<void> {
+    this.#checkGuestAlarm();
+    if (this.disposing) return observedRejection(this.#primaryError ?? this.signal.reason);
+    const runId = this.#hostCallbacks?.interrupt?.(sessionId);
     return this.trackOperation(
-      this.#getTerminalEndpoints().interrupt({ sessionId }),
+      this.#getTerminalEndpoints().interrupt({ sessionId, runId }),
       `terminal:${sessionId}:interrupt`,
     );
   }
 
   closeTerminal(sessionId: number): Promise<void> {
+    this.#checkGuestAlarm();
+    if (this.disposing) return observedRejection(this.#primaryError ?? this.signal.reason);
+    this.#hostCallbacks?.interrupt?.(sessionId);
     this.#createdTerminalSessions.delete(sessionId);
     return this.trackOperation(
       this.#getTerminalEndpoints().closeSession({ sessionId }),
@@ -666,7 +688,7 @@ export class AppRuntime<
   download(file: string): Promise<void> {
     this.#assertReady();
     const queued = this.#downloadTail.then(() => {
-      this.signal.throwIfAborted();
+      this.#assertReady();
       return this.commands.download(file);
     });
     const operation = this.trackOperation(queued, `download:${file}`);
@@ -686,9 +708,14 @@ export class AppRuntime<
       rejectStartup = reject;
     });
     this.#observeUnderlyingOperation(startupSettlement, "startup");
+    // A trapped worker may never send ready. Reject the caller without aborting
+    // the generation signal: that would also tear down the retained producers.
+    this.#rejectGuestStartup = rejectStartup;
     const startup = (async () => {
       try {
         await startupSettlement;
+        this.#checkGuestAlarm();
+        if (this.#state.phase === "reload-required") throw this.#primaryError;
       } catch (error) {
         const disposal = this.dispose();
         if (error === this.signal.reason && this.#primaryError === undefined) {
@@ -697,6 +724,8 @@ export class AppRuntime<
         }
         await disposal;
         throw error;
+      } finally {
+        this.#rejectGuestStartup = undefined;
       }
     })();
     this.#callerOperations.add(startup);
@@ -719,6 +748,11 @@ export class AppRuntime<
         terminal: this.terminal,
         channels: this.channels,
         workspaceFileSystem: this.#dependencies.workspaceFileSystem,
+        observeGuestDrain: (event) => {
+          this.observeGuestDrain(event);
+          return !this.disposing;
+        },
+        unsafeGuestTrap: () => this.#retainUnsafeGuest(),
         registerConstructionCleanup: (cleanup) => {
           this.#constructionCleanups.add(observe(cleanup));
         },
@@ -818,6 +852,7 @@ export class AppRuntime<
         generation: this.generation,
         utilityWorker,
         lifecycleWorker,
+        retainUnsafeGuest: () => this.#retainIfDraining(),
         onMemorySelected: (memory) => {
           if (!this.disposing) this.#transition({memory});
         },
@@ -847,11 +882,20 @@ export class AppRuntime<
         throw this.signal.reason;
       }
 
+      if (farmResources.guestAlarm) {
+        this.#stopGuestAlarm = watchGuestAlarm(
+          farmResources.guestAlarm,
+          () => this.#retainUnsafeGuest(),
+          (callback) => this.#scheduleDrain(callback),
+        );
+      }
       await raceAbort(
         workerHandshake.initialize(farmResources.wasiRef, this.ctx),
         this.signal,
       );
+      this.#checkGuestAlarm();
       if (this.#state.phase === "starting") {
+        workerHandshake.publishReady?.();
         this.#transition({ phase: "ready" });
       }
     } catch (error) {
@@ -879,6 +923,7 @@ export class AppRuntime<
       if (handoff) await this.trackOperation(handoff, "run:compiler");
       this.signal.throwIfAborted();
       await this.flushWorkspace();
+      this.#assertReady();
       await this.trackOperation(this.commands.run(triple), "run:command");
     } finally {
       if (this.#state.phase === "ready") {
@@ -921,9 +966,9 @@ export class AppRuntime<
     this.#targetQueue.push(triple);
     const queued = this.#targetTail
       .then(async () => {
-        this.signal.throwIfAborted();
+        this.#assertReady();
         await this.archiveStore.prefetch([triple], this.signal);
-        this.signal.throwIfAborted();
+        this.#assertReady();
         this.#transition({ activeTarget: triple });
         await runAcceptedTargetExtraction({
           triple,
@@ -965,7 +1010,8 @@ export class AppRuntime<
   }
 
   #assertReady(): void {
-    if (this.disposing) throw this.signal.reason;
+    this.#checkGuestAlarm();
+    if (this.disposing) throw this.#primaryError ?? this.signal.reason;
     if (this.#state.phase !== "ready") throw new Error("runtime is not ready");
   }
 
@@ -1007,12 +1053,99 @@ export class AppRuntime<
     return operation;
   }
 
+  // All events are delivered through this generation's private farm. A
+  // completed epoch is a tombstone, not permission to re-arm an old timer.
+  observeGuestDrain(event: GuestDrainEvent): void {
+    if (event.generation !== this.generation || this.disposing) return;
+    const { tool, epoch, phase } = event;
+    const previous = this.#drains.get(tool);
+    if (previous && (epoch < previous.epoch ||
+      (epoch === previous.epoch && !previous.cancel))) return;
+    if (phase === "unsafe") return this.#retainUnsafeGuest();
+    if (phase === "progress" && previous?.epoch !== epoch) return;
+    if (phase === "closing" && previous?.epoch === epoch) return;
+    if (previous?.cancel && previous.epoch !== epoch) {
+      // A newer generation cannot legitimately overlap a closing one.
+      return this.#retainUnsafeGuest();
+    }
+    previous?.cancel?.();
+    const next: { epoch: number; cancel?: () => void } = { epoch };
+    this.#drains.set(tool, next);
+    if (phase === "finished") return;
+    const expire = () => {
+      if (this.#drains.get(tool) === next) this.#retainUnsafeGuest();
+    };
+    next.cancel = this.#scheduleDrain(expire);
+  }
+
+  #scheduleDrain(expire: () => void): () => void {
+    if (this.#dependencies.scheduleDrainCheck) {
+      return this.#dependencies.scheduleDrainCheck(expire, 30_000);
+    }
+    const id = setTimeout(expire, 30_000);
+    return () => clearTimeout(id);
+  }
+
+  #checkGuestAlarm(): void {
+    const view = this.#farmResources?.guestAlarm;
+    if (view && failedGuestAlarm(view)) this.#retainUnsafeGuest();
+  }
+
+  #retainOwners(): void {
+    this.#supervisor.quarantine(this, {
+      generation: this.generation,
+      farm: this.#farmResources?.farm,
+      archiveStore: this.archiveStore,
+      hostCallbacks: this.#hostCallbacks,
+      channels: this.channels,
+      terminal: this.terminal,
+      parser: this.parser,
+      commands: this.commands,
+      workerHandshake: this.#workerHandshake,
+      utilityWorker: this.#utilityWorker,
+      lifecycleWorker: this.#lifecycleWorker,
+    });
+  }
+
+  #retainUnsafeGuest(): void {
+    if (this.disposing) return;
+    failGuestAlarm(this.#farmResources?.guestAlarm);
+    this.#stopGuestAlarm?.();
+    this.#stopGuestAlarm = undefined;
+    for (const pending of this.#drains.values()) pending.cancel?.();
+    this.#drains.clear();
+    const error = new ReloadRequiredError("Guest did not retire safely. Reload required.");
+    this.#primaryError = error;
+    this.#rejectGuestStartup?.(error);
+    // Do not take the ordinary disposal path: aborting the farm or terminating
+    // workers here could invalidate pointers still borrowed by a live guest.
+    this.#disposePromise = Promise.resolve();
+    this.#retainOwners();
+    this.#transition({ phase: "reload-required" });
+    this.#publishLifecycle("reload-required");
+    this.terminal.write(0, new TextEncoder().encode(
+      "\r\nGuest did not retire safely. Reload required.\r\n",
+    ), true);
+  }
+
   reportFatal(error: unknown): Promise<void> {
     if (this.#primaryError === undefined) this.#primaryError = error;
     return this.dispose();
   }
 
+  #retainIfDraining(): boolean {
+    const view = this.#farmResources?.guestAlarm;
+    if (!this.disposing && ((view && pendingGuestAlarm(view)) ||
+      [...this.#drains.values()].some((d) => d.cancel))) {
+      this.#retainUnsafeGuest();
+    }
+    return this.#state.phase === "reload-required";
+  }
+
   dispose(): Promise<void> {
+    this.#retainIfDraining();
+    this.#stopGuestAlarm?.();
+    this.#stopGuestAlarm = undefined;
     if (this.#disposePromise === undefined) {
       let resolveDisposal!: () => void;
       let rejectDisposal!: (reason: unknown) => void;
@@ -1121,19 +1254,7 @@ export class AppRuntime<
     if (!callbacksSafe || !animalSafe || !operationsSafe) {
       this.#transition({ phase: "reload-required" });
       this.#publishLifecycle("reload-required");
-      this.#supervisor.quarantine(this, {
-        generation: this.generation,
-        farm: this.#farmResources?.farm,
-        archiveStore: this.archiveStore,
-        hostCallbacks: this.#hostCallbacks,
-        channels: this.channels,
-        terminal: this.terminal,
-        parser: this.parser,
-        commands: this.commands,
-        workerHandshake: this.#workerHandshake,
-        utilityWorker: this.#utilityWorker,
-        lifecycleWorker: this.#lifecycleWorker,
-      });
+      this.#retainOwners();
       try {
         this.#dependencies.clearRegistrations?.(this.generation);
         if (this.#dependencies.clearRegistrations !== undefined) {

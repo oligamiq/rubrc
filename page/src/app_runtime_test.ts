@@ -6,6 +6,8 @@ import {
   RuntimeSupervisor,
 } from "./app_runtime.ts";
 import type { Ctx } from "./ctx.ts";
+import { createChildProcessImports } from "./worker_process/vfs_bindings/child_process_import.ts";
+import { beginGuestReport, createGuestAlarm, endGuestReport, failGuestAlarm } from "./guest_alarm.ts";
 import type { RuntimeSharedObjectFactories } from "./runtime_command_service.ts";
 import type { RuntimeHostCallbackOwner } from "./runtime_host_callbacks.ts";
 import type {
@@ -371,6 +373,154 @@ function createHarness(options: HarnessOptions = {}) {
     supervisor: new RuntimeSupervisor(dependencies),
   };
 }
+
+function drainHarness() {
+  const h = createHarness();
+  const timers = new Set<() => void>();
+  h.dependencies.scheduleDrainCheck = (callback, ms) => {
+    assertEquals(ms, 30_000, "deadline is for closing peers only");
+    timers.add(callback);
+    return () => { timers.delete(callback); };
+  };
+  return { ...h, timers };
+}
+
+async function alarmHarness() {
+  const h = drainHarness();
+  const alarm = createGuestAlarm();
+  const create = h.dependencies.createFarm;
+  h.dependencies.createFarm = (options) => ({ ...create(options), guestAlarm: alarm });
+  const runtime = await h.supervisor.create();
+  await runtime.start();
+  return { ...h, runtime, worker: structuredClone(alarm) };
+}
+
+Deno.test("guest alarm rejects input synchronously even before the failed farm can deliver Unsafe", async () => {
+  const h = await alarmHarness();
+  const bridge = createChildProcessImports({}, () => { throw Error("offline"); }, h.worker);
+  assertEquals(bridge.guestDrain(0, 1, 0), 0, "lost closing accepted");
+  const input = h.runtime.inputTerminal(0, "cargo build\r");
+  assertEquals(h.runtime.phase, "reload-required", "input beat the alarm");
+  await captureReject(input, "input accepted");
+  await h.runtime.dispose();
+  assertEquals(h.proxyCalls.length, 0, "input escaped");
+  assert(!h.farms[0].destroyed && !h.hostCallbacks[0].disposed, "farm released");
+});
+
+Deno.test("guest alarm retains in-flight Closing and Finished during disposal", async () => {
+  for (const phase of [0, 2]) {
+    const h = await alarmHarness();
+    const bridge = createChildProcessImports({}, () => {
+      void h.runtime.dispose(); // reply not yet received by the worker
+      return 1;
+    }, h.worker);
+    assertEquals(bridge.guestDrain(1, 11, phase), 0, "release after quarantine");
+    assertEquals(h.runtime.phase, "reload-required", "teardown started during handoff");
+    assert(!h.farms[0].destroyed && !h.hostCallbacks[0].disposed, "owner released");
+    assertEquals(h.utilityWorkers[0].terminateCalls + h.lifecycleWorkers[0].terminateCalls, 0, "worker killed");
+  }
+});
+
+Deno.test("guest alarm reaches host without input or a working callback", async () => {
+  const h = await alarmHarness();
+  const bridge = createChildProcessImports({}, () => { throw Error("offline"); }, h.worker);
+  bridge.guestDrain(3, 2, 3);
+  await tick();
+  assertEquals(h.runtime.phase, "reload-required", "lost Unsafe");
+  assertEquals(h.timers.size, 0, "trap acquired a deadline");
+});
+
+Deno.test("guest alarm separates overlapping tools and ignores stale handoff timers", async () => {
+  const h = await alarmHarness();
+  const { worker, runtime, timers } = h;
+  assertEquals(timers.size, 0, "deadline while running");
+  beginGuestReport(worker, 1, 1, 0);
+  await tick();
+  assertEquals(timers.size, 1, "unobserved Closing has no deadline");
+  const old = [...timers][0];
+  beginGuestReport(worker, 0, 7, 2);
+  await tick();
+  assertEquals(timers.size, 2, "one handoff hid the other");
+  const llvm = [...timers][1];
+  assert(endGuestReport(worker, 1, 0, true), "Closing rejected");
+  beginGuestReport(worker, 1, 1, 2);
+  old(); // replaced before the listener runs
+  assertEquals(runtime.phase, "ready", "stale timeout quarantined Finished");
+  assert(endGuestReport(worker, 1, 2, true), "Finished rejected");
+  beginGuestReport(worker, 1, 2, 0);
+  await tick();
+  old();
+  assertEquals(runtime.phase, "ready", "stale epoch quarantined new Closing");
+  assert(endGuestReport(worker, 1, 0, true), "new Closing rejected");
+  await tick();
+  assertEquals(timers.size, 1, "other tool deadline lost");
+  assert(timers.has(llvm), "other tool deadline extended");
+  llvm();
+  assertEquals(runtime.phase, "reload-required", "blocked Finished lost");
+  assert(!endGuestReport(worker, 0, 2, true), "late ack released quarantine");
+  assertEquals(timers.size, 0, "retained timeout still live");
+});
+
+Deno.test("guest alarm leaves concurrent progress under the closing timer and detaches on ordinary disposal", async () => {
+  const { worker, runtime, timers, supervisor } = await alarmHarness();
+  const key = { generation: runtime.generation, tool: "cargo", epoch: 2 } as const;
+  runtime.observeGuestDrain({ ...key, phase: "closing" });
+  beginGuestReport(worker, 3, 2, 1);
+  beginGuestReport(worker, 3, 2, 1);
+  assert(endGuestReport(worker, 3, 1, true), "concurrent progress clobbered alarm");
+  await tick();
+  assertEquals(timers.size, 1, "progress added transport deadlines");
+  assert(endGuestReport(worker, 3, 1, true), "progress rejected");
+  runtime.observeGuestDrain({ ...key, phase: "finished" });
+  await runtime.dispose();
+  failGuestAlarm(worker);
+  await tick();
+  assertEquals(runtime.phase, "disposed", "late alarm revived old runtime");
+  assertEquals(supervisor.reloadRequired, false, "late alarm held the generation slot");
+});
+
+Deno.test("stale drain after resume cannot quarantine a new guest", async () => {
+  const h = drainHarness();
+  const runtime = await h.supervisor.create();
+  await runtime.start();
+  const key = { generation: runtime.generation, tool: "rustc", epoch: 1 } as const;
+  assertEquals(h.timers.size, 0, "ordinary compile acquired a deadline");
+  runtime.observeGuestDrain({ ...key, phase: "closing" });
+  const [old] = h.timers;
+  runtime.observeGuestDrain({ ...key, phase: "progress" });
+  old();
+  assertEquals(h.timers.size, 1, "stale timer removed updated deadline");
+  runtime.observeGuestDrain({ ...key, phase: "finished" });
+  runtime.observeGuestDrain({ ...key, phase: "closing" });
+  runtime.observeGuestDrain({ ...key, phase: "unsafe" });
+  runtime.observeGuestDrain({ ...key, generation: "previous", epoch: 2, phase: "unsafe" });
+  assertEquals(h.timers.size, 0, "completed guest was rearmed");
+  assertEquals(h.supervisor.reloadRequired, false, "stale event quarantined session");
+  await runtime.dispose();
+});
+
+Deno.test("unreturned main retains resources without terminating workers", async () => {
+  for (const reason of ["timeout", "unsafe", "dispose"] as const) {
+    const h = drainHarness();
+    const runtime = await h.supervisor.create();
+    await runtime.start();
+    const key = { generation: runtime.generation, tool: "llvm", epoch: 9 } as const;
+    runtime.observeGuestDrain({ ...key, phase: "closing" });
+    if (reason === "unsafe") runtime.observeGuestDrain({ ...key, phase: "unsafe" });
+    else if (reason === "timeout") [...h.timers][0]();
+    else await runtime.dispose();
+    assertEquals(runtime.phase, "reload-required", "unsafe guest was not retained");
+    runtime.observeGuestDrain({ ...key, phase: "finished" });
+    await runtime.dispose();
+    await captureReject(runtime.inputTerminal(0, "cargo build\r"), "accepted input");
+    await captureReject(h.supervisor.create(), "generation was reused");
+    assertEquals(h.proxyCalls.length, 0, "input escaped quarantine");
+    assertEquals(h.timers.size, 0, "timer still active");
+    assertEquals(h.utilityWorkers[0].terminateCalls + h.lifecycleWorkers[0].terminateCalls, 0, "worker killed");
+    assert(!h.farms[0].destroyed && !h.stores[0].disposed && !h.hostCallbacks[0].disposed, "borrowed resources released");
+    assert(h.supervisor.quarantineRetention?.farm === h.farms[0], "farm not retained");
+  }
+});
 
 Deno.test("supervisor creates fresh generation resources and waits for ordinary teardown", async () => {
   const destroy = deferred<void>();
@@ -1544,6 +1694,108 @@ Deno.test("destroyer receipt without lifecycle adoption quarantines on deadline"
   );
   assert(!harness.farms[0].destroyed, "unadopted Animal farm was destroyed");
 });
+
+for (const timing of ["no-ready", "late-ready", "ready-race"] as const) {
+  Deno.test(`guest quarantine rejects startup at ${timing} without aborting retained owners`, async () => {
+    const h = drainHarness();
+    h.dependencies.createWorkerHandshake = createRuntimeWorkerHandshake;
+    const alarm = createGuestAlarm();
+    const create = h.dependencies.createFarm;
+    h.dependencies.createFarm = (options) => ({ ...create(options), guestAlarm: alarm });
+    const runtime = await h.supervisor.create();
+    const phases: string[] = [];
+    runtime.subscribe((state) => phases.push(state.phase));
+    let outcome: unknown = "pending";
+    const startup = runtime.start().then(
+      () => { outcome = "resolved"; },
+      (error) => { outcome = error; },
+    );
+    const utility = h.utilityWorkers[0];
+    const lifecycle = h.lifecycleWorkers[0];
+    const send = (endpoint: FakeWorker, type: string, extra = {}) =>
+      endpoint.dispatchEvent(new MessageEvent("message", {
+        data: { generation: runtime.generation, type, ...extra },
+      }));
+    send(utility, "destroyer", { handle: {} });
+    send(lifecycle, "adopted");
+    if (timing === "ready-race") send(utility, "ready");
+    if (timing === "late-ready") {
+      runtime.observeGuestDrain({ generation: runtime.generation, tool: "rustc", epoch: 5, phase: "unsafe" });
+      send(utility, "ready");
+    } else {
+      failGuestAlarm(structuredClone(alarm));
+    }
+    await tick();
+    assertEquals(runtime.phase, "reload-required", "quarantine missing");
+    assert(outcome instanceof ReloadRequiredError, `startup ${String(outcome)}`);
+    await startup;
+    if (timing === "no-ready") send(utility, "ready");
+    await tick();
+    assert(!phases.includes("ready"), "ready published across alarm");
+    await runtime.dispose();
+    await captureReject(h.supervisor.create(), "quarantine allowed replacement");
+    assert(!runtime.signal.aborted && !h.hostCallbacks[0].disposed && !h.farms[0].destroyed, "owners released");
+    assertEquals(lifecycle.posted.length, 1, "sent destroy after adoption");
+    assertEquals(utility.terminateCalls + lifecycle.terminateCalls, 0, "terminated workers");
+  });
+}
+
+Deno.test("real startup failure during guest handoff cannot fall back to a fresh generation", async () => {
+  const h = drainHarness();
+  h.dependencies.createWorkerHandshake = createRuntimeWorkerHandshake;
+  const alarm = createGuestAlarm();
+  const create = h.dependencies.createFarm;
+  h.dependencies.createFarm = (options) => ({ ...create(options), guestAlarm: alarm });
+  const runtime = await h.supervisor.create();
+  const startup = runtime.start();
+  const utility = h.utilityWorkers[0];
+  const lifecycle = h.lifecycleWorkers[0];
+  const generation = runtime.generation;
+  for (const data of [{ type: "memory-selected", generation, mode: "multi", warning: "" },
+    { type: "destroyer", generation, handle: {} }]) {
+    utility.dispatchEvent(new MessageEvent("message", { data }));
+  }
+  lifecycle.dispatchEvent(new MessageEvent("message", { data: { type: "adopted", generation } }));
+  beginGuestReport(alarm, 1, 9, 2);
+  utility.dispatchEvent(new MessageEvent("message", {
+    data: { type: "multi-failed", generation, message: "unsafe startup" },
+  }));
+  await captureReject(startup, "unsafe startup resolved");
+  assertEquals(runtime.phase, "reload-required", "fallback allowed");
+  assertEquals(lifecycle.posted.length, 1, "destroyed adopted generation");
+  assertEquals(utility.terminateCalls + lifecycle.terminateCalls, 0, "workers terminated");
+});
+
+for (const side of ["utility", "lifecycle"] as const) {
+  Deno.test(`real ${side} boundary error cannot destroy an unsafe guest generation`, async () => {
+    const h = drainHarness();
+    h.dependencies.createWorkerHandshake = createRuntimeWorkerHandshake;
+    const alarm = createGuestAlarm();
+    const create = h.dependencies.createFarm;
+    h.dependencies.createFarm = (options) => ({ ...create(options), guestAlarm: alarm });
+    const runtime = await h.supervisor.create();
+    const startup = runtime.start();
+    const utility = h.utilityWorkers[0];
+    const lifecycle = h.lifecycleWorkers[0];
+    const send = (endpoint: FakeWorker, type: string, extra = {}) =>
+      endpoint.dispatchEvent(new MessageEvent("message", {
+        data: { generation: runtime.generation, type, ...extra },
+      }));
+    send(utility, "destroyer", { handle: {} });
+    send(lifecycle, "adopted");
+    send(utility, "ready");
+    await startup;
+    if (side === "utility") beginGuestReport(alarm, 0, 1, 0);
+    else runtime.observeGuestDrain({ generation: runtime.generation, tool: "llvm", epoch: 1, phase: "unsafe" });
+    const endpoint = side === "utility" ? utility : lifecycle;
+    endpoint.dispatchEvent(new ErrorEvent("error", { message: "boundary failure", cancelable: true }));
+    await runtime.dispose();
+    assertEquals(runtime.phase, "reload-required", "boundary bypassed quarantine");
+    assertEquals(lifecycle.posted.length, 1, "handshake sent destroy after adoption");
+    assertEquals(utility.terminateCalls + lifecycle.terminateCalls, 0, "handshake terminated workers");
+    assert(!h.farms[0].destroyed && !h.hostCallbacks[0].disposed, "borrowed owners destroyed");
+  });
+}
 
 Deno.test("real handshake publication without lifecycle adoption retains the generation", async () => {
   const harness = createHarness({ timeoutMs: 5 });

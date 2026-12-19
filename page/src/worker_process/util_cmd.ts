@@ -35,7 +35,8 @@ import { createRustSrcFsEndpoint } from "../rust_src_vfs_rpc.ts";
 import { VFS_THREAD_INITIAL_CAPACITY } from "../runtime_parallelism.ts";
 import { readVfsMemorySnapshot } from "../vfs_memory_measurements.ts";
 
-import thread_spawn_path from "./vfs_bindings/thread_spawn.ts?worker&url";
+import thread_spawn_path from "./guest/thread_spawn.ts?worker&url";
+import type { GuestAlarm } from "../guest_alarm.ts";
 import worker_background_worker_url from "./vfs_bindings/worker_background_worker.ts?worker&url";
 
 await set_fake_worker();
@@ -561,6 +562,7 @@ async function startUtilityGuest(
       return animal.call_unknown_fn(idx, unknown);
     },
     debugTraceEnabled && mode === "single" ? (exports) => { diagnosticExports = exports; } : undefined,
+    (message.wasiRef as { guestAlarm?: GuestAlarm }).guestAlarm,
   ).catch((error) => {
     if (mode === "multi" && (error instanceof WebAssembly.LinkError ||
         error instanceof WebAssembly.RuntimeError || error instanceof RangeError)) {
@@ -693,8 +695,8 @@ async function startUtilityGuest(
   );
 
   shared.push(
-    new SharedObject(({ sessionId }: { sessionId: number }) => {
-      vfs_root.dispatch(sessionId, 2, 0, 0);
+    new SharedObject(({ sessionId, runId }: { sessionId: number; runId?: number }) => {
+      vfs_root.dispatch(sessionId, 2, runId ?? 0, 0);
     }, ctx.interrupt_id),
   );
 

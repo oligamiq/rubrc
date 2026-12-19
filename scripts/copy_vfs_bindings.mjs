@@ -21,6 +21,8 @@ const targetDir = process.env.VFS_BINDINGS_TARGET_DIR ??
   );
 const preservedFiles = [
   "inst.ts",
+  "guest_trap.ts",
+  "guest_trap_test.ts",
   "http_import.ts",
   "child_process_import.ts",
   "child_process_worker.ts",

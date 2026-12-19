@@ -101,9 +101,9 @@ fn format_size(size: usize) -> String {
     }
 }
 
-pub fn handle_command(context_id: u32, args: Vec<String>) {
+pub fn handle_command(context_id: u32, args: Vec<String>) -> i32 {
     if args.is_empty() {
-        return;
+        return 0;
     }
     let cmd = args[0].as_str();
     match cmd {
@@ -111,7 +111,7 @@ pub fn handle_command(context_id: u32, args: Vec<String>) {
             let filename = args.get(1).map(|s| s.as_str()).unwrap_or("");
             if filename.is_empty() {
                 println!("Usage: download <filename>");
-                return;
+                return 2;
             }
 
             let mut current_inode = crate::LFS_ROOT.load(std::sync::atomic::Ordering::Relaxed);
@@ -176,11 +176,14 @@ pub fn handle_command(context_id: u32, args: Vec<String>) {
                     }
                     Downloader::download_file_end();
                     println!("\nDownload successful.");
+                    0
                 } else {
                     println!("Failed to read file or not a file: {}", filename);
+                    1
                 }
             } else {
                 println!("File not found: {}", filename);
+                1
             }
         }
         "rustc" => {
@@ -195,34 +198,57 @@ pub fn handle_command(context_id: u32, args: Vec<String>) {
                 args.push("--sysroot".to_string());
                 args.push(DEFAULT_RUSTC_SYSROOT.to_string());
             }
+            let admission = match crate::process::admit_rustc() {
+                Ok(admission) => admission,
+                Err(error) => return error.shell_status(),
+            };
             set_rustc_opt_args(&args);
-            crate::run_rustc();
+            crate::run_rustc(admission);
+            crate::RUSTC_EXIT_STATUS.load(Ordering::SeqCst)
         }
         "clang" | "llvm" => {
+            let _tool_guard = crate::CARGO_RUN_LOCK.lock();
+            let _admission = match crate::process::admit_llvm() {
+                Ok(admission) => admission,
+                Err(error) => return error.shell_status(),
+            };
             MEMORY_MANAGER.ensure_once::<crate::llvm_opt>(&LLVM_RESERVE_ONCE, LLVM_CONFIG);
             set_llvm_opt_args(&args);
             crate::llvm_opt::_reset();
+            // The generator folds _start into the protected command entry when
+            // the guest has a separate main. A synthesized main already calls it.
+            #[cfg(feature = "guest-lifecycle")]
+            { _admission.invoke(|| { crate::llvm_opt::_main(); }).shell_status() }
+            #[cfg(not(feature = "guest-lifecycle"))]
             crate::llvm_opt::_start();
-            crate::llvm_opt::_main();
+            #[cfg(all(feature = "native-guest-exit", not(feature = "guest-lifecycle")))]
+            { crate::process::LLVM.invoke(|| { crate::llvm_opt::_main(); }).shell_status() }
+            #[cfg(not(feature = "native-guest-exit"))]
+            { crate::llvm_opt::_main().raw() as i32 }
         }
         "cargo" => {
             let _run_guard = crate::CARGO_RUN_LOCK.lock();
+            let admission = match crate::process::admit_cargo() {
+                Ok(admission) => admission,
+                Err(error) => return error.shell_status(),
+            };
             set_cargo_opt_args(&args);
-            crate::run_cargo_streaming(context_id);
+            crate::run_cargo_streaming(context_id, admission)
         }
         "rust-analyzer" => {
             if LSP_START_ONCE.is_started() {
                 println!("rust-analyzer is already running for the Web editor");
-                return;
+                return 1;
             }
             set_lsp_opt_args(&args);
             MEMORY_MANAGER.ensure_once::<crate::lsp_opt>(&LSP_RESERVE_ONCE, LSP_CONFIG);
             crate::lsp_opt::_reset();
             crate::lsp_opt::_start();
-            crate::lsp_opt::_main();
+            crate::lsp_opt::_main().raw() as i32
         }
         _ => {
             println!("Unknown command: {cmd}");
+            127
         }
     }
 }

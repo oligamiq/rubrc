@@ -1,3 +1,5 @@
+import { BuiltinBridge } from "../../lib/src/builtin_bridge.ts";
+import { ExecutionOwner } from "../../lib/src/execution_owner.ts";
 import type { MemoryRequest } from "./wasm_memory.ts";
 import { Fd } from "@bjorn3/browser_wasi_shim";
 import {
@@ -41,7 +43,10 @@ import {
   consumeRuntimeDestroyTimeoutForTest,
   recordCargoHostCall,
 } from "./lsp_test_api.ts";
+import { createGuestAlarm } from "./guest_alarm.ts";
 
+declare const __RUBRC_GUEST_ALARM__: boolean;
+const nativeWaitAsync = typeof Atomics.waitAsync === "function";
 wait_async_polyfill();
 
 const sharedObjectFactories: RuntimeSharedObjectFactories = {
@@ -131,6 +136,8 @@ export function createProductionRuntimeDependencies(options: {
   utilityWorkerUrl: string;
   lifecycleWorkerUrl: string;
   childProcessWorkerUrl: string;
+  builtinWorkerUrl?: string;
+  builtinAssetUrl?: string;
 }, factories: {
   createHttpBridgeOwner?: typeof createHttpBridgeOwner;
   createChildProcessBridgeOwner?: typeof createChildProcessBridgeOwner;
@@ -160,6 +167,8 @@ export function createProductionRuntimeDependencies(options: {
       channels,
       workspaceFileSystem,
       registerConstructionCleanup,
+      observeGuestDrain,
+      unsafeGuestTrap,
     }) => {
       const workspace = workspaceFileSystem as WorkspaceFileSystem;
       const resources: GenerationResources = { detached: false };
@@ -205,6 +214,19 @@ export function createProductionRuntimeDependencies(options: {
         abort(reason?: unknown): void;
         dispose(): Promise<void>;
       }> = [];
+      const executions = import.meta.env?.VITE_RUBRC_SHELL_KILL === "1"
+        ? new ExecutionOwner(generation) : undefined;
+      let module: Promise<WebAssembly.Module> | undefined;
+      const builtins = executions && options.builtinWorkerUrl && options.builtinAssetUrl
+        ? new BuiltinBridge(executions, options.builtinWorkerUrl, () => {
+          return module ??= fetch(options.builtinAssetUrl!, {signal})
+            .then(response => {
+              if (!response.ok) throw Error(`shell guest HTTP ${response.status}`);
+              return response.arrayBuffer();
+            })
+            .then(bytes => WebAssembly.compile(bytes))
+            .catch(error => {module = undefined; throw error;});
+        }) : undefined;
       let http: ReturnType<typeof createHttpBridgeOwner>;
       let child: ReturnType<typeof createChildProcessBridgeOwner>;
       try {
@@ -217,6 +239,11 @@ export function createProductionRuntimeDependencies(options: {
         partialOwners.push(http);
         child = (factories.createChildProcessBridgeOwner ??
           createChildProcessBridgeOwner)({
+            executions,
+            builtins,
+            write: (sessionId, data, stderr) => {
+              if (!resources.detached) terminal.write(sessionId, data, stderr);
+            },
             getWasiRef: () => {
               if (resources.wasiRef === undefined) {
                 throw new Error("runtime farm is unavailable");
@@ -270,6 +297,8 @@ export function createProductionRuntimeDependencies(options: {
         sysroot,
         http,
         child,
+        executions,
+        guest: { generation, observeGuestDrain, unsafeGuestTrap },
         handleSynchronousMessage(message) {
           if (typeof message !== "object" || message === null) return undefined;
           const unknown = message as {
@@ -332,6 +361,9 @@ export function createProductionRuntimeDependencies(options: {
         }
       }
 
+      const guarded = typeof __RUBRC_GUEST_ALARM__ !== "undefined" && __RUBRC_GUEST_ALARM__;
+      if (guarded && !nativeWaitAsync) throw Error("Guest isolation requires native Atomics.waitAsync");
+      const guestAlarm = guarded ? createGuestAlarm() : undefined;
       const farm = new WASIFarm(
         new TerminalFd(false),
         new TerminalFd(false),
@@ -360,7 +392,10 @@ export function createProductionRuntimeDependencies(options: {
       resources.wasiRef = farm.get_ref();
       return {
         farm,
-        wasiRef: resources.wasiRef,
+        // Only the utility and its VFS pool get the alarm. Generated children
+        // receive the original farm reference, never this extra capability.
+        guestAlarm,
+        wasiRef: guestAlarm ? Object.assign({}, resources.wasiRef, { guestAlarm }) : resources.wasiRef,
         detachDataPlane: () => {
           resources.detached = true;
         },
@@ -375,8 +410,8 @@ export function createProductionRuntimeDependencies(options: {
         createRuntimeWorkerHandshake({...workerOptions, ...options.memory?.()}),
       );
       return {
-        async initialize(wasiRef, ctx) {
-          await handshake.initialize(wasiRef, ctx);
+        initialize: (wasiRef, ctx) => handshake.initialize(wasiRef, ctx),
+        publishReady() {
           const endpoint = generations.get(workerOptions.generation)?.rustSrcFs;
           if (endpoint === undefined) {
             throw new Error("rust-src filesystem endpoint is unavailable");

@@ -6,6 +6,13 @@ import type {
 import type { Ctx } from "./ctx.ts";
 import type { RuntimeGeneration } from "./runtime_terminal_service.ts";
 
+export type GuestDrainEvent = {
+  generation: string;
+  tool: "llvm" | "rustc" | "cargo";
+  epoch: number;
+  phase: "closing" | "progress" | "finished" | "unsafe";
+};
+
 export type UtilityWorkerInbound =
   | {
     type: "initialize";
@@ -461,6 +468,8 @@ export interface RuntimeWorkerEndpoint extends EventTarget {
 
 export interface RuntimeWorkerHandshake {
   initialize(wasiRef: WASIFarmRefObject, ctx: Ctx): Promise<void>;
+  // Only the owning runtime can publish services after checking quarantine.
+  publishReady?(): void;
   dispose(): Promise<void>;
 }
 
@@ -499,6 +508,7 @@ export function createRuntimeWorkerHandshake(options: {
   fallback?: string;
   onMemorySelected?: (selection: MemorySelection) => void;
   createToken?: () => string;
+  retainUnsafeGuest?: () => boolean;
   onFatalError?: (error: Error) => void;
 }): RuntimeWorkerHandshake {
   let initialized = false;
@@ -528,8 +538,19 @@ export function createRuntimeWorkerHandshake(options: {
   void startup.catch(() => undefined);
   void disposal.catch(() => undefined);
 
+  // Worker errors can trigger teardown independently of AppRuntime.dispose(),
+  // including during startup fallback. Never tear down a retained generation.
+  const retain = () => {
+    if (!options.retainUnsafeGuest?.()) return false;
+    terminal = true;
+    failure ??= new Error("unsafe guest generation retained");
+    rejectStartup(failure);
+    rejectDisposal(failure);
+    return true;
+  };
+
   const terminate = () => {
-    if (terminal) return;
+    if (terminal || retain()) return;
     terminal = true;
     options.utilityWorker.removeEventListener("message", onUtilityMessage);
     options.utilityWorker.removeEventListener("error", onUtilityBoundary);
@@ -583,7 +604,7 @@ export function createRuntimeWorkerHandshake(options: {
 
   const requestDestroy = () => {
     if (
-      !disposeRequested || !adopted || destroyToken !== undefined || terminal
+      !disposeRequested || !adopted || destroyToken !== undefined || terminal || retain()
     ) {
       return;
     }

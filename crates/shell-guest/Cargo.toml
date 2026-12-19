@@ -1,0 +1,8 @@
+[package]
+name = "shell-guest"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+wasibox-core = { version = "1.0.17", default-features = false, features = ["cat", "grep", "head", "wc", "seq", "echo", "yes", "basename", "dirname"] }

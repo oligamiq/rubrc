@@ -1,5 +1,7 @@
 import { test } from "bun:test";
-import { RuntimeSupervisor } from "./app_runtime.ts";
+import { ReloadRequiredError, RuntimeSupervisor } from "./app_runtime.ts";
+import { createGuestAlarm, failGuestAlarm } from "./guest_alarm.ts";
+import { getActiveRustSrcFsEndpoint } from "./rust_src_vfs_rpc.ts";
 import * as productionRuntime from "./production_runtime.ts";
 import {
   createProductionRuntimeDependencies,
@@ -52,6 +54,61 @@ const deferred = <T>() => {
   });
   return { promise, resolve, reject };
 };
+
+async function verifyRustSrcPublication(quarantine: boolean) {
+  const dependencies = createProductionRuntimeDependencies({
+    workspaceFileSystem,
+    utilityWorkerUrl: "unused-utility-worker.js",
+    lifecycleWorkerUrl: "unused-lifecycle-worker.js",
+    childProcessWorkerUrl: "unused-child-worker.js",
+  });
+  const endpoint = () => Object.assign(new EventTarget(), {
+    postMessage() {},
+    terminate() { throw Error("unexpected mock termination"); },
+  });
+  const utility = endpoint(), lifecycle = endpoint();
+  dependencies.createUtilityWorker = () => utility;
+  dependencies.createLifecycleWorker = () => lifecycle;
+  const alarm = createGuestAlarm();
+  dependencies.createFarm = () => ({
+    guestAlarm: alarm,
+    wasiRef: {} as Parameters<RuntimeWorkerHandshake["initialize"]>[0],
+    farm: { destroy() { throw Error("unexpected mock destruction"); } },
+    detachDataPlane() {},
+  });
+  const runtime = await new RuntimeSupervisor(dependencies).create();
+  const before = getActiveRustSrcFsEndpoint();
+  const startup = runtime.start().then(() => "resolved", error => error);
+  const send = (to: EventTarget, type: string, extra = {}) =>
+    to.dispatchEvent(new MessageEvent("message", {
+      data: { generation: runtime.generation, type, ...extra },
+    }));
+  send(utility, "destroyer", { handle: {} });
+  send(lifecycle, "adopted");
+  if (quarantine) failGuestAlarm(alarm);
+  await new Promise(resolve => setTimeout(resolve, 0));
+  assert(getActiveRustSrcFsEndpoint() === before, "published before ready");
+  send(utility, "ready");
+  await new Promise(resolve => setTimeout(resolve, 0));
+  try {
+    if (quarantine) {
+      assert(await startup instanceof ReloadRequiredError, "startup was not quarantined");
+      assert(getActiveRustSrcFsEndpoint() === before, "quarantined rust-src endpoint became active");
+    } else {
+      assert(await startup === "resolved", "ordinary readiness rejected");
+      assert(getActiveRustSrcFsEndpoint() !== before, "rust-src endpoint not published");
+    }
+  } finally {
+    // Only local test proxies, no Worker or Wasm instance was constructed.
+    failGuestAlarm(alarm);
+    await runtime.dispose();
+    dependencies.clearRegistrations?.(runtime.generation);
+    runtime.channels.dispose();
+  }
+}
+
+test("late ready cannot expose the quarantined generation's rust-src endpoint", () => verifyRustSrcPublication(true));
+test("ordinary ready still exposes the rust-src endpoint", () => verifyRustSrcPublication(false));
 
 test("partial production bridge cleanup is aborted and runtime-settled", async () => {
   const primary = new Error("child bridge construction failed");

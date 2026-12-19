@@ -30,11 +30,13 @@ interface bridge {
   }
 
   resource child-process {
-    request-start: static func(argv-ptr: s32, argv-len: s32, env-ptr: s32, env-len: s32, module-len: s32, out-request-id: s32) -> s32;
+    builtin-exchange: static func(session-id: u32, run-id: u32, stage-id: u32, action: u32, data-ptr: s32, data-len: u32) -> s32;
+    shell-execution: static func(session-id: u32, run-id: u32, active: u32);
+    request-start: static func(argv-ptr: s32, argv-len: s32, env-ptr: s32, env-len: s32, module-len: s32, out-request-id: s32, session-id: u32, run-id: u32) -> s32;
     request-write: static func(request-id: u32, data-ptr: s32, data-len: s32) -> s32;
-    request-run: static func(request-id: u32, out-status: s32, out-error-len: s32) -> s32;
+    request-run: static func(request-id: u32, out-status: s32, out-error-len: s32, out-reason: s32, out-commit: s32) -> s32;
     request-read-error: static func(request-id: u32, data-ptr: s32, data-len: s32) -> s32;
-    request-recover: static func(out-request-id: s32, out-state: s32, out-status: s32, out-error-len: s32) -> s32;
+    request-recover: static func(out-request-id: s32, out-state: s32, out-status: s32, out-error-len: s32, out-reason: s32, out-commit: s32) -> s32;
     request-end: static func(request-id: u32) -> s32;
   }
 }
