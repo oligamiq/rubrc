@@ -14,13 +14,26 @@ rustc -Vv; node -v; deno --version; bun -v; wasm-opt --version; wasm-tools --ver
 node scripts/ci/beta4_inputs.mjs download
 bun install --cwd page/src/worker_process/vfs_bindings --frozen-lockfile
 bun run shell:build
-# Same checked-in analyzer as the public source tag, not a workstation override.
-export RUBRC_LSP_WASM=$root/crates/vfs/lsp_opt.wasm
+# The historical bundled analyzer cannot generate its own cache. Use the
+# repository's pinned cache-capable analyzer for both the candidate and cache.
+mkdir -p target
+export RUBRC_LSP_WASM=$root/target/beta4-lsp.wasm
+(
+  cd ../rust-analyzer
+  git rev-parse HEAD
+  export RUSTFLAGS='-Copt-level=3 -Ccodegen-units=1 -Cpanic=unwind -Ctarget-feature=+exception-handling -Cllvm-args=-wasm-use-legacy-eh=false'
+  cargo build --locked -Zbuild-std=std,panic_unwind -p rust-analyzer --release --target wasm32-wasip1-threads
+  raw=target/wasm32-wasip1-threads/release/rust-analyzer.wasm
+  wasm-tools validate --features all "$raw"
+  wasm-opt -O3 "$raw" -o "$RUBRC_LSP_WASM"
+  wasm-tools validate --features all "$RUBRC_LSP_WASM"
+)
 sha256sum "$RUBRC_LSP_WASM" scripts/ci/wvl_native_exit.patch page/public/shell-guest.wasm
 bash scripts/build_vfs_pair.sh | tee ci-logs/pair.log
 stage=$(sed -n 's/^stage=//p' ci-logs/pair.log)
 [[ $stage == "$root"/target/vfs-pair/build.* && ! -e target/vfs-pair/current ]]
 [[ $(sed -n 's/^lifecycle=//p' ci-logs/pair.log) == b ]]
+cmp "$RUBRC_LSP_WASM" "$stage/crates/vfs/lsp_opt.wasm"
 cp "$stage/guests.sha256" "$stage/lifecycle-inputs.txt" ci-logs/
 for mode in single multi; do
   cp "$stage/$mode/memories.json" "ci-logs/$mode-memory.json"
