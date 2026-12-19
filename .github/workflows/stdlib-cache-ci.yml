@@ -8,7 +8,7 @@ on:
       mode:
         description: Validation, preview build, or replay measurements/profiling/optimization
         type: choice
-        options: [validation, beta4-comparison, guest-lifecycle-multi, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic, cargo-lifecycle-build, coherent-batching-pair, release-startup-candidate, startup-checkpoint-build, graph-poll-diagnostic, protocol-trace-diagnostic, provider-gate-diagnostic, lowering-replay-diagnostic, final-candidate-cargo, optimized-semantic-profile, original-global-batching, block-entry-batching, block-relocation-gate, impl-index-cache-probe, inherent-persistence-probe, impl-index-sysroot-probe, impl-index-startup-candidate, wvl-determinism-gate, native-startup-query-profile, native-restored-request-audit, lang-item-cache-probe, lang-owner-startup-candidate]
+        options: [validation, beta4-comparison, beta4-multi-replay, guest-lifecycle-multi, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic, cargo-lifecycle-build, coherent-batching-pair, release-startup-candidate, startup-checkpoint-build, graph-poll-diagnostic, protocol-trace-diagnostic, provider-gate-diagnostic, lowering-replay-diagnostic, final-candidate-cargo, optimized-semantic-profile, original-global-batching, block-entry-batching, block-relocation-gate, impl-index-cache-probe, inherent-persistence-probe, impl-index-sysroot-probe, impl-index-startup-candidate, wvl-determinism-gate, native-startup-query-profile, native-restored-request-audit, lang-item-cache-probe, lang-owner-startup-candidate]
         default: validation
       startup_optimized:
         description: Private startup candidate production O3 experiment (no deployment)
@@ -203,6 +203,67 @@ jobs:
           path: rubrc/ci-logs
           retention-days: 14
 
+  beta4-multi-replay:
+    if: >-
+      github.repository == 'oligamiq/rubrc' && github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/perf/guest-lifecycle-multi-20261219' && inputs.mode == 'beta4-multi-replay'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: read
+      actions: read
+    env:
+      BETA4_FIXED_REPLAY: '1'
+      ORIGINAL_SHA: afc859a4653c9082939cd94e01d8656d26e19d02
+    steps:
+      # Use the existing validation checkout: the test_repo gitlink has no .gitmodules entry.
+      - name: Checkout exact measurement source
+        working-directory: ${{ github.workspace }}
+        run: |
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+      - name: Check measurement identity
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir ci-logs
+          printf '%s\n' "$GITHUB_SHA" "$ORIGINAL_SHA" > ci-logs/revisions.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.2
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50510716315
+          artifact-ids: 17320050205
+          merge-multiple: true
+          path: rubrc
+      - name: Verify both versions and run matched browser visits
+        env:
+          BUNDLE_SHA: 44adc808541d8810ccda0aec160556a8a5f8d74d9599976ff03be243445a168a
+        run: |
+          [[ "$BUNDLE_SHA" =~ ^[a-f0-9]{64}$ ]]
+          printf '%s  beta4-pair.tar\n' "$BUNDLE_SHA" | tee ci-logs/bundle.sha256 | sha256sum -c -
+          tar -xf beta4-pair.tar
+          cp inputs.json ci-logs/
+          bun install --frozen-lockfile
+          bunx puppeteer browsers install chrome
+          uname -a; free -h; nproc; lscpu; node -v
+          node scripts/ci/beta4_ui.mjs inputs.json multi ci-logs/formal 2>&1 | tee ci-logs/measure.log
+          node scripts/ci/beta4_report.mjs ci-logs/formal/events.jsonl > ci-logs/summary.json
+          test -s ci-logs/summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beta4-multi-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: rubrc/ci-logs
+          retention-days: 14
+
   guest-lifecycle-multi:
     if: >-
       github.repository == 'oligamiq/rubrc' && github.event_name == 'workflow_dispatch' &&
@@ -392,7 +453,7 @@ jobs:
       gate_run: ${{ inputs.memory_lock_gate_run }}
       checkpoint_run: ${{ inputs.memory_lock_checkpoint_run }}
   checks:
-    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'beta4-comparison' && inputs.mode != 'guest-lifecycle-multi' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison' && inputs.mode != 'cargo-stall-diagnostic' && inputs.mode != 'cargo-lifecycle-build' && inputs.mode != 'coherent-batching-pair' && inputs.mode != 'release-startup-candidate' && inputs.mode != 'startup-checkpoint-build' && inputs.mode != 'graph-poll-diagnostic' && inputs.mode != 'protocol-trace-diagnostic' && inputs.mode != 'provider-gate-diagnostic' && inputs.mode != 'lowering-replay-diagnostic' && inputs.mode != 'final-candidate-cargo' && inputs.mode != 'optimized-semantic-profile' && inputs.mode != 'original-global-batching' && inputs.mode != 'block-entry-batching' && inputs.mode != 'block-relocation-gate' && inputs.mode != 'impl-index-cache-probe' && inputs.mode != 'inherent-persistence-probe' && inputs.mode != 'impl-index-sysroot-probe' && inputs.mode != 'impl-index-startup-candidate' && inputs.mode != 'wvl-determinism-gate' && inputs.mode != 'native-startup-query-profile' && inputs.mode != 'native-restored-request-audit' && inputs.mode != 'lang-item-cache-probe' && inputs.mode != 'lang-owner-startup-candidate'
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'beta4-multi-replay' && inputs.mode != 'beta4-comparison' && inputs.mode != 'guest-lifecycle-multi' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison' && inputs.mode != 'cargo-stall-diagnostic' && inputs.mode != 'cargo-lifecycle-build' && inputs.mode != 'coherent-batching-pair' && inputs.mode != 'release-startup-candidate' && inputs.mode != 'startup-checkpoint-build' && inputs.mode != 'graph-poll-diagnostic' && inputs.mode != 'protocol-trace-diagnostic' && inputs.mode != 'provider-gate-diagnostic' && inputs.mode != 'lowering-replay-diagnostic' && inputs.mode != 'final-candidate-cargo' && inputs.mode != 'optimized-semantic-profile' && inputs.mode != 'original-global-batching' && inputs.mode != 'block-entry-batching' && inputs.mode != 'block-relocation-gate' && inputs.mode != 'impl-index-cache-probe' && inputs.mode != 'inherent-persistence-probe' && inputs.mode != 'impl-index-sysroot-probe' && inputs.mode != 'impl-index-startup-candidate' && inputs.mode != 'wvl-determinism-gate' && inputs.mode != 'native-startup-query-profile' && inputs.mode != 'native-restored-request-audit' && inputs.mode != 'lang-item-cache-probe' && inputs.mode != 'lang-owner-startup-candidate'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

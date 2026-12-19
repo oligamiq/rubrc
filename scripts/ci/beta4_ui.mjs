@@ -130,7 +130,10 @@ export async function visit({root,archive,core,mode,version,iteration,command,sa
 }
 if(import.meta.main){
  const [file,mode,out]=process.argv.slice(2);assert.ok(['single','multi'].includes(mode));
- const inputs=verifyBundle(file),dir=path.dirname(path.resolve(file));assert.equal(inputs.beta4.meta.sourceSha,process.env.GITHUB_SHA);
+ const inputs=verifyBundle(file),dir=path.dirname(path.resolve(file));
+ const replay=process.env.BETA4_FIXED_REPLAY==='1';
+ if(replay)assert.equal(mode,'multi');
+ assert.equal(inputs.beta4.meta.sourceSha,replay?'afc859a4653c9082939cd94e01d8656d26e19d02':process.env.GITHUB_SHA);
  fs.mkdirSync(out);const archive=fs.readFileSync(path.join(dir,'target.vfsbr'));
  const save=row=>fs.appendFileSync(path.join(out,row.command==='interrupt'?'interrupt.jsonl':'events.jsonl'),JSON.stringify(row)+'\n');
  for(const {iteration,command,order} of [{iteration:-1,command:'interrupt',order:['beta4','beta3']},...schedule()])for(const version of order){

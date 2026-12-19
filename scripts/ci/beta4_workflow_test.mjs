@@ -7,6 +7,12 @@ test('build the cache-capable pinned analyzer before building B, not the old bun
  assert.match(script,/cd \.\.\/rust-analyzer[\s\S]*cargo build --locked -Zbuild-std=std,panic_unwind -p rust-analyzer[\s\S]*wasm-opt -O3 "\$raw" -o "\$RUBRC_LSP_WASM"[\s\S]*bash scripts\/build_vfs_pair.sh[\s\S]*cmp "\$RUBRC_LSP_WASM" "\$stage\/crates\/vfs\/lsp_opt.wasm"/);
 });
 const source=readFileSync(new URL('../../.github/workflows/stdlib-cache-ci.yml',import.meta.url),'utf8');
+test('multi-only replay is manual, bound to original production inputs and never resumes a prefix',()=>{
+ const block=source.split('\n  beta4-multi-replay:\n')[1]?.split(/\n  [a-z]/)[0];assert.ok(block,'missing replay job');
+ for(const token of ["github.event_name == 'workflow_dispatch'","github.ref == 'refs/heads/perf/guest-lifecycle-multi-20261219'","github.repository == 'oligamiq/rubrc'","inputs.mode == 'beta4-multi-replay'",'contents: read','actions: read','test "$(git rev-parse HEAD)" = "$GITHUB_SHA"','if: always()','run-id: 50510716315','artifact-ids: 17320050205','44adc808541d8810ccda0aec160556a8a5f8d74d9599976ff03be243445a168a','afc859a4653c9082939cd94e01d8656d26e19d02','beta4_ui.mjs inputs.json multi ci-logs/formal','sha256sum -c -'])assert.ok(block.includes(token),token);
+ assert.doesNotMatch(block,/write|deploy|wrangler|RUBRC_LIFECYCLE|beta4_build|GITHUB_SHA=/);
+ assert.ok(source.includes("inputs.mode != 'beta4-multi-replay'"));
+});
 test('beta.4 targets the protected manual comparison branch only, never release CI',()=>{
  const env={GITHUB_ACTIONS:'true',RUBRC_LIFECYCLE:'b',RUBRC_PAIR_SELECT:'0',RUBRC_NATIVE_EXIT:'1',RUBRC_HOSTED_MULTI:'1',GITHUB_REPOSITORY:'oligamiq/rubrc',GITHUB_REF:'refs/heads/perf/guest-lifecycle-multi-20261219',GITHUB_EVENT_NAME:'workflow_dispatch'};
  assert.equal(lifecycleMode(env),'b');
