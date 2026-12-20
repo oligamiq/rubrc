@@ -74,6 +74,9 @@ for dir in . page "$bindings"; do ln -s "$root/$dir/node_modules" "$ui/$dir/node
 mkdir -p "$ui/target/vfs-pair"
 printf '%s\n' "$stage" > "$ui/target/vfs-pair/current"
 cp page/public/shell-guest.wasm "$ui/page/public/"
+if [[ ${BETA4_MODE:?} == beta4-child ]]; then
+  node scripts/ci/beta4_child_diagnostic.mjs "$ui" prepare
+fi
 (cd "$ui"; node node_modules/vite/bin/vite.js build page)
 cp -r "$ui/page/dist" beta4
 cp -r beta3/{v1,_headers} "$cache"/assets/* beta4/
@@ -82,6 +85,11 @@ node scripts/ci/beta4_inputs.mjs build "$stage"
 node scripts/verify-vfs-asset.mjs beta4
 node scripts/ci/beta4_inputs.mjs verify inputs.json
 cp inputs.json ci-logs/
+if [[ $BETA4_MODE == beta4-child ]]; then
+  bunx puppeteer browsers install chrome
+  node scripts/ci/beta4_child_diagnostic.mjs "$ui"
+  exit 0
+fi
 tar -cf beta4-pair.tar beta3 beta4 target.vfsbr inputs.json
 sha256sum beta4-pair.tar | tee ci-logs/bundle.sha256
 df -h .

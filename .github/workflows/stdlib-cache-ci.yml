@@ -8,7 +8,7 @@ on:
       mode:
         description: Validation, preview build, or replay measurements/profiling/optimization
         type: choice
-        options: [validation, beta4-comparison, beta4-preflight, beta4-bounds, beta4-multi-replay, guest-lifecycle-multi, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic, cargo-lifecycle-build, coherent-batching-pair, release-startup-candidate, startup-checkpoint-build, graph-poll-diagnostic, protocol-trace-diagnostic, provider-gate-diagnostic, lowering-replay-diagnostic, final-candidate-cargo, optimized-semantic-profile, original-global-batching, block-entry-batching, block-relocation-gate, impl-index-cache-probe, inherent-persistence-probe, impl-index-sysroot-probe, impl-index-startup-candidate, wvl-determinism-gate, native-startup-query-profile, native-restored-request-audit, lang-item-cache-probe, lang-owner-startup-candidate]
+        options: [validation, beta4-child, beta4-comparison, beta4-preflight, beta4-bounds, beta4-multi-replay, guest-lifecycle-multi, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic, cargo-lifecycle-build, coherent-batching-pair, release-startup-candidate, startup-checkpoint-build, graph-poll-diagnostic, protocol-trace-diagnostic, provider-gate-diagnostic, lowering-replay-diagnostic, final-candidate-cargo, optimized-semantic-profile, original-global-batching, block-entry-batching, block-relocation-gate, impl-index-cache-probe, inherent-persistence-probe, impl-index-sysroot-probe, impl-index-startup-candidate, wvl-determinism-gate, native-startup-query-profile, native-restored-request-audit, lang-item-cache-probe, lang-owner-startup-candidate]
         default: validation
       startup_optimized:
         description: Private startup candidate production O3 experiment (no deployment)
@@ -131,7 +131,7 @@ jobs:
   beta4-build:
     if: >-
       github.repository == 'oligamiq/rubrc' && github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/perf/guest-lifecycle-multi-20261219' && (inputs.mode == 'beta4-comparison' || inputs.mode == 'beta4-preflight')
+      github.ref == 'refs/heads/perf/guest-lifecycle-multi-20261219' && (inputs.mode == 'beta4-comparison' || inputs.mode == 'beta4-preflight' || inputs.mode == 'beta4-child')
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     permissions:
@@ -177,13 +177,17 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends squashfs-tools squashfs-tools-ng
       - name: Verify control logic and build the sole candidate
+        env:
+          BETA4_MODE: ${{ inputs.mode }}
         run: |
           node --test scripts/ci/beta4_*_test.mjs
           bash scripts/ci/beta4_build.sh 2>&1 | tee ci-logs/build.log
       - name: Bind both layout jobs to the same tar
         id: bundle
+        if: inputs.mode != 'beta4-child'
         run: echo "digest=$(sha256sum beta4-pair.tar | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
+        if: inputs.mode != 'beta4-child'
         with:
           name: beta4-pair-${{ github.run_id }}-${{ github.run_attempt }}
           path: rubrc/beta4-pair.tar
@@ -514,7 +518,7 @@ jobs:
       gate_run: ${{ inputs.memory_lock_gate_run }}
       checkpoint_run: ${{ inputs.memory_lock_checkpoint_run }}
   checks:
-    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'beta4-preflight' && inputs.mode != 'beta4-bounds' && inputs.mode != 'beta4-multi-replay' && inputs.mode != 'beta4-comparison' && inputs.mode != 'guest-lifecycle-multi' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison' && inputs.mode != 'cargo-stall-diagnostic' && inputs.mode != 'cargo-lifecycle-build' && inputs.mode != 'coherent-batching-pair' && inputs.mode != 'release-startup-candidate' && inputs.mode != 'startup-checkpoint-build' && inputs.mode != 'graph-poll-diagnostic' && inputs.mode != 'protocol-trace-diagnostic' && inputs.mode != 'provider-gate-diagnostic' && inputs.mode != 'lowering-replay-diagnostic' && inputs.mode != 'final-candidate-cargo' && inputs.mode != 'optimized-semantic-profile' && inputs.mode != 'original-global-batching' && inputs.mode != 'block-entry-batching' && inputs.mode != 'block-relocation-gate' && inputs.mode != 'impl-index-cache-probe' && inputs.mode != 'inherent-persistence-probe' && inputs.mode != 'impl-index-sysroot-probe' && inputs.mode != 'impl-index-startup-candidate' && inputs.mode != 'wvl-determinism-gate' && inputs.mode != 'native-startup-query-profile' && inputs.mode != 'native-restored-request-audit' && inputs.mode != 'lang-item-cache-probe' && inputs.mode != 'lang-owner-startup-candidate'
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'beta4-child' && inputs.mode != 'beta4-preflight' && inputs.mode != 'beta4-bounds' && inputs.mode != 'beta4-multi-replay' && inputs.mode != 'beta4-comparison' && inputs.mode != 'guest-lifecycle-multi' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison' && inputs.mode != 'cargo-stall-diagnostic' && inputs.mode != 'cargo-lifecycle-build' && inputs.mode != 'coherent-batching-pair' && inputs.mode != 'release-startup-candidate' && inputs.mode != 'startup-checkpoint-build' && inputs.mode != 'graph-poll-diagnostic' && inputs.mode != 'protocol-trace-diagnostic' && inputs.mode != 'provider-gate-diagnostic' && inputs.mode != 'lowering-replay-diagnostic' && inputs.mode != 'final-candidate-cargo' && inputs.mode != 'optimized-semantic-profile' && inputs.mode != 'original-global-batching' && inputs.mode != 'block-entry-batching' && inputs.mode != 'block-relocation-gate' && inputs.mode != 'impl-index-cache-probe' && inputs.mode != 'inherent-persistence-probe' && inputs.mode != 'impl-index-sysroot-probe' && inputs.mode != 'impl-index-startup-candidate' && inputs.mode != 'wvl-determinism-gate' && inputs.mode != 'native-startup-query-profile' && inputs.mode != 'native-restored-request-audit' && inputs.mode != 'lang-item-cache-probe' && inputs.mode != 'lang-owner-startup-candidate'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
