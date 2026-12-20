@@ -7,6 +7,14 @@ test('build the cache-capable pinned analyzer before building B, not the old bun
  assert.match(script,/cd \.\.\/rust-analyzer[\s\S]*cargo build --locked -Zbuild-std=std,panic_unwind -p rust-analyzer[\s\S]*wasm-opt -O3 "\$raw" -o "\$RUBRC_LSP_WASM"[\s\S]*bash scripts\/build_vfs_pair.sh[\s\S]*cmp "\$RUBRC_LSP_WASM" "\$stage\/crates\/vfs\/lsp_opt.wasm"/);
 });
 const source=readFileSync(new URL('../../.github/workflows/stdlib-cache-ci.yml',import.meta.url),'utf8');
+test('formal bundles reject diagnostic main and worker JavaScript even under hashed names',async()=>{
+ const {assertProductionJS}=await import('./beta4_inputs.mjs');
+ assert.equal(typeof assertProductionJS,'function');
+ assert.doesNotThrow(()=>assertProductionJS('assets/main-123.js',Buffer.from('globalThis.onmessage=()=>{}')));
+ for(const marker of ['__b4ChildTrace','__b4ChildAck']){
+   assert.throws(()=>assertProductionJS('assets/worker-45.js',Buffer.from(`a.${marker}=true`)),/diagnostic/);
+ }
+});
 test('production preflight uses the same B build without dispatching formal timings',()=>{
  const job=id=>source.split(`\n  ${id}:\n`)[1].split(/\n  [a-z]/)[0];
  assert.ok(job('beta4-build').includes("inputs.mode == 'beta4-preflight'"));

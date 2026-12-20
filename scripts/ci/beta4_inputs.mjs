@@ -55,6 +55,11 @@ async function download(){
   await Promise.all(Array.from({length:5},next));
   console.log('Verified beta.3:',Object.keys(fixed.files).length,'files including local _headers');
 }
+export function assertProductionJS(key,bytes){
+  if(/\.(?:[cm]?js|html)$/.test(key)){
+    assert.doesNotMatch(bytes.toString('utf8'),/__b4Child(?:Trace|Ack)/,`diagnostic code in ${key}`);
+  }
+}
 function inventory(root){
   const files={};
   for(const key of fs.readdirSync(root,{recursive:true}).sort()){
@@ -62,7 +67,9 @@ function inventory(root){
     if(st.isDirectory())continue;
     assert.ok(st.isFile() && st.size<=26214400,key);
     assert.doesNotMatch(key,/\.(map|log|env|toml)$|__rubrc_measurement|^(_worker|functions)|(^|\/)\.git/);
-    files[key]=info(fs.readFileSync(full));
+    const bytes=fs.readFileSync(full);
+    if(process.env.BETA4_MODE!=='beta4-child')assertProductionJS(key,bytes);
+    files[key]=info(bytes);
   }
   return files;
 }
