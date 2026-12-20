@@ -42,7 +42,7 @@ globalThis.onmessage = async (event: MessageEvent<ChildProcessWorkerInput>) => {
       : new WASIFarmAnimal(wasiRef, args, env);
     let exited = false;
     const imports = wasi.wasiImport;
-    const { instance } = await WebAssembly.instantiate(module, {
+    const wasmImports = {
       wasi_snapshot_preview1: root
         ? {
           ...imports,
@@ -52,7 +52,12 @@ globalThis.onmessage = async (event: MessageEvent<ChildProcessWorkerInput>) => {
           },
         }
         : imports,
-    });
+    };
+    // Only this disposable Worker owns the isolated run. Instantiate here
+    // without awaiting a background compile; cancellation stays on the parent.
+    const instance = root
+      ? new WebAssembly.Instance(new WebAssembly.Module(module), wasmImports)
+      : (await WebAssembly.instantiate(module, wasmImports)).instance;
     const status = wasi.start(
       instance as WebAssembly.Instance & {
         exports: { memory: WebAssembly.Memory; _start(): unknown };
