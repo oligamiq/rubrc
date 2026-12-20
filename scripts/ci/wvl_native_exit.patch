@@ -1978,10 +1978,10 @@ index 088c339..1e56f3e 100644
                                              func.instruction(&wasm_encoder::Instruction::LocalGet(
 diff --git a/wasi_virt_layer-cli/tests/guest_bounds.rs b/wasi_virt_layer-cli/tests/guest_bounds.rs
 new file mode 100644
-index 0000000..b6b063b
+index 0000000..7d5beb4
 --- /dev/null
 +++ b/wasi_virt_layer-cli/tests/guest_bounds.rs
-@@ -0,0 +1,97 @@
+@@ -0,0 +1,101 @@
 +//! Compare the own-memory lowering with native WebAssembly semantics.
 +use std::process::Command;
 +use wasi_virt_layer_cli::wasm_stream::{
@@ -2067,7 +2067,11 @@ index 0000000..b6b063b
 +        trap('fixed');trap('load',-1);trap('load',65533);trap('wide',65529);trap('offset',65535);
 +        trap('fill',65536,1);trap('copy',0,65536,1);trap('copy',65536,0,1);trap('store',65536);
 +        assert.equal(e.other(),0,mode+' changed adjacent data');
-+        assert.equal(e.reserve(),1);trap('load',65536);assert.equal(e.grow(),1);
++        assert.equal(e.reserve(),1);
++        // Multi's physical reserve grows the native guest memory immediately.
++        // In single it only moves the neighbour, not the logical guest limit.
++        if (i) trap('load',65536); else assert.equal(e.load(65536),0);
++        assert.equal(e.grow(),1);
 +        assert.equal(e.load(65536),0);e.store(131068);assert.equal(e.load(131068),27);
 +        assert.equal(e.load(65532),27);assert.equal(e.other(),0);trap('store',131069);readers();
 +      }
