@@ -11,6 +11,17 @@ export WVL_ROOT=$(realpath ../wasi_virt_layer)
 [[ $(git -C ../rust-analyzer rev-parse HEAD) == "$(<.github/stdlib-cache-analyzer-revision)" ]]
 [[ $(rustc -Vv | sed -n 's/^commit-hash: //p') == 2c3183f9cef74f42992e26affac98c07c2e24ac2 ]]
 rustc -Vv; node -v; deno --version; bun -v; wasm-opt --version; wasm-tools --version; df -h .
+# Exercise the same patch in an independent checkout; never edit WVL_ROOT.
+checks=$(mktemp -d "$root/target-checks.XXXXXXXX")
+git clone --local --no-checkout "$WVL_ROOT" "$checks/pin"
+(
+  cd "$checks/pin"
+  git checkout --detach "$(<"$root/.github/stdlib-cache-wvl-revision")"
+  git apply --check "$root/scripts/ci/wvl_native_exit.patch"
+  git apply "$root/scripts/ci/wvl_native_exit.patch"
+  cargo test --locked -p wasi_virt_layer-cli --test guest_bounds --test guest_drain --test native_exit
+  RUBRC_GUEST_DIR="$root/crates/vfs" cargo test --locked -p wasi_virt_layer-cli --test native_exit actual_rubrc_inputs_validate -- --ignored --exact --nocapture
+)
 node scripts/ci/beta4_inputs.mjs download
 bun install --cwd page/src/worker_process/vfs_bindings --frozen-lockfile
 bun run shell:build
@@ -36,6 +47,7 @@ stage=$(sed -n 's/^stage=//p' ci-logs/pair.log)
 cmp "$RUBRC_LSP_WASM" "$stage/crates/vfs/lsp_opt.wasm"
 cp "$stage/guests.sha256" "$stage/lifecycle-inputs.txt" ci-logs/
 for mode in single multi; do
+  wasm-tools validate --features all "$stage/$mode/vfs.core.wasm"
   cp "$stage/$mode/memories.json" "ci-logs/$mode-memory.json"
   grep -Fq '[static]child-process.guest-drain' "$stage/$mode/vfs.js"
 done
