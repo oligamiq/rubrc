@@ -1770,3 +1770,106 @@ diff --git a/wasi_virt_layer/src/wasi/random.rs b/wasi_virt_layer/src/wasi/rando
 +                    }
                  }
              }
+diff --git a/wasi_virt_layer-cli/tests/guest_bounds.rs b/wasi_virt_layer-cli/tests/guest_bounds.rs
+new file mode 100644
+index 0000000..b6b063b
+--- /dev/null
++++ b/wasi_virt_layer-cli/tests/guest_bounds.rs
+@@ -0,0 +1,97 @@
++//! Compare the own-memory lowering with native WebAssembly semantics.
++use std::process::Command;
++use wasi_virt_layer_cli::wasm_stream::{
++    passes::multi_memory_lowering::MultiMemoryLoweringStreamPass, pipeline::StreamPass,
++};
++
++#[test]
++fn guest_bounds_preserve_valid_access_and_balance_readers() -> eyre::Result<()> {
++    let mut wat = String::from(
++        r#"(module
++      (type $void (func))
++      (import "env" "__wasip1_vfs_own_memory_size_guest" (func (result i32)))
++      (import "env" "__wasip1_vfs_own_memory_grow_guest" (func $reserve (param i32) (result i32)))
++      (import "env" "__wasip1_vfs_own_memory_size_other" (func (result i32)))
++      (import "env" "__wasip1_vfs_own_memory_grow_other" (func (param i32) (result i32)))
++      (memory (export "memory") 1 8 shared) (memory 1 8 shared) (memory 1 8 shared)
++      (global $r (export "readers") (mut i32) (i32.const 0))
++      (func (export "__wasip1_vfs_memory_lock_read_acquire")
++          global.get $r i32.const 1 i32.add global.set $r)
++      (func (export "__wasip1_vfs_memory_lock_read_release")
++          global.get $r i32.const 1 i32.sub global.set $r)
++      (func (export "__wasip1_vfs_memory_lock_write_acquire"))
++      (func (export "__wasip1_vfs_memory_lock_write_release"))
++    "#,
++    );
++    for target in ["host", "guest", "other"] {
++        wat.push_str(&format!(r#"
++          (global ${target} (mut i32) (i32.const 1))
++          (func (export "__wasip1_vfs_{target}_own_memory_size_get") (result i32) global.get ${target})
++          (func (export "__wasip1_vfs_{target}_own_memory_size_set") (param i32) local.get 0 global.set ${target})
++          (func (export "__wasip1_vfs_{target}_own_memory_size_init") (param i32) local.get 0 global.set ${target})
++          (func (export "__wasip1_vfs_{target}_own_memory_size_compare_exchange")
++            (param i32 i32) (result i32) global.get ${target} local.get 1 global.set ${target})
++        "#));
++    }
++    wat.push_str(
++        r#"
++      (func (export "load") (param i32) (result i32)
++        i32.const 0 i32.load 1 drop local.get 0 i32.load 1)
++      (func (export "store") (param i32) local.get 0 i32.const 27 i32.store 1)
++      (func (export "offset") (param i32) (result i32) local.get 0 i32.load8_u 1 offset=1)
++      (func (export "wide") (param i32) (result i64) local.get 0 i64.load 1)
++      (func (export "fixed") (result i32) i32.const 65536 i32.load8_u 1)
++      (func (export "fill") (param i32 i32) local.get 0 i32.const 7 local.get 1 memory.fill 1)
++      (func (export "copy") (param i32 i32 i32) local.get 0 local.get 1 local.get 2 memory.copy 2 1)
++      (func (export "other") (result i32) i32.const 0 i32.load8_u 2)
++      (func (export "reserve") (result i32) i32.const 1 call $reserve)
++      (func (export "grow") (result i32) i32.const 1 memory.grow 1))
++    "#,
++    );
++    let input = wat::parse_str(wat)?;
++    let mut args = vec![];
++    for single in [false, true] {
++        let code = MultiMemoryLoweringStreamPass::new(
++            true,
++            true,
++            vec!["guest".into(), "other".into()],
++            single,
++        )
++        .with_memory_lock_batching(single)
++        .run(&input)?;
++        wasmparser::Validator::new_with_features(wasmparser::WasmFeatures::all())
++            .validate_all(&code)?;
++        args.push(code.iter().map(|b| format!("{b:02x}")).collect::<String>());
++    }
++    let status = Command::new("node")
++        .arg("-e")
++        .arg(
++            r#"
++      const assert = require('node:assert/strict');
++      const failures=[];
++      for(const [i,hex] of process.argv.slice(1).entries()) {
++        const mode=i?'single':'multi';
++        const {exports:e}=new WebAssembly.Instance(new WebAssembly.Module(Buffer.from(hex,'hex')));
++        const readers=()=>assert.equal(e.readers.value,0,mode+' leaked reader');
++        const trap=(name,...args)=>{
++          try{e[name](...args);failures.push([mode,name,...args,'missing trap']);}
++          catch(err){assert.ok(err instanceof WebAssembly.RuntimeError);}
++          if(e.readers.value!==0){failures.push([mode,name,'reader imbalance']);e.readers.value=0;}
++        };
++        e.store(65532);assert.equal(e.load(65532),27);assert.equal(e.offset(65534),0);
++        assert.equal(e.wide(65528),27n<<32n);e.fill(65536,0);e.copy(65536,65536,0);readers();
++        trap('fixed');trap('load',-1);trap('load',65533);trap('wide',65529);trap('offset',65535);
++        trap('fill',65536,1);trap('copy',0,65536,1);trap('copy',65536,0,1);trap('store',65536);
++        assert.equal(e.other(),0,mode+' changed adjacent data');
++        assert.equal(e.reserve(),1);trap('load',65536);assert.equal(e.grow(),1);
++        assert.equal(e.load(65536),0);e.store(131068);assert.equal(e.load(131068),27);
++        assert.equal(e.load(65532),27);assert.equal(e.other(),0);trap('store',131069);readers();
++      }
++      assert.deepEqual(failures,[]);
++    "#,
++        )
++        .args(args)
++        .status()?;
++    assert!(status.success(), "guest memory semantics differ");
++    Ok(())
++}

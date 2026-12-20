@@ -8,7 +8,7 @@ on:
       mode:
         description: Validation, preview build, or replay measurements/profiling/optimization
         type: choice
-        options: [validation, beta4-comparison, beta4-multi-replay, guest-lifecycle-multi, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic, cargo-lifecycle-build, coherent-batching-pair, release-startup-candidate, startup-checkpoint-build, graph-poll-diagnostic, protocol-trace-diagnostic, provider-gate-diagnostic, lowering-replay-diagnostic, final-candidate-cargo, optimized-semantic-profile, original-global-batching, block-entry-batching, block-relocation-gate, impl-index-cache-probe, inherent-persistence-probe, impl-index-sysroot-probe, impl-index-startup-candidate, wvl-determinism-gate, native-startup-query-profile, native-restored-request-audit, lang-item-cache-probe, lang-owner-startup-candidate]
+        options: [validation, beta4-comparison, beta4-bounds, beta4-multi-replay, guest-lifecycle-multi, mobile-baseline, mobile-replay, startup-profile, optimizer-replay, memory-lock-comparison, cache-startup-diagnostic, host-boundary-diagnostic, frontend-init-comparison, cargo-stall-diagnostic, cargo-lifecycle-build, coherent-batching-pair, release-startup-candidate, startup-checkpoint-build, graph-poll-diagnostic, protocol-trace-diagnostic, provider-gate-diagnostic, lowering-replay-diagnostic, final-candidate-cargo, optimized-semantic-profile, original-global-batching, block-entry-batching, block-relocation-gate, impl-index-cache-probe, inherent-persistence-probe, impl-index-sysroot-probe, impl-index-startup-candidate, wvl-determinism-gate, native-startup-query-profile, native-restored-request-audit, lang-item-cache-probe, lang-owner-startup-candidate]
         default: validation
       startup_optimized:
         description: Private startup candidate production O3 experiment (no deployment)
@@ -67,6 +67,63 @@ defaults:
     working-directory: rubrc
 
 jobs:
+  beta4-bounds:
+    if: >-
+      github.repository == 'oligamiq/rubrc' && github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/perf/guest-lifecycle-multi-20261219' && inputs.mode == 'beta4-bounds'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      RA_TOOLCHAIN: nightly-2026-12-16
+      RUSTUP_TOOLCHAIN: nightly-2026-12-16
+      RUBRC_HOSTED_MULTI: '1'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      RAYON_NUM_THREADS: '2'
+    steps:
+      # Use the existing validation checkout: the test_repo gitlink has no .gitmodules entry.
+      - name: Checkout exact measurement source
+        working-directory: ${{ github.workspace }}
+        run: |
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init rubrc
+          git -C rubrc remote add origin https://github.com/oligamiq/rubrc.git
+          git -C rubrc fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git -C rubrc checkout --detach FETCH_HEAD
+      - name: Check source and read WVL pin
+        id: pin
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir ci-logs
+          pin=$(<.github/stdlib-cache-wvl-revision)
+          [[ "$pin" =~ ^[0-9a-f]{40}$ ]]
+          echo "revision=$pin" >> "$GITHUB_OUTPUT"
+      - run: rustup toolchain install "$RA_TOOLCHAIN" --profile minimal --no-self-update
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.2
+      - uses: actions/checkout@v4
+        with:
+          repository: oligamiq/wasi_virt_layer
+          ref: ${{ steps.pin.outputs.revision }}
+          path: wasi_virt_layer
+          persist-credentials: false
+      - name: Test isolated B lowering without a distribution build
+        env:
+          RUBRC_NATIVE_EXIT: '1'
+          RUBRC_PAIR_SELECT: '0'
+          RUBRC_LIFECYCLE: b
+        run: |
+          test "$(node scripts/ci/wvl_experiment.mjs lifecycle)" = b
+          test "$(git -C ../wasi_virt_layer rev-parse HEAD)" = "$(<.github/stdlib-cache-wvl-revision)"
+          sha256sum scripts/ci/wvl_native_exit.patch
+          git -C ../wasi_virt_layer apply --check "$PWD/scripts/ci/wvl_native_exit.patch"
+          git -C ../wasi_virt_layer apply "$PWD/scripts/ci/wvl_native_exit.patch"
+          cd ../wasi_virt_layer
+          rustc -Vv; node -v
+          cargo test --locked -p wasi_virt_layer-cli --test guest_bounds --test guest_drain --test native_exit --no-fail-fast
+
   beta4-build:
     if: >-
       github.repository == 'oligamiq/rubrc' && github.event_name == 'workflow_dispatch' &&
@@ -453,7 +510,7 @@ jobs:
       gate_run: ${{ inputs.memory_lock_gate_run }}
       checkpoint_run: ${{ inputs.memory_lock_checkpoint_run }}
   checks:
-    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'beta4-multi-replay' && inputs.mode != 'beta4-comparison' && inputs.mode != 'guest-lifecycle-multi' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison' && inputs.mode != 'cargo-stall-diagnostic' && inputs.mode != 'cargo-lifecycle-build' && inputs.mode != 'coherent-batching-pair' && inputs.mode != 'release-startup-candidate' && inputs.mode != 'startup-checkpoint-build' && inputs.mode != 'graph-poll-diagnostic' && inputs.mode != 'protocol-trace-diagnostic' && inputs.mode != 'provider-gate-diagnostic' && inputs.mode != 'lowering-replay-diagnostic' && inputs.mode != 'final-candidate-cargo' && inputs.mode != 'optimized-semantic-profile' && inputs.mode != 'original-global-batching' && inputs.mode != 'block-entry-batching' && inputs.mode != 'block-relocation-gate' && inputs.mode != 'impl-index-cache-probe' && inputs.mode != 'inherent-persistence-probe' && inputs.mode != 'impl-index-sysroot-probe' && inputs.mode != 'impl-index-startup-candidate' && inputs.mode != 'wvl-determinism-gate' && inputs.mode != 'native-startup-query-profile' && inputs.mode != 'native-restored-request-audit' && inputs.mode != 'lang-item-cache-probe' && inputs.mode != 'lang-owner-startup-candidate'
+    if: github.repository == 'oligamiq/rubrc' && inputs.mode != 'beta4-bounds' && inputs.mode != 'beta4-multi-replay' && inputs.mode != 'beta4-comparison' && inputs.mode != 'guest-lifecycle-multi' && inputs.mode != 'mobile-replay' && inputs.mode != 'startup-profile' && inputs.mode != 'optimizer-replay' && inputs.mode != 'memory-lock-comparison' && inputs.mode != 'cache-startup-diagnostic' && inputs.mode != 'host-boundary-diagnostic' && inputs.mode != 'frontend-init-comparison' && inputs.mode != 'cargo-stall-diagnostic' && inputs.mode != 'cargo-lifecycle-build' && inputs.mode != 'coherent-batching-pair' && inputs.mode != 'release-startup-candidate' && inputs.mode != 'startup-checkpoint-build' && inputs.mode != 'graph-poll-diagnostic' && inputs.mode != 'protocol-trace-diagnostic' && inputs.mode != 'provider-gate-diagnostic' && inputs.mode != 'lowering-replay-diagnostic' && inputs.mode != 'final-candidate-cargo' && inputs.mode != 'optimized-semantic-profile' && inputs.mode != 'original-global-batching' && inputs.mode != 'block-entry-batching' && inputs.mode != 'block-relocation-gate' && inputs.mode != 'impl-index-cache-probe' && inputs.mode != 'inherent-persistence-probe' && inputs.mode != 'impl-index-sysroot-probe' && inputs.mode != 'impl-index-startup-candidate' && inputs.mode != 'wvl-determinism-gate' && inputs.mode != 'native-startup-query-profile' && inputs.mode != 'native-restored-request-audit' && inputs.mode != 'lang-item-cache-probe' && inputs.mode != 'lang-owner-startup-candidate'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
