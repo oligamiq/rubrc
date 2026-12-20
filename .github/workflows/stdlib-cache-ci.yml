@@ -109,6 +109,10 @@ jobs:
           ref: ${{ steps.pin.outputs.revision }}
           path: wasi_virt_layer
           persist-credentials: false
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: 2.9.7
+      - run: bash scripts/ci/stdlib_cache.sh optimizer-tools
       - name: Test isolated B lowering without a distribution build
         env:
           RUBRC_NATIVE_EXIT: '1'

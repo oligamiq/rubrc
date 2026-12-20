@@ -1770,6 +1770,212 @@ diff --git a/wasi_virt_layer/src/wasi/random.rs b/wasi_virt_layer/src/wasi/rando
 +                    }
                  }
              }
+diff --git a/wasi_virt_layer-cli/src/wasm_stream/passes/multi_memory_lowering.rs b/wasi_virt_layer-cli/src/wasm_stream/passes/multi_memory_lowering.rs
+index 088c339..1e56f3e 100644
+--- a/wasi_virt_layer-cli/src/wasm_stream/passes/multi_memory_lowering.rs
++++ b/wasi_virt_layer-cli/src/wasm_stream/passes/multi_memory_lowering.rs
+@@ -9,4 +9,159 @@ use wasmparser::{Parser, Payload, TypeRef};
+
+ const LOWERING_HELPERS_SECTION: &str = "wvl.multi_memory_lowering.helpers.v1";
++/// Physical memory includes neighbouring guests. Check against the current
++/// logical page count *before* relocation, while holding the reader slot.
++/// A fault must release exactly the same slot as a successful batch would.
++#[derive(Clone, Copy)]
++struct GuestBounds {
++    size_base: u32,
++    release: Option<u32>,
++}
++
++enum Extent {
++    Bytes(u64),
++    Local(u32),
++}
++
++impl GuestBounds {
++    fn check(self, f: &mut Function, mem: u32, addr: u32, extent: Extent) {
++        use Instruction::*;
++        f.instruction(&LocalGet(addr));
++        f.instruction(&I64ExtendI32U);
++        match extent {
++            Extent::Bytes(bytes) => { f.instruction(&I64Const(bytes as i64)); }
++            Extent::Local(len) => {
++                f.instruction(&LocalGet(len));
++                f.instruction(&I64ExtendI32U);
++            }
++        }
++        f.instruction(&I64Add);
++        f.instruction(&Call(self.size_base + mem));
++        f.instruction(&I64ExtendI32U);
++        f.instruction(&I64Const(16));
++        f.instruction(&I64Shl);
++        f.instruction(&I64GtU);
++        f.instruction(&If(wasm_encoder::BlockType::Empty));
++        if let Some(release) = self.release {
++            f.instruction(&Call(release));
++        }
++        f.instruction(&Unreachable);
++        f.instruction(&End);
++    }
++}
++
++/// `max_align` is the instruction's log2 access width, even when `align`
++/// requests a weaker alignment. All supported guest memories are wasm32.
++fn guest_extent(op: &wasmparser::Operator<'_>) -> Result<Extent> {
++    use wasmparser::Operator::*;
++    let arg = match op {
++        I32Load { memarg }
++        | I64Load { memarg }
++        | F32Load { memarg }
++        | F64Load { memarg }
++        | I32Load8S { memarg }
++        | I32Load8U { memarg }
++        | I32Load16S { memarg }
++        | I32Load16U { memarg }
++        | I64Load8S { memarg }
++        | I64Load8U { memarg }
++        | I64Load16S { memarg }
++        | I64Load16U { memarg }
++        | I64Load32S { memarg }
++        | I64Load32U { memarg }
++        | I32Store { memarg }
++        | I64Store { memarg }
++        | F32Store { memarg }
++        | F64Store { memarg }
++        | I32Store8 { memarg }
++        | I32Store16 { memarg }
++        | I64Store8 { memarg }
++        | I64Store16 { memarg }
++        | I64Store32 { memarg }
++        | MemoryAtomicNotify { memarg }
++        | MemoryAtomicWait32 { memarg }
++        | MemoryAtomicWait64 { memarg }
++        | I32AtomicLoad { memarg }
++        | I64AtomicLoad { memarg }
++        | I32AtomicLoad8U { memarg }
++        | I32AtomicLoad16U { memarg }
++        | I64AtomicLoad8U { memarg }
++        | I64AtomicLoad16U { memarg }
++        | I64AtomicLoad32U { memarg }
++        | I32AtomicStore { memarg }
++        | I64AtomicStore { memarg }
++        | I32AtomicStore8 { memarg }
++        | I32AtomicStore16 { memarg }
++        | I64AtomicStore8 { memarg }
++        | I64AtomicStore16 { memarg }
++        | I64AtomicStore32 { memarg }
++        | I32AtomicRmwAdd { memarg }
++        | I64AtomicRmwAdd { memarg }
++        | I32AtomicRmw8AddU { memarg }
++        | I32AtomicRmw16AddU { memarg }
++        | I64AtomicRmw8AddU { memarg }
++        | I64AtomicRmw16AddU { memarg }
++        | I64AtomicRmw32AddU { memarg }
++        | I32AtomicRmwSub { memarg }
++        | I64AtomicRmwSub { memarg }
++        | I32AtomicRmw8SubU { memarg }
++        | I32AtomicRmw16SubU { memarg }
++        | I64AtomicRmw8SubU { memarg }
++        | I64AtomicRmw16SubU { memarg }
++        | I64AtomicRmw32SubU { memarg }
++        | I32AtomicRmwAnd { memarg }
++        | I64AtomicRmwAnd { memarg }
++        | I32AtomicRmw8AndU { memarg }
++        | I32AtomicRmw16AndU { memarg }
++        | I64AtomicRmw8AndU { memarg }
++        | I64AtomicRmw16AndU { memarg }
++        | I64AtomicRmw32AndU { memarg }
++        | I32AtomicRmwOr { memarg }
++        | I64AtomicRmwOr { memarg }
++        | I32AtomicRmw8OrU { memarg }
++        | I32AtomicRmw16OrU { memarg }
++        | I64AtomicRmw8OrU { memarg }
++        | I64AtomicRmw16OrU { memarg }
++        | I64AtomicRmw32OrU { memarg }
++        | I32AtomicRmwXor { memarg }
++        | I64AtomicRmwXor { memarg }
++        | I32AtomicRmw8XorU { memarg }
++        | I32AtomicRmw16XorU { memarg }
++        | I64AtomicRmw8XorU { memarg }
++        | I64AtomicRmw16XorU { memarg }
++        | I64AtomicRmw32XorU { memarg }
++        | I32AtomicRmwXchg { memarg }
++        | I64AtomicRmwXchg { memarg }
++        | I32AtomicRmw8XchgU { memarg }
++        | I32AtomicRmw16XchgU { memarg }
++        | I64AtomicRmw8XchgU { memarg }
++        | I64AtomicRmw16XchgU { memarg }
++        | I64AtomicRmw32XchgU { memarg }
++        | I32AtomicRmwCmpxchg { memarg }
++        | I64AtomicRmwCmpxchg { memarg }
++        | I32AtomicRmw8CmpxchgU { memarg }
++        | I32AtomicRmw16CmpxchgU { memarg }
++        | I64AtomicRmw8CmpxchgU { memarg }
++        | I64AtomicRmw16CmpxchgU { memarg }
++        | I64AtomicRmw32CmpxchgU { memarg }
++        | V128Load { memarg }
++        | V128Load8x8S { memarg }
++        | V128Load8x8U { memarg }
++        | V128Load16x4S { memarg }
++        | V128Load16x4U { memarg }
++        | V128Load32x2S { memarg }
++        | V128Load32x2U { memarg }
++        | V128Load8Splat { memarg }
++        | V128Load16Splat { memarg }
++        | V128Load32Splat { memarg }
++        | V128Load64Splat { memarg }
++        | V128Load32Zero { memarg }
++        | V128Load64Zero { memarg }
++        | V128Store { memarg } => memarg,
++        _ => eyre::bail!("missing guest memory access width"),
++    };
++    let offset = u32::try_from(arg.offset)?;
++    Ok(Extent::Bytes(u64::from(offset) + (1u64 << arg.max_align)))
++}
++
+ struct ImportRebinder {
+     pub func_map: std::collections::HashMap<u32, u32>,
+@@ -409,4 +564,8 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
+             .map(|idx| crate::wasm_stream::translator::Rebind::function(&rebinder, idx));
+
++        let bounds = (self.lower_memory && self.own_memory).then_some(GuestBounds {
++            size_base: new_func_count,
++            release: if threads && lock_acquire_fn.is_some() { lock_release_fn } else { None },
++        });
+         let final_size_type_idx = size_type_idx.unwrap_or(types.len() as u32);
+         let final_grow_type_idx = grow_type_idx.unwrap_or(if size_type_idx.is_none() {
+@@ -934,4 +1093,8 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
+                                         }
+
++                                        if let Some(bounds) = bounds {
++                                            bounds.check(&mut func, s_idx, tmp_i32, Extent::Local(tmp_addr));
++                                            bounds.check(&mut func, d_idx, tmp_i32_2, Extent::Local(tmp_addr));
++                                        }
+                                         func.instruction(&wasm_encoder::Instruction::LocalGet(
+                                             tmp_i32_2,
+@@ -1008,4 +1171,7 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
+                                         }
+
++                                        if let Some(bounds) = bounds {
++                                            bounds.check(&mut func, idx, tmp_i32_2, Extent::Local(tmp_addr));
++                                        }
+                                         func.instruction(&wasm_encoder::Instruction::LocalGet(
+                                             tmp_i32_2,
+@@ -1066,4 +1232,7 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
+                                         }
+
++                                        if let Some(bounds) = bounds {
++                                            bounds.check(&mut func, idx, tmp_i32_2, Extent::Local(tmp_addr));
++                                        }
+                                         func.instruction(&wasm_encoder::Instruction::LocalGet(
+                                             tmp_i32_2,
+@@ -1173,4 +1342,7 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
+                                             }
+
++                                            if let Some(bounds) = bounds {
++                                                bounds.check(&mut func, info.memory, tmp_addr, guest_extent(&op)?);
++                                            }
+                                             // Push adjusted address
+                                             func.instruction(&wasm_encoder::Instruction::LocalGet(
 diff --git a/wasi_virt_layer-cli/tests/guest_bounds.rs b/wasi_virt_layer-cli/tests/guest_bounds.rs
 new file mode 100644
 index 0000000..b6b063b
