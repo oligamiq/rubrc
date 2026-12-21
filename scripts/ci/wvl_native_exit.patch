@@ -1978,10 +1978,10 @@ index 088c339..1e56f3e 100644
                                              func.instruction(&wasm_encoder::Instruction::LocalGet(
 diff --git a/wasi_virt_layer-cli/tests/guest_bounds.rs b/wasi_virt_layer-cli/tests/guest_bounds.rs
 new file mode 100644
-index 0000000..7d5beb4
+index 0000000..fcdff19
 --- /dev/null
 +++ b/wasi_virt_layer-cli/tests/guest_bounds.rs
-@@ -0,0 +1,101 @@
+@@ -0,0 +1,112 @@
 +//! Compare the own-memory lowering with native WebAssembly semantics.
 +use std::process::Command;
 +use wasi_virt_layer_cli::wasm_stream::{
@@ -2027,6 +2027,12 @@ index 0000000..7d5beb4
 +      (func (export "fixed") (result i32) i32.const 65536 i32.load8_u 1)
 +      (func (export "fill") (param i32 i32) local.get 0 i32.const 7 local.get 1 memory.fill 1)
 +      (func (export "copy") (param i32 i32 i32) local.get 0 local.get 1 local.get 2 memory.copy 2 1)
++      (data $bytes "ABC")
++      (func (export "init") (param i32 i32 i32) local.get 0 local.get 1 local.get 2 memory.init 1 $bytes)
++      (func (export "discard") data.drop $bytes)
++      (func (export "atomic") (param i32) (result i32) local.get 0 i32.atomic.load 1 offset=1)
++      (func (export "atomic64") (param i32 i64) local.get 0 local.get 1 i64.atomic.store 1)
++      (func (export "plain") (param i32) (result i32) local.get 0 i32.load 1 align=1)
 +      (func (export "other") (result i32) i32.const 0 i32.load8_u 2)
 +      (func (export "reserve") (result i32) i32.const 1 call $reserve)
 +      (func (export "grow") (result i32) i32.const 1 memory.grow 1))
@@ -2067,6 +2073,11 @@ index 0000000..7d5beb4
 +        trap('fixed');trap('load',-1);trap('load',65533);trap('wide',65529);trap('offset',65535);
 +        trap('fill',65536,1);trap('copy',0,65536,1);trap('copy',65536,0,1);trap('store',65536);
 +        assert.equal(e.other(),0,mode+' changed adjacent data');
++        e.init(4,0,3);assert.equal(e.atomic(3),0x434241);assert.equal(e.plain(5),0x4342);
++        e.init(65536,3,0);trap('init',4,2,2);trap('init',4,-1,2);trap('init',65535,0,2);
++        assert.equal(e.atomic(3),0x434241);e.discard();e.init(4,0,0);
++        trap('init',4,0,1);trap('init',4,1,0);trap('atomic',4);
++        e.atomic64(8,1n);trap('atomic64',9,2n);assert.equal(e.wide(8),1n);readers();
 +        assert.equal(e.reserve(),1);
 +        // Multi's physical reserve grows the native guest memory immediately.
 +        // In single it only moves the neighbour, not the logical guest limit.
