@@ -2023,10 +2023,10 @@ index 088c339..7e881d8 100644
                                              func.instruction(&wasm_encoder::Instruction::LocalGet(
 diff --git a/wasi_virt_layer-cli/tests/guest_bounds.rs b/wasi_virt_layer-cli/tests/guest_bounds.rs
 new file mode 100644
-index 0000000..fcdff19
+index 0000000..2761a4e
 --- /dev/null
 +++ b/wasi_virt_layer-cli/tests/guest_bounds.rs
-@@ -0,0 +1,112 @@
+@@ -0,0 +1,177 @@
 +//! Compare the own-memory lowering with native WebAssembly semantics.
 +use std::process::Command;
 +use wasi_virt_layer_cli::wasm_stream::{
@@ -2069,6 +2069,9 @@ index 0000000..fcdff19
 +      (func (export "store") (param i32) local.get 0 i32.const 27 i32.store 1)
 +      (func (export "offset") (param i32) (result i32) local.get 0 i32.load8_u 1 offset=1)
 +      (func (export "wide") (param i32) (result i64) local.get 0 i64.load 1)
++      (func (export "carry") (param i32) (result i32) local.get 0 i32.load 1 offset=4294967295)
++      (func (export "otherAt") (param i32) (result i32) local.get 0 i32.load8_u 2)
++      (func (export "byteAtomic") (param i32) (result i32) local.get 0 i32.atomic.load8_u 1)
 +      (func (export "fixed") (result i32) i32.const 65536 i32.load8_u 1)
 +      (func (export "fill") (param i32 i32) local.get 0 i32.const 7 local.get 1 memory.fill 1)
 +      (func (export "copy") (param i32 i32 i32) local.get 0 local.get 1 local.get 2 memory.copy 2 1)
@@ -2085,6 +2088,7 @@ index 0000000..fcdff19
 +    );
 +    let input = wat::parse_str(wat)?;
 +    let mut args = vec![];
++    let mut single_code = Vec::new();
 +    for single in [false, true] {
 +        let code = MultiMemoryLoweringStreamPass::new(
 +            true,
@@ -2097,6 +2101,9 @@ index 0000000..fcdff19
 +        wasmparser::Validator::new_with_features(wasmparser::WasmFeatures::all())
 +            .validate_all(&code)?;
 +        args.push(code.iter().map(|b| format!("{b:02x}")).collect::<String>());
++        if single {
++            single_code = code;
++        }
 +    }
 +    let status = Command::new("node")
 +        .arg("-e")
@@ -2115,6 +2122,7 @@ index 0000000..fcdff19
 +        };
 +        e.store(65532);assert.equal(e.load(65532),27);assert.equal(e.offset(65534),0);
 +        assert.equal(e.wide(65528),27n<<32n);e.fill(65536,0);e.copy(65536,65536,0);readers();
++        trap('carry',1);assert.equal(e.byteAtomic(65532),27);trap('byteAtomic',65536);readers();
 +        trap('fixed');trap('load',-1);trap('load',65533);trap('wide',65529);trap('offset',65535);
 +        trap('fill',65536,1);trap('copy',0,65536,1);trap('copy',65536,0,1);trap('store',65536);
 +        assert.equal(e.other(),0,mode+' changed adjacent data');
@@ -2128,7 +2136,7 @@ index 0000000..fcdff19
 +        // In single it only moves the neighbour, not the logical guest limit.
 +        if (i) trap('load',65536); else assert.equal(e.load(65536),0);
 +        assert.equal(e.grow(),1);
-+        assert.equal(e.load(65536),0);e.store(131068);assert.equal(e.load(131068),27);
++        assert.equal(e.load(65536),0);trap('otherAt',65536);e.store(131068);assert.equal(e.load(131068),27);
 +        assert.equal(e.load(65532),27);assert.equal(e.other(),0);trap('store',131069);readers();
 +      }
 +      assert.deepEqual(failures,[]);
@@ -2137,5 +2145,62 @@ index 0000000..fcdff19
 +        .args(args)
 +        .status()?;
 +    assert!(status.success(), "guest memory semantics differ");
++    check_address_sharing(&single_code)
++}
++
++/// The two loads must each check the address, but share one out-of-line body.
++fn check_address_sharing(code: &[u8]) -> eyre::Result<()> {
++    use wasmparser::{Operator, Parser, Payload};
++    let mut exports = std::collections::HashMap::new();
++    let mut bodies = Vec::new();
++    for payload in Parser::new(0).parse_all(code) {
++        match payload? {
++            // The only imports in this fixture are removed by own-memory lowering.
++            Payload::ImportSection(s) => assert_eq!(s.count(), 0),
++            Payload::ExportSection(s) => {
++                for export in s {
++                    let e = export?;
++                    exports.insert(e.name, e.index as usize);
++                }
++            }
++            Payload::CodeSectionEntry(body) => {
++                let mut calls = Vec::new();
++                let mut gt_u = 0;
++                let mut after_extent = false;
++                for op in body.get_operators_reader()? {
++                    let op = op?;
++                    match op {
++                        Operator::Call { function_index } if after_extent => {
++                            calls.push(function_index as usize)
++                        }
++                        Operator::I64GtU => gt_u += 1,
++                        _ => {}
++                    }
++                    after_extent = matches!(op, Operator::I64Const { .. });
++                }
++                bodies.push((gt_u, calls));
++            }
++            _ => {}
++        }
++    }
++    let (inline_gt_u, address_calls) = &bodies[exports["load"]];
++    assert_eq!(
++        *inline_gt_u, 0,
++        "load still duplicates inline logical checks"
++    );
++    assert_eq!(address_calls.len(), 2);
++    assert_eq!(address_calls[0], address_calls[1]);
++    assert_eq!(bodies[address_calls[0]].0, 1);
++    let other = &bodies[exports["otherAt"]].1;
++    assert_eq!(other.len(), 1);
++    assert_ne!(other[0], address_calls[0]);
++    for name in ["byteAtomic", "atomic", "atomic64"] {
++        let (checks, calls) = &bodies[exports[name]];
++        assert_eq!(*checks, 1, "{name} must retain its inline check");
++        assert!(
++            calls.is_empty(),
++            "{name} must not use a scalar address helper"
++        );
++    }
 +    Ok(())
 +}
