@@ -141,15 +141,20 @@ export async function visit({root,archive,core,mode,version,iteration,command,sa
   row.failed=true;row.error=String(e);row.tail=await page?.evaluate(()=>document.body.innerText.slice(-2500)).catch(()=>null);save(row);throw e;
  }finally{await browser?.close();await closeBrowserStaticServer(server);}
 }
+export function visitPlan(shard){
+ const trials=schedule(shard);
+ if(shard===undefined||shard==='run')trials.unshift({iteration:-1,command:'interrupt',order:['beta4','beta3']});
+ return trials;
+}
 if(import.meta.main){
- const [file,mode,out]=process.argv.slice(2);assert.ok(['single','multi'].includes(mode));
+ const [file,mode,out,shard]=process.argv.slice(2);assert.ok(['single','multi'].includes(mode));
  const inputs=verifyBundle(file),dir=path.dirname(path.resolve(file));
  const replay=process.env.BETA4_FIXED_REPLAY==='1';
  if(replay)assert.equal(mode,'multi');
  assert.equal(inputs.beta4.meta.sourceSha,replay?'afc859a4653c9082939cd94e01d8656d26e19d02':process.env.GITHUB_SHA);
  fs.mkdirSync(out);const archive=fs.readFileSync(path.join(dir,'target.vfsbr'));
  const save=row=>fs.appendFileSync(path.join(out,row.command==='interrupt'?'interrupt.jsonl':'events.jsonl'),JSON.stringify(row)+'\n');
- for(const {iteration,command,order} of [{iteration:-1,command:'interrupt',order:['beta4','beta3']},...schedule()])for(const version of order){
+ for(const {iteration,command,order} of visitPlan(shard))for(const version of order){
    console.log(new Date().toISOString(),mode,iteration,command,version);
    await visit({root:path.join(dir,version),archive,core:inputs[version].meta.coreSha256ByMode[mode],mode,version,iteration,command,save});
  }

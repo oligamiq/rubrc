@@ -2,15 +2,17 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {analyze} from '../guest_lifecycle_bench.mjs';
 export const stages=['cold','warm','edit','error','fixed'];
-export function schedule(){
+const commands=['check','build','run','metadata'];
+export function schedule(shard){
+ if(shard!==undefined)assert.ok(commands.includes(shard),'invalid command shard');
  const trials=[];
- for(let iteration=0;iteration<40;iteration++)for(const command of ['check','build','run','metadata']){
+ for(let iteration=0;iteration<40;iteration++)for(const command of (shard===undefined?commands:[shard])){
    trials.push({iteration,command,order:iteration%2?['beta4','beta3']:['beta3','beta4']});
  }
  return trials;
 }
-export function replay(rows){
- const plan=schedule(),data={startup:[]},cores={};let i=0;
+export function replay(rows,shard){
+ const plan=schedule(shard),data={startup:[]},cores={};let i=0;
  assert.equal(rows.length,2*plan.length);
  assert.ok(['single','multi'].includes(rows[0].mode));
  assert.ok(rows[0].browser);
@@ -51,7 +53,8 @@ export function summarize(pairs){
 }
 if(import.meta.main){
  const rows=fs.readFileSync(process.argv[2],'utf8').trim().split('\n').map(line=>JSON.parse(line));
- const data=replay(rows),report={mode:rows[0].mode,browser:rows[0].browser,conditions:{}};
+ const shard=process.argv[3];
+ const data=replay(rows,shard),report={mode:rows[0].mode,command:shard,browser:rows[0].browser,conditions:{}};
  for(const [key,pairs] of Object.entries(data)){
    const r=summarize(pairs);
    if(key==='startup'){delete r.verdict;report.startup=r;}else report.conditions[key]=r;

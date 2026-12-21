@@ -212,6 +212,7 @@ jobs:
       fail-fast: false
       matrix:
         layout: [single, multi]
+        command: [check, build, run, metadata]
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     permissions:
@@ -250,7 +251,9 @@ jobs:
         env:
           BUNDLE_SHA: ${{ needs.beta4-build.outputs.digest }}
           LAYOUT: ${{ matrix.layout }}
+          SHARD: ${{ matrix.command }}
         run: |
+          [[ "$SHARD" =~ ^(check|build|run|metadata)$ ]]
           [[ "$BUNDLE_SHA" =~ ^[a-f0-9]{64}$ ]]
           printf '%s  beta4-pair.tar\n' "$BUNDLE_SHA" | tee ci-logs/bundle.sha256 | sha256sum -c -
           tar -xf beta4-pair.tar
@@ -258,13 +261,13 @@ jobs:
           bun install --frozen-lockfile
           bunx puppeteer browsers install chrome
           uname -a; free -h; nproc; lscpu; node -v
-          node scripts/ci/beta4_ui.mjs inputs.json "$LAYOUT" ci-logs/formal 2>&1 | tee ci-logs/measure.log
-          node scripts/ci/beta4_report.mjs ci-logs/formal/events.jsonl > ci-logs/summary.json
+          node scripts/ci/beta4_ui.mjs inputs.json "$LAYOUT" ci-logs/formal "$SHARD" 2>&1 | tee ci-logs/measure.log
+          node scripts/ci/beta4_report.mjs ci-logs/formal/events.jsonl "$SHARD" > ci-logs/summary.json
           test -s ci-logs/summary.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: beta4-${{ matrix.layout }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: beta4-${{ matrix.layout }}-${{ matrix.command }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: rubrc/ci-logs
           retention-days: 14
 
