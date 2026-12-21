@@ -1771,10 +1771,10 @@ diff --git a/wasi_virt_layer/src/wasi/random.rs b/wasi_virt_layer/src/wasi/rando
                  }
              }
 diff --git a/wasi_virt_layer-cli/src/wasm_stream/passes/multi_memory_lowering.rs b/wasi_virt_layer-cli/src/wasm_stream/passes/multi_memory_lowering.rs
-index 088c339..1e56f3e 100644
+index 088c339..7e881d8 100644
 --- a/wasi_virt_layer-cli/src/wasm_stream/passes/multi_memory_lowering.rs
 +++ b/wasi_virt_layer-cli/src/wasm_stream/passes/multi_memory_lowering.rs
-@@ -9,4 +9,159 @@ use wasmparser::{Parser, Payload, TypeRef};
+@@ -9,4 +9,177 @@ use wasmparser::{Parser, Payload, TypeRef};
 
  const LOWERING_HELPERS_SECTION: &str = "wvl.multi_memory_lowering.helpers.v1";
 +/// Physical memory includes neighbouring guests. Check against the current
@@ -1787,7 +1787,7 @@ index 088c339..1e56f3e 100644
 +}
 +
 +enum Extent {
-+    Bytes(u64),
++    Bytes { end: u64, atomic_mask: u32 },
 +    Local(u32),
 +}
 +
@@ -1796,19 +1796,33 @@ index 088c339..1e56f3e 100644
 +        use Instruction::*;
 +        f.instruction(&LocalGet(addr));
 +        f.instruction(&I64ExtendI32U);
-+        match extent {
-+            Extent::Bytes(bytes) => { f.instruction(&I64Const(bytes as i64)); }
++        let alignment = match extent {
++            Extent::Bytes { end, atomic_mask } => {
++                f.instruction(&I64Const(end as i64));
++                Some((end, atomic_mask))
++            }
 +            Extent::Local(len) => {
 +                f.instruction(&LocalGet(len));
 +                f.instruction(&I64ExtendI32U);
++                None
 +            }
-+        }
++        };
 +        f.instruction(&I64Add);
 +        f.instruction(&Call(self.size_base + mem));
 +        f.instruction(&I64ExtendI32U);
 +        f.instruction(&I64Const(16));
 +        f.instruction(&I64Shl);
 +        f.instruction(&I64GtU);
++        // Relocation is page aligned. The end and start of an atomic access
++        // have the same low bits, including the immediate displacement.
++        if let Some((end, mask)) = alignment.filter(|&(_, mask)| mask != 0) {
++            f.instruction(&LocalGet(addr));
++            f.instruction(&I32Const(end as i32));
++            f.instruction(&I32Add);
++            f.instruction(&I32Const(mask as i32));
++            f.instruction(&I32And);
++            f.instruction(&I32Or);
++        }
 +        f.instruction(&If(wasm_encoder::BlockType::Empty));
 +        if let Some(release) = self.release {
 +            f.instruction(&Call(release));
@@ -1822,7 +1836,7 @@ index 088c339..1e56f3e 100644
 +/// requests a weaker alignment. All supported guest memories are wasm32.
 +fn guest_extent(op: &wasmparser::Operator<'_>) -> Result<Extent> {
 +    use wasmparser::Operator::*;
-+    let arg = match op {
++    let (arg, atomic) = match op {
 +        I32Load { memarg }
 +        | I64Load { memarg }
 +        | F32Load { memarg }
@@ -1845,8 +1859,8 @@ index 088c339..1e56f3e 100644
 +        | I32Store16 { memarg }
 +        | I64Store8 { memarg }
 +        | I64Store16 { memarg }
-+        | I64Store32 { memarg }
-+        | MemoryAtomicNotify { memarg }
++        | I64Store32 { memarg } => (memarg, false),
++        MemoryAtomicNotify { memarg }
 +        | MemoryAtomicWait32 { memarg }
 +        | MemoryAtomicWait64 { memarg }
 +        | I32AtomicLoad { memarg }
@@ -1911,8 +1925,8 @@ index 088c339..1e56f3e 100644
 +        | I32AtomicRmw16CmpxchgU { memarg }
 +        | I64AtomicRmw8CmpxchgU { memarg }
 +        | I64AtomicRmw16CmpxchgU { memarg }
-+        | I64AtomicRmw32CmpxchgU { memarg }
-+        | V128Load { memarg }
++        | I64AtomicRmw32CmpxchgU { memarg } => (memarg, true),
++        V128Load { memarg }
 +        | V128Load8x8S { memarg }
 +        | V128Load8x8U { memarg }
 +        | V128Load16x4S { memarg }
@@ -1925,16 +1939,20 @@ index 088c339..1e56f3e 100644
 +        | V128Load64Splat { memarg }
 +        | V128Load32Zero { memarg }
 +        | V128Load64Zero { memarg }
-+        | V128Store { memarg } => memarg,
++        | V128Store { memarg } => (memarg, false),
 +        _ => eyre::bail!("missing guest memory access width"),
 +    };
 +    let offset = u32::try_from(arg.offset)?;
-+    Ok(Extent::Bytes(u64::from(offset) + (1u64 << arg.max_align)))
++    let width = 1u32 << arg.max_align;
++    Ok(Extent::Bytes {
++        end: u64::from(offset) + u64::from(width),
++        atomic_mask: if atomic { width - 1 } else { 0 },
++    })
 +}
 +
  struct ImportRebinder {
      pub func_map: std::collections::HashMap<u32, u32>,
-@@ -409,4 +564,8 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
+@@ -409,4 +582,8 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
              .map(|idx| crate::wasm_stream::translator::Rebind::function(&rebinder, idx));
 
 +        let bounds = (self.lower_memory && self.own_memory).then_some(GuestBounds {
@@ -1943,7 +1961,7 @@ index 088c339..1e56f3e 100644
 +        });
          let final_size_type_idx = size_type_idx.unwrap_or(types.len() as u32);
          let final_grow_type_idx = grow_type_idx.unwrap_or(if size_type_idx.is_none() {
-@@ -934,4 +1093,8 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
+@@ -934,4 +1111,8 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
                                          }
 
 +                                        if let Some(bounds) = bounds {
@@ -1952,7 +1970,7 @@ index 088c339..1e56f3e 100644
 +                                        }
                                          func.instruction(&wasm_encoder::Instruction::LocalGet(
                                              tmp_i32_2,
-@@ -1008,4 +1171,7 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
+@@ -1008,4 +1189,7 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
                                          }
 
 +                                        if let Some(bounds) = bounds {
@@ -1960,7 +1978,34 @@ index 088c339..1e56f3e 100644
 +                                        }
                                          func.instruction(&wasm_encoder::Instruction::LocalGet(
                                              tmp_i32_2,
-@@ -1066,4 +1232,7 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
+@@ -1057,4 +1241,26 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
+                                         )); // dst
+
++                                        if bounds.is_some() && threads && lock_acquire_fn.is_some() {
++                                            // Data segments (and data.drop) are instance-local.
++                                            // Probe the exclusive source end with a zero-byte init
++                                            // before taking a reader. It checks even dropped data,
++                                            // writes nothing, and cannot race another instruction
++                                            // in this instance. Reject wrapping sums separately.
++                                            use Instruction::*;
++                                            func.instruction(&LocalGet(tmp_i32));
++                                            func.instruction(&LocalGet(tmp_addr));
++                                            func.instruction(&I32Add);
++                                            func.instruction(&LocalGet(tmp_i32));
++                                            func.instruction(&I32LtU);
++                                            func.instruction(&If(wasm_encoder::BlockType::Empty));
++                                            func.instruction(&Unreachable);
++                                            func.instruction(&End);
++                                            func.instruction(&I32Const(0));
++                                            func.instruction(&LocalGet(tmp_i32));
++                                            func.instruction(&LocalGet(tmp_addr));
++                                            func.instruction(&I32Add);
++                                            func.instruction(&I32Const(0));
++                                            func.instruction(&MemoryInit { data_index, mem: 0 });
++                                        }
+                                         // Acquire read lock if threaded
+                                         if threads {
+@@ -1066,4 +1272,7 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
                                          }
 
 +                                        if let Some(bounds) = bounds {
@@ -1968,7 +2013,7 @@ index 088c339..1e56f3e 100644
 +                                        }
                                          func.instruction(&wasm_encoder::Instruction::LocalGet(
                                              tmp_i32_2,
-@@ -1173,4 +1342,7 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
+@@ -1173,4 +1382,7 @@ impl StreamPass for MultiMemoryLoweringStreamPass {
                                              }
 
 +                                            if let Some(bounds) = bounds {
