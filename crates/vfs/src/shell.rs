@@ -22,6 +22,7 @@ unsafe extern "C" {
     pub fn vfs_shell_write_stdout(id: u32, ptr: u32, len: u32) -> u32;
     /// Write stderr: ptr/len refer to vfs-shell's own memory
     pub fn vfs_shell_write_stderr(id: u32, ptr: u32, len: u32) -> u32;
+    pub fn vfs_shell_child_interrupted(id: u32, session_id: u32, run_id: u32);
 
     /// Dispatch an event to vfs-shell
     pub fn vfs_shell_dispatch(session_id: u32, event_type: u32, arg1: u32, arg2: u32);

@@ -22,6 +22,9 @@ git clone --local --no-checkout "$WVL_ROOT" "$checks/pin"
   cargo test --locked -p wasi_virt_layer-cli --test guest_bounds --test guest_drain --test native_exit
   RUBRC_GUEST_DIR="$root/crates/vfs" cargo test --locked -p wasi_virt_layer-cli --test native_exit actual_rubrc_inputs_validate -- --ignored --exact --nocapture
 )
+if [[ ${BETA4_MODE:?} == beta4-preflight ]]; then
+  cargo test --locked -p vfs-shell --features sysroot-read-coalescing
+fi
 node scripts/ci/beta4_inputs.mjs download
 bun install --cwd page/src/worker_process/vfs_bindings --frozen-lockfile
 bun run shell:build
@@ -89,6 +92,20 @@ if [[ $BETA4_MODE == beta4-child ]]; then
   bunx puppeteer browsers install chrome
   node scripts/ci/beta4_child_diagnostic.mjs "$ui"
   exit 0
+fi
+if [[ $BETA4_MODE == beta4-preflight ]]; then
+  bunx puppeteer browsers install chrome
+  node --input-type=module <<'NODE'
+import fs from 'node:fs';
+import {visit} from './scripts/ci/beta4_ui.mjs';
+const inputs=JSON.parse(fs.readFileSync('inputs.json'));
+const archive=fs.readFileSync('target.vfsbr');
+for(const mode of ['multi','single','multi']){
+  await visit({root:process.cwd()+'/beta4',archive,core:inputs.beta4.meta.coreSha256ByMode[mode],
+    mode,version:'beta4',iteration:-1,command:'interrupt',
+    save:row=>fs.appendFileSync('ci-logs/child-results.jsonl',JSON.stringify(row)+'\n')});
+}
+NODE
 fi
 tar -cf beta4-pair.tar beta3 beta4 target.vfsbr inputs.json
 sha256sum beta4-pair.tar | tee ci-logs/bundle.sha256

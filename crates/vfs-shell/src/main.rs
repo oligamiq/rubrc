@@ -121,6 +121,31 @@ impl<'a> KeyEventHandler for TerminalEchoHandler<'a> {
 struct IoPtr {
     io: usize,
     session_id: u32,
+    run_id: u32,
+    child_interrupted: bool,
+}
+
+// A generated child can be stopped before the separate session interrupt
+// arrives. Only its own live command can consume that termination reason.
+#[unsafe(no_mangle)]
+pub extern "C" fn vfs_shell_child_interrupted(id: u32, session_id: u32, run_id: u32) {
+    if let Some(entry) = IO_REGISTRY.get(&id) {
+        let mut context = entry.value().lock().unwrap();
+        if run_id != 0 && context.run_id == run_id && context.session_id == session_id {
+            context.child_interrupted = true;
+        }
+    }
+}
+
+fn finish_external_command(id: u32, status: i32) -> Result<(), String> {
+    let (_, entry) = IO_REGISTRY.remove(&id).expect("live command context");
+    if entry.into_inner().unwrap().child_interrupted {
+        Err("Interrupted".into())
+    } else if status == 0 {
+        Ok(())
+    } else {
+        Err(format!("Command exited with status: {status}"))
+    }
 }
 unsafe impl Send for IoPtr {}
 unsafe impl Sync for IoPtr {}
@@ -784,11 +809,14 @@ fn create_session_registry(session_id: u32) -> CommandRegistry {
 
             CMD_ARGS.replace(args_str.into_bytes());
 
+            let run_id = current_run(sid);
             IO_REGISTRY.insert(
                 context_id,
                 Mutex::new(IoPtr {
                     io: io as *mut _ as usize,
                     session_id: sid,
+                    run_id,
+                    child_interrupted: false,
                 }),
             );
 
@@ -798,7 +826,7 @@ fn create_session_registry(session_id: u32) -> CommandRegistry {
                 std::thread::current().id(),
                 context_id
             );
-            let status = unsafe { vfs_execute_command(context_id, current_run(sid)) };
+            let status = unsafe { vfs_execute_command(context_id, run_id) };
             debug_log!(
                 "[vfs-shell-debug] fallback:vfs_execute_command:return sid={} tid={:?} context_id={} status={}",
                 sid,
@@ -807,13 +835,7 @@ fn create_session_registry(session_id: u32) -> CommandRegistry {
                 status
             );
 
-            IO_REGISTRY.remove(&context_id);
-
-            if status == 0 {
-                Ok(())
-            } else {
-                Err(format!("Command exited with status: {}", status))
-            }
+            finish_external_command(context_id, status)
         } else {
             writeln!(io.stdout, "{}", format!("command not found: {}", cmd).red()).unwrap();
             print_available_commands(io);
@@ -1478,6 +1500,31 @@ mod tests {
             let args = line.split_whitespace().map(String::from).collect::<Vec<_>>();
             assert!(!isolated_builtin::eligible(&args), "{line}");
         }
+    }
+
+    #[test]
+    fn only_matching_child_interrupt_changes_the_shell_result() {
+        let register = |session_id, run_id| {
+            let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
+            IO_REGISTRY.insert(id, Mutex::new(IoPtr {
+                io: 0, session_id, run_id, child_interrupted: false,
+            }));
+            id
+        };
+        let cancelled = register(0, 7);
+        let natural = register(0, 7); // another stage of the same command
+        vfs_shell_child_interrupted(cancelled, 0, 7);
+        vfs_shell_child_interrupted(natural, 1, 7);
+        vfs_shell_child_interrupted(natural, 0, 6);
+        assert_eq!(finish_external_command(cancelled, 130), Err("Interrupted".into()));
+        vfs_shell_child_interrupted(cancelled, 0, 7); // late after removal
+        assert_eq!(finish_external_command(natural, 130), Err("Command exited with status: 130".into()));
+        let next = register(0, 8);
+        vfs_shell_child_interrupted(next, 0, 7);
+        assert_eq!(finish_external_command(next, 0), Ok(()));
+        let headless = register(1, 0);
+        vfs_shell_child_interrupted(headless, 1, 0);
+        assert_eq!(finish_external_command(headless, 101), Err("Command exited with status: 101".into()));
     }
 
     #[test]

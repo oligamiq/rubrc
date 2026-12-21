@@ -3773,9 +3773,11 @@ fn run_wasi_child(program: &str, args: &[u8], env: &[u8], cwd: &[u8]) -> (Vec<u8
         )
         .map_err(|error| format!("failed to prepare child filesystem: {error}"))?;
 
-        let (session_id, run_id) = match HOST_CARGO_OUTPUT.lock().as_ref() {
-            Some(CargoOutputSink::Streaming {session_id,run_id,..}) => (*session_id,*run_id),
-            _ => (0,0), // Headless compiler requests are not foreground shell commands.
+        let (session_id, run_id, context_id) = match HOST_CARGO_OUTPUT.lock().as_ref() {
+            Some(CargoOutputSink::Streaming { session_id, run_id, context_id, .. }) => {
+                (*session_id, *run_id, *context_id)
+            }
+            _ => (0, 0, 0), // Headless compiler requests are not foreground shell commands.
         };
         let mut request_id = 0u32;
         if ChildProcess::request_start(
@@ -3856,6 +3858,11 @@ fn run_wasi_child(program: &str, args: &[u8], env: &[u8], cwd: &[u8]) -> (Vec<u8
             });
         }
         request.finish()?;
+        // Keep Cargo's numeric status unchanged. Only forward the confirmed
+        // reason, never infer a cancellation from exit(130) or a late keypress.
+        if run_id != 0 && outcome == guest_outcome::GuestOutcome::Cancelled {
+            unsafe { shell::vfs_shell_child_interrupted(context_id, session_id, run_id) };
+        }
         child_error.truncate(MAX_CHILD_ERROR_BYTES);
         Ok((child_error, status))
     })();

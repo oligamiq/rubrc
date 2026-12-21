@@ -27,6 +27,13 @@ export function verifyOutput(version,command,stage,rows){
    if(command==='run')assert.deepEqual(text.match(/B4_(?:COLD|EDIT|FIXED)/g),[marker[stage]]);
  }
 }
+export function checkChildResult(rows, interrupted){
+ assert.equal(rows[0],'/ $ cargo run');
+ const marker=interrupted?'B4_SPIN':'NATURAL_EXIT';
+ const status=interrupted?'Interrupted':'Command exited with status: 130';
+ assert.deepEqual(rows.slice(rows.indexOf(marker)),[marker,status,'/ $']);
+ assert.equal(rows.filter(line=>line==='Interrupted'||line.startsWith('Command exited with status:')).length,1);
+}
 // Browser-side public DOM only. The command must be painted before Enter;
 // a previously displayed prompt can therefore never complete the sample.
 function observe(){
@@ -113,7 +120,13 @@ export async function visit({root,archive,core,mode,version,iteration,command,sa
       const start=await page.evaluate(()=>window.__releaseObserver.start);assert.ok(start);row.interrupt={start,censored:6000};
     }
     if(version==='beta4'){
-      await typeCommand(page,'echo RESUMED');const next=await result(page,10000);assert.ok(next.output.includes('RESUMED'));row.resumed=true;
+      checkChildResult(row.interrupt.output,true);
+     await typeCommand(page,'echo RESUMED');const next=await result(page,10000);assert.ok(next.output.includes('RESUMED'));row.resumed=true;
+     if(process.env.BETA4_MODE==='beta4-preflight'){
+       await prepare(page,'fn main(){println!("NATURAL_EXIT");std::process::exit(130);}');
+       await typeCommand(page,'cargo run');row.natural=(await result(page,120000)).output;
+       checkChildResult(row.natural,false);
+     }
     }
   }else for(const stage of stages){
     if(stage!=='warm')await prepare(page,stage==='error'?'fn main(){let _: i32 = "bad";}':`fn main(){println!("${marker[stage]}");}`);
