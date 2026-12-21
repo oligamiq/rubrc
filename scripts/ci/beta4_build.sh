@@ -95,7 +95,7 @@ if [[ $BETA4_MODE == beta4-child ]]; then
 fi
 if [[ $BETA4_MODE == beta4-preflight ]]; then
   bunx puppeteer browsers install chrome
-  node --input-type=module <<'NODE'
+  node --input-type=module - <<'NODE'
 import fs from 'node:fs';
 import {visit} from './scripts/ci/beta4_ui.mjs';
 const inputs=JSON.parse(fs.readFileSync('inputs.json'));
