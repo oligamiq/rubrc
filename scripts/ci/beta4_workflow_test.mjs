@@ -30,6 +30,25 @@ test('multi-only replay is manual, bound to original production inputs and never
  assert.doesNotMatch(block,/write|deploy|wrangler|RUBRC_LIFECYCLE|beta4_build|GITHUB_SHA=/);
  assert.ok(source.includes("inputs.mode != 'beta4-multi-replay'"));
 });
+test('single diagnostic never narrows the formal comparison',()=>{
+ const job=id=>source.split(`\n  ${id}:\n`)[1].split(/\n  [a-z]/)[0];
+ assert.ok(job('checks').includes("inputs.mode != 'beta4-single'"));
+ assert.match(source,/options: \[validation, [^\n]*\bbeta4-single\b/);
+ const measure=job('beta4-measure');
+ for(const block of [job('beta4-build'),measure]){
+  const gate=block.split('runs-on:')[0];
+  assert.match(gate,/github.event_name == 'workflow_dispatch' &&\s+github.ref == 'refs\/heads\/perf\/guest-lifecycle-multi-20261219' && \(inputs.mode == 'beta4-comparison' \|\| inputs.mode == 'beta4-single'/);
+  assert.doesNotMatch(block,/run-id:|artifact-ids:|write|deploy|wrangler/);
+ }
+ assert.match(measure,/command: \[check, build, run, metadata\]/);
+ assert.match(measure,/needs: beta4-build[\s\S]*name: beta4-pair-\$\{\{ github.run_id \}\}-\$\{\{ github.run_attempt \}\}/);
+ const rule=measure.match(/exclude:\s+- layout: \$\{\{ inputs.mode == '([^']+)' && '([^']+)' \|\| '([^']+)' \}\}/);
+ assert.ok(rule);
+ const layouts=measure.match(/layout: \[([^\]]+)\]/)[1].split(', ');
+ const enabled=mode=>layouts.filter(layout=>layout!==(mode===rule[1]?rule[2]:rule[3]));
+ assert.deepEqual(enabled('beta4-single'),['single']);
+ assert.deepEqual(enabled('beta4-comparison'),['single','multi']);
+});
 test('beta.4 targets the protected manual comparison branch only, never release CI',()=>{
  const env={GITHUB_ACTIONS:'true',RUBRC_LIFECYCLE:'b',RUBRC_PAIR_SELECT:'0',RUBRC_NATIVE_EXIT:'1',RUBRC_HOSTED_MULTI:'1',GITHUB_REPOSITORY:'oligamiq/rubrc',GITHUB_REF:'refs/heads/perf/guest-lifecycle-multi-20261219',GITHUB_EVENT_NAME:'workflow_dispatch'};
  assert.equal(lifecycleMode(env),'b');
